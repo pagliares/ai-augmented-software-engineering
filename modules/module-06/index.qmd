@@ -1,0 +1,49 @@
+---
+title: "Module 6 · AI Coding Assistants and AI-Powered Development Environments"
+subtitle: "Week 6 · Unit II · AI Across the Software Development Life Cycle"
+---
+
+## About this module
+
+This module examines how AI coding assistants and AI-powered development environments support software implementation and maintenance.
+
+Representative tools may include GitHub Copilot, Cursor, Claude Code, Codex, Google Antigravity, Google Jules, and other systems available during the course offering. The emphasis is placed on transferable software engineering practices, including context preparation, task decomposition, code comprehension, code review, verification, debugging, refactoring, and responsible acceptance of AI-generated changes.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 6.1 | AI Coding Assistants and Development Environments | Lesson | 10 min |
+| 6.2 | Context-Aware Code Generation and Completion | Lesson | 12 min |
+| 6.3 | Code Comprehension, Debugging, and Refactoring | Lesson | 12 min |
+| 6.4 | Documentation Generation and Maintenance | Lesson | 8 min |
+| 6.5 | Greenfield Example: Implementing a New Feature with AI Assistance | Lesson | 9 min |
+| 6.6 | Brownfield Example: Understanding and Improving Existing Code | Lesson | 9 min |
+| 6.7 | Greenfield Hands-On: Implement and Review a BlueVelvet Feature with an AI Coding Assistant | Demonstration | 40 min |
+| 6.8 | Brownfield Hands-On: Debug, Refactor, and Document a Sparkling Waters Component with AI Assistance | Demonstration | 35 min |
+| 6.9 | Greenfield Home Exercise: AI-Assisted Greenfield Software Implementation | Exercise introduction | 5 min |
+| 6.10 | Brownfield Home Exercise: AI-Assisted Brownfield Software Maintenance | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+No milestone or examination this week. Keep working on your [projects](../../projects/index.qmd).
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 2h25 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 1h05 |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

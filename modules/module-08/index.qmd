@@ -1,0 +1,51 @@
+---
+title: "Module 8 · AI-Assisted Testing and Quality Assurance"
+subtitle: "Week 8 · Unit II · AI Across the Software Development Life Cycle"
+---
+
+## About this module
+
+This module examines how AI can support software testing and quality assurance while preserving the need for systematic verification and professional judgment. Students will use AI to assist with test design, test-case generation, automated test implementation, regression testing, failure analysis, and test maintenance.
+
+The module also addresses the limitations of AI-generated tests. Students will evaluate whether generated tests reflect intended requirements, contain meaningful assertions, cover relevant boundary conditions, and avoid merely reproducing the assumptions of the implementation being tested.
+
+Students will also be introduced to testing strategies for software features that rely on LLMs or other non-deterministic AI components. Such features may require evaluation datasets, quality criteria, repeated execution, tolerance-based assertions, human evaluation, and monitoring rather than relying exclusively on traditional exact-output assertions.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 8.1 | AI-Assisted Test Design and Test Case Generation | Lesson | 10 min |
+| 8.2 | Unit, Integration, and Regression Testing with AI Assistance | Lesson | 12 min |
+| 8.3 | Evaluating AI-Generated Tests and Test Oracles | Lesson | 10 min |
+| 8.4 | Testing Non-Deterministic and LLM-Enabled Features | Lesson | 10 min |
+| 8.5 | Greenfield Example: Designing and Implementing a Test Strategy | Lesson | 10 min |
+| 8.6 | Brownfield Example: Characterization Testing and Increasing Legacy Test Coverage | Lesson | 10 min |
+| 8.7 | Greenfield Hands-On: Generate and Critically Evaluate BlueVelvet Automated Tests | Demonstration | 35 min |
+| 8.8 | Brownfield Hands-On: Create Characterization and Regression Tests for Sparkling Waters | Demonstration | 35 min |
+| 8.9 | Greenfield Home Exercise: AI-Assisted Testing for Greenfield Development | Exercise introduction | 5 min |
+| 8.10 | Brownfield Home Exercise: AI-Assisted Testing for Brownfield Development | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+- **Milestone 2, Implementation and Quality Assurance.** See the [projects](../../projects/index.qmd#milestones) page.
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 2h22 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 1h08 |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

@@ -1,0 +1,49 @@
+---
+title: "Module 12 · Building AI-Augmented Applications"
+subtitle: "Week 12 · Unit IV · Building and Delivering AI-Augmented Applications"
+---
+
+## About this module
+
+By the end of this module, students will be able to design, prototype, and evaluate AI-augmented software applications by integrating LLM APIs, Retrieval-Augmented Generation (RAG), and user-facing AI capabilities.
+
+The module emphasizes appropriate architectural and integration patterns, reliability mechanisms, observability practices, and human-centered interface design. Students will also explore AI-assisted UI/UX design, rapid prototyping, and the generation and evaluation of front-end applications.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 12.1 | LLM APIs and Application Integration | Lesson | 12 min |
+| 12.2 | Retrieval-Augmented Generation (RAG) | Lesson | 14 min |
+| 12.3 | Designing AI Features in Software Products | Lesson | 10 min |
+| 12.4 | Integration Patterns, Reliability, and Observability | Lesson | 12 min |
+| 12.5 | AI-Assisted UI/UX Design and Rapid Prototyping | Lesson | 8 min |
+| 12.6 | Generating and Evaluating Front-End Applications with AI | Lesson | 10 min |
+| 12.7 | Greenfield Hands-On: Prototype a BlueVelvet LLM Feature with Retrieval and a User Interface | Demonstration | 40 min |
+| 12.8 | Brownfield Hands-On: Design and Prototype a Repository-Grounded AI Assistance Feature for Sparkling Waters | Demonstration | 35 min |
+| 12.9 | Greenfield Home Exercise: Developing AI-Augmented Greenfield Applications | Exercise introduction | 5 min |
+| 12.10 | Brownfield Home Exercise: Integrating AI Capabilities into Brownfield Applications | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+- **Milestone 3, AI-Augmented Evolution.** See the [projects](../../projects/index.qmd#milestones) page.
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 2h31 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 59 min |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

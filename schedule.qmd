@@ -1,0 +1,15 @@
+---
+title: "Schedule"
+toc: false
+page-layout: full
+tbl-colwidths: [8, 40, 30, 22]
+---
+
+The course has 15 weeks, with one module per week and about 4 hours of work in each. Select a module to open its page, with the lessons, materials, and weekly study.
+
+::: {.callout-warning}
+## Preliminary plan
+The course will be offered from 2028. Weeks are numbered, and calendar dates will be added when the semester is confirmed.
+:::
+
+{{< include _schedule_table.md >}}

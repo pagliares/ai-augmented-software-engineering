@@ -1,0 +1,51 @@
+---
+title: "Module 5 · AI-Assisted Software Architecture and Design"
+subtitle: "Week 5 · Unit II · AI Across the Software Development Life Cycle"
+---
+
+## About this module
+
+This module examines how AI can support software architecture and design activities. Students will use AI to explore architectural alternatives, create and review software models, identify applicable design patterns, analyze trade-offs, and document design decisions.
+
+The module emphasizes that AI-generated architectures and models are proposals that must be evaluated against functional requirements, quality attributes, technological constraints, organizational context, and existing system evidence. Students will learn to verify the consistency of generated diagrams and descriptions rather than accepting visually plausible models without critical analysis.
+
+Greenfield and brownfield development will be considered separately. In greenfield development, AI can assist with exploring and comparing alternative designs. In brownfield development, AI can support architecture recovery, dependency analysis, identification of design problems, and planning of incremental improvements.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 5.1 | Architecture Drivers, Constraints, and AI-Generated Alternatives | Lesson | 12 min |
+| 5.2 | UML and System Modeling with AI Assistance | Lesson | 12 min |
+| 5.3 | Design Patterns, Responsibilities, and Trade-Offs | Lesson | 12 min |
+| 5.4 | Architecture Evaluation, Decision Records, and Human Review | Lesson | 10 min |
+| 5.5 | Greenfield Example: Designing a New Software Architecture | Lesson | 10 min |
+| 5.6 | Brownfield Example: Architecture Recovery and Design Improvement | Lesson | 10 min |
+| 5.7 | Greenfield Hands-On: Compare AI-Generated Architecture and Design Alternatives for BlueVelvet | Demonstration | 30 min |
+| 5.8 | Brownfield Hands-On: Recover and Evaluate the Sparkling Waters Architecture | Demonstration | 30 min |
+| 5.9 | Greenfield Home Exercise: AI-Assisted Greenfield Architecture and Design | Exercise introduction | 5 min |
+| 5.10 | Brownfield Home Exercise: AI-Assisted Brownfield Architecture and Design | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+- **Milestone 1, Requirements and Design.** See the [projects](../../projects/index.qmd#milestones) page.
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 2h16 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 1h14 |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

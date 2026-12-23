@@ -1,0 +1,38 @@
+---
+title: "Setup"
+---
+
+## Prerequisites
+
+Students should have:
+
+- Foundational knowledge of **object-oriented programming**.
+- Foundational knowledge of **software engineering principles** and the **Software Development Life Cycle (SDLC)**.
+- Basic experience with **Git** and version control workflows.
+- The ability to **build, run, debug, and modify** software written in at least one programming language.
+
+Familiarity with automated testing, web applications, REST APIs, command-line tools, and relational databases is helpful but not required. No prior experience with AI is required.
+
+## Technical environment
+
+Practical activities may require:
+
+- A modern web browser.
+- A source-code editor or integrated development environment (IDE).
+- Git and access to a Git-compatible repository hosting platform.
+- Command-line tools.
+- Programming language runtimes, build tools, and dependencies required by the selected projects.
+- Access to at least one AI assistant or Large Language Model (LLM) interface.
+
+Detailed installation and configuration instructions will be provided for each activity.
+
+## Tools and costs
+
+The course **does not require students to purchase commercial AI subscriptions**. Whenever feasible, practical activities will support free tiers, educational access, institutionally provided services, open-weight models, or local alternatives. Students may use an equivalent tool, subject to instructor approval.
+
+A dedicated graphics processing unit (GPU) is not a general prerequisite. Activities involving local AI models will use model sizes and configurations appropriate to the available hardware.
+
+::: {.callout-important}
+## Protect your credentials
+Secrets must never be committed to version-control repositories or exposed in submitted prompts, source code, screenshots, logs, or reports.
+:::

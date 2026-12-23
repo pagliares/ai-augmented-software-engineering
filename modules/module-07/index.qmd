@@ -1,0 +1,50 @@
+---
+title: "Module 7 · Verification and Evaluation of AI-Generated Software Artifacts"
+subtitle: "Week 7 · Unit II · AI Across the Software Development Life Cycle"
+---
+
+## About this module
+
+This module examines how software engineers verify and evaluate artifacts produced or modified with AI assistance.
+
+Students will learn to identify inaccuracies, omissions, unsupported assumptions, inconsistencies, security weaknesses, and quality problems in AI-generated requirements, designs, source code, tests, and documentation.
+
+The module emphasizes systematic human review, traceability among software artifacts, execution-based verification, and the collection of evidence supporting the acceptance, correction, or rejection of AI-generated outputs.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 7.1 | Why Verification Matters in AI-Augmented Development | Lesson | 10 min |
+| 7.2 | Evaluating AI-Generated Requirements | Lesson | 10 min |
+| 7.3 | Evaluating AI-Generated Architectures and Designs | Lesson | 10 min |
+| 7.4 | Evaluating AI-Generated Code and Tests | Lesson | 15 min |
+| 7.5 | Human Review, Traceability, and Verification Evidence | Lesson | 15 min |
+| 7.6 | Greenfield Hands-On: Audit AI-Generated BlueVelvet Requirements, Design, and Code | Demonstration | 30 min |
+| 7.7 | Brownfield Hands-On: Verify AI-Proposed Sparkling Waters Changes Against Repository Evidence | Demonstration | 35 min |
+| 7.8 | Greenfield Home Exercise: Evaluating AI-Generated Greenfield Artifacts | Exercise introduction | 5 min |
+| 7.9 | Brownfield Home Exercise: Evaluating AI-Generated Brownfield Artifacts | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+No milestone or examination this week. Keep working on your [projects](../../projects/index.qmd).
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 2h15 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 1h15 |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

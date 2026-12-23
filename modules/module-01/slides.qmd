@@ -1,0 +1,513 @@
+---
+pagetitle: "Module 1 · Lesson 1.1 · Course Overview"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides.pdf) · [Course website](../../index.html)
+:::
+
+## AI-Augmented<br>Software Engineering {.photo-left .compact}
+
+::: {.photo}
+![](images/team.jpg){alt="Developers discussing code in front of several monitors"}
+:::
+
+**How** Generative AI is reshaping the way we design, build, and ship software — and how to use it well.
+
+:::: {.ruled}
+::: {.item}
+[01]{.number}
+
+### Foundations
+AI, LLMs, and the new paradigm
+:::
+
+::: {.item}
+[02]{.number}
+
+### Practice
+Prompt engineering and coding assistants
+:::
+
+::: {.item}
+[03]{.number}
+
+### Projects
+Greenfield and brownfield tracks
+:::
+
+::: {.item}
+[04]{.number}
+
+### Mastery
+Governance, agents, and AI-augmented apps
+:::
+::::
+
+## What Is AI-Augmented<br>Software Engineering? {.compact}
+
+::::: {.split .photo-wide}
+![](images/workstation.jpg){alt="Workstation with a code editor and an AI chat side by side"}
+
+:::: {.item}
+Traditional software engineering — **enhanced** by AI capabilities across the entire lifecycle.
+
+::: {.arrows}
+:::: {.item}
+### Collaboration
+Human developers working with AI systems, not replaced by them
+::::
+
+:::: {.item}
+### Coverage
+AI supports requirements, design, code, testing, and deployment
+::::
+
+:::: {.item}
+### Outcomes
+Higher productivity, better quality, sharper decision-making
+::::
+:::
+::::
+:::::
+
+## Why This<br>Course Matters {.photo-left}
+
+::: {.photo}
+![](images/developer-laptop.jpg){alt="Developer working on a laptop"}
+:::
+
+:::: {.cards .two}
+::: {.card}
+### Industry Shift
+Generative AI is rapidly transforming how software is designed and built
+:::
+
+::: {.card}
+### Employer Expectations
+AI-assisted development skills are now a professional baseline
+:::
+
+::: {.card .wide}
+### Informed Judgment
+Understanding both opportunities and limitations is essential
+:::
+::::
+
+## The Evolution of Software Development {.compact}
+
+:::: {.timeline}
+::: {.item}
+### Manual Programming
+Text editors, compilers, raw toolchains
+:::
+
+::: {.item}
+### IDEs
+Integrated environments, syntax highlighting, debugging
+:::
+
+::: {.item}
+### Agile & DevOps
+Iterative delivery, CI/CD, automation pipelines
+:::
+
+::: {.item}
+### AI-Assisted
+Code completion, pair programming with AI
+:::
+
+::: {.item}
+### AI-Augmented
+AI across the full software lifecycle
+:::
+::::
+
+Each era expanded what a single developer could accomplish. AI-augmented engineering is the next step.
+
+## Generative AI: A New<br>Computing Paradigm {.compact}
+
+::::: {.split}
+:::: {.item}
+Large Language Models (LLMs) power a new class of tools that can **generate** text, code, images, and more — on demand.
+
+::: {.info}
+ChatGPT's launch in late 2022 brought Generative AI into mainstream developer workflows almost overnight.
+:::
+
+Software engineering is among the **most affected domains** as capabilities continue to evolve rapidly.
+::::
+
+::: {.hub}
+[Central<br>LLM Core<br>Generative<br>AI]{.core} [Code]{.node} [Text]{.node} [Images]{.node} [Audio]{.node} [Data]{.node} [Documen-<br>tation]{.node}
+:::
+:::::
+
+## AI Is More<br>Than Chatbots {.photo-left .compact}
+
+::: {.photo}
+![](images/smartphone.jpg){alt="Smartphone showing application icons"}
+:::
+
+:::: {.icons}
+::: {.item}
+![](images/icons/chat-dots.svg)
+
+### Conversational Interfaces
+ChatGPT, Claude, Gemini, Grok — familiar chat-based AI tools
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Developer Copilots
+GitHub Copilot, Cursor, Claude Code — AI embedded in your IDE
+:::
+
+::: {.item}
+![](images/icons/robot.svg)
+
+### Agents & Automations
+AI that takes actions, runs workflows, and orchestrates tasks
+:::
+
+::: {.item}
+![](images/icons/puzzle.svg)
+
+### Embedded AI Products
+Software engineers build applications *on top of* AI APIs
+:::
+::::
+
+## AI as an Amplifier {.compact}
+
+::: {.big}
+AI amplifies —<br>for better *and* worse.
+:::
+
+:::: {.cards .two}
+::: {.card .light}
+### ✅ Strong Engineering Practices
+Good habits — clean design, rigorous testing, clear requirements — become **even more powerful** with AI support.
+:::
+
+::: {.card .plain}
+### ⚠️ Weak Engineering Practices
+Poor habits — technical debt, unclear specs, skipped tests — get **accelerated and amplified** by AI at scale.
+:::
+::::
+
+::: {.warn}
+**Human judgment** and **engineering discipline** are not optional. This is one of the most important lessons of the course.
+:::
+
+## Engineering<br>Fundamentals Still Matter {.compact}
+
+::::: {.split .wide-photo}
+:::: {.cards}
+::: {.card .bar}
+### Requirements
+Defining what to build — no AI shortcut replaces this
+:::
+
+::: {.card .bar}
+### Architecture & Design
+Structural decisions that shape the entire system
+:::
+
+::: {.card .bar}
+### Testing & QA
+Validating correctness — AI generates tests, humans verify them
+:::
+
+::: {.card .bar}
+### Documentation
+Communication across teams and time — still essential
+:::
+::::
+
+![](images/blueprint.jpg){alt="Architectural blueprint with ruler and pencil"}
+:::::
+
+## Modern AI Coding Ecosystem
+
+:::: {.cards .three .tools}
+::: {.item}
+![](images/tool-copilot.jpg){width="100%" alt="Laptop with a code editor"}
+
+### GitHub Copilot
+In-editor completions and chat for VS Code and JetBrains
+:::
+
+::: {.item}
+![](images/tool-cursor.jpg){width="100%" alt="Laptop with an AI-native code editor"}
+
+### Cursor
+AI-native editor with deep codebase context and refactoring
+:::
+
+::: {.item}
+![](images/tool-claude-code.jpg){width="100%" alt="Monitor with an AI assistant conversation"}
+
+### Claude Code
+Terminal-based AI agent for complex engineering tasks
+:::
+::::
+
+Principles transfer across tools. Understanding **workflows** matters more than mastering any single product.
+
+## Building Software with AI
+
+:::: {.process}
+::: {.item}
+### Requirements
+Gather and refine user needs
+:::
+
+::: {.item}
+### Architecture
+Design system structure and patterns
+:::
+
+::: {.item}
+### Code & Refactor
+Generate code and improve quality
+:::
+
+::: {.item}
+### Testing
+Automate tests and produce docs
+:::
+
+::: {.item}
+### Deployment
+Release, monitor, and maintain systems
+:::
+::::
+
+AI provides meaningful support at every stage of the software development lifecycle — but human oversight drives the outcome.
+
+## Human-AI<br>Collaboration {.photo-left}
+
+::: {.photo}
+![](images/pair-programming.jpg){alt="Two developers reviewing code together"}
+:::
+
+:::: {.cards .two}
+::: {.card}
+### AI Generates
+Suggestions, code, tests, alternatives, and documentation drafts
+:::
+
+::: {.card}
+### Humans Define
+Goals, constraints, quality standards, and architectural direction
+:::
+
+::: {.card .wide}
+### Humans Verify
+Review, validate, and take responsibility for AI-generated artifacts
+:::
+::::
+
+## Greenfield Development Project {.compact}
+
+::::: {.split .photo-wide}
+![](images/greenfield.jpg){alt="Empty, bright room with large windows"}
+
+:::: {.item}
+[PROJECT TRACK A]{.tag}
+
+### Build from Scratch
+Design and develop a new software system using AI throughout the full lifecycle.
+
+::: {.arrows}
+:::: {.item}
+### Explore
+Requirements, architecture, and design with AI
+::::
+
+:::: {.item}
+### Implement
+AI-assisted code generation and testing
+::::
+
+:::: {.item}
+### Evaluate
+Benefits, limitations, and quality of AI support
+::::
+:::
+::::
+:::::
+
+## Brownfield Development Project {.compact}
+
+::::: {.split .wide-photo}
+:::: {.item}
+[PROJECT TRACK B]{.tag}
+
+### Evolve an Existing System
+Use AI to understand, refactor, and improve a legacy codebase.
+
+::: {.arrows}
+:::: {.item}
+### Recover
+Reconstruct requirements and architecture from existing code
+::::
+
+:::: {.item}
+### Refactor
+Improve quality and functionality with AI assistance
+::::
+
+:::: {.item}
+### Maintain
+Experience real-world AI-assisted software maintenance
+::::
+:::
+::::
+
+![](images/brownfield.jpg){alt="Old server racks with tangled cables"}
+:::::
+
+## Course Learning Objectives
+
+:::: {.objectives}
+::: {.item}
+### Understand GenAI & LLMs
+How large language models work and where they fit
+:::
+
+::: {.item}
+### Prompt Engineering
+Techniques for effective, reliable AI interactions
+:::
+
+::: {.item}
+### AI Coding Assistants
+Use tools like Copilot, Claude Code, and Cursor professionally
+:::
+
+::: {.item}
+### Evaluate AI Artifacts
+Review and verify AI-generated code and documents
+:::
+
+::: {.item}
+### Build AI-Augmented Systems
+Apply AI across the full software development lifecycle
+:::
+::::
+
+## Course Roadmap
+
+:::: {.roadmap}
+::: {.item}
+![](images/icons/cpu.svg)
+
+### Foundations of Generative AI
+:::
+
+::: {.item}
+![](images/icons/chat-square-text.svg)
+
+### Prompt Engineering
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements Engineering
+:::
+
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Software Design
+:::
+
+::: {.item}
+![](images/icons/braces.svg)
+
+### Programming, Testing & Agents
+:::
+
+::: {.item}
+![](images/icons/shield-check.svg)
+
+### Governance, Security & Ethics
+:::
+::::
+
+## Key Takeaways {.photo-left .compact}
+
+::: {.photo}
+![](images/developer-night.jpg){alt="Developer in front of large monitors at night"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Transformation is Here
+AI is already reshaping how software is built — not a future trend
+:::
+
+::: {.card}
+### Fundamentals Win
+Strong engineering practices become more valuable, not less
+:::
+
+::: {.card}
+### Augment, Don't Abdicate
+AI supports your expertise — it doesn't replace your judgment
+:::
+
+::: {.card}
+### Verify Everything
+Human review and accountability remain non-negotiable
+:::
+::::
+
+## Open Floor Discussion
+
+:::: {.cards .three}
+::: {.card .outline}
+"How are you currently using AI in your development workflow?"
+:::
+
+::: {.card .outline}
+"What opportunities do you see — and what concerns do you have?"
+:::
+
+::: {.card .outline}
+"Which AI tools have you already tried? What do you hope to learn?"
+:::
+::::
+
+::: {.note}
+No wrong answers. This course is a space to explore, experiment, and build professional judgment about AI-assisted development.
+:::

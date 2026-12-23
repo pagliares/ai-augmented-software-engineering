@@ -1,0 +1,23 @@
+---
+title: "References"
+---
+
+The course does not adopt a textbook. The main material is the [living book](book/index.qmd). The sources below complement it.
+
+## Documentation and courses
+
+- HUGGING FACE. *LLM Course*. <https://huggingface.co/learn/llm-course/>
+- HUGGING FACE. *AI Agents Course*. <https://huggingface.co/learn/agents-course/>
+- OPENAI. *OpenAI Developer Documentation*. <https://developers.openai.com/>
+- OPENAI. *Tokenizer*. <https://platform.openai.com/tokenizer>
+- GITHUB. *GitHub Copilot documentation*. <https://docs.github.com/en/copilot>
+- GITHUB. *GitHub Actions documentation*. <https://docs.github.com/en/actions>
+- MODEL CONTEXT PROTOCOL. *Documentation and specification*. <https://modelcontextprotocol.io/>
+- LM STUDIO. *LM Studio Docs*. <https://lmstudio.ai/docs/>
+- VELLUM. *LLM Leaderboard* (context windows and API costs). <https://www.vellum.ai/llm-leaderboard>
+
+## Security, governance, and copyright
+
+- NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY (NIST). *Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile* (NIST AI 600-1). <https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence>
+- OWASP. *OWASP Top 10 for LLM and GenAI*. <https://genai.owasp.org/initiative/owasp-top-10-for-llm-and-genai/>
+- UNITED STATES COPYRIGHT OFFICE. *Copyright and Artificial Intelligence*. <https://copyright.gov/ai/>

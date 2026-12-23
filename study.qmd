@@ -1,0 +1,41 @@
+---
+title: "Weekly study"
+---
+
+The course spans **15 weeks**, with an expected workload of **4 hours per week**, totaling **60 hours**. Each week combines concise theoretical lessons with guided and independent practical activities.
+
+## A typical week
+
+- Approximately 40–66 minutes of theoretical video lessons and 40–75 minutes of recorded demonstrations.
+- About 30 minutes of reading in the [living book](book/index.qmd).
+- Home exercises related to the module, which also advance the greenfield and brownfield [projects](projects/index.qmd).
+- Review and evaluation of AI-generated software artifacts.
+
+Practical activities must document not only how AI tools were used, but also **how students reviewed, verified, corrected, and refined AI-generated outputs**, including the reasoning behind relevant engineering decisions.
+
+## Week by week
+
+Times in minutes. Each week adds up to 240.
+
+| Week | Module | Video | Reading | Exercises and projects | Exam |
+|:-:|---|:-:|:-:|:-:|:-:|
+| 1 | [Introduction to AI-Augmented Software Engineering](modules/module-01/index.qmd#weekly-study) | 102 | 30 | 108 | — |
+| 2 | [Foundations of Generative AI and Large Language Models](modules/module-02/index.qmd#weekly-study) | 102 | 30 | 108 | — |
+| 3 | [Prompt and Context Engineering for Software Engineers](modules/module-03/index.qmd#weekly-study) | 134 | 30 | 76 | — |
+| 4 | [AI-Assisted Requirements Engineering](modules/module-04/index.qmd#weekly-study) | 132 | 30 | 78 | — |
+| 5 | [AI-Assisted Software Architecture and Design](modules/module-05/index.qmd#weekly-study) | 136 | 30 | 74 | — |
+| 6 | [AI Coding Assistants and AI-Powered Development Environments](modules/module-06/index.qmd#weekly-study) | 145 | 30 | 65 | — |
+| 7 | [Verification and Evaluation of AI-Generated Software Artifacts](modules/module-07/index.qmd#weekly-study) | 135 | 30 | 75 | — |
+| 8 | [AI-Assisted Testing and Quality Assurance](modules/module-08/index.qmd#weekly-study) | 142 | 30 | 68 | — |
+| 9 | [Human–AI Collaboration and Developer Control](modules/module-09/index.qmd#weekly-study) | 100 | 30 | 50 | 60 |
+| 10 | [AI Agents](modules/module-10/index.qmd#weekly-study) | 145 | 30 | 65 | — |
+| 11 | [Agentic Workflows, Human Oversight, and MCP](modules/module-11/index.qmd#weekly-study) | 145 | 30 | 65 | — |
+| 12 | [Building AI-Augmented Applications](modules/module-12/index.qmd#weekly-study) | 151 | 30 | 59 | — |
+| 13 | [Local and Open Models](modules/module-13/index.qmd#weekly-study) | 104 | 30 | 106 | — |
+| 14 | [AI-Assisted DevOps, Software Delivery, and Operational Reliability](modules/module-14/index.qmd#weekly-study) | 127 | 30 | 83 | — |
+| 15 | [Responsible AI-Augmented Software Engineering and Future Trends](modules/module-15/index.qmd#weekly-study) | 100 | 30 | 50 | 60 |
+| | **Total** | **1900** | **450** | **1130** | **120** |
+
+: {tbl-colwidths="[8,46,11,11,14,10]"}
+
+Times are estimates and may change as the videos are recorded.

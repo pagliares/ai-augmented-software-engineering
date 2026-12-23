@@ -1,0 +1,44 @@
+---
+title: "Projects"
+subtitle: "Greenfield and brownfield · 20% each"
+---
+
+Students will **incrementally** apply AI-augmented software engineering practices to two complementary projects: **greenfield** development (a new software system) and **brownfield** development (maintenance and evolution of an existing system). Both will produce focused, assessable software increments rather than complete production-ready systems.
+
+## Running examples
+
+Two instructor-led examples are revisited throughout the modules. Students apply similar techniques to their own projects, or extend either example with distinct features or improvements.
+
+**BlueVelvet Music Store (greenfield)** is a new e-commerce application whose selected, prioritized features will be developed from scratch.
+
+**Sparkling Waters Hostel (brownfield)** is an existing hostel management and reservation system developed using Spring Boot and front-end technologies, including HTML, CSS, JavaScript, and Bootstrap. [See the source code on GitHub](https://github.com/pagliares/ai-augmented-software-engineering/tree/main/running-examples/sparkling-waters-hostel).
+
+## Milestones
+
+| Milestone | Modules | Expected deliverables |
+|---|:-:|---|
+| 1. Requirements and Design | 1–5 | Project scope, stakeholders, requirements, user stories, acceptance criteria, architecture, and design decisions. Brownfield work also includes system analysis, requirements and architecture recovery, and improvement opportunities. |
+| 2. Implementation and Quality Assurance | 6–8 | Source code, implemented features or refactorings, technical documentation, automated tests, test results, and version-control evidence. |
+| 3. AI-Augmented Evolution | 9–12 | Further software improvements and, when justified, agentic workflows, automation, APIs, RAG, or other advanced AI capabilities. |
+| 4. Final Delivery and Demonstration | 13–15 | Final software increments, deployment and governance considerations, supporting documentation, and technical demonstration or presentation. |
+
+: {tbl-colwidths="[28,12,60]"}
+
+Detailed requirements, deadlines, and rubrics will be specified in the project statements.
+
+## Evaluation criteria
+
+The same dimensions apply to both projects.
+
+| Evaluation dimension | Weight |
+|---|:-:|
+| Requirements, scope, and engineering objectives | 15% |
+| Architecture and design decisions | 15% |
+| Implementation or software evolution | 20% |
+| Testing, verification, and software quality | 20% |
+| Responsible and effective use of AI | 15% |
+| Documentation, traceability, and technical justification | 10% |
+| Demonstration and individual understanding | 5% |
+| **Total** | **100%** |
+
+: {tbl-colwidths="[78,22]"}

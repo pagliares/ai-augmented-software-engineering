@@ -1,0 +1,49 @@
+---
+title: "Module 13 · Local and Open Models"
+subtitle: "Week 13 · Unit IV · Building and Delivering AI-Augmented Applications"
+---
+
+## About this module
+
+This module introduces open-weight models and local AI development environments. Students will distinguish among open-weight, open-source, and proprietary models and examine how licensing conditions, model availability, and deployment choices affect software engineering decisions.
+
+Using representative tools such as Ollama and LM Studio, students will learn how models can be downloaded, configured, executed, evaluated, and exposed to software applications in local environments.
+
+The module also examines trade-offs involving privacy, confidentiality, hardware requirements, performance, model quality, context capacity, licensing, operational costs, maintenance, and deployment complexity.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 13.1 | Open-Weight, Open-Source, and Proprietary Models | Lesson | 10 min |
+| 13.2 | Running and Managing Local Models with Ollama | Lesson | 12 min |
+| 13.3 | Exploring and Serving Local Models with LM Studio | Lesson | 10 min |
+| 13.4 | Model Selection and Deployment Trade-Offs | Lesson | 12 min |
+| 13.5 | Greenfield Hands-On: Evaluate a Local Model for BlueVelvet Development Tasks | Demonstration | 25 min |
+| 13.6 | Brownfield Hands-On: Evaluate Local-Model Use for Privacy-Aware Sparkling Waters Code Analysis | Demonstration | 25 min |
+| 13.7 | Greenfield Home Exercise: Evaluating Local Models for Greenfield Development | Exercise introduction | 5 min |
+| 13.8 | Brownfield Home Exercise: Evaluating Local Models for Brownfield Development | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+No milestone or examination this week. Keep working on your [projects](../../projects/index.qmd).
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 1h44 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 1h46 |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

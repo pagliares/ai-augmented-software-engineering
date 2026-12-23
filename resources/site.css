@@ -1,0 +1,135 @@
+/* Website style. Same structure as the other course websites. */
+/* Top of the site: menu and home page cover read as one block */
+.navbar { box-shadow: none; border-bottom: 0; }
+.navbar .nav-link.active { color: #ffffff; box-shadow: inset 0 -2px 0 #e09156; }
+
+#title-block-header.quarto-title-block .quarto-title-banner {
+  position: relative; overflow: hidden;
+  padding-top: 2.6rem; padding-bottom: 2.4rem;
+  margin-top: -1px; }
+#title-block-header .quarto-title-banner .title { font-size: 2.6rem; margin-bottom: 0.6rem; }
+
+#title-block-header .quarto-title-banner .subtitle { line-height: 1.35; margin-bottom: 0; }
+/* Subtitle: course, institution, instructor */
+.cover-course { display: block; font-size: 1.35rem; color: #ffffff; font-weight: 500; }
+.cover-institution { display: block; font-size: 1.02rem; color: #cfcfc6; margin-top: 0.15rem; }
+.nowrap { white-space: nowrap; }
+.cover-author {
+  display: block; font-size: 0.98rem; color: #efb287; margin-top: 0.85rem;
+  letter-spacing: 0.01em;
+}
+
+/* Instructor photo; hidden on narrow screens so it does not cover the title */
+#title-block-header.quarto-title-block .quarto-title-banner::after {
+  content: ""; position: absolute; top: 2rem; left: calc(27% - 288px); height: 9.2rem;
+  aspect-ratio: 1060 / 950;
+  background: url("cover/professor.png") no-repeat left bottom / contain;
+  pointer-events: none;
+}
+@media (max-width: 1299.98px) {
+  #title-block-header.quarto-title-block .quarto-title-banner::after { display: none; }
+}
+@media (max-width: 575.98px) {
+  #title-block-header .quarto-title-banner .title { font-size: 2rem; }
+  .cover-course { font-size: 1.15rem; }
+  .nowrap { white-space: normal; }
+}
+
+/* Commit graph in the side margins (scripts/generate_art.py) */
+@media (min-width: 1200px) {
+  body {
+    background-image: url("background/margin-left-light.svg"), url("background/margin-right-light.svg");
+    background-repeat: repeat-y, repeat-y;
+    background-position: left top, right top;
+    background-size: min(420px, 22vw) auto, min(420px, 22vw) auto;
+  }
+  body.quarto-dark {
+    background-image: url("background/margin-left-dark.svg"), url("background/margin-right-dark.svg");
+  }
+}
+
+#title-block-header.quarto-title-block .quarto-title-banner {
+  background: transparent;
+}
+#title-block-header.quarto-title-block .quarto-title-banner::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: url("cover/cover-branches.svg") left top / cover no-repeat;
+}
+#title-block-header .quarto-title-banner > * { position: relative; z-index: 1; }
+#title-block-header.quarto-title-block .quarto-title-banner::after { z-index: 1; }
+
+body.quarto-dark #title-block-header.quarto-title-block .quarto-title-banner::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.7) 45%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.7) 45%, transparent 100%);
+}
+#title-block-header.quarto-title-block .quarto-title-banner::after {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
+body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner {
+  --light-band: 3.6rem;
+  padding-bottom: calc(2.4rem + var(--light-band));
+}
+body:not(.quarto-dark) #title-block-header.quarto-title-block .quarto-title-banner::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--light-band) - 0.6rem), transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - var(--light-band) - 0.6rem), transparent 100%);
+}
+
+@media (min-width: 992px) {
+  .navbar-nav .nav-link { white-space: nowrap; }
+  .navbar-expand-lg .navbar-nav .nav-link { padding-left: 0.45rem; padding-right: 0.45rem; }
+}
+
+a.uri { overflow-wrap: anywhere; }
+
+/* Footer */
+footer.footer { border-top: 0; }
+footer.footer .nav-footer { background: transparent; }
+body:not(.quarto-dark) footer.footer {
+  padding-top: 3.2rem;
+  background-color: transparent;
+  background-image:
+    linear-gradient(to bottom,
+      #fff 0, rgba(255,255,255,0.88) 0.8rem, rgba(255,255,255,0.66) 1.6rem,
+      rgba(255,255,255,0.45) 2.4rem, rgba(255,255,255,0.3) 3.2rem,
+      rgba(255,255,255,0.2) 4.4rem, rgba(255,255,255,0.16) 100%),
+    linear-gradient(#1d1d1b, #1d1d1b);
+}
+body:not(.quarto-dark) footer.footer .nav-footer,
+body:not(.quarto-dark) footer.footer .nav-footer a,
+body:not(.quarto-dark) footer.footer .nav-footer .toc-actions a { color: #f1f1ea; }
+body:not(.quarto-dark) footer.footer .nav-footer a:hover { color: #ffffff; }
+body.quarto-dark footer.footer { background: transparent; }
+
+@media (max-width: 767.98px) {
+  main table.table { display: block; overflow-x: auto; }
+  main table.table td, main table.table th { min-width: 6.5rem; overflow-wrap: normal; word-break: normal; }
+  main table.table td a { overflow-wrap: normal; word-break: normal; }
+  #title-block-header.quarto-title-block .quarto-title-banner::before { background: #1d1d1b; }
+}
+
+/* Status of a section or module:
+   [Coming soon]{.status .status-soon} [In progress]{.status .status-draft} [Published]{.status .status-published} */
+.status {
+  display: inline-block; padding: 0.05rem 0.6rem; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 600; white-space: nowrap; border: 1px solid;
+}
+.status-soon { color: #5c5c56; background: #f0f0ec; border-color: #d2d2ca; }
+.status-draft { color: #7a5200; background: #fff3d6; border-color: #f0cf85; }
+.status-published { color: #0b5c49; background: #dcf5ec; border-color: #93d6c0; }
+body.quarto-dark .status-soon { color: #c4c4ba; background: #30302c; border-color: #55554e; }
+body.quarto-dark .status-draft { color: #ffd98a; background: #3a2f12; border-color: #6d5a26; }
+body.quarto-dark .status-published { color: #8ff0d0; background: #0f4538; border-color: #24705d; }
+
+/* Book callout on the home page */
+.book-callout {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  margin: 1.5rem 0 2rem; padding: 1.1rem 1.4rem; border-radius: 10px;
+  border-left: 5px solid #e09156; background: #f6f3ee;
+}
+.book-callout p { margin: 0; }
+.book-callout .btn, .book-button { white-space: nowrap; color: #fff !important; background: #a4551f; border-color: #a4551f; border-radius: 6px; }
+.book-callout .btn:hover, .book-button:hover { background: #844317; border-color: #844317; }
+body.quarto-dark .book-callout { background: #2b2a27; }
+@media (max-width: 767.98px) { .book-callout { flex-direction: column; align-items: flex-start; } }

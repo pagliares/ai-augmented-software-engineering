@@ -1,0 +1,76 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "book/"
+    - "modules/"
+    - "projects/"
+    - "exercises/"
+    - "!README.md"
+    - "!planejamento/"
+    - "!running-examples/"
+
+lang: en
+
+website:
+  title: "AI-Augmented Software Engineering"
+  description: "Course website · AI-Augmented Software Engineering · UNIFAL-MG"
+  site-url: "https://pagliares.github.io/ai-augmented-software-engineering/"
+  repo-url: "https://github.com/pagliares/ai-augmented-software-engineering"
+  repo-actions: [source, issue]
+  page-navigation: true
+  navbar:
+    # Short title: the full name does not fit beside the menu on laptop screens.
+    title: "AI-Augmented SE"
+    background: "#1d1d1b"
+    foreground: "#f1f1ea"
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Book"
+        href: book/index.qmd
+      - text: "Schedule"
+        href: schedule.qmd
+      - text: "Weekly study"
+        href: study.qmd
+      - text: "Exercises"
+        href: exercises/index.qmd
+      - text: "Assessment"
+        href: assessment.qmd
+      - text: "Projects"
+        href: projects/index.qmd
+      - text: "References"
+        href: references.qmd
+      - text: "Instructor"
+        href: https://pagliares.github.io/
+    right:
+      - text: "Setup"
+        href: setup.qmd
+      - icon: github
+        href: "https://github.com/pagliares/ai-augmented-software-engineering"
+  sidebar:
+    # Book menu: shown only on pages inside book/.
+    # The book PDF (scripts/book_pdf.py) follows the order of this menu.
+    - id: book
+      title: "Book"
+      style: docked
+      collapse-level: 2
+      contents:
+        - text: "About the book"
+          href: book/index.qmd
+        - section: "Chapter 1 · Introduction"
+          contents:
+            - book/1-1-overview.qmd
+  page-footer:
+    center: '[![](/resources/cover/professor-mini.jpg){.rodape-foto width="40" height="40" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(224,145,86,0.6)" fig-alt="Photo of Rodrigo Martins Pagliares"} [[AI-Augmented Software Engineering]{style="display:block"} [Prof. Rodrigo Martins Pagliares](https://pagliares.github.io/) · UNIFAL-MG]{style="display:block;line-height:1.45"}]{style="display:inline-flex;align-items:center;gap:0.7rem;text-align:left"}'
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: [cosmo, resources/dark-theme.scss]
+    respect-user-color-scheme: true
+    toc: true
+    toc-title: "On this page"
+    css: resources/site.css

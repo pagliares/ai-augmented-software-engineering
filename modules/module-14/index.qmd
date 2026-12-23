@@ -1,0 +1,49 @@
+---
+title: "Module 14 · AI-Assisted DevOps, Software Delivery, and Operational Reliability"
+subtitle: "Week 14 · Unit IV · Building and Delivering AI-Augmented Applications"
+---
+
+## About this module
+
+This module examines how AI can support software integration, delivery, deployment, and operational activities. Students will explore AI assistance in Git workflows, pull-request analysis, CI/CD pipeline configuration, quality checks, release preparation, deployment planning, monitoring, and incident investigation.
+
+The module emphasizes that AI should complement rather than replace deterministic build, testing, security, and deployment controls. AI-generated pipeline configurations, review comments, release notes, and deployment recommendations must be validated before being incorporated into operational workflows.
+
+Particular attention will be given to traceability, least-privilege access, human approval, rollback mechanisms, and the protection of credentials, source code, logs, and other sensitive operational information.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 14.1 | AI in Git Workflows, Issues, and Pull Requests | Lesson | 12 min |
+| 14.2 | AI-Assisted CI/CD Pipeline Development and Maintenance | Lesson | 12 min |
+| 14.3 | Quality Gates, Security Checks, and Release Readiness | Lesson | 14 min |
+| 14.4 | Deployment, Release Management, Monitoring, and Rollback | Lesson | 14 min |
+| 14.5 | Greenfield Hands-On: Build and Validate a CI/CD Pipeline for BlueVelvet | Demonstration | 30 min |
+| 14.6 | Brownfield Hands-On: Improve Sparkling Waters CI Checks and Plan Safe Release and Rollback | Demonstration | 35 min |
+| 14.7 | Greenfield Home Exercise: AI-Assisted DevOps for Greenfield Development | Exercise introduction | 5 min |
+| 14.8 | Brownfield Home Exercise: AI-Assisted DevOps for Brownfield Development | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+No milestone or examination this week. Keep working on your [projects](../../projects/index.qmd).
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 2h07 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 1h23 |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.
