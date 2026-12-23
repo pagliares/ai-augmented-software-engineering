@@ -1,0 +1,168 @@
+---
+title: "1.2 The Evolution of Software Engineering"
+subtitle: "Chapter 1 · Introduction"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 1](../modules/module-01/index.qmd).
+
+Software engineering has evolved through changes in programming languages, development tools, organizational practices, and computing infrastructure. Each change has helped developers address certain difficulties while introducing new decisions and responsibilities.
+
+AI-augmented development belongs within this broader history. To understand its significance, we need to examine what earlier developments changed, which problems they addressed, and what remained the responsibility of software engineers.
+
+The progression presented in this section is a simplified historical perspective. These developments overlap: structured programming, object-oriented design, integrated development environments, Agile practices, and automated delivery continue to coexist.
+
+## Early Programming: Working Close to the Machine
+Early software development required substantial attention to the details of the underlying hardware. Machine-language instructions directly represented operations executable by a processor. Assembly languages introduced symbolic names for instructions and memory locations, providing an abstraction over binary encodings while remaining closely tied to a particular machine architecture.
+
+Developers had to manage details that higher-level languages would later handle more conveniently. Limited memory, processing capacity, and debugging facilities constrained both the programs that could be built and the process of building them.
+
+Consider implementing a calculation. At a low level, the programmer may need to reason explicitly about registers, memory addresses, and individual instructions. A higher-level language allows the same calculation to be expressed in terms closer to the problem, such as variables, expressions, and functions.
+
+This illustrates a recurring theme in software development: **abstraction allows developers to work with a problem while delegating selected implementation details to another mechanism**. Those details continue to exist, but developers do not need to manipulate all of them directly for every task.
+
+## Structured Programming and the Management of Complexity
+As programs grew, organizing their behavior became increasingly important. Producing instructions that a computer could execute was insufficient if developers could not understand, modify, and reason about them.
+
+Structured programming emphasized understandable control flow, using constructs such as sequence, selection, and iteration. Together with decomposition into procedures and modules, it supported a more systematic approach to constructing programs.
+
+A central concern was the relationship between the written program and its execution. Dijkstra’s discussion of unrestricted jumps, for example, emphasized the difficulty of understanding program behavior when control flow becomes hard to follow ([Dijkstra, 1968](https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD215.html)).
+
+For an online store, decomposition might separate product retrieval, price calculation, and order registration. Each part can then be examined in relation to its responsibility and its interactions with other parts.
+
+The growing concern with software complexity also contributed to the development of software engineering as a discipline. The 1968 NATO Software Engineering Conference was an important milestone in recognizing the difficulties of developing large software systems and the need for more systematic practices ([Naur and Randell, 1969](https://scrummanager.com/files/nato1968e.pdf)).
+
+These concerns remain relevant to AI-generated code. A generated implementation may execute successfully while being difficult to understand or modify. Evaluating its organization is therefore part of evaluating its quality.
+
+## Object-Oriented Development: Organizing Responsibilities
+Object-oriented development offered another way to organize software: associating state and behavior within objects and defining how those objects collaborate.
+
+**Encapsulation** helps establish boundaries around an object’s internal representation. Other parts of the system interact through defined operations rather than depending directly on every internal detail. When these boundaries are well designed, developers can change an implementation with fewer effects on its clients.
+
+In a store application, an order might expose operations for adding an item or calculating a total. Decisions about its internal representation can remain within the component responsible for that behavior.
+
+Object-oriented development also encouraged explicit discussion of responsibilities, relationships, and recurring design problems. Design patterns provide a vocabulary for discussing reusable approaches, while modeling notations such as UML can help communicate selected aspects of a system’s structure and behavior.
+
+These techniques do not guarantee a maintainable design. An application can contain many classes and still have unclear responsibilities or excessive dependencies. Their value depends on how well they address the needs and constraints of the system.
+
+The same qualification applies when AI proposes a design. A familiar pattern or a polished diagram requires an engineering justification: what problem does it solve, and what costs does it introduce?
+
+## Integrated Development Environments: Bringing Tools Together
+Integrated development environments, or **IDEs**, brought activities such as editing, compilation, navigation, debugging, and refactoring into a coordinated workspace.
+
+Their contribution extends beyond reducing typing. A debugger helps developers investigate runtime behavior. Navigation tools make relationships in a codebase easier to inspect. Refactoring facilities can apply certain transformations systematically.
+
+For example, renaming a method through a language-aware refactoring tool can update references across a project. Performing the same change through unrestricted text replacement requires the developer to identify which textual matches actually refer to that method.
+
+This distinction becomes useful when considering AI assistance. Development tools can provide different kinds of support and different levels of assurance. A language-aware transformation and a model-generated edit may produce similar-looking changes, but the basis for trusting those changes differs.
+
+AI-generated edits should therefore be evaluated using the available engineering evidence, including compilation, static analysis, tests, and review.
+
+## Agile Development: Shortening Feedback Cycles
+Changes in software engineering also concern how people organize their work. Agile development emphasizes collaboration, adaptation, and frequent delivery of working software.
+
+Rather than assuming that all requirements can be established completely at the beginning, teams use feedback to refine both their understanding and their implementation. The Agile principles explicitly encourage frequent delivery, collaboration between business participants and developers, and responsiveness to changing requirements ([Agile Manifesto principles](https://agilemanifesto.org/principles.html)).
+
+Suppose a team builds a product search feature. Early feedback may reveal that users need to search by artist, filter unavailable items, or recognize alternative spellings. Delivering and evaluating a small increment can expose these needs before the team commits to a larger implementation.
+
+AI can help produce candidate solutions within these cycles. However, faster generation does not establish that the team is solving the right problem. Feedback from stakeholders and observation of actual behavior remain necessary.
+
+This creates a practical distinction between **producing more artifacts** and **learning whether those artifacts meet a need**. Effective development requires both.
+
+## DevOps and Continuous Delivery: Connecting Development and Operations
+DevOps emphasizes collaboration and shared responsibility across development and operations. Automated pipelines support this collaboration by making activities such as building, testing, packaging, and deployment more repeatable.
+
+Continuous integration helps teams integrate changes frequently and obtain feedback through automated checks. Continuous delivery aims to keep software in a releasable state. Whether a release proceeds automatically or requires an explicit decision depends on the delivery process.
+
+Infrastructure as Code extends the use of versioned, reviewable definitions to infrastructure configuration. Monitoring provides feedback from the running system, helping teams detect problems and assess operational behavior.
+
+For example, a change to a store’s checkout process may pass unit tests but fail when deployed with a particular configuration. Delivery and operational practices help address concerns that cannot be assessed by inspecting the application code alone.
+
+AI can assist with pipeline definitions, configuration explanations, or investigation of operational evidence. The resulting changes still need verification in the relevant environment. An apparently reasonable configuration may rely on assumptions that do not hold for the deployed system.
+
+## Cloud-Native Development: New Capabilities and Distributed Complexity
+Cloud platforms, containers, and service-based architectures changed how applications can be packaged, deployed, and operated.
+
+Containers help package applications with their dependencies, supporting more consistent execution across environments. Cloud platforms provide infrastructure and managed services that teams can use without implementing every underlying capability themselves. Microservices organize an application into services that can be developed and deployed with a degree of independence.
+
+These approaches also introduce trade-offs. Distributed services require attention to communication failures, data consistency, observability, and operational coordination. Managed services reduce some operational work while leaving teams responsible for matters such as configuration, access control, cost, and application behavior.
+
+The lesson is that an abstraction redistributes complexity. It may remove certain tasks from a developer’s immediate work while creating new decisions elsewhere.
+
+This is particularly relevant when AI proposes an architecture. A recommendation to use microservices, containers, or managed services should be assessed against the system’s actual requirements and the team’s ability to operate it.
+
+## Generative AI: Natural Language as a Development Interface
+GenAI adds a form of interaction in which developers describe a task using instructions, examples, code, and other context. A system can then propose an explanation, implementation, test suite, or design.
+
+This course illustrates this development through coding assistants such as GitHub Copilot, Cursor, Claude Code, and Codex. The broader shift concerns the kinds of assistance available: inline suggestions, conversational exploration, changes across files, and workflows that use development tools.
+
+For example, a developer might ask an assistant to add product filtering to an application. The assistant may inspect relevant files, propose changes, and run tests. To evaluate the result, the developer must still establish the expected filtering behavior, inspect the changes, and assess whether the checks provide sufficient evidence.
+
+Natural-language instructions can leave important details unspecified. If the request says “show available products first,” the system may need to make assumptions about stock levels, unavailable variants, and secondary ordering. A fluent implementation can conceal those unresolved decisions.
+
+The interaction therefore involves more than expressing intent. It requires making constraints explicit and checking how the generated artifact interprets them.
+
+## AI as an Additional Layer of Abstraction
+The slides describe a progression from machine instructions toward higher-level expressions of intent:
+
+| Layer | What developers commonly express |
+|:---|:---|
+| Machine instructions | Operations on registers, memory, and processor state |
+| Programming languages | Algorithms, data structures, and control flow |
+| Frameworks and libraries | Application behavior through reusable abstractions |
+| Cloud platforms | Infrastructure and services through configuration and APIs |
+| AI assistance | Goals and constraints from which candidate artifacts are generated |
+
+: Layers of abstraction and what developers express at each one {#tbl-abstraction tbl-colwidths="[30,70]"}
+
+This is a conceptual comparison rather than a strict technical hierarchy. These layers continue to interact, and AI assistance can operate across several of them.
+
+There is also an important difference between asking an AI system for an implementation and compiling a program. A compiler operates according to the rules of its language and implementation. An AI-generated response may introduce unsupported assumptions, omit constraints, or produce an incorrect result.
+
+Consequently, working at a higher level of expressed intent increases the importance of examining the connection between **what was requested, what was produced, and what was verified**.
+
+@tbl-eras summarizes the progression by the primary tools of each era.
+
+| Era | Primary tools |
+|:---|:---|
+| Early programming | Text editors and assemblers |
+| Structured development | Programming languages (C, Pascal) |
+| Object-oriented development | Frameworks, IDEs, and UML tools |
+| Agile and DevOps | Automation platforms and CI/CD pipelines |
+| AI-augmented development | AI assistants and autonomous agents |
+
+: Eras of software development and their primary tools {#tbl-eras tbl-colwidths="[40,60]"}
+
+## What Remains Essential?
+Across these developments, several engineering concerns persist:
+
+**Requirements** establish **what** the system should accomplish and which constraints it must satisfy. Tools can help express and analyze them, but stakeholder needs require investigation and validation.
+
+**Architecture and design** organize responsibilities and determine how the system addresses quality requirements. Generated alternatives still require comparison and justification.
+
+**Testing and quality assurance** provide evidence about the software. Automated checks can perform substantial verification work, while engineers remain responsible for deciding what evidence is needed and how to interpret it.
+
+**Human accountability** concerns the decisions made throughout development and operation. Using an assistant does not remove responsibility for accepting its contributions.
+
+AI introduces additional challenges within these concerns. Plausible but incorrect outputs can encourage overreliance. Supplying context requires decisions about sensitive code and data. Large generated changes can exceed a developer’s ability to review them carefully.
+
+A useful response is to keep work understandable and reviewable: define a bounded task, provide relevant context, inspect the proposed result, and obtain evidence appropriate to its consequences.
+
+## Looking Ahead
+The future directions presented in this section are possibilities to examine rather than guaranteed outcomes. AI may support a wider range of engineering activities, and workflows may delegate longer sequences of actions to automated systems. Their usefulness will depend on reliability, cost, integration, and the controls available to the people using them.
+
+For students, this creates a reason to develop both established engineering skills and the ability to direct and evaluate AI assistance. Task formulation, context selection, output validation, and workflow control build on knowledge of requirements, design, programming, and testing.
+
+The historical perspective developed here provides a basis for assessing future tools: identify the work they simplify, the assumptions they introduce, and the evidence needed to use them responsibly.
+
+::: {.callout-important title="Key takeaways"}
+- **Software engineering never stops evolving.** Each decade brought shifts in tools, processes, and practices.
+- **Each era raised the ceiling of what is possible.** IDEs, Agile, and the cloud extended what developers could accomplish.
+- **AI is the latest transformation.** Natural language becomes a development interface.
+- **Fundamentals remain essential.** Architecture, quality, and human judgment are non-negotiable.
+:::
+
+## Reflection: Evaluating Changes in Engineering Practice
+1. Choose one development discussed in this section. Which difficulty does it address, and which responsibilities remain with the engineer?
+2. How does an AI-generated code change differ from an automated IDE refactoring in the evidence needed to trust it?
+3. Could faster code generation make a project slower overall? Describe a situation in which review, correction, or maintenance could outweigh the time saved.
+4. For a task in BlueVelvet Music Store or Sparkling Waters Hostel, identify what you would delegate to AI and what you would need to verify.

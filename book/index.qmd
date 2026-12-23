@@ -40,3 +40,4 @@ The contents show the status of each chapter:
 ### Chapter 1 sections
 
 - [1.1 Overview](1-1-overview.qmd)
+- [1.2 The Evolution of Software Engineering](1-2-evolution.qmd)

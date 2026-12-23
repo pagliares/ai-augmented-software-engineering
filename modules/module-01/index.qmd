@@ -11,7 +11,7 @@ Students will examine how Generative AI and related technologies can assist requ
 
 The module also introduces the greenfield and brownfield running examples that will be revisited throughout the course. These examples illustrate how AI-augmented practices must be adapted to the characteristics, evidence, constraints, and risks of each development context.
 
-**In the book:** [1.1 Overview](../../book/1-1-overview.qmd)
+**In the book:** [1.1 Overview](../../book/1-1-overview.qmd) · [1.2 The Evolution of Software Engineering](../../book/1-2-evolution.qmd)
 
 ## Video lessons
 
@@ -34,6 +34,7 @@ Durations are recording estimates.
 ## Materials
 
 - **Lesson 1.1:** [slides](slides.qmd) · [PDF](slides.pdf){download="ai-augmented-se-lesson-1-1-slides.pdf"}
+- **Lesson 1.2:** [slides](slides-1-2.qmd) · [PDF](slides-1-2.pdf){download="ai-augmented-se-lesson-1-2-slides.pdf"}
 - **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones

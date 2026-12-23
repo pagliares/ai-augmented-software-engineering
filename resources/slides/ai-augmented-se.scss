@@ -51,6 +51,14 @@ $presentation-h2-font-size: 1.65em;
   .photo img { position: absolute; left: 0; top: 0; width: 37.5%; height: 720px; object-fit: cover; }
 }
 
+// ---- The same with the photo on the right: ## Title {.photo-right} --------
+.reveal .slides section.photo-right {
+  padding-left: 56px;
+  padding-right: calc(37.5% + 56px);
+  .photo img { position: absolute; right: 0; top: 0; width: 37.5%; height: 720px; object-fit: cover; }
+}
+.reveal .slides section.opening { padding-top: 220px; }
+
 // ---- Two columns: text beside a picture ----------------------------------
 .reveal .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
 .reveal .split.photo-wide { grid-template-columns: 1.35fr 1fr; }
@@ -67,9 +75,10 @@ $presentation-h2-font-size: 1.65em;
 .reveal .card.bar { background: transparent; border: 1px solid $line; border-left: 6px solid $ink; padding: 9px 20px; }
 .reveal .card.light { background: #e3e3dd; color: #2a2a28; .item-title, strong { color: #1d1d1b; } }
 .reveal .card.plain { background: transparent; }
-.reveal .photo-left .card { padding: 15px 22px; }
-.reveal .compact .cards { gap: 12px; }
-.reveal .compact .card.bar .item-title, .reveal .compact.photo-left .card .item-title { margin-bottom: 0.1em; }
+.reveal .photo-left .card, .reveal .photo-right .card { padding: 15px 22px; }
+.reveal .compact .cards { gap: 12px; + .warn { margin: 12px 0 0; padding: 10px 22px; } }
+.reveal .compact.photo-right .card { padding: 7px 22px; }
+.reveal .compact .card.bar .item-title, .reveal .compact.photo-left .card .item-title, .reveal .compact.photo-right .card .item-title { margin-bottom: 0.1em; }
 
 // ---- Callouts ------------------------------------------------------------
 .reveal .note, .reveal .warn, .reveal .info { padding: 18px 24px; margin: 24px 0; p { margin: 0; } }
@@ -100,6 +109,33 @@ $presentation-h2-font-size: 1.65em;
 .reveal .process { display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; margin: 70px 0 60px;
   > div { position: relative; border-top: 4px solid $ink-soft; padding-top: 20px; font-size: 0.88em;
     &:not(:last-child)::after { content: "→"; position: absolute; right: -29px; top: -23px; font-size: 1.5em; color: $ink-soft; } } }
+
+.reveal .process.four { grid-template-columns: repeat(4, 1fr); margin: 40px 0 28px; img { width: 44px; height: 44px; } }
+
+// ---- Vertical numbered steps ---------------------------------------------
+.reveal .steps { counter-reset: step;
+  > div { counter-increment: step; position: relative; padding: 0 0 22px 72px; p { margin: 0; }
+    &::before { content: counter(step); position: absolute; left: 0; top: 0; width: 40px; line-height: 40px; text-align: center;
+      background: $panel; color: $ink; font-weight: 600; z-index: 1; }
+    &:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: $line; } } }
+
+// ---- Cards with a round icon, and numbered items in a grid ---------------
+.reveal .with-icons .card img { width: 26px; height: 26px; padding: 11px; border-radius: 50%; background: $bg; box-sizing: content-box; }
+.reveal .numbered { counter-reset: item; gap: 48px 40px; margin-top: 56px;
+  > div { counter-increment: item; position: relative; padding-left: 64px;
+    &::before { content: counter(item); position: absolute; left: 0; top: 0; width: 42px; line-height: 42px; text-align: center;
+      background: $panel; color: $ink; font-weight: 600; } } }
+
+// ---- Ladder: numbered list whose steps get wider (up to 5) ---------------
+.reveal .ladder ol { list-style: none; counter-reset: rung; margin: 0; padding: 0; display: block;
+  li { counter-increment: rung; background: $panel; color: $ink; font-weight: 600; margin: 0 0 8px; padding: 14px 20px; box-sizing: border-box; white-space: nowrap;
+    &::before { content: counter(rung); display: inline-block; width: 36px; color: $ink-soft; } }
+  @for $i from 1 through 5 { li:nth-child(#{$i}) { width: 72% + 7% * ($i - 1); } } }
+
+// ---- Tables --------------------------------------------------------------
+.reveal .slides section table { width: 100%; margin: 0 0 28px; border-collapse: collapse; border: 1px solid $line;
+  th, td { border: 1px solid $line; padding: 11px 20px; text-align: left; }
+  th { color: $ink; font-weight: 600; } }
 
 // ---- Numbered objectives -------------------------------------------------
 .reveal .objectives { counter-reset: goal; display: grid; grid-template-columns: repeat(6, 1fr); gap: 52px 24px; margin-top: 56px;
@@ -140,4 +176,6 @@ html.reveal-print .reveal .slides .pdf-page > section {
   padding: 48px 72px !important;
   &.cover { padding-top: 210px !important; }
   &.photo-left { padding-left: calc(37.5% + 56px) !important; padding-right: 56px !important; }
+  &.photo-right { padding-left: 56px !important; padding-right: calc(37.5% + 56px) !important; }
+  &.opening { padding-top: 220px !important; }
 }

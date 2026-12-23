@@ -1,0 +1,416 @@
+---
+pagetitle: "Module 1 · Lesson 1.2 · The Evolution of Software Engineering"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Engineering with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-1-2.pdf) · [Course website](../../index.html)
+:::
+
+## The Evolution of<br>Software Engineering {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-1-2/evolution-team.jpg){alt="Development team working around several monitors"}
+:::
+
+From machine code to AI-augmented development — tracing the major shifts that define how we build software today.
+
+## The Early Days of<br>Software Development {.photo-left}
+
+::: {.photo}
+![](images/lesson-1-2/early-computing.jpg){alt="Engineers reading printouts beside an early mainframe computer"}
+:::
+
+:::: {.cards .two}
+::: {.card}
+### Machine Language
+Programs written directly in binary and assembly — no abstraction
+:::
+
+::: {.card}
+### Small Teams
+Tight-knit groups, limited tooling, minimal debugging support
+:::
+
+::: {.card .wide}
+### Hardware Constraints
+Productivity was bounded by the physical limits of the machine
+:::
+::::
+
+## The Rise of<br>Structured Programming {.compact}
+
+::::: {.split}
+:::: {.item}
+[1970s – 1980s]{.tag}
+
+Complexity demanded discipline. Structured programming introduced modularity, decomposition, and systematic thinking — giving birth to software engineering as a formal discipline.
+
+- Code organization via functions and modules
+- Separation of concerns as a guiding principle
+- Software engineering recognized as a field
+::::
+
+![](images/lesson-1-2/structured-programming.jpg){alt="Stack of old programming binders beside an open notebook"}
+:::::
+
+## The Object-Oriented<br>Revolution {.photo-left}
+
+::: {.photo}
+![](images/lesson-1-2/object-design.jpg){alt="Drawings and geometric models on a design table"}
+:::
+
+:::: {.icons}
+::: {.item}
+![](images/icons/shield-lock.svg)
+
+### Encapsulation
+Data and behavior bundled — improved maintainability
+:::
+
+::: {.item}
+![](images/icons/recycle.svg)
+
+### Reuse
+Design patterns emerged as reusable, proven solutions
+:::
+
+::: {.item}
+![](images/icons/diagram-2.svg)
+
+### Modeling
+UML and visual modeling made large systems manageable
+:::
+::::
+
+## The Era of Integrated<br>Development Environments
+
+::::: {.split}
+![](images/lesson-1-2/ide-workstation.jpg){alt="Developer using an integrated development environment on a wide monitor"}
+
+:::: {.item}
+[1990s – 2000s]{.tag}
+
+IDEs transformed the developer experience — turning raw text editors into intelligent, productivity-multiplying platforms.
+
+- Automated refactoring and code completion
+- Sophisticated debuggers built in
+- Tooling became a competitive advantage
+::::
+:::::
+
+## Agile Software<br>Development {.photo-right}
+
+::: {.photo}
+![](images/lesson-1-2/agile-board.jpg){alt="Team discussing work around a board with sticky notes"}
+:::
+
+:::: {.steps}
+::: {.item}
+### Iterate
+Short cycles over long plans
+:::
+
+::: {.item}
+### Collaborate
+Teams and customers aligned
+:::
+
+::: {.item}
+### Adapt
+Embrace change as an asset
+:::
+
+::: {.item}
+### Deliver
+Working software, continuously
+:::
+::::
+
+## DevOps & Continuous Delivery
+
+[2010s]{.tag}
+
+The wall between Dev and Ops came down. Automation, pipelines, and shared responsibility transformed software delivery into a continuous, reliable stream.
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Code
+:::
+
+::: {.item}
+![](images/icons/journal-check.svg)
+
+### Build & Test
+:::
+
+::: {.item}
+![](images/icons/cloud.svg)
+
+### Deploy
+:::
+
+::: {.item}
+![](images/icons/display.svg)
+
+### Monitor
+:::
+::::
+
+- CI/CD pipelines became standard
+- Infrastructure as Code normalized
+- Release frequency increased dramatically
+
+## The Cloud-Native<br>Transformation {.photo-right}
+
+::: {.photo}
+![](images/lesson-1-2/data-center.jpg){alt="Corridor between server racks in a data center"}
+:::
+
+:::: {.cards .two .with-icons}
+::: {.card}
+![](images/icons/box.svg)
+
+### Containers
+Portable, consistent deployments
+:::
+
+::: {.card}
+![](images/icons/cpu.svg)
+
+### Microservices
+Scalable, independently deployable units
+:::
+
+::: {.card .wide}
+![](images/icons/cloud.svg)
+
+### Cloud Platforms
+Powerful services without operational overhead
+:::
+::::
+
+## The Rise of<br>Generative AI
+
+::::: {.split}
+![](images/lesson-1-2/neural-brain.jpg){alt="Illustration of a brain formed by glowing connections"}
+
+:::: {.item}
+[2020s]{.tag}
+
+Large Language Models changed what's possible. Natural language became a legitimate development interface — and code generation went from science fiction to daily workflow.
+
+- LLMs accessible to every engineer
+- Code generation became practical at scale
+- AI-assisted development emerged as a paradigm
+::::
+:::::
+
+## AI Coding Assistants
+
+:::: {.cards .three .tools}
+::: {.item}
+![](images/lesson-1-2/tool-copilot.jpg){width="100%" alt="Monitor with a code completion suggestion"}
+
+### GitHub Copilot
+Popularized AI-assisted inline code completion
+:::
+
+::: {.item}
+![](images/lesson-1-2/tool-cursor.jpg){width="100%" alt="Monitor with an AI-native code editor"}
+
+### Cursor
+Introduced AI-native development workflows
+:::
+
+::: {.item}
+![](images/lesson-1-2/tool-claude-code-codex.jpg){width="100%" alt="Monitor with code beside an AI conversation"}
+
+### Claude Code & Codex
+Expanded conversational and agentic capabilities
+:::
+::::
+
+## From Manual Coding to<br>AI-Augmented Development {.compact}
+
+| Era | Primary Tool |
+|:---|:---|
+| Early Programming | Text Editors & Assemblers |
+| Structured Development | Programming Languages (C, Pascal) |
+| Object-Oriented Development | Frameworks, IDEs, UML Tools |
+| Agile & DevOps | Automation Platforms & CI/CD Pipelines |
+| **AI-Augmented Development** | **AI Assistants and Autonomous Agents** |
+
+Each era built on the last — raising the abstraction floor and multiplying what a single engineer can accomplish.
+
+## What Has Remained<br>Constant? {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-1-2/architect.jpg){alt="Architect drawing plans on a glass table"}
+:::
+
+:::: {.cards}
+::: {.card .bar}
+### Requirements
+Understanding what to build remains foundational
+:::
+
+::: {.card .bar}
+### Architecture
+Sound design decisions still determine system quality
+:::
+
+::: {.card .bar}
+### Testing & Quality
+Verification and standards cannot be delegated away
+:::
+
+::: {.card .bar}
+### Human Responsibility
+Accountability for outcomes remains with engineers
+:::
+::::
+
+## AI as the Next<br>Abstraction Layer
+
+::::: {.split}
+:::: {.item}
+[ABSTRACTION LADDER]{.tag}
+
+Every wave of innovation moved developers further from the machine — and closer to intent. AI continues that trajectory.
+::::
+
+::: {.ladder}
+1. Machine Instructions
+2. Programming Languages
+3. Frameworks & Libraries
+4. Cloud Platforms
+5. AI — Intent & Verification
+:::
+:::::
+
+## Challenges of<br>AI-Augmented Development {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-1-2/magnifier.jpg){alt="Developer examining code on a monitor with a magnifying glass"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Overreliance
+Blindly trusting generated artifacts without critical review
+:::
+
+::: {.card}
+### Hallucinations
+Incorrect or fabricated outputs that look plausible
+:::
+
+::: {.card}
+### Security & Privacy
+Sensitive code and data exposure risks
+:::
+
+::: {.card}
+### Quality Assurance
+Verifying correctness remains a human obligation
+:::
+::::
+
+::: {.warn}
+Human oversight is not optional — it is the critical safeguard in AI-augmented workflows.
+:::
+
+## The Future of<br>Software Engineering {.compact}
+
+::::: {.split}
+![](images/lesson-1-2/future-workstation.jpg){alt="Futuristic workstation with transparent displays"}
+
+:::: {.item}
+[LOOKING AHEAD]{.tag}
+
+- AI assistants become standard, not optional
+- Automation spans the entire development lifecycle
+- Verification and governance grow in importance
+- Human-AI collaboration becomes the default model
+- New skills: prompt engineering, AI orchestration, output validation
+::::
+:::::
+
+## Key Takeaways
+
+:::: {.cards .two .numbered}
+::: {.item}
+### Software engineering never stops evolving
+Each decade brought transformative shifts in tools, processes, and practices
+:::
+
+::: {.item}
+### Every wave multiplied developer productivity
+From IDEs to Agile to Cloud — each era raised the ceiling of what's possible
+:::
+
+::: {.item}
+### AI is the latest — and most profound — transformation
+Natural language as a development interface changes everything
+:::
+
+::: {.item}
+### Fundamentals remain essential
+Architecture, quality, and human judgment are non-negotiable
+:::
+::::
+
+## Open Floor Discussion {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-1-2/meeting.jpg){alt="Team in discussion around a meeting table"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+### Greatest Impact?
+Which software engineering innovation changed the game most?
+:::
+
+::: {.card .outline}
+### AI vs. Agile vs. DevOps?
+Is AI comparable in significance to prior paradigm shifts?
+:::
+
+::: {.card .outline}
+### Stay Human?
+Which development activities should remain human-driven — always?
+:::
+
+::: {.card .outline}
+### Next Decade?
+How do you expect software engineering to evolve by 2035?
+:::
+::::
