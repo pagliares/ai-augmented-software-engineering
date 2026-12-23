@@ -1,0 +1,119 @@
+---
+title: "1.5 The Greenfield and Brownfield Examples"
+subtitle: "Chapter 1 · Introduction"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 1](../modules/module-01/index.qmd).
+
+The previous sections described AI-augmented software engineering in general terms. To examine it in practice, we need software projects whose requirements, constraints, and decisions can be discussed in detail. This book uses two of them as running examples: **BlueVelvet Music Store** and **Sparkling Waters Hostel**.
+
+The examples represent two development contexts. BlueVelvet is a **greenfield** project: a new system, created from scratch. Sparkling Waters is a **brownfield** project: an existing system that must be understood before it can be changed. The same AI tools can assist in both, but the questions engineers ask and the evidence they need are different.
+
+## Why Use Running Examples?
+
+Isolated examples are useful for introducing a technique, but they hide the connections between activities. A user story, a design decision, and a test case look simple when each comes from a different imaginary system. In a real project, they constrain one another.
+
+Returning to the same two systems throughout the book serves three purposes:
+
+- **Connecting theory to practice.** Real software projects make abstract concepts tangible.
+- **Observing AI in context.** The same system can be followed across requirements, design, implementation, testing, and evolution.
+- **Comparing scenarios.** Creating software and evolving software can be contrasted in realistic settings.
+
+The examples also make evaluation possible. Because the requirements and constraints of each system are known, we can ask whether an AI-generated artifact fits them, instead of judging it only by its appearance.
+
+## Two Complementary Contexts
+
+In greenfield development, the team starts without an existing codebase. This offers considerable design freedom, but freedom is not the absence of constraints. Stakeholder needs, budget, deadlines, team skills, and regulations still apply. What is missing is an implementation that records earlier decisions, so the team must make those decisions and justify them.
+
+In brownfield development, the team starts from software that already works, at least in part. Its code, data, and interfaces embody decisions that may never have been documented. The team must understand the system before changing it and preserve the behavior on which its users depend.
+
+@tbl-contexts compares the two contexts.
+
+| BlueVelvet Music Store | Sparkling Waters Hostel |
+|:---|:---|
+| New system | Existing system |
+| Build from scratch | Maintain and evolve |
+| Create requirements | Recover requirements |
+| Create architecture | Recover architecture |
+| Maximum flexibility | Existing constraints |
+
+: Greenfield and brownfield contexts in the running examples {#tbl-contexts tbl-colwidths="[50,50]"}
+
+The boundary between the contexts is not permanent. Once the first increment of a greenfield system is in use, every later change must respect it. Greenfield projects become brownfield projects as they evolve.
+
+## BlueVelvet Music Store: The Greenfield Example
+
+BlueVelvet Music Store is a new e-commerce application for selling music. It has no existing codebase and no inherited architecture. Its feature set covers five areas:
+
+- **Product catalog:** browsing and searching the music inventory.
+- **Cart and checkout:** the full purchase flow.
+- **Customer management:** accounts and profiles.
+- **Order management:** tracking and fulfilling orders.
+- **Administrative functions:** back-office tools.
+
+The course develops selected, prioritized features from this set rather than the complete store.
+
+The domain was chosen because it is familiar. Most readers have bought something online and can reason about what a store should do. It also involves several stakeholders, such as customers, administrators, and managers, whose needs may conflict. This makes it suitable for demonstrations that go from requirements to delivery.
+
+### How AI Can Support BlueVelvet
+
+Work on BlueVelvet moves from stakeholders to requirements, user stories, architecture, and implementation. AI can contribute at each step by drafting requirements, refining user stories, suggesting architectures, generating code and tests, and preparing documentation.
+
+The main risk in this context is the **unexamined assumption**. Suppose we ask an assistant for user stories about the shopping cart. It may state that a cart expires after thirty minutes, or that items in a cart are reserved in stock. Both rules are plausible. Neither comes from a stakeholder. Since no existing system contradicts them, they can pass unnoticed into the design, the code, and the tests.
+
+In a greenfield project, therefore, evaluation depends on tracing generated content to a validated need. A useful habit is to ask, for each rule in a generated artifact, *who decided this?*
+
+## Sparkling Waters Hostel: The Brownfield Example
+
+Sparkling Waters Hostel is an existing web application, developed around 2020 with Spring Boot, HTML, CSS, JavaScript, and Bootstrap. Its [source code](https://github.com/pagliares/ai-augmented-software-engineering/tree/main/running-examples/sparkling-waters-hostel) is available in the course repository.
+
+The system provides guest management, authentication, and role-based authorization. It consists of two applications: a web front end, used by the hostel staff, and a back-end service that stores guest data and is accessed through an HTTP interface.
+
+### What the Code Reveals
+
+Reading the code shows why this is a brownfield scenario. A few observations illustrate the kinds of questions it raises:
+
+- **Names differ across the system.** The code refers to a `Customer`, while the database table is called `GUEST`. Do both names mean the same thing?
+- **Capabilities differ between layers.** The back-end service can create, read, update, and delete guests. The web front end offers no way to delete one. Is this a deliberate restriction or an unfinished feature?
+- **Tests provide little protection.** The automated tests only check that each application starts. They would not reveal that a change has broken guest registration.
+- **The technology has aged.** The applications use Spring Boot 2.0 and Java 8. Modernizing them is a project in itself.
+- **An expected feature is absent.** Despite being a hostel system, it does not manage reservations. Adding them is one of the possible evolution activities.
+
+The code answers *what* the system does. It rarely explains *why*. Recovering that intent requires combining the code with documentation, observed behavior, and people who know the system.
+
+### How AI Can Support Sparkling Waters
+
+In this context, AI can assist with program comprehension, architecture recovery, requirements recovery, refactoring, and test generation. An assistant can summarize an unfamiliar class, trace a request from the web page to the database, or propose tests that record current behavior before a change.
+
+The main risk is the **unsupported explanation**. Asked why the front end cannot delete guests, an assistant may answer that the restriction protects historical records. The explanation is reasonable, but nothing in the code confirms it. If the team accepts it, a guess becomes a documented requirement.
+
+Evaluation in a brownfield project therefore depends on checking statements against the system. An explanation should point to the code that supports it, and a statement about behavior should be confirmed by running the application. Before refactoring, tests should establish what must be preserved.
+
+## Why an Older System Is Valuable
+
+It may seem preferable to learn only with new projects and current technologies. However, much professional work involves systems that already exist. Such systems often have incomplete documentation, and upgrading them is a frequent need.
+
+Working with Sparkling Waters develops abilities that a new project does not demand: reading code written by someone else, inferring intent from an implementation, and changing software without breaking what works.
+
+Each example thus emphasizes different learning. BlueVelvet focuses on creation, design, and construction. Sparkling Waters focuses on understanding, refactoring, and modernization.
+
+## From the Examples to Your Projects
+
+You will apply the same techniques in two projects of your own, one greenfield and one brownfield. The [project page](../projects/index.qmd) describes the milestones and evaluation criteria.
+
+You may choose other domains and technologies, or extend one of the running examples with features that are not developed in the demonstrations. In either case, the expectation is the same: make engineering decisions, justify them, and explain how you evaluated the contributions of AI.
+
+Both examples return in the following chapters as we examine requirements engineering, software design, programming, testing, agents, DevOps, and software evolution.
+
+::: {.callout-important title="Key takeaways"}
+- **Different contexts require different strategies.** Greenfield work creates requirements and architecture; brownfield work recovers them.
+- **Both are part of professional practice.** You are likely to encounter both throughout your career.
+- **AI supports both, with different risks.** Watch for unexamined assumptions in new systems and unsupported explanations of existing ones.
+:::
+
+## Reflection: Two Contexts, One Discipline
+
+1. Which example seems more challenging to you: starting BlueVelvet or evolving Sparkling Waters? Explain which activities make it so.
+2. Choose one BlueVelvet feature. List two business rules that an assistant might assume, and identify who should decide each one.
+3. The hostel front end does not allow guests to be deleted. What evidence would you look for to find out whether this is intentional?
+4. Have you ever changed code written by someone else? What did you need to understand first, and how could AI have helped?

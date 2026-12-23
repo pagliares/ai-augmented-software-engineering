@@ -1,0 +1,534 @@
+---
+pagetitle: "Module 1 · Lesson 1.5 · Introducing the Greenfield and Brownfield Examples"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-1-5.pdf) · [Course website](../../index.html)
+:::
+
+## Greenfield &<br>Brownfield Examples {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-1-5/running-examples.jpg){alt="Developers working with translucent AI displays"}
+:::
+
+Two running examples that bring AI-Augmented Software Engineering to life throughout the course.
+
+## Why Use Running<br>Examples? {.photo-right}
+
+::: {.photo}
+![](images/lesson-1-5/laptop-notebook.jpg){alt="Laptop with code beside an open notebook"}
+:::
+
+:::: {.arrows}
+::: {.item}
+### Connect Theory to Practice
+Real software projects make abstract concepts tangible
+:::
+
+::: {.item}
+### Observe AI in Context
+See AI tools applied across the full software lifecycle
+:::
+
+::: {.item}
+### Compare Scenarios
+Contrast creation vs. evolution in realistic settings
+:::
+::::
+
+## Two Complementary Scenarios
+
+:::: {.cards .two}
+::: {.card}
+### 🟢 Greenfield Development
+
+- Building a brand-new system
+- Starting with a blank slate
+- Maximum design freedom
+:::
+
+::: {.card}
+### 🟤 Brownfield Development
+
+- Evolving an existing system
+- Working within existing constraints
+- Understand before you change
+:::
+::::
+
+## Running Example #1 {.photo-left .example}
+
+::: {.photo}
+![](images/lesson-1-5/record-store.jpg){alt="Record store with shelves of vinyl records"}
+:::
+
+::: {.headline}
+BlueVelvet<br>Music Store
+:::
+
+A brand-new e-commerce music store — built from scratch, no existing codebase, no inherited architecture. A pure **Greenfield** scenario.
+
+## BlueVelvet Feature Set {.compact}
+
+:::: {.cards .three-two .with-icons}
+::: {.card}
+![](images/icons/vinyl.svg)
+
+### Product Catalog
+Browse and search music inventory
+:::
+
+::: {.card}
+![](images/icons/cart.svg)
+
+### Cart & Checkout
+Full purchase flow
+:::
+
+::: {.card}
+![](images/icons/person.svg)
+
+### Customer Management
+Accounts and profiles
+:::
+
+::: {.card}
+![](images/icons/box.svg)
+
+### Order Management
+Track and fulfill orders
+:::
+
+::: {.card}
+![](images/icons/gear.svg)
+
+### Admin Functions
+Back-office tools
+:::
+::::
+
+## Why BlueVelvet? {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-1-5/record-shopper.jpg){alt="Customer browsing vinyl records in a store"}
+
+:::::: {.item}
+:::: {.cards}
+::: {.card .bar}
+### Familiar Domain
+Relatable to all students
+:::
+
+::: {.card .bar}
+### Rich Activities
+Requirements, design, code, tests
+:::
+
+::: {.card .bar}
+### Multiple Stakeholders
+Customers, admins, managers
+:::
+
+::: {.card .bar}
+### Full Lifecycle
+Ideal for end-to-end demonstrations
+:::
+::::
+::::::
+:::::::
+
+## Greenfield Development Activities
+
+:::: {.process}
+::: {.item}
+![](images/icons/people.svg)
+
+### Stakeholders
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+:::
+
+::: {.item}
+![](images/icons/journal-text.svg)
+
+### User Stories
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Architecture
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Implementation
+:::
+::::
+
+Each phase is an opportunity to demonstrate how AI tools accelerate and enhance software engineering decisions.
+
+## How AI Supports BlueVelvet
+
+:::: {.steps}
+::: {.item}
+### Requirements Generation
+:::
+
+::: {.item}
+### User Story Refinement
+:::
+
+::: {.item}
+### Architecture Suggestions
+:::
+
+::: {.item}
+### Code Generation
+:::
+
+::: {.item}
+### Test Generation
+:::
+
+::: {.item}
+### Documentation
+:::
+::::
+
+## Running Example #2 {.photo-right .example}
+
+::: {.photo}
+![](images/lesson-1-5/hostel-reception.jpg){alt="Hostel reception desk with warm lighting"}
+:::
+
+::: {.headline}
+Sparkling<br>Waters Hostel
+:::
+
+An existing web application built with **Spring Boot**, HTML, CSS, JavaScript, and Bootstrap — developed around 2020. A real-world **Brownfield** scenario.
+
+## Current State of the System {.compact}
+
+::::::: {.split .wide-photo}
+:::::: {.item}
+### Already in place:
+
+:::: {.cards}
+::: {.card .bar}
+### Guest Management
+Full CRUD operations
+:::
+
+::: {.card .bar}
+### Authentication
+Login and session handling
+:::
+
+::: {.card .bar}
+### Authorization
+Role-based access control
+:::
+
+::: {.card .bar}
+### Source Code & Architecture
+Existing codebase to explore
+:::
+::::
+::::::
+
+![](images/lesson-1-5/existing-codebase.jpg){alt="Monitor showing an existing codebase"}
+:::::::
+
+## Why This Is Brownfield
+
+:::: {.cards .two}
+::: {.card}
+### Software Exists
+You inherit, not create
+:::
+
+::: {.card}
+### Decisions Made
+Technology and design already chosen
+:::
+
+::: {.card}
+### Preserve Functionality
+Existing features must keep working
+:::
+
+::: {.card}
+### Change Carefully
+Every modification carries risk
+:::
+::::
+
+## Typical Brownfield<br>Challenges {.photo-left}
+
+::: {.photo}
+![](images/lesson-1-5/tangled-cables.jpg){alt="Tangled network cables in a server rack"}
+:::
+
+:::: {.arrows}
+::: {.item}
+### Understanding Unfamiliar Code
+Reading code you didn't write
+:::
+
+::: {.item}
+### Recovering Requirements & Architecture
+Reverse-engineering intent from implementation
+:::
+
+::: {.item}
+### Technical Debt & Regressions
+Changing code without breaking what works
+:::
+::::
+
+## How AI Supports the Hostel System {.compact}
+
+:::: {.process}
+::: {.item}
+![](images/icons/search.svg)
+
+### Program Comprehension
+:::
+
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Architecture Recovery
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements Recovery
+:::
+
+::: {.item}
+![](images/icons/tools.svg)
+
+### Refactoring
+:::
+
+::: {.item}
+![](images/icons/journal-check.svg)
+
+### Test Generation
+:::
+::::
+
+AI becomes a **co-pilot for understanding** — helping engineers decode legacy code, recover lost knowledge, and modernize safely.
+
+::: {.info}
+AI excels at reading unfamiliar code and generating structured explanations quickly.
+:::
+
+## Why an Older<br>System Is Valuable {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-1-5/old-laptop.jpg){alt="Old laptop and notebook on a wooden desk"}
+:::
+
+> Most professional engineering work is Brownfield — not Greenfield.
+
+:::: {.cards .two}
+::: {.card .bar}
+### Reflects Industry Reality
+Legacy systems are everywhere in production
+:::
+
+::: {.card .bar}
+### Incomplete Documentation
+Common in real-world codebases
+:::
+
+::: {.card .bar .wide}
+### Modernization is Frequent
+Upgrading old systems is a core engineering skill
+:::
+::::
+
+## Greenfield vs. Brownfield
+
+| 🎵 BlueVelvet Music Store | 🏨 Sparkling Waters Hostel |
+|:---|:---|
+| New system | Existing system |
+| Build from scratch | Maintain and evolve |
+| Create requirements | Recover requirements |
+| Create architecture | Recover architecture |
+| Maximum flexibility | Existing constraints |
+
+## What We Learn From Each {.compact}
+
+:::: {.cards .two .tools .short}
+::: {.item}
+![](images/lesson-1-5/blueprint-desk.jpg){width="100%" alt="Desk with blueprints and drawing tools"}
+
+### BlueVelvet Music Store
+
+- Creation & Design
+- Construction
+- Innovation
+:::
+
+::: {.item}
+![](images/lesson-1-5/machine-maintenance.jpg){width="100%" alt="Technician maintaining a complex machine"}
+
+### Sparkling Waters Hostel
+
+- Understanding & Recovery
+- Refactoring
+- Modernization
+:::
+::::
+
+## Relationship to the Course<br>Project (Semester Assignment) {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-1-5/student-laptop.jpg){alt="Student working on a laptop"}
+:::
+
+Students will apply these same techniques in their own projects:
+
+:::: {.cards .two}
+::: {.card}
+### Greenfield and Brownfield
+One project in each context
+:::
+
+::: {.card}
+### AI-Assisted Activities
+Requirements, design, implementation, testing
+:::
+
+::: {.card .wide}
+### Real Engineering Decisions
+Make choices and justify them
+:::
+::::
+
+## Looking Ahead
+
+::::::: {.split .wide-photo}
+:::::: {.item}
+### Both examples will revisit:
+
+:::: {.steps}
+::: {.item}
+### Requirements Engineering
+:::
+
+::: {.item}
+### Software Design
+:::
+
+::: {.item}
+### Programming & Testing
+:::
+
+::: {.item}
+### AI Agents & DevOps
+:::
+
+::: {.item}
+### Software Evolution
+:::
+::::
+::::::
+
+![](images/lesson-1-5/road-ahead.jpg){alt="Straight road leading to the sunset"}
+:::::::
+
+## Key Takeaways {.compact}
+
+:::: {.cards .three .with-icons}
+::: {.card}
+![](images/icons/signpost-split.svg)
+
+### Different Approaches
+Greenfield and Brownfield require distinct strategies
+:::
+
+::: {.card}
+![](images/icons/building.svg)
+
+### Both Are Industry Reality
+You will encounter both throughout your career
+:::
+
+::: {.card}
+![](images/icons/rocket-takeoff.svg)
+
+### AI Supports Both
+Creation and evolution are both AI-augmented
+:::
+::::
+
+::: {.success}
+BlueVelvet Music Store = software creation.
+
+Sparkling Waters Hostel = software maintenance and modernization.
+:::
+
+## Open Floor Discussion {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-1-5/classroom.jpg){alt="Students raising their hands in a classroom"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+### 🎵 Which seems more interesting?
+BlueVelvet or Sparkling Waters Hostel System — and why?
+:::
+
+::: {.card .outline}
+### ⚠️ Which seems more challenging?
+Starting fresh vs. inheriting legacy code
+:::
+
+::: {.card .outline}
+### 🤖 Where will AI help most?
+Requirements, code, tests, or documentation?
+:::
+
+::: {.card .outline}
+### 💼 Your experience?
+Have you ever worked in someone else's codebase?
+:::
+::::

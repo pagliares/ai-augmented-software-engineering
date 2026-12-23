@@ -1,0 +1,165 @@
+---
+title: "1.4 The AI-Augmented Development Paradigm"
+subtitle: "Chapter 1 · Introduction"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 1](../modules/module-01/index.qmd).
+
+The previous sections introduced AI-augmented software engineering and examined its relationship to earlier developments in the field. We now turn to a practical question: **how should engineers organize their work when AI contributes to the development process?**
+
+Using an AI tool does not, by itself, establish an effective engineering practice. An assistant may generate code quickly while leaving important requirements unresolved. It may produce a detailed design that conflicts with the existing architecture or generate tests that confirm an incorrect assumption.
+
+AI-augmented development requires a deliberate relationship between the work delegated to AI and the judgment exercised by engineers. That relationship involves defining tasks, supplying context, examining candidate outputs, and obtaining evidence before accepting them.
+
+## What Does “AI-Augmented” Mean?
+In this book, **AI-augmented development** means integrating AI assistance into engineering activities while retaining human direction, understanding, and accountability.
+
+The assistance can take different forms. An engineer might ask for alternative user stories, request an explanation of unfamiliar code, or delegate a bounded implementation task to an assistant that can edit files and execute tests. In each case, the engineering team determines the purpose of the work and the conditions under which its results are acceptable.
+
+The distinction between proposing and accepting a solution is central. An AI system can recommend an architecture or select an implementation approach within a delegated task. Its ability to make those operational choices does not establish that the result satisfies the project’s needs. The team must define the scope of delegation and evaluate the consequences.
+
+**Augmentation therefore concerns both capability and control**: what additional work the system can help accomplish, and how engineers maintain an adequate basis for directing and accepting that work.
+
+## Integrating AI into Existing Engineering Practices
+Software development already involves collaboration, iteration, and automation. Teams use version control, automated tests, continuous integration, and feedback from stakeholders to guide their work. AI assistance can be introduced into these established practices.
+
+An initial use might be occasional: a developer asks an assistant to explain an error message or draft a function. A more integrated workflow supplies relevant requirements and repository context, defines a bounded task, and evaluates the resulting changes through review and automated checks.
+
+The difference lies in how assistance is organized. Isolated requests can be useful, but their outputs still need to fit the larger system. A generated function must respect interfaces, error-handling conventions, dependencies, and quality requirements that may not be visible in the request.
+
+For example, asking “implement product search” leaves many decisions open. A more useful task description identifies the relevant product fields, matching rules, expected ordering, existing interfaces, and acceptance criteria. These details help connect the generated implementation to the intended behavior.
+
+AI integration becomes systematic when the team makes these connections explicit throughout the workflow.
+
+## Dividing Responsibilities Between Engineers and AI
+AI-Augmented software engineering involves collaboration in which humans define the problem, AI generates candidate contributions, and humans evaluate the results. This provides a useful starting point for assigning responsibilities.
+
+| Responsibility | Engineering team’s contribution | Possible AI contribution |
+|:---|:---|:---|
+| Define the problem | Establish needs, stakeholders, constraints, and priorities | Suggest questions and identify possible gaps |
+| Explore solutions | Establish evaluation criteria and relevant context | Generate alternatives and describe trade-offs |
+| Produce artifacts | Direct the work and clarify unresolved decisions | Draft requirements, designs, code, tests, or documentation |
+| Evaluate results | Determine whether evidence supports acceptance | Suggest checks, run permitted tools, or identify suspected defects |
+| Accept and integrate | Approve changes and remain accountable for outcomes | Prepare revisions and supporting information |
+
+: Responsibilities in AI-augmented development {#tbl-responsibilities tbl-colwidths="[20,42,38]"}
+
+These responsibilities interact. Reviewing a candidate implementation may reveal a missing requirement. Comparing architectural alternatives may expose a constraint that requires stakeholder input.
+
+The engineer’s role is therefore active throughout the process. Effective collaboration includes recognizing when the problem itself needs clarification before further generation would be useful.
+
+## The Generate–Review–Refine Cycle
+A recurring pattern in AI-augmented development is the **generate–review–refine cycle**:
+
+1. **Generate:** obtain a candidate artifact from a defined task and relevant context.
+2. **Review:** examine the artifact against requirements, constraints, and quality criteria.
+3. **Provide feedback:** describe specific defects, omissions, or unsupported assumptions.
+4. **Refine:** revise the artifact and evaluate it again.
+
+@fig-cycle shows how each revision returns to review.
+
+![The generate–review–refine cycle](figures/cycle.svg){#fig-cycle width="75%" fig-alt="Cycle with four steps: AI generates a candidate artifact, a human reviews it, the engineer provides feedback, and AI refines the artifact, which returns to review."}
+
+Consider a requirement for a discount feature. An assistant produces the following acceptance criterion:
+
+> Customers receive a discount when their order is sufficiently large.
+
+The statement leaves “sufficiently large” undefined. A reviewer should identify the missing business rule rather than ask the assistant simply to “make it clearer.” Precise feedback might explain that the threshold must come from the agreed pricing policy and that the criterion must specify whether the threshold applies before or after other discounts.
+
+The next revision can then address a concrete problem. If the relevant policy is unavailable, the appropriate result may be an explicit question for the stakeholder.
+
+Iteration does not guarantee that an acceptable artifact will emerge. Engineers may need to change the approach, complete the work themselves, or stop until missing information becomes available. The cycle ends when the acceptance criteria are satisfied with adequate evidence.
+
+## Applying the Cycle to Requirements Engineering
+In requirements work, engineers investigate the business problem and identify whose needs the system must address. AI can help organize notes, draft user stories, suggest acceptance criteria, or identify ambiguous language.
+
+Suppose BlueVelvet Music Store needs to display product availability. An assistant might propose that unavailable products should be hidden from search results. This is plausible, but it is also a business decision. Customers might instead need to see unavailable items and request notifications.
+
+The generated suggestion should therefore become a candidate for discussion. Stakeholder validation determines which behavior is appropriate.
+
+Reviewing AI-generated requirements involves checking whether they:
+
+- Reflect an identified need.
+- Introduce assumptions that require confirmation.
+- Describe behavior clearly enough to evaluate.
+- Conflict with other requirements or constraints.
+
+The value of AI assistance lies partly in making questions visible. A useful result may be a better understanding of what remains undecided.
+
+## Applying the Cycle to Architecture and Design
+For architecture and design, engineers establish the drivers that matter: expected functionality, quality requirements, deployment conditions, team capabilities, and existing technical constraints.
+
+AI can propose alternatives and help articulate their implications. For example, it might compare a modular monolith with a service-based architecture for BlueVelvet Music Store.
+
+Evaluating those alternatives requires more than comparing descriptions. The team must examine whether the proposed structure fits the application’s scale, operational needs, and available expertise. A design that offers independent deployment may also introduce communication failures and additional operational work.
+
+In Sparkling Waters Hostel, design work must also account for the existing implementation. A proposal may be attractive in isolation while requiring extensive changes to established interfaces.
+
+The accepted design should have a rationale connected to the actual system. Familiar terminology and polished diagrams are supporting communication devices; the justification comes from the relationship between decisions and requirements.
+
+## Applying the Cycle to Programming
+During implementation, AI can draft code, explain behavior, suggest refactorings, and produce documentation. Engineers supply intent and context, then examine whether the changes achieve the intended result.
+
+For a modification to Sparkling Waters Hostel, relevant context might include the affected component, access rules, persistence behavior, and tests that must continue to pass. The assistant’s task should be bounded enough for the developer to inspect its effects.
+
+Review includes checking the generated code and its interactions with the surrounding system. Does it preserve expected behavior? Does it handle invalid input? Has it introduced an unnecessary dependency? Are errors handled consistently?
+
+Execution provides additional evidence. Compilation, static analysis, unit tests, and integration tests can reveal different classes of problems. Their results must still be interpreted in relation to what they actually check.
+
+A passing test suite is useful evidence, but its significance depends on the adequacy of the tests and the behavior affected by the change.
+
+## Applying the Cycle to Testing and Quality Assurance
+AI can suggest test cases, generate test data, and help implement automated tests. Engineers remain responsible for establishing the expected behavior and evaluating whether the resulting checks are adequate.
+
+Suppose an assistant generates a pricing function and then generates tests from that function. Both may use the same incorrect discount rule. The tests pass because they reproduce the implementation’s assumption.
+
+To reduce this problem, expected results should be grounded in validated requirements, independently worked examples, or other justified references. The implementation itself should not be the sole authority for what its tests expect.
+
+Test review should examine normal behavior, boundaries, invalid inputs, and relevant interactions. Coverage information can help identify unexecuted code, but it does not establish that assertions are meaningful or that all important behaviors have been checked.
+
+AI-generated tests are artifacts to evaluate with the same care as generated application code.
+
+## AI as an Amplifier of Engineering Practices
+The slides emphasize that AI can amplify both strong and weak practices.
+
+Clear requirements and explicit constraints give an assistant a stronger basis for producing useful results. Small changes, reliable checks, and careful review help teams detect mistakes before integration.
+
+Conversely, unresolved assumptions can spread across generated artifacts. A vague requirement can lead to an unsuitable design, a substantial implementation, and tests that reinforce the same misunderstanding. Producing each artifact quickly can increase the amount of work that later requires correction.
+
+For students, this creates an important learning obligation: retain enough understanding to explain, inspect, and modify the result. If you cannot describe what a generated component does or how you would investigate its failure, you have limited control over its use.
+
+The practical objective is to use assistance in ways that strengthen the engineering process and preserve the ability to assess its outcomes.
+
+## Verification, Validation, and Confidence
+Two related questions guide evaluation:
+
+- **Verification:** does the artifact satisfy its specified conditions and constraints?
+- **Validation:** does it address the intended need in its context of use?
+
+A generated search function might correctly implement its stated matching rules, yet stakeholder feedback may reveal that those rules do not support how customers search. Technical correctness and usefulness require different evidence.
+
+The appropriate evaluation also depends on the artifact. Requirements benefit from stakeholder discussion and consistency checks. Designs require assessment against architectural drivers. Code requires inspection and execution-based evidence. Documentation must be checked against actual behavior.
+
+Confidence should develop from these activities. The assistant’s explanation of why its own output is correct can help direct an investigation, but it does not replace the investigation.
+
+## From Assistance to Agentic Workflows
+AI assistance can range from a suggestion within an editor to a workflow that edits several files and executes tools. These arrangements differ in their scope of action and the opportunities available for human intervention.
+
+As more actions are delegated, engineers need clear task boundaries, visibility into changes, and appropriate conditions for acceptance. A workflow that runs tests should make the results inspectable. A workflow that modifies a repository should produce changes that can be reviewed and, when necessary, reversed.
+
+The same principles apply whether one assistant or several agents contribute. Their outputs must be assessed against the project’s needs and constraints. Agreement among generated proposals does not, by itself, establish their correctness.
+
+Later chapters will examine agents and orchestration in detail. Here, the central concern is maintaining meaningful direction and evaluation as the scope of delegated work expands.
+
+::: {.callout-important title="Key takeaways"}
+- **A new way of working.** AI-augmented development integrates AI assistance into established engineering practices.
+- **Collaboration throughout.** Humans and AI work together at every stage of the lifecycle.
+- **Engineers stay accountable.** AI does not replace human judgment or responsibility.
+- **Verification is non-negotiable.** Confidence comes from evidence, not from fluent output.
+:::
+
+## Reflection: Designing a Collaboration
+1. Choose a task from BlueVelvet Music Store or Sparkling Waters Hostel. What context would an assistant need before beginning?
+2. Identify one decision within that task that requires stakeholder or engineering judgment. How would you prevent an unsupported assumption from becoming an accepted requirement?
+3. Describe the evidence you would use to accept the generated result.
+4. If repeated revisions did not resolve a defect, when would you stop using the assistant and change your approach?

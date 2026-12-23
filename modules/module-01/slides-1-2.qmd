@@ -48,7 +48,7 @@ From machine code to AI-augmented development — tracing the major shifts that 
 :::: {.cards .two}
 ::: {.card}
 ### Machine Language
-Programs written directly in binary and assembly — no abstraction
+Programs written in binary, then in assembly — a first abstraction over machine code
 :::
 
 ::: {.card}
@@ -68,7 +68,7 @@ Productivity was bounded by the physical limits of the machine
 :::: {.item}
 [1970s – 1980s]{.tag}
 
-Complexity demanded discipline. Structured programming introduced modularity, decomposition, and systematic thinking — giving birth to software engineering as a formal discipline.
+Complexity demanded discipline. Structured programming introduced modularity, decomposition, and systematic thinking, as software engineering took shape as a discipline after the 1968 NATO conference.
 
 - Code organization via functions and modules
 - Separation of concerns as a guiding principle
@@ -212,7 +212,7 @@ Scalable, independently deployable units
 ![](images/icons/cloud.svg)
 
 ### Cloud Platforms
-Powerful services without operational overhead
+Less operational work; configuration, access, and cost stay with the team
 :::
 ::::
 

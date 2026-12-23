@@ -1,0 +1,148 @@
+---
+title: "1.3 Generative AI and the Software Industry"
+subtitle: "Chapter 1 · Introduction"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 1](../modules/module-01/index.qmd).
+
+GenAI affects the software industry in two connected ways. It provides capabilities that engineers can incorporate into software products, and it provides tools that can assist engineers in developing those products.
+
+These changes raise questions that extend beyond code generation. Which problems benefit from a conversational interface? How should a team evaluate generated requirements or tests? When does AI assistance save effort, and when does reviewing its output create additional work? What skills do engineers need to make these decisions?
+
+This section examines these questions from the perspectives of software products, development workflows, organizations, and professional practice.
+
+## What Is Generative AI?
+**GenAI** refers to AI systems that produce content such as text, source code, images, audio, or video in response to inputs. Different systems support different forms of input and output. Some operate primarily on text, while multimodal systems can work across more than one form of information.
+
+Large language models, or **LLMs**, are particularly relevant to software engineering because they can process and generate natural language and source code. Other model families also contribute to GenAI; the field is broader than language models alone.
+
+A developer can use natural language to ask for an explanation of a function, describe a desired feature, or request candidate test cases. The response depends on the instructions and context supplied, together with capabilities acquired during the model’s training.
+
+The resulting content requires evaluation. A model may generate a function that uses an unavailable library, an explanation that misinterprets the code, or a requirement that introduces an unsupported business rule. Fluency makes an output readable; it does not establish its correctness.
+
+## From Accessible Tools to Engineering Applications
+Conversational interfaces make it possible to experiment with GenAI without first building a model or integrating an API. A user can describe a task and inspect the response directly. This accessibility provides an entry point for exploring applications in software development.
+
+For example, a student can paste a small function into an assistant and request an explanation. A developer can ask for alternative implementations of a validation rule. A product team can explore how an assistant might help users navigate a document collection.
+
+These interactions are useful for discovering possibilities, but moving from an experiment to a dependable workflow requires additional work. The team must determine what context the system needs, how its output will be checked, and what should happen when the output is unsuitable.
+
+A demonstration establishes that a system can produce a promising result under particular conditions. Engineering establishes whether the capability is suitable for its intended use.
+
+## How Generative AI Changes Software Products
+GenAI allows teams to explore features in which users express goals or questions in natural language. Examples include assistants that explain information, summarize documents, help draft content, or retrieve material relevant to a question.
+
+Consider BlueVelvet Music Store. A conventional interface might let customers filter products by artist, genre, and price. A conversational feature could let a customer ask for “an introductory selection of independent rock albums within this budget.”
+
+That interaction introduces engineering questions. Are the recommended albums actually in the catalog? Are their prices and availability current? Can the system explain which information supports its suggestions? How does the user recover when a recommendation is unsuitable?
+
+A conversational interface is therefore one possible interaction mechanism. Its value depends on whether it helps users accomplish their tasks accurately and efficiently. Filters, forms, and direct navigation may remain preferable for activities requiring precision or rapid repetition.
+
+The product decision should begin with a user need. Adding AI creates value when the capability addresses that need well enough to justify its costs and limitations.
+
+## AI Features and AI-Native Products
+Teams can introduce AI into an existing product or design a product around an AI capability from the beginning.
+
+In an existing application, an AI feature must fit established behavior, access controls, data structures, and operational practices. For example, an assistant added to Sparkling Waters Hostel would need to respect the same information-access boundaries as the rest of the application. Its usefulness would depend partly on how well it integrates with the existing system.
+
+An **AI-native product** places an AI capability at the center of its principal workflow. A document-analysis application, for instance, might organize its entire user experience around extracting, comparing, and explaining information from uploaded documents.
+
+This affects architecture and operation. The team must consider how information reaches the model, how outputs are evaluated, and how users proceed when the system cannot provide a satisfactory answer.
+
+Business decisions also follow from these technical characteristics. A team considering charges per request, subscription, or completed task must understand the relationship between usage, service cost, and customer value. AI capability alone does not establish a sustainable product.
+
+## How Generative AI Supports Software Development
+As shown in @tbl-sdlc, GenAI can contribute to artifacts throughout the software development lifecycle.
+
+| Engineering activity | Possible AI contribution | Main evaluation concern |
+|:---|:---|:---|
+| Requirements | Draft stories, identify ambiguities, suggest questions | Alignment with stakeholder needs |
+| Architecture and design | Propose alternatives and discuss trade-offs | Suitability for actual constraints |
+| Implementation | Generate code, explain behavior, suggest refactorings | Correctness and compatibility |
+| Testing | Propose cases and generate test code | Coverage and justified expected results |
+| Documentation | Draft explanations and usage instructions | Accuracy and consistency with the system |
+| Delivery and maintenance | Suggest configurations or analyze diagnostic information | Validity in the target environment |
+
+: GenAI contribution to the software development lifecycle {#tbl-sdlc tbl-colwidths="[22,42,36]"}
+
+These contributions are connected. An assumption introduced during requirements work can influence a generated design, implementation, and test suite.
+
+Suppose an assistant assumes that customers can combine any two discounts. If subsequent artifacts inherit that assumption, the code and tests may agree while the application violates the intended pricing policy. Applying AI across several activities increases the need to keep their outputs traceable to validated requirements.
+
+Systematic use therefore involves coordinating assistance and verification across the workflow. The appropriate scope depends on the task and the team’s ability to evaluate the results.
+
+## Development Tools and Agentic Workflows
+There are several categories of tools: coding assistants, AI-oriented development environments, testing tools, agents, and support for operational workflows. These categories overlap.
+
+An assistant may suggest a few lines within an editor. Another interaction may involve discussing a change, editing multiple files, and executing tests. An agentic workflow can involve a sequence of actions in which the system uses tools and responds to intermediate results.
+
+The relevant distinctions concern **context, permitted actions, and oversight**. What information can the system access? Can it edit files or execute commands? Which decisions require human review? How can the developer inspect and reverse its actions?
+
+For a small, well-defined change, a developer may be able to examine the complete result directly. A change spanning several components requires more attention to dependencies and regression behavior. Greater action scope calls for verification that matches that scope.
+
+Later chapters will examine these tools and workflows in detail. At this stage, **the important point is that the ability to perform an action and the evidence needed to accept its result are separate concerns.**
+
+## Productivity: Evaluating the Complete Task
+Productivity is an opportunity. AI can reduce effort in activities such as drafting repetitive code, exploring alternatives, or producing an initial explanation. The overall effect, however, depends on the task and the conditions of use.
+
+Research illustrates this variation. A controlled experiment reported that participants using GitHub Copilot completed a specified programming task 55.8% faster than participants without it. That result describes the task and conditions studied; it is not a general productivity rate for software engineering ([Peng et al., 2023](https://arxiv.org/abs/2302.06590)).
+
+A separate randomized study using early-2025 tools found that experienced open-source developers took 19% longer when AI assistance was available while completing tasks in repositories they knew well. This finding also applies to its particular study setting ([Becker et al., 2025](https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf)).
+
+For engineering practice, these findings motivate measurement rather than a universal expectation of improvement. Relevant effort includes understanding the problem, supplying context, inspecting suggestions, correcting mistakes, testing, and maintaining the result.
+
+A useful assessment therefore asks whether AI helps the developer deliver an acceptable outcome with less total effort. Lines generated or suggestions accepted provide only partial evidence.
+
+## Prototyping, Access, and Quality
+GenAI can help people explore ideas before committing to a full implementation. A prototype can make a proposed interface or workflow concrete enough to discuss with users. Students can also use generated examples to investigate unfamiliar APIs or implementation techniques.
+
+The educational and engineering value depends on what happens next. A prototype may omit error handling, access controls, realistic data, or integration concerns. Its apparent completeness can make those omissions easy to overlook.
+
+AI can also support quality work by suggesting edge cases, identifying inconsistencies, or drawing attention to suspicious code. These suggestions become useful findings when developers investigate and substantiate them. For example, an assistant might flag a possible authorization problem. The team should then inspect the access rules and reproduce the behavior with an appropriate test. Conversely, the absence of an AI warning provides little assurance that a component is secure or correct.
+
+Quality improvement comes from incorporating useful assistance into a sound evaluation process.
+
+## Changing Work and Professional Skills
+When AI contributes initial drafts, engineers may spend more time specifying tasks, selecting context, comparing alternatives, and reviewing results. The balance varies, but these activities require substantial technical understanding.
+
+A developer reviewing generated code must understand its behavior and interactions. Someone assessing an architecture needs to identify its assumptions and trade-offs. Someone evaluating tests must determine whether their expected results are independently justified.
+
+The skills developed in this book, therefore, combine established engineering knowledge with practices for directing AI assistance:
+
+- Describe goals and constraints clearly.
+- Supply relevant, accurate context.
+- Recognize assumptions and unsupported claims.
+- Review outputs using task-appropriate evidence.
+- Decide when to revise, reject, or stop an AI-supported approach.
+
+For students, retaining understanding is especially important. Being able to explain a generated implementation, modify it, and investigate a failure provides stronger evidence of learning than obtaining a working demonstration alone.
+
+## Governance and Human Accountability
+Organizational use of AI requires decisions about acceptable tools, accessible information, permitted actions, and review responsibilities. These decisions form part of **governance**: the arrangements through which an organization directs and controls its use of AI.
+
+A development team might specify which repository information an assistant can access, who reviews generated changes, and which automated checks must pass before integration. The controls should fit the work and its consequences.
+
+These arrangements respond to recurring risks:
+
+- AI can confidently produce incorrect outputs.
+- Sensitive data can leak, and prompts can be manipulated through injection.
+- Ownership of generated code and content can be unclear.
+- Engineers can accept outputs without sufficient review.
+- Organizations can lack policies, auditing, and oversight.
+
+Human accountability can coexist with extensive automation. Automated tests, static analysis, and controlled execution environments can perform substantial checking. Engineers remain responsible for deciding whether those checks provide adequate evidence and for addressing their limitations.
+
+The professional goal is to use AI deliberately: choose assistance that fits the problem, preserve enough understanding to assess it, and accept contributions on the basis of evidence.
+
+::: {.callout-important title="Key takeaways"}
+- **AI is transforming software.** Products, processes, and roles are being reshaped.
+- **Opportunities and risks coexist.** Governance is essential.
+- **Tools are evolving fast.** Evaluate them by context, permitted actions, and oversight.
+- **Engineering discipline remains.** AI augments human expertise; it does not replace it.
+:::
+
+## Reflection: Opportunities and Engineering Decisions
+1. Propose an AI feature for BlueVelvet Music Store or Sparkling Waters Hostel. Which user need would it address, and how would you evaluate its usefulness?
+2. Select a development task for which AI might save time. Include review, correction, and testing when explaining how you would measure the benefit.
+3. An assistant generates both an implementation and its tests. What additional evidence would help establish that they satisfy the requirement?
+4. Which skills would you need to evaluate an AI-generated artifact that you could not yet create independently?
