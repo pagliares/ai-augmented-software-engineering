@@ -1,0 +1,130 @@
+---
+title: "1.1 Overview"
+subtitle: "Chapter 1 · Introduction"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 1](../modules/module-01/index.qmd).
+
+Software engineering involves much more than writing code. Understanding stakeholder needs, choosing an appropriate architecture, testing behavior, documenting decisions, and maintaining deployed systems all contribute to the development of useful and dependable software. Generative artificial intelligence (GenAI) introduces new ways to support these activities, while also raising questions about how their results should be evaluated.
+
+This book explores **AI-augmented software engineering**: the use of AI capabilities to support software engineering throughout the software development lifecycle. You will learn how to work with AI systems, examine their contributions critically, and decide when their suggestions are appropriate for a particular engineering task.
+
+The central principle of the book is straightforward: **AI-generated outputs are proposals that require evaluation.** A convincing explanation, a plausible design, or code that executes successfully does not, by itself, establish that the result satisfies the intended requirements. Engineering judgment remains essential.
+
+## What Does AI Augment?
+AI can assist with many artifacts produced during software development, including requirements, architectural descriptions, source code, test cases, and documentation. It can suggest alternatives, explain unfamiliar material, and help developers investigate problems.
+
+@fig-lifecycle summarizes the kind of support available at each stage of the lifecycle.
+
+![AI support across the software development lifecycle](figures/lifecycle.svg){#fig-lifecycle fig-alt="Five stages in sequence: requirements, architecture, code and refactor, testing, and deployment, each with an example of AI support."}
+
+Consider a request to add a product search feature to an online store. An AI system might help draft user stories, identify questions about expected behavior, propose an implementation, and generate tests. Each contribution still requires scrutiny. Does the search need to support partial matches? How should unavailable products appear? What response time is acceptable? Do the tests check the agreed behavior, or simply reproduce assumptions made in the generated code?
+
+These questions illustrate the relationship between AI assistance and engineering responsibility. The AI system can contribute candidate solutions, but developers must establish goals, clarify constraints, and determine whether the results are acceptable.
+
+In this book, augmentation therefore means **extending what developers can accomplish while preserving their understanding and control over the work**.
+
+| Responsibility | What it covers |
+|:---|:---|
+| **AI generates** | Suggestions, code, tests, alternatives, and documentation drafts |
+| **Humans define** | Goals, constraints, quality standards, and architectural direction |
+| **Humans verify** | Review, validation, and responsibility for AI-generated artifacts |
+
+: Division of work in human--AI collaboration {#tbl-collaboration tbl-colwidths="[25,75]"}
+
+## Why Study AI-Augmented Software Engineering?
+The availability of tools that generate code and other development artifacts creates opportunities to change how engineering work is performed. Tasks such as drafting documentation, exploring implementation alternatives, or explaining a codebase can become more accessible. However, producing an artifact quickly is only part of the work. Its usefulness depends on its correctness, suitability, and maintainability.
+
+For a software engineer, the relevant question is therefore broader than “Can AI do this task?” It also includes:
+
+- What information does the AI system need?
+- Which assumptions has it introduced?
+- What evidence would establish that its output is acceptable?
+- How much effort is needed to review and correct the result?
+- Does using AI improve the overall outcome?
+
+Learning to answer these questions requires both practical experience and conceptual understanding. Familiarity with a tool’s interface is useful, but professional competence also involves recognizing its limitations and evaluating its effects on the development process.
+
+## From Development Tools to AI Support
+Software developers have long relied on tools to extend their capabilities. Editors and compilers support the creation and execution of programs. Integrated development environments bring together facilities such as navigation, debugging, and refactoring. Automated build and delivery pipelines help teams apply repeatable checks and release processes.
+
+![The evolution of software development](figures/evolution.svg){#fig-evolution fig-alt="Timeline with five eras: manual programming, IDEs, Agile and DevOps, AI-assisted development, and AI-augmented development."}
+
+As @fig-evolution shows, each era expanded what a single developer could accomplish.
+
+AI introduces another form of support: systems that can generate candidate artifacts in response to instructions and context expressed partly in natural language. Developers can ask for an explanation, describe a desired change, or request alternative designs.
+
+These forms of support coexist. AI assistance still depends on compilers, tests, version control, and other established engineering tools to produce evidence about the software being developed. A generated implementation must still be built, inspected, and evaluated in its actual environment.
+
+The book uses the term *AI-augmented* to emphasize support across the lifecycle. Coding assistance is one important application, alongside assistance with requirements, design, testing, maintenance, and delivery.
+
+## Generative AI and the Development Ecosystem
+GenAI systems produce content such as text, code, and images in response to inputs. Large language models, or **LLMs**, are central to many of the tools examined in this book. Later sections/chapters will explain how these models generate outputs, how context influences their responses, and why apparently confident answers can be incorrect.
+
+You will encounter AI through several kinds of interfaces:
+
+| Form of AI support | Typical engineering use |
+|:---|:---|
+| Conversational assistants | Discuss a requirement, explore alternatives, or request an explanation |
+| Development assistants | Generate or revise code using information from the development environment |
+| Agents and automated workflows | Carry out sequences of tasks using tools and intermediate feedback |
+| AI capabilities embedded in applications | Provide features such as document summarization or natural-language interaction |
+
+: Forms of AI support and their typical engineering uses {#tbl-ai-support tbl-colwidths="[35,65]"}
+
+These categories can overlap. A development assistant may offer both conversation and the ability to execute tools. What matters is understanding the information available to the system, the actions it can perform, and the controls governing those actions.
+
+The book also distinguishes between **using AI to develop software** and **developing software that includes AI capabilities**. You will explore both. An application can be developed with AI assistance without containing an AI feature, and an AI-enabled application still requires conventional software engineering.
+
+## Engineering Fundamentals Still Matter
+AI can amplify the effects of engineering practices. Clear requirements provide a stronger basis for generating useful code and tests. Explicit architectural constraints help guide proposed changes. Reliable automated checks provide feedback on whether those changes preserve expected behavior.
+
+Weak practices can also be amplified. An ambiguous requirement may lead to a substantial implementation of the wrong behavior. A generated test suite may repeat the same misunderstanding as the implementation. Extensive documentation may look complete while containing inaccurate descriptions.
+
+For example, suppose an AI system generates both a pricing function and its tests. If both assume an incorrect discount rule, all tests might pass. That agreement establishes consistency between the artifacts, but it does not establish consistency with the business requirement. The expected behavior must be checked against an independently justified source.
+
+Throughout the book, requirements, design, testing, and documentation remain central. AI changes how some of this work can be performed; it also makes careful evaluation of the resulting artifacts particularly important.
+
+## Learning Through Greenfield and Brownfield Development
+The practical work examines two complementary development contexts.
+
+In **greenfield development**, you begin a new system. You must establish what it should do, choose its structure, implement its behavior, and determine how to verify it. The book uses the **BlueVelvet Music Store** as its running greenfield example. AI assistance will be explored across requirements, design, implementation, and testing.
+
+In **brownfield development**, you work with an existing system. Before making changes, you need to understand its behavior, structure, dependencies, and constraints. Existing code and documentation provide evidence, but that evidence may be incomplete or inconsistent. The book uses **Sparkling Waters Hostel** as its running brownfield example.
+
+The two contexts raise different questions. In a new system, an AI-generated design may introduce assumptions that have not yet been discussed. In an existing system, an apparently reasonable refactoring may violate behavior on which other components depend. Working with both contexts helps you practice evaluating AI contributions against the circumstances of the task.
+
+## How You Will Learn
+The book combines conceptual explanations, worked examples, and hands-on activities. The explanations introduce ideas and evaluation criteria. The examples demonstrate their application. The activities ask you to use them and examine the results.
+
+During practical work, you will be expected to explain the problem you addressed, the context you supplied, and how you evaluated the AI contribution. Useful evidence may include requirements checks, test results, comparisons with existing behavior, or a justified design decision.
+
+An unsuccessful suggestion can be valuable learning material. Identifying why it failed (and how you detected the failure) demonstrates engineering understanding. Similarly, accepting a suggestion should involve explaining why it is suitable, rather than relying on how convincing it appears.
+
+## What You Will Learn
+The book progresses from foundations of GenAI and effective prompting to its application in requirements, design, implementation, and testing. It then examines human-AI collaboration, agents and workflows, AI-enabled applications, local models, software delivery, and responsible professional practice.
+
+Across these topics, you will develop the ability to:
+
+- Explain the capabilities and limitations of GenAI and LLMs.
+- Formulate tasks and provide relevant context for AI assistance.
+- Use development assistants within systematic engineering workflows.
+- Evaluate AI-generated requirements, designs, code, tests, and documentation.
+- Apply AI responsibly while retaining control over engineering decisions.
+
+Tools and interfaces will evolve. The lasting goal is to develop practices that help you select appropriate assistance, investigate its outputs, and justify the decisions you make.
+
+::: {.callout-important title="Key takeaways"}
+- **Transformation is here.** AI is already reshaping how software is built.
+- **Fundamentals win.** Strong engineering practices become more valuable, not less.
+- **Augment, don't abdicate.** AI supports your expertise; it does not replace your judgment.
+- **Verify everything.** Human review and accountability remain non-negotiable.
+:::
+
+## Reflection: Your Starting Point
+Before continuing, consider your current experience:
+
+1. Where have you already used AI in software development or study?
+2. Describe an AI suggestion you accepted. What evidence supported that decision?
+3. Which engineering task would you most like AI to help with?
+4. What would you need to understand or verify before trusting that assistance?

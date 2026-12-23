@@ -1,0 +1,49 @@
+---
+title: "Module 11 · Agentic Workflows, Human Oversight, and MCP"
+subtitle: "Week 11 · Unit III · Human–AI Collaboration and Agentic Development"
+---
+
+## About this module
+
+This module examines how AI agents, deterministic operations, external tools, and human decisions can be combined into structured agentic workflows.
+
+The emphasis is placed on task decomposition, orchestration, execution control, approval points, feedback mechanisms, failure handling, and the use of the Model Context Protocol (MCP) to connect AI systems with external tools and contextual resources.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 11.1 | Workflows Versus Agents | Lesson | 10 min |
+| 11.2 | Task Decomposition, Orchestration, and Execution Control | Lesson | 12 min |
+| 11.3 | Human Approval, Feedback Loops, and Guardrails | Lesson | 10 min |
+| 11.4 | Agentic Software Development Workflows | Lesson | 12 min |
+| 11.5 | Introduction to the Model Context Protocol (MCP) | Lesson | 8 min |
+| 11.6 | MCP Servers, Tools, and Development Environments | Lesson | 8 min |
+| 11.7 | Greenfield Hands-On: Orchestrate AI Agents to Implement a BlueVelvet Requirement with Human Approval | Demonstration | 40 min |
+| 11.8 | Brownfield Hands-On: Orchestrate AI Agents to Refactor or Evolve Sparkling Waters with Human Approval | Demonstration | 35 min |
+| 11.9 | Greenfield Home Exercise: Agentic Workflows for Greenfield Development | Exercise introduction | 5 min |
+| 11.10 | Brownfield Home Exercise: Agentic Workflows for Brownfield Development | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+No milestone or examination this week. Keep working on your [projects](../../projects/index.qmd).
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 2h25 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 1h05 |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

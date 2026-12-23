@@ -1,0 +1,49 @@
+---
+title: "Module 10 · AI Agents"
+subtitle: "Week 10 · Unit III · Human–AI Collaboration and Agentic Development"
+---
+
+## About this module
+
+By the end of this module, students will be able to explain the core components and architectural patterns of AI agents, distinguish agents from conventional LLM applications, and design a simple tool-using agent for a greenfield or brownfield software context.
+
+Particular attention will be given to agent state, environmental interactions, tool access, permissions, verification, and human oversight.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 10.1 | From LLM Applications to AI Agents | Lesson | 10 min |
+| 10.2 | Core Agent Components: Models, Instructions, State, and Environment | Lesson | 12 min |
+| 10.3 | Tool Use and Function Calling | Lesson | 12 min |
+| 10.4 | Agent Architectures: Reactive, Planning, Single-Agent, and Multi-Agent Systems | Lesson | 12 min |
+| 10.5 | Greenfield Example: Creating an Agent for a New Application | Lesson | 7 min |
+| 10.6 | Brownfield Example: Introducing an Agent into an Existing System | Lesson | 7 min |
+| 10.7 | Greenfield Hands-On: Configure a Multi-Agent Software Development Team for BlueVelvet | Demonstration | 40 min |
+| 10.8 | Brownfield Hands-On: Configure Repository-Aware AI Agent Roles for Sparkling Waters Evolution | Demonstration | 35 min |
+| 10.9 | Greenfield Home Exercise: Configuring AI Agents for Greenfield Development | Exercise introduction | 5 min |
+| 10.10 | Brownfield Home Exercise: Configuring AI Agents for Brownfield Development | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+No milestone or examination this week. Keep working on your [projects](../../projects/index.qmd).
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 2h25 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 1h05 |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

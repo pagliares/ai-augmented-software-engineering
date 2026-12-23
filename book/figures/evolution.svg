@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 126" font-family="Tomorrow, Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="182" height="124" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<path d="M187 63.0 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<text x="92" y="30" text-anchor="middle" font-size="15" fill="#5a5a54">1</text>
+<text x="92" y="56" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d1d1b">Manual</text>
+<text x="92" y="84" text-anchor="middle" font-size="14.5" fill="#3b3b39">Text editors, compilers,</text>
+<text x="92" y="104" text-anchor="middle" font-size="14.5" fill="#3b3b39">raw toolchains</text>
+<rect x="205" y="1" width="182" height="124" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<path d="M391 63.0 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<text x="296" y="30" text-anchor="middle" font-size="15" fill="#5a5a54">2</text>
+<text x="296" y="56" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d1d1b">IDEs</text>
+<text x="296" y="84" text-anchor="middle" font-size="14.5" fill="#3b3b39">Syntax highlighting,</text>
+<text x="296" y="104" text-anchor="middle" font-size="14.5" fill="#3b3b39">integrated debugging</text>
+<rect x="409" y="1" width="182" height="124" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<path d="M595 63.0 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<text x="500" y="30" text-anchor="middle" font-size="15" fill="#5a5a54">3</text>
+<text x="500" y="56" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d1d1b">Agile &amp; DevOps</text>
+<text x="500" y="84" text-anchor="middle" font-size="14.5" fill="#3b3b39">Iterative delivery, CI/CD,</text>
+<text x="500" y="104" text-anchor="middle" font-size="14.5" fill="#3b3b39">automation pipelines</text>
+<rect x="613" y="1" width="182" height="124" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<path d="M799 63.0 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<text x="704" y="30" text-anchor="middle" font-size="15" fill="#5a5a54">4</text>
+<text x="704" y="56" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d1d1b">AI-Assisted</text>
+<text x="704" y="84" text-anchor="middle" font-size="14.5" fill="#3b3b39">Code completion, pair</text>
+<text x="704" y="104" text-anchor="middle" font-size="14.5" fill="#3b3b39">programming with AI</text>
+<rect x="817" y="1" width="182" height="124" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="908" y="30" text-anchor="middle" font-size="15" fill="#5a5a54">5</text>
+<text x="908" y="56" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d1d1b">AI-Augmented</text>
+<text x="908" y="84" text-anchor="middle" font-size="14.5" fill="#3b3b39">AI across the full</text>
+<text x="908" y="104" text-anchor="middle" font-size="14.5" fill="#3b3b39">software lifecycle</text>
+</svg>

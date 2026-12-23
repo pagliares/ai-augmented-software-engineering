@@ -1,0 +1,49 @@
+---
+title: "Module 15 · Responsible AI-Augmented Software Engineering and Future Trends"
+subtitle: "Week 15 · Unit V · Responsible Practice and Future Directions"
+---
+
+## About this module
+
+This module examines the broader responsibilities associated with adopting AI in software engineering. Students will analyze security and privacy risks, copyright and licensing concerns, organizational governance, ethical responsibilities, and the effects of AI on professional roles and practices.
+
+The module concludes by examining how software engineers can adapt to technological change while preserving foundational engineering principles, technical understanding, human accountability, and responsibility for software outcomes.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 15.1 | Security Risks of AI-Augmented Development | Lesson | 12 min |
+| 15.2 | Privacy, Copyright, Licensing, and Intellectual Property | Lesson | 12 min |
+| 15.3 | Governance, Ethics, and Responsible Professional Practice | Lesson | 14 min |
+| 15.4 | The Future of Software Engineering Work and Education | Lesson | 12 min |
+| 15.5 | Greenfield Hands-On: Assess Security, Privacy, Licensing, and Governance Risks in BlueVelvet | Demonstration | 20 min |
+| 15.6 | Brownfield Hands-On: Audit AI-Assisted Sparkling Waters Evolution for Responsible Engineering Risks | Demonstration | 20 min |
+| 15.7 | Greenfield Home Exercise: Responsible AI-Augmented Greenfield Development | Exercise introduction | 5 min |
+| 15.8 | Brownfield Home Exercise: Responsible AI-Augmented Brownfield Development | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+- **Milestone 4, Final Delivery and Demonstration.** See the [projects](../../projects/index.qmd#milestones) page.
+- **Written Examination 2**, in person, 60 minutes. It covers Units III, IV, and V (Modules 9–15). See [Assessment](../../assessment.qmd).
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 1h40 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 50 min |
+| Written examination | 60 min |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

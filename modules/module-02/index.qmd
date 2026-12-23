@@ -1,0 +1,49 @@
+---
+title: "Module 2 · Foundations of Generative AI and Large Language Models"
+subtitle: "Week 2 · Unit I · Foundations of AI-Augmented Software Engineering"
+---
+
+## About this module
+
+This module introduces the technical foundations necessary to understand and responsibly use Generative AI systems in software engineering. Students will distinguish among Artificial Intelligence, Machine Learning, Deep Learning, and Generative AI and examine the fundamental principles underlying Large Language Models (LLMs).
+
+The module presents a practical mental model of how LLMs are trained, process contextual input, and generate outputs through probabilistic token prediction. It also distinguishes the language model itself from the surrounding application, which may provide user interfaces, conversation history, external knowledge, retrieval mechanisms, tools, and execution environments.
+
+Students will study tokens, context windows, embeddings, non-deterministic behavior, hallucinations, and other limitations that affect the correctness and reliability of AI-assisted software engineering activities.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 2.1 | Artificial Intelligence, Machine Learning, Deep Learning, and Generative AI | Lesson | 12 min |
+| 2.2 | How Large Language Models Are Trained and Generate Outputs | Lesson | 14 min |
+| 2.3 | Tokens, Context Windows, Embeddings, and Retrieval Foundations | Lesson | 14 min |
+| 2.4 | Capabilities, Reasoning Behavior, Hallucinations, and Limitations | Lesson | 12 min |
+| 2.5 | Greenfield Hands-On: Investigate LLM Capabilities and Hallucinations Using BlueVelvet Scenarios | Demonstration | 20 min |
+| 2.6 | Brownfield Hands-On: Test LLM Code Explanations Against Evidence from the Sparkling Waters Repository | Demonstration | 20 min |
+| 2.7 | Greenfield Home Exercise: Investigating LLM Behavior in Greenfield Development | Exercise introduction | 5 min |
+| 2.8 | Brownfield Home Exercise: Investigating LLM Behavior in Brownfield Development | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+No milestone or examination this week. Keep working on your [projects](../../projects/index.qmd).
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 1h42 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 1h48 |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

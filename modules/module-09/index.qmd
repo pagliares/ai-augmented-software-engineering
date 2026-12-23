@@ -1,0 +1,50 @@
+---
+title: "Module 9 · Human–AI Collaboration and Developer Control"
+subtitle: "Week 9 · Unit III · Human–AI Collaboration and Agentic Development"
+---
+
+## About this module
+
+This module examines how software engineers collaborate with AI systems while retaining understanding, control, and responsibility for software outcomes. Students will analyze different levels of AI assistance, ranging from suggestions and pair-programming interactions to more autonomous development workflows.
+
+Vibe coding will be examined as an approach in which developers rely heavily on natural-language interactions and AI-generated implementations. Students will evaluate contexts in which rapid AI-assisted experimentation may be useful, as well as situations in which insufficient understanding, verification, or control can introduce unacceptable risks.
+
+The module also considers how AI assistance affects productivity, software quality, learning, technical skill development, and developers' ability to explain, maintain, and evolve the resulting systems.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 9.1 | Models of Human–AI Collaboration in Software Engineering | Lesson | 10 min |
+| 9.2 | Human-in-the-Loop Development, Approval, and Developer Control | Lesson | 10 min |
+| 9.3 | Vibe Coding: Characteristics, Appropriate Uses, and Risks | Lesson | 10 min |
+| 9.4 | Productivity, Quality, Learning, and Skill Retention | Lesson | 10 min |
+| 9.5 | Greenfield Hands-On: Compare Controlled AI Assistance and Vibe Coding on a BlueVelvet Task | Demonstration | 25 min |
+| 9.6 | Brownfield Hands-On: Evaluate Developer Control and Understanding During Sparkling Waters Maintenance | Demonstration | 25 min |
+| 9.7 | Greenfield Home Exercise: Evaluating Human–AI Collaboration in Greenfield Development | Exercise introduction | 5 min |
+| 9.8 | Brownfield Home Exercise: Evaluating Human–AI Collaboration in Brownfield Development | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+- **Written Examination 1**, in person, 60 minutes. It covers Units I and II (Modules 1–8). See [Assessment](../../assessment.qmd).
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 1h40 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 50 min |
+| Written examination | 60 min |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

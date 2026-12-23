@@ -1,0 +1,42 @@
+---
+title: "AI-Augmented Software Engineering"
+subtitle: "A Living Book · Prof. Rodrigo Martins Pagliares"
+---
+
+This living book is developed alongside the course. It progressively consolidates and expands the concepts, techniques, tools, and examples introduced in the video lessons.
+
+Unlike a traditional textbook, it is intended to evolve as AI technologies and software engineering practices advance.
+
+[Download the book as PDF](book.pdf){.btn .btn-primary .book-button download="ai-augmented-software-engineering.pdf"}
+
+The contents show the status of each chapter:
+
+- [Coming soon]{.status .status-soon} not written yet.
+- [In progress]{.status .status-draft} readable, but some sections are missing.
+- [Published]{.status .status-published} complete.
+
+## Contents
+
+| Chapter | Title | Status |
+|:-:|---|:-:|
+| 1 | Introduction | [In progress]{.status .status-draft} |
+| 2 | Foundations of Generative AI and Large Language Models | [Coming soon]{.status .status-soon} |
+| 3 | Prompt and Context Engineering for Software Engineers | [Coming soon]{.status .status-soon} |
+| 4 | AI-Assisted Requirements Engineering | [Coming soon]{.status .status-soon} |
+| 5 | AI-Assisted Software Architecture and Design | [Coming soon]{.status .status-soon} |
+| 6 | AI Coding Assistants and AI-Powered Development Environments | [Coming soon]{.status .status-soon} |
+| 7 | Verification and Evaluation of AI-Generated Software Artifacts | [Coming soon]{.status .status-soon} |
+| 8 | AI-Assisted Testing and Quality Assurance | [Coming soon]{.status .status-soon} |
+| 9 | Human–AI Collaboration and Developer Control | [Coming soon]{.status .status-soon} |
+| 10 | AI Agents | [Coming soon]{.status .status-soon} |
+| 11 | Agentic Workflows, Human Oversight, and MCP | [Coming soon]{.status .status-soon} |
+| 12 | Building AI-Augmented Applications | [Coming soon]{.status .status-soon} |
+| 13 | Local and Open Models | [Coming soon]{.status .status-soon} |
+| 14 | AI-Assisted DevOps, Software Delivery, and Operational Reliability | [Coming soon]{.status .status-soon} |
+| 15 | Responsible AI-Augmented Software Engineering and Future Trends | [Coming soon]{.status .status-soon} |
+
+: {tbl-colwidths="[12,64,24]"}
+
+### Chapter 1 sections
+
+- [1.1 Overview](1-1-overview.qmd)

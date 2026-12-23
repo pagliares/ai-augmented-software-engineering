@@ -1,0 +1,48 @@
+---
+title: "Assessment"
+---
+
+| Component | When | Weight |
+|---|---|:-:|
+| Written Examination 1 | Week 9, in person | 30% |
+| Written Examination 2 | Week 15, in person | 30% |
+| [Greenfield project](projects/index.qmd) | Four milestones along the semester | 20% |
+| [Brownfield project](projects/index.qmd) | Four milestones along the semester | 20% |
+| **Total** | | **100%** |
+
+: {tbl-colwidths="[40,42,18]"}
+
+## Written examinations
+
+Each examination lasts 60 minutes and consists of 20 multiple-choice questions.
+
+**Written Examination 1** covers Units I and II (Modules 1–8), including topics such as Generative AI, Large Language Models (LLMs), prompt engineering, and the AI-Augmented Software Development Life Cycle (SDLC).
+
+**Written Examination 2** covers Units III, IV, and V (Modules 9–15), including topics such as AI agents, agentic workflows, DevOps, governance, security, privacy, ethics, and future trends.
+
+## Responsible use of AI
+
+Students must use AI tools responsibly and comply with applicable institutional policies, software licenses, terms of service, and data-protection requirements. **Personal, sensitive, confidential, proprietary, or otherwise restricted information must not be submitted to external AI systems without appropriate authorization.**
+
+## Academic integrity
+
+Students remain responsible for **all artifacts they submit**, regardless of whether AI tools were used in their creation or modification. They must be able to explain, evaluate, test, and justify AI-generated or AI-modified requirements, designs, source code, tests, documentation, and engineering decisions.
+
+AI assistance must be disclosed when required by an activity or project statement. **Submitting AI-generated material without adequate review, attribution, understanding, or authorization may constitute academic misconduct**, subject to applicable institutional policies.
+
+::: {.callout-important}
+Unless explicitly authorized by the instructor, external AI assistance is not permitted during examinations.
+:::
+
+## How AI use is evaluated
+
+| Criterion | What is considered |
+|---|---|
+| Task appropriateness | Whether AI assistance was suitable for the selected task |
+| Documentation and traceability | Whether relevant prompts, outputs, revisions, and decisions were documented |
+| Critical evaluation | Whether artifacts were reviewed against requirements, quality criteria, and constraints |
+| Verification | Whether outputs were tested, validated, or otherwise verified |
+| Correction and refinement | Whether inadequate outputs were corrected, refined, or rejected |
+| Responsible use | Whether privacy, security, licensing, confidentiality, and integrity were respected |
+
+: {tbl-colwidths="[32,68]"}

@@ -1,0 +1,51 @@
+---
+title: "Module 4 · AI-Assisted Requirements Engineering"
+subtitle: "Week 4 · Unit II · AI Across the Software Development Life Cycle"
+---
+
+## About this module
+
+This module examines how AI can support requirements engineering without replacing stakeholder participation, domain expertise, or human decision-making. Students will use AI to assist with requirements elicitation and discovery, question generation, information organization, user-story development, acceptance-criteria definition, ambiguity detection, conflict analysis, prioritization, validation, and traceability.
+
+The module emphasizes that AI-generated requirements are proposals rather than authoritative statements of stakeholder needs. Requirements must be grounded in reliable evidence, reviewed for correctness and feasibility, and approved by the appropriate stakeholders or responsible members of the development team.
+
+Greenfield and brownfield contexts will be examined separately. In greenfield development, AI may help transform an initial problem or product idea into progressively refined requirements. In brownfield development, AI may assist with recovering requirements from source code, tests, documentation, interfaces, issue trackers, and observed system behavior.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 4.1 | AI-Supported Requirements Elicitation and Discovery | Lesson | 10 min |
+| 4.2 | User Stories, Acceptance Criteria, and Quality Requirements | Lesson | 12 min |
+| 4.3 | Requirements Analysis: Ambiguity, Conflicts, Gaps, and Prioritization | Lesson | 10 min |
+| 4.4 | Requirements Validation, Traceability, and Human Approval | Lesson | 10 min |
+| 4.5 | Greenfield Example: Developing Requirements for a New System | Lesson | 10 min |
+| 4.6 | Brownfield Example: Recovering and Validating Existing Requirements | Lesson | 10 min |
+| 4.7 | Greenfield Hands-On: Elicit and Validate BlueVelvet User Stories and Acceptance Criteria | Demonstration | 30 min |
+| 4.8 | Brownfield Hands-On: Recover and Validate Sparkling Waters Requirements from Existing Behavior | Demonstration | 30 min |
+| 4.9 | Greenfield Home Exercise: AI-Assisted Greenfield Requirements Engineering | Exercise introduction | 5 min |
+| 4.10 | Brownfield Home Exercise: AI-Assisted Brownfield Requirements Engineering | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+No milestone or examination this week. Keep working on your [projects](../../projects/index.qmd).
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 2h12 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 1h18 |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

@@ -1,0 +1,51 @@
+---
+title: "Module 3 · Prompt and Context Engineering for Software Engineers"
+subtitle: "Week 3 · Unit I · Foundations of AI-Augmented Software Engineering"
+---
+
+## About this module
+
+This module introduces prompt and context engineering techniques for software engineering tasks. Students will learn to define objectives, assign relevant roles, communicate constraints, provide examples, request structured outputs, and progressively refine interactions with AI systems.
+
+Particular attention will be given to context selection. Students will learn to identify and provide relevant requirements, source code, documentation, architectural decisions, coding conventions, test results, and other task-specific information without unnecessarily overloading the model's context window.
+
+The module also emphasizes that prompts and contextual materials are integral parts of an engineering process. Their effectiveness should be evaluated based on the quality, correctness, relevance, reproducibility, and verifiability of the resulting software artifacts.
+
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 3.1 | Task Framing and Prompt Design Principles | Lesson | 10 min |
+| 3.2 | Context Selection and Repository Instructions | Lesson | 12 min |
+| 3.3 | Structured Outputs, Templates, and Constraints | Lesson | 10 min |
+| 3.4 | Prompt Patterns, Task Decomposition, and Iterative Refinement | Lesson | 12 min |
+| 3.5 | Greenfield Example: Prompting for New Software Development | Lesson | 10 min |
+| 3.6 | Brownfield Example: Prompting with Existing Code and Documentation | Lesson | 10 min |
+| 3.7 | Greenfield Hands-On: Engineer Prompts and Context for BlueVelvet Feature Planning | Demonstration | 30 min |
+| 3.8 | Brownfield Hands-On: Build Repository-Aware Prompts for Sparkling Waters Code Comprehension | Demonstration | 30 min |
+| 3.9 | Greenfield Home Exercise: Prompt and Context Engineering for Greenfield Development | Exercise introduction | 5 min |
+| 3.10 | Brownfield Home Exercise: Prompt and Context Engineering for Brownfield Development | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+Slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+No milestone or examination this week. Keep working on your [projects](../../projects/index.qmd).
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 2h14 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 1h16 |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

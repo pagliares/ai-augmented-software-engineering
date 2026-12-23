@@ -1,0 +1,52 @@
+---
+title: "Module 1 · Introduction to AI-Augmented Software Engineering"
+subtitle: "Week 1 · Unit I · Foundations of AI-Augmented Software Engineering"
+---
+
+## About this module
+
+This module introduces AI-Augmented Software Engineering as the systematic use of Artificial Intelligence to support software engineering activities while preserving human understanding, verification, decision-making, and accountability.
+
+Students will examine how Generative AI and related technologies can assist requirements engineering, software architecture and design, implementation, testing, documentation, maintenance, project workflows, deployment, and software evolution. The module distinguishes AI augmentation from deterministic automation and more autonomous agentic execution.
+
+The module also introduces the greenfield and brownfield running examples that will be revisited throughout the course. These examples illustrate how AI-augmented practices must be adapted to the characteristics, evidence, constraints, and risks of each development context.
+
+**In the book:** [1.1 Overview](../../book/1-1-overview.qmd)
+
+## Video lessons
+
+| # | Lesson | Type | Duration |
+|:-:|---|---|:-:|
+| 1.1 | Course Overview, Learning Approach, and Assessment | Lesson | 8 min |
+| 1.2 | From Traditional Software Engineering to AI-Augmented Practice | Lesson | 12 min |
+| 1.3 | Generative AI Across the Software Development Life Cycle | Lesson | 10 min |
+| 1.4 | Levels of AI Involvement: Augmentation, Automation, Autonomy, and Human Accountability | Lesson | 12 min |
+| 1.5 | Introducing the Greenfield and Brownfield Examples | Lesson | 10 min |
+| 1.6 | Greenfield Hands-On: Map AI Involvement Across the BlueVelvet Development Lifecycle | Demonstration | 20 min |
+| 1.7 | Brownfield Hands-On: Identify AI Assistance Opportunities and Human Responsibilities in Sparkling Waters | Demonstration | 20 min |
+| 1.8 | Greenfield Home Exercise: Exploring AI-Augmented Greenfield Development | Exercise introduction | 5 min |
+| 1.9 | Brownfield Home Exercise: Exploring AI-Augmented Brownfield Development | Exercise introduction | 5 min |
+
+: {tbl-colwidths="[8,56,22,14]"}
+
+Durations are recording estimates.
+
+## Materials
+
+- **Lesson 1.1:** [slides](slides.qmd) · [PDF](slides.pdf){download="ai-augmented-se-lesson-1-1-slides.pdf"}
+- **Other lessons:** slides and videos will be linked here as they are published.
+
+## Assessment and milestones
+
+No milestone or examination this week. Keep working on your [projects](../../projects/index.qmd).
+
+## Weekly study
+
+| Activity | Time |
+|---|:-:|
+| Watch the video lessons and demonstrations | 1h42 |
+| Read the living book | 30 min |
+| Do the home exercises and advance the projects | 1h48 |
+| **Total** | **4h00** |
+
+See [Weekly study](../../study.qmd) for how the weeks are organized.

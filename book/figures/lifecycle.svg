@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" font-family="Tomorrow, Helvetica, Arial, sans-serif">
+<rect x="1" y="1" width="182" height="98" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<path d="M187 50.0 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<text x="92" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d1d1b">Requirements</text>
+<text x="92" y="58" text-anchor="middle" font-size="14.5" fill="#3b3b39">Gather and refine</text>
+<text x="92" y="78" text-anchor="middle" font-size="14.5" fill="#3b3b39">user needs</text>
+<rect x="205" y="1" width="182" height="98" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<path d="M391 50.0 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<text x="296" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d1d1b">Architecture</text>
+<text x="296" y="58" text-anchor="middle" font-size="14.5" fill="#3b3b39">Design system</text>
+<text x="296" y="78" text-anchor="middle" font-size="14.5" fill="#3b3b39">structure and patterns</text>
+<rect x="409" y="1" width="182" height="98" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<path d="M595 50.0 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<text x="500" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d1d1b">Code &amp; Refactor</text>
+<text x="500" y="58" text-anchor="middle" font-size="14.5" fill="#3b3b39">Generate code and</text>
+<text x="500" y="78" text-anchor="middle" font-size="14.5" fill="#3b3b39">improve quality</text>
+<rect x="613" y="1" width="182" height="98" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<path d="M799 50.0 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<text x="704" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d1d1b">Testing</text>
+<text x="704" y="58" text-anchor="middle" font-size="14.5" fill="#3b3b39">Automate tests and</text>
+<text x="704" y="78" text-anchor="middle" font-size="14.5" fill="#3b3b39">produce docs</text>
+<rect x="817" y="1" width="182" height="98" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="908" y="30" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d1d1b">Deployment</text>
+<text x="908" y="58" text-anchor="middle" font-size="14.5" fill="#3b3b39">Release, monitor, and</text>
+<text x="908" y="78" text-anchor="middle" font-size="14.5" fill="#3b3b39">maintain systems</text>
+</svg>

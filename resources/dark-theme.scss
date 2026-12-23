@@ -1,0 +1,30 @@
+/*-- scss:defaults --*/
+// Dark mode, in the graphite and copper tones of the cover.
+// Built on cosmo to keep the fonts and spacing of the light mode.
+
+$body-bg: #1a1a18;
+$body-color: #e3e3dc;
+$link-color: #efa56e;
+$headings-color: #f7f7f1;
+$text-muted: #b3b3aa;
+
+$border-color: #45453f;
+$table-border-color: #45453f;
+$table-striped-bg: rgba(241, 241, 234, 0.05);
+$table-hover-bg: rgba(241, 241, 234, 0.08);
+
+$code-color: #ffb4a2;
+$code-bg: #2b2a27;
+$code-block-bg: #2b2a27;
+
+$toc-color: #b3b3aa;
+$footer-bg: #141412;
+$footer-fg: #b3b3aa;
+
+/*-- scss:rules --*/
+// Tables: a more visible header line on the dark background.
+.table > thead { border-bottom-color: #77776e; }
+.table { --bs-table-color: #{$body-color}; }
+
+// Callouts: background slightly lifted from the page.
+.callout { background-color: #252522; }
