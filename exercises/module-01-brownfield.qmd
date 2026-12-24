@@ -1,0 +1,81 @@
+---
+title: "Exploring AI-Augmented Brownfield Development"
+subtitle: "Module 1 · Home exercise 1.9"
+---
+
+Choose the existing system you will evolve this semester, run it, and check what an AI assistant says about it. The result is the first part of your [brownfield project](../projects/index.qmd) and feeds Milestone 1, Requirements and Design.
+
+**Time:** about 54 minutes. **Work:** individually or with your project team. **You need:** a Git repository for the project and any AI assistant. A free one is enough.
+
+## Steps
+
+### 1. Choose a system and run it (15 min)
+
+Pick a system that already works. It may be an open-source project, a system you built in another course, or [Sparkling Waters Hostel](https://github.com/pagliares/ai-augmented-software-engineering/tree/main/running-examples/sparkling-waters-hostel).
+
+Check that your choice meets these conditions:
+
+- You have the source code and permission to change it and to share it with an AI assistant.
+- It has instructions for running it, or you already know how.
+- It is small enough for you to find the code behind one screen or command.
+
+If it is not running after 15 minutes, use Sparkling Waters Hostel. It needs Java 8 and Maven, and both of its applications must be running.
+
+### 2. Observe it without AI (8 min)
+
+Create `brownfield/system.md` with:
+
+- the name of the system, its source, and its license, if it has one;
+- the command that runs it;
+- **three behaviors that you observed**, each with what you did and what happened. Include one invalid or unusual input.
+
+Commit the file before you use AI.
+
+If you chose Sparkling Waters, do not use the state field or guest deletion, which were used in the demonstration. You could observe what happens when a form is submitted empty, or what each user sees when opening a guest.
+
+### 3. Ask AI about the system (8 min)
+
+Give the assistant three to five relevant files, or let it read the repository. Ask it:
+
+1. which maintenance tasks it could help with, citing the file and lines that support each one;
+2. to explain one of the behaviors you observed;
+3. why the system was built that way.
+
+Write your own prompts and save them.
+
+### 4. Check two claims (13 min)
+
+Choose two claims from the answers:
+
+- one that you can **confirm or refute** by reading the code or running the system;
+- one that you **cannot settle** from the code, usually a reason or an intention.
+
+Add both to `brownfield/system.md`:
+
+| Claim | Where you looked | Conclusion | Who could answer, if still open |
+|---|---|---|---|
+| | | Confirmed, refuted, or open | |
+
+### 5. Write your map and record the activity (10 min)
+
+Create `brownfield/ai-map.md` with **three opportunities**:
+
+| Opportunity | Evidence in the system | What AI can do | What a person must do | Accept when |
+|---|---|---|---|---|
+| | | | | |
+
+Then create `portfolio/01-brownfield.md`, with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in the [greenfield exercise](module-01-greenfield.qmd#record-the-activity-10-min).
+
+## Before you finish
+
+- [ ] The system runs, and the command is written down.
+- [ ] The three behaviors were committed before any use of AI.
+- [ ] One claim was confirmed or refuted with evidence, and one is recorded as open.
+- [ ] Each opportunity points to a file, a line, or a behavior you observed.
+- [ ] You can explain every line without the assistant.
+
+::: {.callout-important}
+Do not send passwords, personal data, or confidential code to the assistant. Check the data files and the configuration files before you share a repository.
+:::
+
+[Module 1](../modules/module-01/index.qmd) · [Greenfield exercise](module-01-greenfield.qmd) · [All exercises](index.qmd)

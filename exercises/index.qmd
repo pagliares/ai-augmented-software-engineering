@@ -9,7 +9,7 @@ Each module has two home exercises, one greenfield and one brownfield. They let 
 
 | Module | Greenfield | Brownfield | Status |
 |:-:|---|---|:-:|
-| 1 | Exploring AI-Augmented Greenfield Development | Exploring AI-Augmented Brownfield Development | [Coming soon]{.status .status-soon} |
+| 1 | [Exploring AI-Augmented Greenfield Development](module-01-greenfield.qmd) | [Exploring AI-Augmented Brownfield Development](module-01-brownfield.qmd) | [Published]{.status .status-published} |
 | 2 | Investigating LLM Behavior in Greenfield Development | Investigating LLM Behavior in Brownfield Development | [Coming soon]{.status .status-soon} |
 | 3 | Prompt and Context Engineering for Greenfield Development | Prompt and Context Engineering for Brownfield Development | [Coming soon]{.status .status-soon} |
 | 4 | AI-Assisted Greenfield Requirements Engineering | AI-Assisted Brownfield Requirements Engineering | [Coming soon]{.status .status-soon} |
