@@ -1,0 +1,154 @@
+---
+title: "6.6 Brownfield Example: Understanding and Improving Existing Code"
+subtitle: "Chapter 6 · AI Coding Assistants and AI-Powered Development Environments"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 6](../modules/module-06/index.qmd).
+
+In an existing system, the first question is not "how would I write this?". It is "what depends on it being like this?". This section makes a small improvement in **Sparkling Waters Hostel**, from the reading of the code to the decision about each suggestion. The change is modest on purpose, so that the whole process fits in a few pages. The results of the tests come from the real [source code](https://github.com/pagliares/ai-augmented-software-engineering/tree/main/running-examples/sparkling-waters-hostel), executed with Java 8.
+
+## Step 1: Understand
+
+The class is `CustomerServicesController`, the entry to the back end. It has 72 lines and five operations: list, read, create, update, and delete guests. It depends on `CustomerRepository` and is called by the front end through HTTP.
+
+A request for an explanation, with lines, confirms this in a minute. It is also worth asking what is **not** there. There is no layer of services, no validation, and no authentication. The first absence is a choice of design. The other two are problems, and neither will be solved by refactoring.
+
+## Step 2: Find What Bothers
+
+A generic request for code smells in "a legacy Spring controller" usually returns long methods, too many responsibilities, and mixed business logic. We asked for lines, and @tbl-smells shows what survived the verification.
+
+| Candidate | Evidence | Conclusion |
+|:---|:---|:---|
+| Duplicated logic | The check "does the guest exist?" in three methods of the controller | Confirmed |
+| Dead code | `translateModelToCustomer()`, never called in the front end | Confirmed |
+| Forgotten debug code | `System.out.println(customerModel)` in the update of the front end | Confirmed |
+| Long methods | The longest in the controllers have about seven lines | Not found |
+| Controller with too many responsibilities | It receives the request and calls the repository | Not found |
+
+: Code smells, with evidence {#tbl-smells tbl-colwidths="[28,50,22]"}
+
+The last two lines are as important as the others. Without the verification, the team could spend a week dividing a class that has no problem.
+
+This is the block that is repeated:
+
+```java
+Optional<Customer> existing = this.repository.findById(id);
+if(!existing.isPresent()){
+    throw new CustomerNotFoundException("Customer not found with id: " + id);
+}
+```
+
+It appears in the update and in the deletion, and with a small variation in the reading. If the hostel decides to change the message or to record these attempts, there are three places to remember.
+
+## Step 3: Protect the Behavior
+
+The project has one test for each application, which only checks that it starts. A wrong refactoring would pass without being noticed.
+
+Before any change, the assistant writes **characterization tests**, which record what the system does today. The request was presented in Section 3.6. The review adds one demand: **each operation that receives an identifier needs a test with a guest that does not exist**. The result is eight tests. This is one of them:
+
+```java
+@Test
+public void deletingUnknownGuestReturns404() throws Exception {
+    mvc.perform(delete("/customers/999"))
+       .andExpect(status().isNotFound());
+}
+```
+
+The eight pass on the original code. This step cannot be skipped. A test that has never been executed against the original describes what we imagine, and not what exists.
+
+There was a surprise on the way. Executed together with the existing test, the new ones failed at startup, with the message that the table `GUEST` already existed. The two test classes started the application twice in the same process, and both used the same in-memory database. For this experiment, we executed the new class separately. In the project, the configuration of the tests would need to be corrected. Existing systems charge this kind of toll, and it is good to include it in the estimate.
+
+## Step 4: Decide About the Suggestions
+
+With the tests ready, the assistant suggests improvements, with the benefit and the cost of each one:
+
+| Suggestion | Decision | Reason |
+|:---|:---|:---|
+| Extract the repeated check to one method | Accepted | Real duplication, small change |
+| Create a layer of services | Later | There is no business rule to put in it yet |
+| Introduce a facade | Rejected | There is no complex subsystem to simplify |
+| Receive the `RestTemplate` in the constructor | Accepted, in another commit | Allows testing the front end without the back end |
+| Share the `Customer` class between the applications | Rejected | It would tie the versions of the two applications |
+
+: Suggestions and decisions {#tbl-refactoring-decisions tbl-colwidths="[38,20,42]"}
+
+The third and the fifth are recognized techniques, and in another system they could be right. The last one is interesting because it eliminates a real duplication. Some duplications are the price of independence.
+
+## Step 5: Change
+
+The check becomes a method:
+
+```java
+private Customer findCustomer(Long id) {
+    return repository.findById(id).orElseThrow(() ->
+        new CustomerNotFoundException("Customer not found with id: " + id));
+}
+```
+
+And the deletion is reduced to two lines:
+
+```java
+public void deleteCustomer(@PathVariable Long id){
+    findCustomer(id);
+    this.repository.deleteById(id);
+}
+```
+
+The eight tests pass. The class went from 72 to 67 lines, which is not impressive. The gain is that the rule is now in one place, with a name.
+
+## Step 6: The Tempting Simplification
+
+Look at `deleteCustomer` again. The method calls `findCustomer` and does nothing with the result. A reviewer, human or artificial, could say: "This line has no effect. `deleteById` already receives the identifier. Remove it."
+
+The argument is good, and the code becomes cleaner. We made the change and executed the tests. Seven pass, and one fails:
+
+```text
+deletingUnknownGuestReturns404
+  EmptyResultDataAccessException: No class
+  com.hostelapp.services.Customer entity with id 999 exists!
+```
+
+The line had an effect: it threw the exception that becomes status **404**, "not found". Without it, the exception comes from Spring Data, nobody translates it, and the client receives status **500**, "internal error". For a program that uses the API, the difference is between "this guest has already been removed" and "the system is broken, try again".
+
+There is more. The behavior of `deleteById` with an identifier that does not exist **depends on the version** of Spring Data. In more recent versions, it is silently ignored. The same simplified line would return 500 today and success after an upgrade. An assistant that learned mostly from recent code may state, with sincerity, that no exception is thrown.
+
+The team keeps the line and makes its intention visible, with a comment or with a better name, such as `requireCustomer(id)`. The next person will also be tempted.
+
+## Step 7: What Is Not Refactoring
+
+During the work, other problems appeared: the state with more than 12 characters, the redirect 307, the absence of authentication, and the version of Spring Boot. None of them entered this change, because all of them **alter the behavior**. They go to the list of the team, each with its evidence, and will receive their own tests and commits.
+
+It is hard to resist. The file is open, the assistant is available, and the correction seems small. However, the value of the eight tests is in a simple rule: if one fails, something went wrong. As soon as we accept that "this one was supposed to fail", the rule is lost.
+
+Modernization follows the same logic. `RestTemplate`, used by the front end, will be removed from a future version of Spring, and its replacement is `RestClient` ([Spring, 2025](https://spring.io/blog/2025/09/30/the-state-of-http-clients-in-spring)). The exchange makes sense when the version is updated, and `RestClient` does not even exist in the version used by the hostel.
+
+## Greenfield and Brownfield Compared
+
+| Aspect | Greenfield (6.5) | Brownfield (6.6) |
+|:---|:---|:---|
+| Reference for "correct" | The acceptance criteria | The current behavior, recorded in tests |
+| First step | Generate a small part | Understand, then protect |
+| Typical error of AI | It accepts too much | It simplifies too much |
+| What found the error | A strange request | A test with a guest that does not exist |
+| Size of the change | A new feature | A few lines |
+
+: Implementation in the two contexts {#tbl-implementation-contexts tbl-colwidths="[26,34,40]"}
+
+The two examples have something in common. In both, the generated code was plausible, well written, and wrong in a situation that **nobody had mentioned**. And in both, what revealed it was the execution, and not a more careful reading.
+
+::: {.callout-important title="Key takeaways"}
+- **Confirm the smells.** What was not found also saves work.
+- **Write the tests first, and execute them on the original code.** Include the cases that fail.
+- **A line that seems useless may be the rule.** Remove it only if a test shows that nothing changed.
+- **Not every duplication should be removed,** and not every pattern should be introduced.
+- **Refactoring, corrections, and modernization go in separate commits.**
+:::
+
+## Reflection: Improving Without Breaking
+
+1. Would you have accepted the simplification of `deleteCustomer`? What convinced you, or would have convinced you?
+2. Write, in words, the eight characterization tests. Which one would you add?
+3. The `println` in the front end is forgotten debug code. Is removing it refactoring? Who could notice the difference?
+4. Which problem of Sparkling Waters would you correct first after this change? Justify the order.
+
+This chapter dealt with producing and changing code. The next one examines the other half of the work: how to verify and evaluate what AI produces.

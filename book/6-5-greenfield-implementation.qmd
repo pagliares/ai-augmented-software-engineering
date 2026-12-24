@@ -1,0 +1,136 @@
+---
+title: "6.5 Greenfield Example: Implementing a New Feature with AI Assistance"
+subtitle: "Chapter 6 · AI Coding Assistants and AI-Powered Development Environments"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 6](../modules/module-06/index.qmd).
+
+**BlueVelvet Music Store** has approved requirements and an architecture: one application, divided into modules, with controllers, services, and repositories. It is time to write the first code. The feature is the registration of products, without which there is nothing to search for or sell. As before, the team is fictional. The behavior of the two versions of the code, however, was observed by running them with Spring Boot 4.
+
+## Step 1: The Story and Its Criteria
+
+```text
+US-03 As an administrator, I want to register a product, so that
+      customers can find it and buy it.
+  AC-1 The name and the price are required.
+  AC-2 The price is greater than zero.
+  AC-3 The stock is not informed in the registration. It starts at
+       zero and changes only through the entry of goods.
+  AC-4 If a field is invalid, the answer says which one.
+```
+
+AC-3 came from the manager. In the current system of the counter, someone once typed the price in the field of the quantity, and the store "had" 189 copies of a rare record.
+
+## Step 2: One Layer at a Time
+
+The team asks for the entity first, with the criteria and the conventions attached. The result has the annotations `@NotBlank` and `@Positive`, and the price is a `double`.
+
+This is the first correction. Binary numbers with floating point do not represent most decimal fractions exactly, and in Java `0.1 + 0.2` results in `0.30000000000000004`. For money, the team uses `BigDecimal`. The correction takes ten seconds now. After the service, the controller, the tests, and the first thousand products, it would take much longer.
+
+The repository is the simplest part: an interface that extends `JpaRepository`, with a method to search by name. There is almost nothing to review, and almost nothing to go wrong.
+
+## Step 3: The Controller That Accepts Too Much
+
+For the registration, the assistant generates:
+
+```java
+@PostMapping("/products")
+@ResponseStatus(HttpStatus.CREATED)
+Product register(@RequestBody Product product) {
+    return repository.save(product);
+}
+```
+
+It is short and elegant, and it works. The team registers "Kind of Blue" for 120 reais and receives status 201, with the product and its number, 1.
+
+One developer then tries what nobody would do, or what somebody would do with bad intentions. @tbl-controller-probes shows the results.
+
+| Request | Expected | Generated version | After the review |
+|:---|:---|:---|:---|
+| Price of -10 | 400, invalid | **500**, internal error | 400 |
+| Without a name | 400, invalid | **500**, internal error | 400 |
+| With `"stock": 999` | Stock ignored | 201, **with stock 999** | 201, with stock 0 |
+| With `"id": 1` | A new product | 201, **product 1 replaced** | 201, new product |
+
+: The same requests in the two versions {#tbl-controller-probes tbl-colwidths="[24,22,29,25]"}
+
+The last line is the most serious. The request to **register** a product erased "Kind of Blue" and put another in its place, with status 201, as if everything were normal. The method `save` inserts a new entity and also updates an existing one. Since the controller accepts the complete entity, the person who sends the request chooses the identifier.
+
+The validation has a different problem. The annotations exist, but nobody asked for them to be checked when the request arrives: `@Valid` is missing. They are checked only at the moment of writing to the database. The bad product is not saved, which is good, and the user receives an internal error, which violates AC-4.
+
+None of the problems appears in a reading that asks "is this code correct?". They appear when we ask "**what does this code accept?**".
+
+## Step 4: The Correction
+
+The team does not correct the lines one by one. It returns to the request, with a decision of design: the data that arrives is not the entity.
+
+```java
+record NewProduct(
+    @NotBlank String name,
+    @NotNull @Positive BigDecimal price) {}
+
+@PostMapping("/products")
+@ResponseStatus(HttpStatus.CREATED)
+Product register(@Valid @RequestBody NewProduct data) {
+    return service.register(data);
+}
+```
+
+`NewProduct` has only the fields that the administrator can inform. The stock and the identifier cannot be sent, because there is no place for them. AC-3 is now guaranteed by the structure, and not by a check that someone could forget.
+
+The call passes through the service, as the architecture demands. For now, the service only creates the entity and saves it. Is it worth having a layer that does so little? The team discussed it and kept it, because the rule about repeated products will enter there. In a smaller project, the opposite decision could be right.
+
+One detail is still missing for AC-4. By default, the answer 400 does not name the invalid field. The team adds the treatment of the error, and a test for it.
+
+The decision becomes a line in the instructions of the repository: *controllers receive a record with the accepted fields, never an entity*. From the next feature on, the assistant receives the rule before generating.
+
+## Step 5: The Tests
+
+The team had asked for tests of `ProductService` with simulated dependencies. They were generated, and all passed, **even with the first version of the controller**. They could not fail: the problems were in the entry through HTTP, which these tests do not cross.
+
+The new request starts from the criteria and says at which level to test:
+
+```text
+Write tests for POST /products that send HTTP requests to the
+controller, with the database in memory.
+One test for each acceptance criterion of US-03, attached.
+Add one test for each field that the client must not control.
+Do not look at the implementation. If a criterion is ambiguous, ask.
+```
+
+The third line contains the lesson of the previous step. Executed against the first version, these tests fail, as they should. Against the second, they pass.
+
+## Step 6: The Documentation
+
+The assistant generates the OpenAPI description, with the route, the fields, and the codes 201 and 400. The team compares it with real responses. The example of the generated text included the field `category`, which does not exist yet. It came from a sentence about future ideas in the attached notes.
+
+## What Happened
+
+| Moment | What AI contributed | What people contributed |
+|:---|:---|:---|
+| Entity | The complete class | `BigDecimal` |
+| Controller | A version that works | The question "what does it accept?" |
+| Correction | The record and the new controller | The separation between data and entity |
+| Tests | The code of the tests | The level, and the origin in the criteria |
+| Documentation | The description of the route | A field that did not exist |
+
+: Contributions in the registration of products {#tbl-feature-path tbl-colwidths="[18,38,44]"}
+
+The feature was ready sooner than it would have been without the assistant, and most of the lines were generated. The most important decision, however, is in a type with two fields. It did not come from a longer prompt. It came from someone who sent a strange request and looked at the answer.
+
+The next features follow the same path with different degrees of care. For the comments of the customers, an ordinary review is sufficient. For the payment, the team will also write the tests before the code, ask for a second human review, and avoid generating what the provider already offers.
+
+::: {.callout-important title="Key takeaways"}
+- **Correct the base before building on it.** An error in the entity is copied to all the layers.
+- **Ask "what does this code accept?",** and not only "is it correct?".
+- **Separate the data that arrives from the entity.** The structure can guarantee a rule.
+- **Test at the level where the problem can happen.** Simulated dependencies hide the frontier.
+- **Transform each correction into an instruction** for the next generation.
+:::
+
+## Reflection: Reviewing the First Feature
+
+1. Which request, besides those in the table, would you send to test the registration?
+2. The price accepts 10.999. Is this an error? Which criterion is missing, and who should decide?
+3. In your project, which fields should the client never control? How does the code guarantee it?
+4. Would you have found the replaced product by reading the code? What would have helped you?

@@ -1,0 +1,1025 @@
+---
+pagetitle: "Module 6 · Lesson 6.4 · Documentation Generation and Maintenance"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-6-4.pdf) · [Course website](../../index.html)
+:::
+
+## Documentation<br>Generation and<br>Maintenance {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-6-4/violet-office.jpg){alt="Developers in an office with violet light"}
+:::
+
+Using AI to draft, check, and update technical documentation during the software lifecycle.
+
+## Why Documentation Matters
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Developers
+Find their way in unfamiliar code
+:::
+
+::: {.card}
+### Maintainers
+Understand the intent and the history
+:::
+
+::: {.card}
+### Testers
+Know the expected behavior
+:::
+
+::: {.card}
+### Architects
+Reason about the design of the system
+:::
+
+::: {.card}
+### Users
+Operate the software with confidence
+:::
+::::
+
+::: {.success}
+Good documentation shortens the time to become familiar with a system and reduces the cost of maintenance.
+:::
+
+## The Documentation Problem {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-4/old-cabinet.jpg){alt="Abandoned filing cabinet with papers on the floor"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .bar}
+### Missing
+It was never written
+:::
+
+::: {.card .bar}
+### Outdated
+It no longer describes the code
+:::
+
+::: {.card .bar}
+### Incomplete
+It covers only part of the system
+:::
+
+::: {.card .bar}
+### Inconsistent
+It contradicts the code or other documents
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+The code changes, and the text stays as it was. **People trust documents**, even the wrong ones.
+:::
+
+## Documentation as a Software Artifact {.dense}
+
+Documentation accompanies the whole lifecycle, not only the code.
+
+:::: {.icons .two}
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+What the system must do
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Architecture
+The structure and its decisions
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Code
+Details of the implementation
+:::
+
+::: {.item}
+![](images/icons/link-45deg.svg)
+
+### APIs
+Contracts for integration
+:::
+
+::: {.item}
+![](images/icons/cloud.svg)
+
+### Deployment
+Infrastructure and release
+:::
+
+::: {.item}
+![](images/icons/people.svg)
+
+### User Workflows
+How people perform their tasks
+:::
+::::
+
+## How AI Changes<br>Documentation {.photo-right}
+
+::: {.photo}
+![](images/lesson-6-4/laptop-network.jpg){alt="Laptop with a luminous network in the shape of a brain"}
+:::
+
+:::: {.steps}
+
+::: {.item}
+### Generate
+Draft documents from the source code
+:::
+
+::: {.item}
+### Explain
+Summarize complex logic
+:::
+
+::: {.item}
+### Update
+Find differences and suggest revisions
+:::
+
+::: {.item}
+### Adapt
+Produce versions for different readers
+:::
+::::
+
+## Common Documentation Types {.dense}
+
+:::: {.cards .three}
+
+::: {.card .outline}
+### README
+Purpose, installation, and first steps
+:::
+
+::: {.card .outline}
+### Javadoc
+Classes and methods
+:::
+
+::: {.card .outline}
+### Architecture
+Components and structure of the system
+:::
+
+::: {.card .outline}
+### User Guides
+Tasks, in the language of the user
+:::
+
+::: {.card .outline}
+### API Documentation
+Operations, data, and errors
+:::
+
+::: {.card .outline}
+### ADRs
+Architecture decision records
+:::
+::::
+
+Different readers need different formats and levels of detail. **Say in the prompt who will read it.**
+
+## [README GENERATION]{.tag}<br>Generating a Project README {.dense}
+
+:::::: {.split .text-wide}
+
+::::: {.item}
+
+::: {.note}
+**Prompt:** "Generate a README for BlueVelvet Music Store."
+:::
+
+:::: {.steps}
+
+::: {.item}
+### Overview
+What the project does
+:::
+
+::: {.item}
+### Features
+What already works
+:::
+
+::: {.item}
+### Installation
+Requirements and versions
+:::
+
+::: {.item}
+### Usage
+How to run it and try it
+:::
+
+::: {.item}
+### Technologies
+Frameworks and tools
+:::
+::::
+
+:::::
+
+![](images/lesson-6-4/record-store-aisle.jpg){alt="Aisles of a record store"}
+
+::::::
+
+Without the code in the context, the assistant **invents** commands and features.
+
+## Javadoc Generation {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Prompt
+
+```
+Generate Javadoc for this
+service class.
+Do not repeat what the names
+already say.
+Mark with TODO what the code
+does not show.
+```
+
+AI reads the signatures, the bodies, and the exceptions, and drafts the comments.
+
+:::::
+
+::::: {.item}
+
+:::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/box.svg)
+
+### Classes
+:::
+
+::: {.card}
+![](images/icons/gear.svg)
+
+### Methods
+:::
+
+::: {.card}
+![](images/icons/sliders.svg)
+
+### Parameters
+:::
+
+::: {.card}
+![](images/icons/reply.svg)
+
+### Return Values
+:::
+
+::: {.card .wide}
+![](images/icons/exclamation-triangle.svg)
+
+### Exceptions
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+`getName(): returns the name` helps nobody. Document **units, limits, exceptions, and reasons**.
+:::
+
+## API Documentation {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-4/api-monitor.jpg){alt="Developer in front of a monitor with code"}
+:::
+
+::: {.note}
+**Prompt:** "Generate API documentation for this REST controller."
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Endpoints
+Routes and HTTP methods
+:::
+
+::: {.card}
+### Parameters
+In the path, in the query, and in the body
+:::
+
+::: {.card}
+### Responses
+Status codes and data
+:::
+
+::: {.card}
+### Errors
+Failure cases and their meaning
+:::
+::::
+
+Errors are the part most often forgotten. Confirm the status codes **by calling the API**.
+
+## Architecture Documentation {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Prompt
+
+```
+Generate architecture
+documentation for this
+component diagram.
+```
+
+AI transforms a diagram and code into text. It describes the **structure**. The **reasons** must come from the team.
+
+:::::
+
+::::: {.item}
+
+:::: {.cards .two}
+
+::: {.card}
+### Components
+:::
+
+::: {.card}
+### Responsibilities
+:::
+
+::: {.card}
+### Dependencies
+:::
+
+::: {.card}
+### Design Decisions
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+Architecture documentation helps new members and future maintainers to understand the system.
+:::
+
+## Architecture Decision Records {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### What Is an ADR?
+
+A short document that records an important decision, its context, and its consequences.
+
+::: {.note}
+AI can draft an ADR from the notes of a meeting, a pull request, or the history of commits. If the reason is not there, it may **invent a good one**.
+:::
+
+:::::
+
+::::: {.item}
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Decision
+What was chosen, and why
+:::
+
+::: {.card .bar}
+### Alternatives
+Options that were considered
+:::
+
+::: {.card .bar}
+### Trade-Offs
+Gains and costs of the choice
+:::
+
+::: {.card .bar}
+### Consequences
+Effects on the system over time
+:::
+::::
+
+:::::
+
+::::::
+
+Ask the people who decided to confirm the reasons.
+
+## BlueVelvet Music Store: What to Document
+
+AI can draft documents for every level of the project.
+
+:::: {.layers}
+
+::: {.item}
+### Requirements
+Approved user stories
+:::
+
+::: {.item}
+### Architecture
+Diagrams and ADRs
+:::
+
+::: {.item}
+### API
+Operations of the catalog and of the orders
+:::
+
+::: {.item}
+### Deployment
+How to install and update
+:::
+
+::: {.item}
+### README
+The entrance to all the others
+:::
+::::
+
+## [BROWNFIELD ONBOARDING]{.tag}<br>Sparkling Waters Hostel {.dense}
+
+:::::: {.split .text-wide}
+
+::::: {.item}
+
+::: {.note}
+**Prompt:** "Analyze this project and generate onboarding documentation for new developers."
+:::
+
+:::: {.steps}
+
+::: {.item}
+### System Overview
+What it does, and what it does not do
+:::
+
+::: {.item}
+### Architecture Summary
+Two applications and two databases
+:::
+
+::: {.item}
+### Main Components
+Where to begin reading
+:::
+
+::: {.item}
+### Development Workflow
+Java 8, the order of execution, and the ports
+:::
+::::
+
+:::::
+
+![](images/lesson-6-4/hostel-lounge.jpg){alt="Common room of a hostel with backpacks and a map"}
+
+::::::
+
+Useful when a project has little documentation. Attach **both applications**.
+
+## [SPARKLING WATERS HOSTEL]{.tag}<br>Check the README Against the Code {.dense}
+
+| Question | README | Code and execution |
+|---|---|---|
+| Which roles exist? | "Two admin roles" | One administrator and one user who can only read |
+| Which Java version? | Not mentioned | Java 8. The back end does not start on Java 21 |
+| How many applications? | "A web application" | Two, on ports 8080 and 8100 |
+| Where are the guests stored? | Not mentioned | In memory. They are lost when the application stops |
+
+A README generated **from the old README** would repeat the errors. Give the assistant the code, and check the result by running it.
+
+## Documentation<br>Must Evolve {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-4/sticky-monitors.jpg){alt="Monitors with code and sticky notes"}
+:::
+
+A document that is not updated becomes a risk. Each change in the software may require one in the documents.
+
+:::: {.cards}
+
+::: {.card}
+### New Features
+New behavior to describe
+:::
+
+::: {.card}
+### Refactoring
+Explanations of the internal structure
+:::
+
+::: {.card}
+### Architecture
+Diagrams that are no longer valid
+:::
+
+::: {.card}
+### Technology
+New versions and dependencies
+:::
+::::
+
+## Updating Existing Documentation {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Prompt
+
+```
+Compare this implementation
+with this README.
+List the sections that are
+outdated, with the evidence
+in the code.
+Suggest an update for each one.
+Do not rewrite the others.
+```
+
+:::::
+
+::::: {.item}
+
+:::: {.cards .two .numbered-cards}
+
+::: {.card}
+### Compare
+Code and existing documents
+:::
+
+::: {.card}
+### Detect
+Inconsistencies and gaps
+:::
+
+::: {.card}
+### Suggest
+Updates of specific sections
+:::
+
+::: {.card}
+### Review
+A person confirms each one
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+When the code and the document disagree, the **code may be wrong**. Find out which one describes the intention.
+:::
+
+## Code-to-Documentation Workflow
+
+:::: {.process}
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Source Code
+:::
+
+::: {.item}
+![](images/icons/search.svg)
+
+### AI Analysis
+:::
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Draft
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Human Review
+:::
+
+::: {.item}
+![](images/icons/globe.svg)
+
+### Publication
+:::
+::::
+
+The workflow can be repeated for each change, and part of it can be automated.
+
+The review comes **before** the publication. A published draft is already a document that people trust.
+
+## Documentation for Onboarding {.dense}
+
+:::: {.thumbs}
+
+::: {.item}
+![](images/lesson-6-4/rolled-plans.jpg){alt="Rolled plans on a table"}
+
+### System Overview
+A map of what the system does
+:::
+
+::: {.item}
+![](images/lesson-6-4/whiteboard-network.jpg){alt="Whiteboard with a diagram"}
+
+### Architecture Summary
+Components, dependencies, and data
+:::
+
+::: {.item}
+![](images/lesson-6-4/laptop-book.jpg){alt="Laptop beside an open book"}
+
+### Development Guide
+How to install, build, and run
+:::
+
+::: {.item}
+![](images/lesson-6-4/team-screen.jpg){alt="Team pointing at a screen"}
+
+### Contribution Guidelines
+Conventions, tests, and pull requests
+:::
+::::
+
+The best test: a new member follows the document **without help** and writes down each doubt.
+
+## Documentation for Long-Term Maintenance {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+Maintenance documentation records **why** something is as it is. It allows the system to change safely.
+
+::: {.note}
+Good records reduce the cost of future changes and the dependence on what only one person knows.
+:::
+
+:::::
+
+::::: {.item}
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Modules
+Purpose and limits of each one
+:::
+
+::: {.card .bar}
+### Dependencies
+Why each one exists
+:::
+
+::: {.card .bar}
+### History of Changes
+What changed, and why
+:::
+
+::: {.card .bar}
+### Architecture
+The intention behind the design
+:::
+::::
+
+:::::
+
+::::::
+
+AI can read what the code does. The reasons disappear if nobody writes them.
+
+## Documentation and<br>AI Coding Assistants {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-4/chat-monitor.jpg){alt="Monitor with a conversation in a dark room"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Explain Code
+Describe unfamiliar logic in plain language
+:::
+
+::: {.card}
+### Generate on Demand
+Draft documents from the selected code
+:::
+
+::: {.card}
+### Answer Questions
+About the files of the repository
+:::
+
+::: {.card}
+### Summarize the Structure
+The organization of the project in one page
+:::
+::::
+
+The documentation becomes a conversation. A written document is still necessary: it gives **the same answer** to everyone and can be reviewed.
+
+## Human Responsibilities Remain Essential {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### AI Can
+
+:::: {.arrows}
+
+::: {.item}
+### Generate first drafts
+:::
+
+::: {.item}
+### Summarize code and systems
+:::
+
+::: {.item}
+### Explain logic in plain language
+:::
+
+::: {.item}
+### Suggest updates
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Humans Must Ensure
+
+:::: {.arrows}
+
+::: {.item}
+### **Accuracy:** is it correct?
+:::
+
+::: {.item}
+### **Completeness:** is anything missing?
+:::
+
+::: {.item}
+### **Consistency:** does it agree with the other documents?
+:::
+
+::: {.item}
+### **Publication:** can the team find it?
+:::
+::::
+
+:::::
+
+::::::
+
+## Common Risks of AI-Generated Documentation {.dense}
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Invented Behavior
+Functions that do not exist in the code
+:::
+
+::: {.card .bar}
+### Missing Details
+Limits and special cases omitted without warning
+:::
+
+::: {.card .bar}
+### Rapid Aging
+The generated text also becomes outdated
+:::
+
+::: {.card .bar}
+### Wrong Intention
+Reasons deduced from ambiguous code
+:::
+::::
+
+In a study of comments generated for Java, about **one fifth** of those from the best model contained inaccurate statements.
+
+::: {.danger}
+Generated documentation requires human review before publication.
+:::
+
+## Best Practices {.dense}
+
+:::: {.steps}
+
+::: {.item}
+### Document Incrementally
+During the development, not at the end
+:::
+
+::: {.item}
+### Keep Documents near the Code
+In the same repository, in the same pull request
+:::
+
+::: {.item}
+### Review the Generated Content
+Execute the commands and open the cited lines
+:::
+
+::: {.item}
+### Update Continuously
+Treat a change in a document like a change in the code
+:::
+
+::: {.item}
+### Include It in the Definition of Done
+And in the code review
+:::
+::::
+
+## Potential Benefits of AI-Assisted Documentation {.dense}
+
+:::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/lightning-charge.svg)
+
+### Faster Drafts
+The blank page is no longer the obstacle
+:::
+
+::: {.card}
+![](images/icons/card-checklist.svg)
+
+### Better Coverage
+Modules that nobody would document
+:::
+
+::: {.card}
+![](images/icons/rocket-takeoff.svg)
+
+### Easier Onboarding
+Explanations adapted to the reader
+:::
+
+::: {.card}
+![](images/icons/arrow-repeat.svg)
+
+### Easier Maintenance
+Differences found when you ask for the comparison
+:::
+::::
+
+More text is not more documentation. A short and correct page is better than ten that nobody reviewed.
+
+## Key Takeaways
+
+:::: {.objectives}
+
+::: {.item}
+### Documentation is essential
+It allows the software to change safely
+:::
+
+::: {.item}
+### AI reduces the effort
+In drafts, explanations, and updates
+:::
+
+::: {.item}
+### Documents must evolve
+Together with the software
+:::
+
+::: {.item}
+### Validation is mandatory
+Compare with the code and with the execution
+:::
+
+::: {.item}
+### Humans remain accountable
+For accuracy, completeness, and publication
+:::
+::::
+
+## Conclusion {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-4/holographic-colleague.jpg){alt="Developer and holographic figure at the same desk"}
+
+::::: {.item}
+
+> Good software needs good documentation. AI makes it cheaper to write. Human judgment makes it **trustworthy**.
+
+:::::
+
+::::::
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### AI accelerates the drafts
+:::
+
+::: {.card .bar}
+### It helps in development and in maintenance
+:::
+
+::: {.card .bar}
+### Documents are software artifacts
+:::
+
+::: {.card .bar}
+### Continuous updates are necessary
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-4/laptops-round-table.jpg){alt="Team with laptops around a wooden table"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Which document is most useful to your team?
+:::
+
+::: {.card .outline}
+### Which one is most often forgotten in real projects?
+:::
+
+::: {.card .outline}
+### What would you want to read on your first day in a project?
+:::
+
+::: {.card .outline}
+### What concerns you most in documentation generated by AI?
+:::
+::::

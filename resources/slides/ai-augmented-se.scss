@@ -199,6 +199,7 @@ $presentation-h2-font-size: 1.65em;
 // ---- Prompt templates and short code --------------------------------------
 .reveal .slides section pre { width: 100%; margin: 0 0 24px; padding: 18px 24px; box-sizing: border-box; box-shadow: none; background: $panel; font-size: 1em; line-height: 1.45;
   code { padding: 0; font-size: 1em; max-height: none; background: none; color: $ink; font-family: "Tomorrow", "Segoe UI", Arial, sans-serif; white-space: pre-wrap; } }
+.reveal .slides section div.sourceCode { border: 0; margin: 0 0 20px; pre { margin: 0; } }
 .reveal .closing { margin-top: 28px; text-align: center; }
 
 // ---- Large names and quotes ----------------------------------------------
@@ -248,6 +249,7 @@ $presentation-h2-font-size: 1.65em;
 .reveal .split .layers .item-title { flex: 1; text-align: center; }
 
 .reveal .card.light code { color: inherit; }
+.reveal .slides section .cards + .arrows, .reveal .slides section .split + p { margin-top: 14px; }
 .reveal .slides section .ruled + p, .reveal .slides section .arrows + p { margin-top: 24px; }
 
 // ---- Diagrams drawn for a light background -------------------------------
@@ -259,6 +261,7 @@ $presentation-h2-font-size: 1.65em;
   &.tight { font-size: 22px; h2 { font-size: 40px; margin-bottom: 16px; } }
   .cards { gap: 10px; }
   .card { padding: 9px 20px; }
+  .numbered-cards .card { padding-left: 72px; &::before { top: 9px; width: 36px; line-height: 36px; } }
   .item-title { margin-bottom: 0.1em; }
   .note, .warn, .info, .danger, .success { margin: 12px 0; padding: 10px 20px; }
   .steps > div { padding-bottom: 10px; }

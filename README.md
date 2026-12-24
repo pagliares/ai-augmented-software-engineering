@@ -235,7 +235,7 @@ Greenfield and brownfield development will be considered separately. In greenfie
 
 This module examines how AI coding assistants and AI-powered development environments support software implementation and maintenance.
 
-Representative tools may include GitHub Copilot, Cursor, Claude Code, Codex, Google Antigravity, Google Jules, and other systems available during the course offering. The emphasis is placed on transferable software engineering practices, including context preparation, task decomposition, code comprehension, code review, verification, debugging, refactoring, and responsible acceptance of AI-generated changes.
+Representative tools may include GitHub Copilot, Grok Build (formerly Cursor), Claude Code, Codex, Google Antigravity, and other systems available during the course offering. The emphasis is placed on transferable software engineering practices, including context preparation, task decomposition, code comprehension, code review, verification, debugging, refactoring, and responsible acceptance of AI-generated changes.
 
 </details>
 
