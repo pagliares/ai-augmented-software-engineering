@@ -1,0 +1,155 @@
+---
+title: "7.2 Evaluating AI-Generated Requirements"
+subtitle: "Chapter 7 · Verification and Evaluation of AI-Generated Software Artifacts"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 7](../modules/module-07/index.qmd).
+
+Chapter 4 showed how to write requirements with the help of AI. This section takes the other side of the table. The requirements are ready, they came from an assistant, and someone asks: "Can we approve them?".
+
+We will evaluate one example from beginning to end. In Section 4.5, the manager of **BlueVelvet Music Store** heard the scenario of a customer who finds a record that is out of stock, and said: "she should be able to ask us to notify her". The need returned to the beginning of the process. This is the continuation. The team and the dialogues are fictional.
+
+## The Artifact
+
+The team asks for a user story about the notification and receives:
+
+```text
+US-14 As a customer, I want to be notified when a product is
+      available, so that I can have a better experience.
+  AC-1 The customer can request a notification for any product.
+  AC-2 The system sends the notification quickly when the
+       product returns to stock.
+  AC-3 Customers receive notifications by e-mail, SMS, and push.
+  AC-4 The product is reserved for the customer for 24 hours.
+  AC-5 Notifications are sent only to registered customers.
+  AC-6 Visitors can request a notification with their e-mail.
+```
+
+It has a role, a goal, a benefit, and six criteria. It is organized and easy to read. Before continuing, cover the rest of the page and write down what you would question.
+
+## First: What Should Be There?
+
+As recommended in Section 7.1, the reviewers begin without the text. What must a notification of this kind resolve? In five minutes, they write:
+
+- who can ask, and how they are identified;
+- by which means the message is sent;
+- what happens when there is one copy and ten people waiting;
+- how someone cancels the request;
+- what happens to the request after the message is sent.
+
+This list is the reference for finding omissions. The last three items do not appear in the generated story.
+
+## Then: Source and Quality
+
+Section 4.3 presented the usual qualities of a requirement: clear, correct, complete, consistent, feasible, and testable. For generated requirements, one more question comes first: **does it have a source?**
+
+@tbl-us14-review shows the result.
+
+| Item | Finding | Type | Decision |
+|:---|:---|:---|:---|
+| Benefit | "A better experience" would serve for any story | No value | Rewrite |
+| AC-1 | "Any product" includes those in stock | Error | Correct |
+| AC-2 | "Quickly" cannot be verified | Ambiguity | Ask |
+| AC-3 | Nobody mentioned SMS or push. Both have costs | No source | Remove |
+| AC-4 | A reservation changes the rules of the store | No source | Ask |
+| AC-5, AC-6 | One requires registration, and the other does not | Conflict | Ask |
+| Missing | One copy and ten people waiting | Omission | Ask |
+| Missing | Canceling the request | Omission | Add |
+
+: Review of US-14 {#tbl-us14-review tbl-colwidths="[16,46,18,20]"}
+
+Observe the variety. No single question finds all the problems, and a review that only looked for vague words would find one of eight.
+
+## The Most Dangerous Line
+
+Which of the findings is the most serious? AC-2 is the easiest to notice, since "quickly" is in every list of prohibited words. It is also harmless: any developer would ask.
+
+AC-4 is different. It is clear, specific, and testable. It would pass through a checklist of quality with maximum marks. And it creates a commercial rule that the manager never mentioned: for 24 hours, the store cannot sell a record that is on the shelf to a customer who is at the counter.
+
+This is the typical problem of generated requirements. The vague ones look bad and are corrected. The invented ones look **good**. They are precise because the model had no reason to hesitate.
+
+For the same reason, be careful with the usual correction of vague requirements. Asked to improve AC-2, the assistant proposes: "95% of the notifications are sent within 60 seconds". Now it can be measured, and the number came from nowhere. A measurable requirement needs two things: a number, and **someone who chose it**.
+
+## Checking the Source
+
+It is useful to request a quotation beside each criterion, as in Section 4.2. When the quotations exist, open the source and read them, with two questions in mind. Is the quotation really there? Does the criterion say more than the quotation?
+
+For AC-3, the assistant could cite the sentence of the manager, "ask us to notify her". The quotation is authentic, and it supports the notification, not the three channels. A true citation beside an exaggerated statement is more difficult to notice than a false one.
+
+## Reading Together
+
+AC-5 and AC-6 are correct when read separately. The conflict appears only when they are placed side by side, and here they are neighbors. In a real document, they would be thirty pages apart, or in files generated in different conversations.
+
+This is a good task for an assistant, because comparing many pairs of sentences is tiring for people. Ask for the quotations of both sides:
+
+```text
+Compare the attached stories US-01 to US-20.
+List pairs of criteria that cannot both be true, or that use
+the same word with different meanings.
+For each pair, quote both sentences and describe a situation
+in which they conflict.
+If you are not sure, say so. Do not suggest corrections.
+```
+
+The request for a **situation** is useful. It eliminates many false conflicts, and it shows the stakeholders immediately what must be decided.
+
+## Taking the Questions to the Right Person
+
+Four items ended in "ask". The team does not send the table to the manager. It prepares four questions:
+
+> 1. If one copy arrives and ten people are waiting, who receives the message?
+> 2. When we notify someone, can we still sell the record to another person?
+> 3. Is it acceptable for the message to arrive on the next morning?
+> 4. Must the customer be registered to ask?
+
+The manager answers the first with "everybody, and the first to buy takes it". The second becomes unnecessary: there is no reservation. For the third, the answer is "of course", and for the fourth, "no, an e-mail address is enough". The precise requirement about 60 seconds, which would have led to decisions of architecture, disappears.
+
+The approved version also has six criteria. None of the original ones remained as it was:
+
+```text
+US-14 As a customer, I want to know when a product that was out of
+      stock is available again, so that I can buy it.
+      Source: validation meeting of US-12, manager
+  AC-1 A customer can request a notification only for a product
+       that is out of stock, by informing an e-mail address.
+  AC-2 When the product returns to stock, everyone who requested it
+       receives an e-mail by the end of the next morning.
+  AC-3 The e-mail says that the product is not reserved.
+  AC-4 Each request produces at most one e-mail.
+  AC-5 The e-mail address is deleted after the message is sent.
+  AC-6 Every message has a link to cancel the request.
+```
+
+AC-5 came from one of the developers. The address is personal data, and the store has no reason to keep it afterwards. AC-4 came from the last item of the initial list.
+
+## In an Existing System
+
+When the requirement was **recovered** from a system, the reference changes: it is the code and its execution. Consider this sentence about **Sparkling Waters Hostel**:
+
+> Receptionists can manage guests.
+
+"Manage" usually means four operations. In this system, the receptionist can see the list and the data of a guest. Only the administrator can register and change them, as the annotation `@PreAuthorize("hasRole('ROLE_ADMIN')")` shows. No page allows anyone to delete a guest. The sentence describes a typical hostel, and three of the four operations are wrong for this one.
+
+General verbs are a sign to look closer. "Manage", "handle", "process", and "support" hide which actions exist and who may perform them.
+
+## Common Mistakes of Reviewers
+
+- **Correcting the text instead of the requirement.** The team improves the grammar of AC-4 and approves it.
+- **Reviewing sixty stories at once.** The attention ends before the list. Review in small groups, with the riskiest first.
+- **Asking the assistant to fill the gaps.** It will, and each gap will become an invention without a mark.
+- **Accepting because rejecting seems impolite.** The assistant has no feelings about US-14. Removing three of six criteria is a normal result.
+
+::: {.callout-important title="Key takeaways"}
+- **Write your own list first.** It is the reference for finding omissions.
+- **Ask for the source before the quality.** Invented requirements usually have excellent quality.
+- **A number needs someone who chose it.** Measurable is not the same as correct.
+- **Read the requirements together,** and ask for a situation that shows each conflict.
+- **Changing or removing most of a generated story is a normal result** of a good review.
+:::
+
+## Reflection: Approving or Questioning
+
+1. Which problems of US-14 did you find before reading the table? Which one surprised you?
+2. AC-2 of the approved version says "by the end of the next morning". How would you test it?
+3. Look for the verb "manage" in the requirements of your project. What does it hide?
+4. The manager accepted that everyone receives the message. Which new problem can this create, and who should decide?

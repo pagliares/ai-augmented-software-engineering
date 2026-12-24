@@ -1,0 +1,1017 @@
+---
+pagetitle: "Module 7 · Lesson 7.3 · Evaluating AI-Generated Architectures and Designs"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-7-3.pdf) · [Course website](../../index.html)
+:::
+
+## Evaluating<br>AI-Generated<br>Architectures<br>and Designs {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-7-3/hologram-desks.jpg){alt="Two workstations with holographic diagrams"}
+:::
+
+A practical guide for those who review and approve.
+
+:::: {.roadmap .straight}
+
+::: {.item}
+![](images/icons/search.svg)
+
+### Evaluate the proposal
+:::
+
+::: {.item}
+![](images/icons/exclamation-triangle.svg)
+
+### Identify the risks
+:::
+
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Check the diagrams
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Decide and record
+:::
+::::
+
+## Why Review Architectures?
+
+The decisions of architecture are few, and difficult to change later. They influence:
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Maintainability
+:::
+
+::: {.card}
+### Scalability
+:::
+
+::: {.card}
+### Security
+:::
+
+::: {.card}
+### Availability
+:::
+
+::: {.card}
+### Evolution
+:::
+::::
+
+A program can be tested. An architecture that does not exist yet can only be **examined**.
+
+## AI Can Generate Architectures Quickly {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-3/robot-blueprint.jpg){alt="Robotic arms assembling a luminous model"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Architectural styles
+:::
+
+::: {.item}
+### Components
+:::
+
+::: {.item}
+### UML diagrams
+:::
+
+::: {.item}
+### Design patterns
+:::
+
+::: {.item}
+### Models of deployment
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+Generation is easy. A well-drawn diagram may describe a system that **you do not need**.
+:::
+
+## Common Architecture Review Questions {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card .bar}
+### Requirements
+Does it satisfy the requirements?
+:::
+
+::: {.card .bar}
+### Quality
+Does it support the quality attributes?
+:::
+
+::: {.card .bar}
+### Complexity
+Does the problem justify it?
+:::
+
+::: {.card .bar}
+### Risks
+Are they known and accepted?
+:::
+
+::: {.card .bar}
+### Trade-Offs
+Do the stakeholders agree with the costs?
+:::
+::::
+
+The question "is it a good architecture?" has no answer. "Is it good **for this case**?" has.
+
+## Architecture Review Checklist
+
+:::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/card-checklist.svg)
+
+### Aligned
+With the requirements
+:::
+
+::: {.card}
+![](images/icons/tools.svg)
+
+### Feasible
+With this team and this budget
+:::
+
+::: {.card}
+![](images/icons/wrench.svg)
+
+### Maintainable
+By those who will stay
+:::
+
+::: {.card}
+![](images/icons/graph-up-arrow.svg)
+
+### Scalable
+As much as necessary
+:::
+
+::: {.card}
+![](images/icons/link-45deg.svg)
+
+### Consistent
+With the constraints
+:::
+::::
+
+## Reviewing Architectural Drivers {.dense}
+
+A **driver** is what forces a decision. Each decision should lead back to one of them.
+
+:::: {.cards .two}
+
+::: {.card}
+### Functional Requirements
+What the system must do
+:::
+
+::: {.card}
+### Quality Requirements
+How well it must do it
+:::
+
+::: {.card}
+### Business Goals
+Deadlines, costs, and strategy
+:::
+
+::: {.card}
+### Constraints
+Team, technology, and laws
+:::
+::::
+
+::: {.info}
+No driver, no justification: **a questionable decision**.
+:::
+
+## [EXAMPLE]{.tag}<br>A Questionable<br>Recommendation {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-7-3/suggestion-monitor.jpg){alt="Developer reading a suggestion on a monitor"}
+:::
+
+> "Use a microservices architecture."
+
+:::: {.cards}
+
+::: {.card}
+### Why microservices?
+Which problem does it solve at this scale?
+:::
+
+::: {.card}
+### Who will develop it?
+BlueVelvet has three developers
+:::
+
+::: {.card}
+### Who will operate it?
+Networks, monitoring, and several databases
+:::
+::::
+
+Ask the assistant: "**What would have to be true** for this to be the best option?"
+
+## Architecture Must Solve Problems {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Technology First
+
+:::: {.steps}
+
+::: {.item}
+### A popular tool
+:::
+
+::: {.item}
+### An architecture that uses it
+:::
+
+::: {.item}
+### A search for reasons
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Requirements First
+
+:::: {.steps}
+
+::: {.item}
+### A need
+:::
+
+::: {.item}
+### An architecture that serves it
+:::
+
+::: {.item}
+### The simplest adequate technology
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.danger}
+An assistant knows many popular tools. The direction of the reasoning is **your** responsibility.
+:::
+
+## Evidence for an Architecture {.dense}
+
+| The proposal says | Ask for |
+|---|---|
+| "It supports 500 users" | A load test with a prototype |
+| "It is easy to maintain" | A real change: which files would be altered? |
+| "It is highly available" | What happens when each part stops? |
+| "It is the industry standard" | The requirement that needs it |
+
+::: {.info}
+A statement without a way to be verified is an **opinion**. It may be right, and the team should know that it is an opinion.
+:::
+
+## Reviewing Component Diagrams
+
+:::: {.cards .three .with-icons}
+
+::: {.card}
+![](images/icons/box.svg)
+
+### Clear Responsibilities
+Can you describe each component in one sentence?
+:::
+
+::: {.card}
+![](images/icons/link-45deg.svg)
+
+### Reasonable Coupling
+Is each dependency intentional?
+:::
+
+::: {.card}
+![](images/icons/puzzle.svg)
+
+### Understandable Division
+Does a new colleague know where to look?
+:::
+::::
+
+Then compare it with the code, if it exists: is there a dependency that the drawing **does not show**?
+
+## Reviewing Deployment Diagrams {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-3/cloud-servers.jpg){alt="Data center with a luminous cloud"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Is it realistic for the budget?
+:::
+
+::: {.item}
+### Which infrastructure does it assume?
+:::
+
+::: {.item}
+### What stops if this part stops?
+:::
+
+::: {.item}
+### Where is the data, and who has a backup?
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+Several servers are necessary only if a **requirement** demands them. A single point of failure can be an accepted risk.
+:::
+
+## Reviewing Class Diagrams
+
+:::: {.cards .two .numbered-cards}
+
+::: {.card}
+### Accuracy of the Domain
+Do the classes represent real concepts of the business?
+:::
+
+::: {.card}
+### Meaningful Relationships
+Are the associations and the multiplicities correct?
+:::
+
+::: {.card}
+### Appropriate Complexity
+Could the model be simpler?
+:::
+
+::: {.card}
+### Distributed Responsibility
+Does one class do everything?
+:::
+::::
+
+## Reviewing Sequence Diagrams {.dense}
+
+They show what the diagrams of structure hide: the **order** and the number of messages.
+
+:::: {.process .four}
+
+::: {.item}
+### Order
+Does it match the expected behavior?
+:::
+
+::: {.item}
+### Necessity
+Are all the messages needed?
+:::
+
+::: {.item}
+### Communication
+Is the chain too long?
+:::
+
+::: {.item}
+### Responsibility
+Does the right component do the work?
+:::
+::::
+
+::: {.info}
+Read the diagram aloud, as a story, with a concrete customer. Include one case that fails.
+:::
+
+## [BLUEVELVET]{.tag}<br>Two Errors in Plausible Diagrams {.dense}
+
+| Diagram | What was generated | Consequence | Correction |
+|---|---|---|---|
+| Sequence | Payment **before** the reservation of the items | A customer pays for a record that was just sold | Reserve first |
+| Class | `Payment` belongs to `Customer` | Nobody knows which order was paid | Associate it with `Order` |
+
+::: {.danger}
+The two diagrams were valid UML, with a clean layout. Neither error was visible **in the drawing**.
+:::
+
+Both appeared when someone told the story of a sale while following the arrows.
+
+## Reviewing<br>Design Patterns {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-7-3/drawing-table.jpg){alt="Person drawing plans on a table"}
+:::
+
+:::: {.arrows}
+
+::: {.item}
+### Is there a real problem?
+Or is the pattern there "in case we need it"?
+:::
+
+::: {.item}
+### Is the complexity justified?
+Count the new classes
+:::
+
+::: {.item}
+### Is it applied correctly?
+The name of a class proves nothing
+:::
+
+::: {.item}
+### Is there a simpler alternative?
+A method may be enough
+:::
+::::
+
+## [EXAMPLE]{.tag}<br>The Repository Pattern {.dense}
+
+:::::: {.split .wide-photo}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Does the access to data need an abstraction?
+:::
+
+::: {.item}
+### Does it make the tests easier?
+:::
+
+::: {.item}
+### Does it agree with the rest of the architecture?
+:::
+::::
+
+:::::
+
+![](images/lesson-7-3/archive-shelves.jpg){alt="Archive with shelves full of folders"}
+
+::::::
+
+::: {.note}
+With Spring Data, it costs one interface. In another technology, the answer may be different. A pattern must bring a **benefit that you can name**.
+:::
+
+## [EXAMPLE]{.tag}<br>The Facade Pattern {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-3/building-structure.jpg){alt="Internal structure of a building"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Is the subsystem really complex?
+:::
+
+::: {.item}
+### Is the client simpler with it?
+:::
+
+::: {.item}
+### Does it reduce the coupling?
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.success}
+A good facade hides the complexity **without hiding important behavior**, such as a failure.
+:::
+
+BlueVelvet: the checkout coordinates three parts. Sparkling Waters: nothing to simplify.
+
+## Reviewing Architectural Styles {.dense}
+
+:::: {.thumbs}
+
+::: {.item}
+![](images/lesson-7-3/layer-cake.jpg){alt="Slice of cake with layers"}
+
+### Layered
+Separated concerns, easy to understand. A change may cross all the layers
+:::
+
+::: {.item}
+![](images/lesson-7-3/monolith-stone.jpg){alt="Large block of stone"}
+
+### Monolith
+One deployment, simple operation. The parts grow and scale together
+:::
+
+::: {.item}
+![](images/lesson-7-3/connected-nodes.jpg){alt="Network of connected nodes"}
+
+### Microservices
+Independent releases. Much more operation
+:::
+
+::: {.item}
+![](images/lesson-7-3/water-ripples.jpg){alt="Ripples on the water"}
+
+### Event-Driven
+Weak coupling. Difficult to follow and to debug
+:::
+::::
+
+Each style has a benefit **and a cost**. If the proposal mentions only the benefit, the review has already found something.
+
+## [CASE STUDY]{.tag}<br>BlueVelvet: Architecture Under Review {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+:::: {.layers}
+
+::: {.item}
+### Web UI
+:::
+
+::: {.item}
+### Controllers
+:::
+
+::: {.item}
+### Services
+:::
+
+::: {.item}
+### Repositories
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Review Questions
+
+:::: {.arrows}
+
+::: {.item}
+### Is it sufficient for the expected load?
+:::
+
+::: {.item}
+### Does it support the next features?
+:::
+
+::: {.item}
+### Is the complexity proportional to the problem?
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+A simple architecture is valid **if it meets the requirements**. Choosing it is also a decision, and it is recorded.
+:::
+
+## Reviewing Quality Attributes {.dense}
+
+| Attribute | A question for the proposal |
+|---|---|
+| Performance | What happens to the search with 50,000 products? |
+| Security | Who can call each component directly? |
+| Availability | What does the customer see if the payment provider stops? |
+| Scalability | Which part reaches its limit first? |
+| Maintainability | What must change to add a payment method? |
+
+They are often the main reason for the structure. Review them **explicitly**, one by one.
+
+## Trade-Off Analysis {.dense}
+
+| Decision | What it gives | What it costs |
+|---|---|---|
+| A second server | Availability | Money and operation |
+| Separate services | Independent releases | Network failures and distributed data |
+| More steps to sign in | Security | Convenience |
+| A flexible design | Easier changes | More difficult to understand |
+
+::: {.note}
+No architecture is perfect. A cost that nobody mentioned becomes a **surprise**.
+:::
+
+## AI-Assisted Architecture Reviews {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-3/laptop-chat.jpg){alt="Person using an assistant on a laptop"}
+
+::::: {.item}
+
+```
+Act as an architecture reviewer.
+Follow each attached scenario
+through the components.
+Report only the points where
+a scenario may fail, and what
+would confirm it.
+```
+
+:::::
+
+::::::
+
+::: {.success}
+AI accelerates the review. It does not know what the team can operate or which risk the owner accepts.
+:::
+
+"List strengths, weaknesses, and risks" returns almost the **same list for any system**.
+
+## [CASE STUDY]{.tag}<br>Brownfield: Sparkling Waters Hostel {.dense}
+
+| Generated description | What the code shows |
+|---|---|
+| A layered application: controllers, services, and repositories | **Two** applications, connected through HTTP |
+| `CustomerService` has the business rules | It only forwards requests to the back end |
+| Access is protected by roles | Only in the front end. The back end answers anyone |
+| Guests are stored in a database | In memory: they are lost when it stops |
+
+::: {.warn}
+The review of an existing architecture compares the description **with the system**, and not only with good practices.
+:::
+
+## Architecture Risks {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card .bar}
+### Strong Coupling
+A change spreads to other parts
+:::
+
+::: {.card .bar}
+### Excessive Complexity
+Few people understand it
+:::
+
+::: {.card .bar}
+### Single Point of Failure
+One part stops everything
+:::
+
+::: {.card .bar}
+### Insufficient Capacity
+It fails when the use grows
+:::
+
+::: {.card .bar}
+### Security Weaknesses
+A part that nobody protected
+:::
+::::
+
+These risks exist in almost every system. The review says **where**, **with what consequence**, and **who accepts it**.
+
+## Reviewing UML Models Generated by AI {.dense}
+
+:::: {.icons .two}
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Correctness
+Is the notation valid?
+:::
+
+::: {.item}
+![](images/icons/share.svg)
+
+### Relationships
+Do the associations and the multiplicities reflect the intention?
+:::
+
+::: {.item}
+![](images/icons/puzzle.svg)
+
+### Completeness
+Is an actor, an element, or a failure missing?
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Clarity
+Does the diagram help someone to understand?
+:::
+::::
+
+::: {.danger}
+AI-generated UML can be **valid and wrong**. Treat it as a first draft.
+:::
+
+## Human Responsibilities {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### AI Can
+
+:::: {.arrows}
+
+::: {.item}
+### Propose architectures
+:::
+
+::: {.item}
+### Produce UML models
+:::
+
+::: {.item}
+### Suggest patterns
+:::
+
+::: {.item}
+### Review a design
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Humans Must
+
+:::: {.arrows}
+
+::: {.item}
+### Make the decisions
+:::
+
+::: {.item}
+### Accept or reject the risks
+:::
+
+::: {.item}
+### Answer for the trade-offs
+:::
+
+::: {.item}
+### Give the final approval
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.danger}
+Accountability cannot be delegated to a model.
+:::
+
+## Verification Workflow
+
+:::: {.process}
+
+::: {.item}
+### Proposal
+With alternatives
+:::
+
+::: {.item}
+### Human Review
+With scenarios
+:::
+
+::: {.item}
+### Risk Analysis
+With evidence
+:::
+
+::: {.item}
+### Refinement
+Or a simpler option
+:::
+
+::: {.item}
+### Decision
+Recorded in an ADR
+:::
+::::
+
+The review can also end in a **rejection**. If it never does, it is probably a formality.
+
+## Common<br>Review Mistakes {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-7-3/evening-monitor.jpg){alt="Developer in front of a monitor in a dark office"}
+:::
+
+:::: {.cards}
+
+::: {.card .bar}
+### Accepting without a Justification
+The recommendation has no driver
+:::
+
+::: {.card .bar}
+### Thinking of the Technology First
+The tool was chosen before the problem
+:::
+
+::: {.card .bar}
+### Forgetting the Operation
+Nobody asked who maintains it at night
+:::
+
+::: {.card .bar}
+### Reviewing Only the Drawing
+A beautiful diagram receives fewer questions
+:::
+::::
+
+## Benefits of Architecture Reviews
+
+:::: {.cards .three}
+
+::: {.card}
+### Fewer Surprises
+The risks are known before the construction
+:::
+
+::: {.card}
+### Better Decisions
+The trade-offs were discussed
+:::
+
+::: {.card}
+### More Confidence
+The stakeholders know the reasons
+:::
+::::
+
+::: {.info}
+A review also teaches. The whole team learns why the system is as it is.
+:::
+
+## Key Takeaways
+
+:::: {.objectives}
+
+::: {.item}
+### Verify generated architectures
+Speed does not replace suitability
+:::
+
+::: {.item}
+### Trace the decisions
+Each one leads to a driver
+:::
+
+::: {.item}
+### Read UML critically
+It can be valid and wrong
+:::
+
+::: {.item}
+### Expose the trade-offs
+With evidence, not with adjectives
+:::
+
+::: {.item}
+### Humans remain accountable
+And give the final approval
+:::
+::::
+
+## Conclusion {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-3/bridge.jpg){alt="Bridge over a valley at dawn"}
+
+::::: {.item}
+
+> Architecture is the bridge between the requirements and the implementation.
+
+AI can propose the bridge. Someone must verify whether it **reaches the other side**, and answer for those who cross it.
+
+:::::
+
+::::::
+
+:::: {.cards .three}
+
+::: {.card .bar}
+### Assist
+AI offers alternatives and diagrams
+:::
+
+::: {.card .bar}
+### Verify
+People look for risks and evidence
+:::
+
+::: {.card .bar}
+### Approve
+Those responsible decide
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-7-3/workshop-table.jpg){alt="Team around a table with a whiteboard"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### The hardest decision to review?
+Which choice is difficult to evaluate objectively?
+:::
+
+::: {.card .outline}
+### AI as a review partner?
+How can it help without replacing the evaluation?
+:::
+
+::: {.card .outline}
+### The easiest risks to forget?
+Which ones appear only after the launch?
+:::
+
+::: {.card .outline}
+### A formal review for everything?
+Or only for some decisions? Which ones?
+:::
+::::

@@ -1,0 +1,99 @@
+---
+title: "7.1 Why Verification Matters in AI-Augmented Development"
+subtitle: "Chapter 7 · Verification and Evaluation of AI-Generated Software Artifacts"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 7](../modules/module-07/index.qmd).
+
+In every chapter so far, there was a moment in which someone stopped and checked. The requirement without a source, the payment before the reservation, and the line that seemed useless were found in this way. This chapter examines that moment. What does it mean to verify? What counts as evidence? And who answers for the result?
+
+The question became more important for a simple reason. Producing an artifact used to take longer than reading it. Today, an assistant writes in two minutes a document that takes forty minutes to evaluate. The bottleneck has moved.
+
+## Appearance Stopped Being a Clue
+
+We have always used appearance to judge quality. A document with good structure, precise vocabulary, and no spelling errors suggested an author who had thought about the subject. The clue was imperfect, but it worked, because it was difficult to write well about something without understanding it.
+
+A language model breaks this relation. It produces the form of careful work, whether or not the content is correct. The text about the wrong rule is as fluent as the text about the right one. The tone does not change when the model has no basis for what it says.
+
+The clue is not only useless. It works in the wrong direction, because a well-presented artifact receives fewer questions.
+
+## Reading Is Not Verifying
+
+To **verify** is to compare an artifact with something outside it. The definition is short and excludes much of what we call review. Someone who reads a generated class and thinks "it looks right" has compared the code with their own expectation of what such code looks like. The assistant learned from the same kind of code.
+
+@tbl-references shows what each artifact can be compared with.
+
+| Artifact | Compare with | A question that uses the reference |
+|:---|:---|:---|
+| Requirement | The source: an interview, a law, a person | Who said this? |
+| Architecture | The drivers and the quality scenarios | Which requirement needs this part? |
+| Code | The acceptance criteria and the execution | Which line satisfies AC-2? |
+| Test | The criteria, never the code | Which error would make it fail? |
+| Documentation | The code and the running system | Does this command work? |
+
+: References for verification {#tbl-references tbl-colwidths="[20,40,40]"}
+
+If there is no reference, there is no verification, only opinion. This happens often with generated artifacts. The request was vague, nobody wrote the criteria, and at the time of the review there is nothing to compare with. The solution is not to read with more attention. It is to return and obtain the reference.
+
+## Verification and Validation
+
+Two similar words name different questions. **Verification** asks whether we are building the artifact correctly, in agreement with its specification. **Validation** asks whether we are building the right one, which someone needs.
+
+An assistant can contribute to the first, because the specification and the artifact are texts that it can compare. It contributes little to the second. The need is in the people, and they are not in the conversation. Section 4.4 discussed simulated stakeholders and why their approval has no value.
+
+The two can diverge. A search that satisfies every criterion and that nobody uses was verified and not validated.
+
+## What We Are Looking For
+
+Five kinds of problems appear repeatedly in generated artifacts:
+
+- **Errors.** Something is wrong: a calculation, a multiplicity, the name of a method.
+- **Omissions.** Something is missing: the case in which the payment is refused.
+- **Unsupported assumptions.** Something was decided by nobody: a cart that expires after 30 minutes.
+- **Inconsistencies.** Two parts disagree: the diagram has three states, and the code has four.
+- **Security weaknesses.** Something works for those who should not be able to use it.
+
+The order is approximately that of difficulty. An error is on the page, and an attentive reader can find it. An omission is not on the page. To find it, the reader must know what should be there, which again requires a reference. A practical technique is to write your own list **before** reading the generated artifact: which cases must this requirement cover? Then compare. After reading a complete-looking text, it is difficult to imagine what it lacks.
+
+## Errors Are Copied
+
+A phrase in the requirements says that the search "shows all the products" found. The designer draws a list without pages. The assistant generates a query that loads everything. The generated tests confirm that everything is returned. Six months later, with 50,000 products, the page does not open.
+
+Nobody made a serious mistake. One ambiguous sentence was faithfully copied, four times. With AI, these copies are made in minutes, and all of them agree with one another, which gives the impression of consistency.
+
+You may find charts in which each phase multiplies the cost of a defect by a fixed number, such as five or ten. Section 4.4 presented a study of 171 projects that did not find such a general effect ([Menzies et al., 2016](https://arxiv.org/abs/1609.04886)). We do not need the numbers. It is enough to observe that one sentence is easier to change than a sentence, a design, a query, and a test.
+
+## How Much Is Enough?
+
+If everything must be verified with the maximum depth, the advantage of using AI disappears. If nothing is verified, the advantage is an illusion. The depth should depend on the **risk**, and three questions estimate it:
+
+1. **What happens if it is wrong?** A strange label on a button and a payment charged twice are different problems.
+2. **Would we notice?** An error on the first page is reported in an hour. An error in the rounding of a tax may stay for years.
+3. **Can we undo it?** A commit can be reverted. Personal data that was exposed cannot be collected again.
+
+A script that renames your photographs, with a backup, can be executed and observed. The code that calculates the total of an order deserves criteria written before, tests derived from them, and a second reader. "Who wrote it" is not one of the questions. The same scale is valid for code written by a person.
+
+The answer may change with time. A prototype that would be discarded has the habit of staying. When it becomes a product, the verification that was postponed must be done.
+
+## Can AI Verify AI?
+
+It can help. An assistant compares two documents without tiredness, points out terms used with two meanings, and suggests forgotten cases. The results, however, depend on the situation in ways that are difficult to predict.
+
+One experiment used two models, 116 programming problems, and a reviewer that could read the solution and could not execute it. Reviewed by the other model, the solutions of the weaker one improved: the proportion of correct answers went from 71.6% to 89.7%. In the opposite direction, the review **harmed** the solutions of the stronger one, which fell from 91.4% to 82.8%. When the stronger model reviewed its own work, it corrected three solutions and damaged three others ([Xiang et al., 2026](https://arxiv.org/html/2607.21656v1)). The study covers a single pair of models, and its authors avoid generalizing. It is sufficient to show that "reviewed by AI" does not mean "better".
+
+Models have more difficulty correcting themselves when they receive no external information, as discussed in Section 3.4 ([Huang et al., 2024](https://arxiv.org/abs/2310.01798)). This leads to a practical rule: give the reviewer something that the author did not have. The original criteria, the result of an execution, or the notes of the interview transform a second opinion into a comparison.
+
+::: {.callout-important title="Key takeaways"}
+- **To verify is to compare with something external.** Without a reference, there is only opinion.
+- **Good appearance is no longer a clue,** and it reduces the number of questions we ask.
+- **List what should be there before reading.** Omissions are not visible on the page.
+- **The depth depends on the risk:** the damage, the chance of noticing, and the possibility of undoing.
+- **A review by AI needs new information** to be more than a second opinion.
+:::
+
+## Reflection: Trust and Evidence
+
+1. Think of the last generated text or code that you accepted. With what did you compare it?
+2. Classify three artifacts of your project with the three questions of risk. Does the time you spent on each one agree with the result?
+3. A colleague says: "I asked the assistant whether the code was right, and it said yes". What would you answer?
+4. In which situation would you accept generated code without reading it? What would have to be true?

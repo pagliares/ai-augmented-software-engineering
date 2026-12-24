@@ -1,0 +1,941 @@
+---
+pagetitle: "Module 7 · Lesson 7.2 · Evaluating AI-Generated Requirements"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-7-2.pdf) · [Course website](../../index.html)
+:::
+
+## Evaluating<br>AI-Generated<br>Requirements {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-7-2/team-holograms.jpg){alt="Team at a desk with holographic charts"}
+:::
+
+Reviewing, verifying, and taking ownership of the requirements **before** they shape the architecture, the code, and the tests.
+
+## Why Review<br>Requirements? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-7-2/dominoes.jpg){alt="Row of dominoes beginning to fall"}
+:::
+
+Requirements influence everything that comes next.
+
+:::: {.steps}
+
+::: {.item}
+### Architecture
+Decisions are justified by requirements
+:::
+
+::: {.item}
+### Design and Code
+Each rule becomes lines of code
+:::
+
+::: {.item}
+### Testing
+The tests confirm the rule, right or wrong
+:::
+
+::: {.item}
+### Project Success
+The product serves its users, or not
+:::
+::::
+
+## AI Can Generate Requirements Quickly {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-2/robot-keyboard.jpg){alt="Robotic hand on a keyboard"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .outline}
+### User Stories
+:::
+
+::: {.card .outline}
+### Acceptance Criteria
+:::
+
+::: {.card .outline}
+### Functional Requirements
+:::
+
+::: {.card .outline}
+### Non-Functional Requirements
+:::
+
+::: {.card .outline}
+### Business Rules
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+Generation is easy. **Verification is essential.** The last item is the most dangerous: a business rule needs someone who decided it.
+:::
+
+## Common Requirement Problems {.dense}
+
+:::: {.cards .three .with-icons}
+
+::: {.card}
+![](images/icons/question-circle.svg)
+
+### Ambiguous
+Open to several interpretations
+:::
+
+::: {.card}
+![](images/icons/puzzle.svg)
+
+### Incomplete
+Important information is missing
+:::
+
+::: {.card}
+![](images/icons/share.svg)
+
+### Inconsistent
+Requirements contradict each other
+:::
+
+::: {.card}
+![](images/icons/x-circle.svg)
+
+### Incorrect
+It does not match the real need
+:::
+
+::: {.card}
+![](images/icons/eye.svg)
+
+### Untestable
+Nobody can say whether it was satisfied
+:::
+
+::: {.card}
+![](images/icons/lightbulb.svg)
+
+### Invented
+Nobody asked for it
+:::
+::::
+
+::: {.danger}
+The last one is typical of generated requirements, and it is usually **well written**.
+:::
+
+## Requirement Review Goals
+
+:::: {.objectives}
+
+::: {.item}
+### Is it correct?
+It matches a real need
+:::
+
+::: {.item}
+### Is it complete?
+Nothing essential is missing
+:::
+
+::: {.item}
+### Is it consistent?
+It does not contradict the others
+:::
+
+::: {.item}
+### Is it testable?
+It can be verified objectively
+:::
+
+::: {.item}
+### Does it add value?
+It deserves its place in the backlog
+:::
+::::
+
+## Requirement Quality Checklist {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-2/clipboard-man.jpg){alt="Person with a clipboard in a bright office"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .bar}
+### Clear
+:::
+
+::: {.card .bar}
+### Correct
+:::
+
+::: {.card .bar}
+### Complete
+:::
+
+::: {.card .bar}
+### Consistent
+:::
+
+::: {.card .bar}
+### Feasible
+:::
+
+::: {.card .bar}
+### Testable
+:::
+::::
+
+:::::
+
+::::::
+
+The checklist is valid for every requirement, generated or not. For the generated ones, add an item: **it has a source**.
+
+## [EXAMPLE]{.tag}<br>An Ambiguous Requirement {.dense}
+
+> "The system shall provide fast search."
+
+:::: {.cards .three .with-icons}
+
+::: {.card}
+![](images/icons/speedometer2.svg)
+
+### How fast?
+No limit was defined
+:::
+
+::: {.card}
+![](images/icons/database.svg)
+
+### In which conditions?
+How many products? At what time?
+:::
+
+::: {.card}
+![](images/icons/people.svg)
+
+### For how many users?
+Nothing about simultaneous use
+:::
+::::
+
+::: {.warn}
+Each developer will imagine a different answer. An assistant will choose one **without telling you**.
+:::
+
+## The Improved Requirement {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Before
+"The system shall provide fast search."
+:::
+
+::: {.card .light}
+### After
+"Product searches shall return results within **2 seconds** for **95% of the requests**, with 500 simultaneous users."
+:::
+::::
+
+::: {.success}
+A specific and measurable requirement is easier to implement and to verify.
+:::
+
+Now ask the question again: **who chose 2 seconds, 95%, and 500?** If it was the assistant, the requirement is measurable and still invented.
+
+## [EXAMPLE]{.tag}<br>An Incomplete Requirement {.dense}
+
+> "Customers can place orders."
+
+:::: {.icons .two}
+
+::: {.item}
+![](images/icons/credit-card.svg)
+
+### Payment
+Which methods are accepted?
+:::
+
+::: {.item}
+![](images/icons/box.svg)
+
+### Shipping
+Which options exist?
+:::
+
+::: {.item}
+![](images/icons/lock.svg)
+
+### Authentication
+Must the customer sign in?
+:::
+
+::: {.item}
+![](images/icons/bell.svg)
+
+### Confirmation
+How is the customer informed?
+:::
+::::
+
+A generated answer would fill in the four gaps. **Prefer the four questions.**
+
+## [EXAMPLE]{.tag}<br>Inconsistent Requirements {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Requirement A
+"Only **administrators** may delete products."
+:::
+
+::: {.card}
+### Requirement B
+"**Inventory managers** may delete products."
+:::
+::::
+
+::: {.danger}
+Both cannot be true, unless every inventory manager is an administrator.
+:::
+
+Each one is correct when read alone. Conflicts appear only when the requirements are read **together**, and generated documents are often produced in separate conversations.
+
+## [EXAMPLE]{.tag}<br>An Untestable Requirement {.dense}
+
+> "The user interface shall be intuitive."
+
+:::: {.cards .two}
+
+::: {.card}
+### The Problem
+"Intuitive" is an opinion. No test can confirm or deny it
+:::
+
+::: {.card}
+### The Correction
+"In a test with 10 new users, at least 9 complete a purchase in 3 minutes, without help."
+:::
+::::
+
+::: {.info}
+It must be possible to verify a requirement by a test, an observation, or a measurement.
+:::
+
+## Reviewing User Stories {.dense}
+
+> "As a **customer**, I want to **search products**, so that I can **quickly find desired items**."
+
+:::: {.cards .three}
+
+::: {.card}
+### Is the role correct?
+Who really does this? A visitor? The employee at the counter?
+:::
+
+::: {.card}
+### Is the goal clear?
+Search by name, by artist, or by code?
+:::
+
+::: {.card}
+### Is the value explicit?
+"Quickly find" repeats the goal. What does the store gain?
+:::
+::::
+
+Generated stories always have the correct **form**. Review the three contents.
+
+## Reviewing Acceptance Criteria {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-2/criteria-monitor.jpg){alt="Developer in front of a monitor with a list"}
+
+::::: {.item}
+
+The criteria define the limit between done and not done.
+
+::: {.warn}
+Weak criteria produce weak tests, and discussions at the end.
+:::
+
+:::::
+
+::::::
+
+:::: {.cards .four}
+
+::: {.card .outline}
+### Specific
+:::
+
+::: {.card .outline}
+### Measurable
+:::
+
+::: {.card .outline}
+### Testable
+:::
+
+::: {.card .outline}
+### Complete
+:::
+::::
+
+## [EXAMPLE]{.tag}<br>Reviewing the Criteria of the Search {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Too Vague
+
+> "Search should work correctly."
+
+There is no result to observe.
+
+:::::
+
+::::: {.item}
+
+### Improved Criteria
+
+:::: {.arrows}
+
+::: {.item}
+### "guitar" finds "Electric Guitar"
+:::
+
+::: {.item}
+### Part of a word is enough: "guit"
+:::
+
+::: {.item}
+### Without results, a message says so
+:::
+
+::: {.item}
+### The answer appears within 2 seconds
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+Examples are better than adjectives. "Returns relevant results" would be another vague criterion.
+:::
+
+## [THE SOURCE]{.tag}<br>Does Every Detail Have a Source? {.dense}
+
+In the interview, the manager of BlueVelvet asked to see the searches without results.
+
+| Generated criterion | Source in the interview | Decision |
+|---|---|---|
+| The list shows the term and the date | "I'd like to know that they asked" | Keep |
+| The list shows the **e-mail** of the customer | None | **Remove** |
+
+::: {.danger}
+One plausible line would create the collection of personal data, with legal obligations.
+:::
+
+Ask for a quotation beside each criterion. Then open the source and read it.
+
+## Reviewing Non-Functional Requirements
+
+Generated requirements tend to describe functions and to forget the qualities. Check each area.
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Performance
+:::
+
+::: {.card}
+### Security
+:::
+
+::: {.card}
+### Availability
+:::
+
+::: {.card}
+### Scalability
+:::
+
+::: {.card}
+### Usability
+:::
+::::
+
+Or the opposite happens: the qualities appear with **precise numbers that nobody chose**, such as "99.99% availability".
+
+## [CASE STUDY]{.tag}<br>BlueVelvet: the Product Search {.dense}
+
+> **Prompt:** "Generate requirements for the product search."
+
+:::: {.cards .two}
+
+::: {.card}
+### Are there filters?
+Category, price, artist, and availability
+:::
+
+::: {.card}
+### Are the special cases covered?
+No results, spelling mistakes, and accents
+:::
+
+::: {.card}
+### Is the performance specified?
+Time, users, and number of products
+:::
+
+::: {.card}
+### Are the goals of the business represented?
+Knowing what was searched for and not found
+:::
+::::
+
+The last item came from the manager. It would hardly appear in a generated list.
+
+## Identifying Missing Requirements {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-2/highlighted-text.jpg){alt="Magnifying glass on a highlighted text"}
+
+::::: {.item}
+
+> "Review these requirements and identify missing functions. For each one, say who would need it."
+
+AI usually suggests:
+
+:::: {.arrows}
+
+::: {.item}
+### Reviews by customers
+:::
+
+::: {.item}
+### A wishlist
+:::
+
+::: {.item}
+### The history of orders
+:::
+
+::: {.item}
+### Notifications
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+They are **questions** for the stakeholders, not requirements. The next slide shows who to ask.
+:::
+
+## Reviewing Stakeholder Coverage {.dense}
+
+Each requirement represents a point of view.
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Business Owners
+Goals and costs
+:::
+
+::: {.card}
+### Customers
+Their tasks
+:::
+
+::: {.card}
+### Support Team
+Problems of daily use
+:::
+
+::: {.card}
+### Engineers
+Operation and maintenance
+:::
+
+::: {.card}
+### Compliance
+Laws and contracts
+:::
+::::
+
+::: {.info}
+Write the stakeholder beside each requirement. A group that does not appear was probably **not heard**.
+:::
+
+## AI-Assisted Requirement Reviews {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Prompt
+
+```
+Act as a requirements engineer.
+Review the attached requirements
+against the interview notes.
+Report ambiguities, gaps,
+conflicts, and items without
+a source.
+Quote the text of each finding.
+Do not rewrite anything.
+```
+
+:::::
+
+::::: {.item}
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Ambiguities
+Vague terms and limits
+:::
+
+::: {.card .bar}
+### Gaps
+Cases without an answer
+:::
+
+::: {.card .bar}
+### Conflicts
+Rules that disagree
+:::
+
+::: {.card .bar}
+### No Source
+Items nobody requested
+:::
+::::
+
+:::::
+
+::::::
+
+With the notes attached, the review has a **reference**. Without them, it compares the text with the average project.
+
+## [CASE STUDY]{.tag}<br>Brownfield: Sparkling Waters Hostel {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-2/hostel-reception.jpg){alt="Reception desk of a hostel"}
+
+::::: {.item}
+
+Requirement recovered by AI, for a **typical** hostel:
+
+> "Receptionists can manage guests."
+
+::: {.danger}
+The code says otherwise: they can **see** the guests. Only administrators register and change them.
+:::
+
+:::::
+
+::::::
+
+:::: {.cards .three}
+
+::: {.card .bar}
+### Which actions?
+"Manage" hides four operations
+:::
+
+::: {.card .bar}
+### Who may do it?
+`@PreAuthorize` answers
+:::
+
+::: {.card .bar}
+### Is personal data protected?
+The LGPD applies
+:::
+::::
+
+## Verification Workflow
+
+:::: {.process}
+
+::: {.item}
+### Draft
+Generated with the sources attached
+:::
+
+::: {.item}
+### Human Review
+People first, without the AI review
+:::
+
+::: {.item}
+### Defects
+Recorded, with the reason
+:::
+
+::: {.item}
+### Refinement
+Corrected, with the stakeholders
+:::
+
+::: {.item}
+### Approval
+Name, version, and date
+:::
+::::
+
+Requirements improve in small cycles. If the text changes after the approval, the approval **is no longer valid** for it.
+
+## Common Review Mistakes {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Reviewing Only the Wording
+The text is good, the need is wrong
+:::
+
+::: {.card}
+### Ignoring the Value
+Nobody asks what it is for
+:::
+
+::: {.card}
+### Ignoring Stakeholders
+The support team finds out at the launch
+:::
+
+::: {.card}
+### Skipping the Qualities
+Security appears after the incident
+:::
+
+::: {.card}
+### Assuming That AI Is Correct
+Because the format is perfect
+:::
+::::
+
+::: {.warn}
+The review is systematic. It is not a final correction of spelling.
+:::
+
+## Human Responsibilities {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### AI Can Assist
+
+:::: {.arrows}
+
+::: {.item}
+### Draft requirements
+:::
+
+::: {.item}
+### Suggest improvements
+:::
+
+::: {.item}
+### Point out inconsistencies
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Humans Are Accountable For
+
+:::: {.arrows}
+
+::: {.item}
+### Agreement with the stakeholders
+:::
+
+::: {.item}
+### Priorities
+:::
+
+::: {.item}
+### Approval and final decisions
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.note}
+AI supports the judgment. It does not replace it.
+:::
+
+## Benefits of Requirement Reviews {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-2/team-applause.jpg){alt="Team celebrating around a monitor"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Fewer misunderstandings
+:::
+
+::: {.item}
+### Better decisions of architecture
+:::
+
+::: {.item}
+### Less rework
+:::
+
+::: {.item}
+### Tests with a clear reference
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.success}
+Correcting a sentence is easier than correcting the sentence, the design, the code, and the tests.
+:::
+
+## Key Takeaways {.dense}
+
+:::: {.objectives}
+
+::: {.item}
+### Generated requirements need verification
+Good form is not good content
+:::
+
+::: {.item}
+### The defects are predictable
+Ambiguous, incomplete, inconsistent, or invented
+:::
+
+::: {.item}
+### Every item needs a source
+And a person who decided it
+:::
+
+::: {.item}
+### Testability is not negotiable
+If it cannot be verified, it is not ready
+:::
+
+::: {.item}
+### Humans approve
+Agreement and priorities are human decisions
+:::
+::::
+
+## Conclusion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-7-2/plans-window.jpg){alt="Person leaning over plans beside a window"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Foundation
+Requirements are the base of the project
+:::
+
+::: {.card}
+### Reference
+Without a source, there is nothing to verify against
+:::
+
+::: {.card}
+### AI as a Partner
+It accelerates the draft and the review
+:::
+
+::: {.card}
+### Quality
+Verification transforms a draft into a requirement
+:::
+::::
+
+## Open Floor Discussion
+
+:::: {.cards .two}
+
+::: {.card .outline}
+### Which defect is the most difficult to notice?
+:::
+
+::: {.card .outline}
+### How can AI help to find a requirement that nobody thought of?
+:::
+
+::: {.card .outline}
+### What makes a requirement truly testable?
+:::
+
+::: {.card .outline}
+### Should a person review every generated requirement, without exceptions?
+:::
+::::

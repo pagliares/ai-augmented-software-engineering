@@ -1,0 +1,113 @@
+---
+title: "7.3 Evaluating AI-Generated Architectures and Designs"
+subtitle: "Chapter 7 · Verification and Evaluation of AI-Generated Software Artifacts"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 7](../modules/module-07/index.qmd).
+
+A requirement can be compared with what someone said. Code can be executed. An architecture is in the middle: it does not exist yet, and it makes promises about the future. "This design is scalable" is a prediction. How do we verify a prediction?
+
+Section 5.4 introduced the review with quality scenarios. This section uses it on a generated proposal and adds a question for each statement: **what would show that this is false?**
+
+## The Proposal
+
+The team of **BlueVelvet Music Store** now has an approved story, US-14: when a product returns to stock, everyone who requested it receives one e-mail by the end of the next morning. As in the previous sections, the case is fictional. The team asks an assistant how to implement it and receives a page with a diagram and this summary:
+
+> We recommend an event-driven architecture. The inventory module publishes a `ProductRestocked` event to a message broker. A dedicated notification microservice consumes the event, retrieves the subscribers from its own database, and sends the messages. This solution is highly scalable, ensures reliable delivery, decouples the components, and follows industry best practices.
+
+Nothing in the paragraph is absurd. Large companies work in this way. The review must find out whether **this** store should.
+
+## Separate the Statements
+
+The paragraph mixes decisions with promises. The first step is to separate them and ask each one for evidence, as in @tbl-claims.
+
+| Statement | What it would need | What the team found |
+|:---|:---|:---|
+| "Highly scalable" | A volume that a simpler solution does not support | Perhaps 40 messages per day |
+| "Reliable delivery" | An explanation of what happens in each failure | Not explained |
+| "Decouples the components" | Parts that change separately | One team, one release |
+| "Best practices" | A driver that needs them | None |
+
+: Statements and evidence {#tbl-claims tbl-colwidths="[26,42,32]"}
+
+The number of messages is an estimate, made with the manager in two minutes. It could be wrong by a factor of ten without changing the conclusion. Verification does not always need precision.
+
+"Best practices" is not evidence for anything. It says that others did it, without saying whether their situation was similar. When you find the expression, ask which practice, for which problem, and at what cost.
+
+## Follow a Scenario
+
+The most promising statement is about reliability, because the store does need it. The team follows a concrete story through the diagram:
+
+> Three copies of a record arrive on Tuesday at 5 p.m. Seven people are waiting. After the fourth e-mail, the server restarts.
+
+What happens to the other three people? And could the first four receive the message again?
+
+In the proposed diagram, there is no answer. If the event is considered processed when it is received, three people are forgotten. If it is processed again from the beginning, four people receive two messages, and AC-4 is violated. The broker does not solve the problem. It only moves the question to another place.
+
+The diagram showed boxes and arrows, and all of them assumed that everything works. This is a common characteristic of generated diagrams, and the reason why each review needs at least one scenario of **failure**.
+
+## Look for the Simplest Alternative
+
+The team asks the assistant for a second proposal, now with the constraints: one application, one PostgreSQL database, three developers, forty messages per day, and a delay of some hours accepted by the manager.
+
+The answer is a table and a scheduled task:
+
+- the table has one line for each request, with the product, the address, and the date of sending;
+- every morning, a task looks for requests without a date of sending and with the product in stock;
+- for each one, it sends the message and records the date.
+
+The team submits it to the same scenario. After the restart, the four lines with a date are ignored, and the other three are sent on the next execution. It is much better, and there is still a small window. If the server stops **after** sending a message and **before** recording the date, that person receives it twice.
+
+This is a real trade-off. Recording before sending eliminates the repetition and creates the opposite risk: a person who never receives the message. The team chooses the repetition, which is a small annoyance, and takes it to the manager, because the approved AC-4 says "at most one". The manager agrees, and the criterion changes to "each request produces one e-mail. In case of a failure of the server, it may be repeated".
+
+The review of the architecture corrected the requirement. This happens often, and it is one more reason to do it before the code.
+
+## Reviewing the Diagrams
+
+A generated diagram can fail in two different ways. It can be **invalid**, with an arrow that does not exist in UML, or it can be **false**, with correct notation and wrong content. Tools detect the first. For the second, each type of diagram has its own question:
+
+| Diagram | Question | Typical error |
+|:---|:---|:---|
+| Component | What is the responsibility of this box, in one sentence? | Two boxes with the same one |
+| Class | Can you say each association aloud, in both directions? | `Payment` connected to `Customer`, and not to `Order` |
+| Sequence | What happens if this message has no answer? | Only the path in which everything works |
+| Deployment | What stops if this node stops? | A database without a backup |
+
+: Questions for each diagram {#tbl-diagram-questions tbl-colwidths="[16,46,38]"}
+
+There is also a comparison that people forget: the diagrams **with one another**. A class that sends messages in the sequence diagram should exist in the class diagram, with that method. Generated in separate requests, they often disagree. An assistant can do this comparison well, if it receives both.
+
+## Reviewing Patterns
+
+The same applies to design patterns. The name of a class proves nothing: a `NotificationFacade` that calls a single class is not a facade, but an additional step.
+
+For each pattern, ask what the code would look like without it. If the answer is "the same, with two fewer files", the pattern is not solving anything. In the notification, the assistant suggested a *Strategy* for the channels: e-mail, SMS, and push. With a single channel approved, the team registered the suggestion and did not implement it. If the second channel arrives one day, the change will take an hour.
+
+## When the System Already Exists
+
+In a brownfield project, the generated description claims to represent something real, and this makes the verification **easier**. Every statement can be checked.
+
+For **Sparkling Waters Hostel**, an assistant that receives only the front end may state that `CustomerService` "contains the business logic" and that "access is protected by roles". Opening the class shows that it only forwards requests by HTTP. A direct call to the back end shows that the roles do not protect it. Two statements, two minutes.
+
+Prefer statements that lead to an action you can execute. "The architecture is adequate" cannot be verified. "The back end refuses requests without authentication" can, and here it is false.
+
+## Deciding
+
+The review ends with a decision, and not with a list of comments. There are three possibilities: accept, correct, or reject. The team **rejects** the first proposal, **accepts** the second with one correction, and records both in an ADR. The rejected alternative is the most useful part of the record. Someone will suggest a message broker again in a year, and the document will say why it was not chosen and which change would justify it.
+
+Rejecting did not mean that the assistant failed. The first request had no constraints, and the answer was typical for a request without constraints. The second was good because the review had discovered what to say.
+
+::: {.callout-important title="Key takeaways"}
+- **Separate decisions from promises,** and ask each promise what would show that it is false.
+- **"Best practice" is not evidence.** Ask which problem it solves here.
+- **Follow at least one failure through the diagram.** Generated diagrams tend to show only success.
+- **Submit the simplest alternative to the same scenario.** It must also pass.
+- **The review can change the requirement.** Return to the person who approved it.
+:::
+
+## Reflection: Examining a Promise
+
+1. Choose a statement about quality in the architecture of your project. What would show that it is false?
+2. Between a repeated e-mail and a lost one, the team chose the repetition. For which messages would you choose the opposite?
+3. Which change in BlueVelvet would justify the first proposal?
+4. Take a diagram that you generated or drew, and follow a failure through it. What did you find?
