@@ -1,0 +1,109 @@
+---
+title: "5.4 Architecture Evaluation, Decision Records, and Human Review"
+subtitle: "Chapter 5 · AI-Assisted Software Architecture and Design"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 5](../modules/module-05/index.qmd).
+
+A program can be tested. An architecture, before the code exists, can only be examined. The **architecture review** is this examination: a group of people asks whether the proposed structure serves the requirements, and what could go wrong.
+
+There is no perfect architecture to serve as a reference. There are architectures that are suitable for a situation, and the review must keep the situation in view.
+
+## Trade-Offs
+
+A **trade-off** exists when improving one quality harms another. A second server increases availability and cost. Additional authentication increases security and reduces convenience. A flexible design accepts more changes and is harder to understand.
+
+Consider the best-known case. A **monolith** is simple to develop, test, and deploy, and all its parts are released and scaled together. **Microservices** can be released and scaled separately, in exchange for network failures, distributed data, and more operation.
+
+A frequent recommendation is to begin with a monolith and extract services when a real need appears ([Fowler, 2015](https://www.martinfowler.com/bliki/MonolithFirst.html)). It is a recommendation based on experience, and the same site publishes [an article that disagrees](https://www.martinfowler.com/articles/dont-start-monolith.html). For three developers and an uncertain product, the first position is easier to defend. For another company, it may not be.
+
+## Reviewing with Scenarios
+
+"Is this architecture good?" has no answer. Use the scenarios of Section 5.1 and follow each one through the structure:
+
+> The payment provider does not answer for ten minutes on a Saturday afternoon.
+
+Which part notices? What does the customer see? Are the items still reserved? Who is informed? If nobody can answer, the review has found a risk. A **risk** is a decision, or the absence of one, that may prevent the system from meeting a requirement.
+
+A review looks for four things: the **decisions** and their reasons, the **assumptions** taken for granted, the **risks**, and the **constraints**. It is collaborative. The purpose is not to find someone to blame, and the author of the proposal should be the first to benefit.
+
+## AI as a Reviewer
+
+An assistant is always available and does not hesitate to criticize the work of a senior colleague. This makes it a good first reviewer:
+
+```text
+Act as an architecture reviewer. Attached are the proposal,
+the requirements, and four quality scenarios.
+Follow each scenario through the components, step by step.
+Report only points where a scenario may fail.
+For each one: the scenario, the component, the reason,
+and what information would confirm or dismiss it.
+Do not suggest new technologies.
+```
+
+The generic version of this request, "identify strengths, weaknesses, and risks", returns the same list for almost any system: single point of failure, scalability, security, coupling. Each item may be true and irrelevant. The scenarios force the review to deal with your system.
+
+Pay attention to the **order**. If the team reads the AI review first, it tends to discuss those points and forget to look for others. Let the people review alone for some minutes, write down what they found, and only then compare.
+
+## Comparing Alternatives
+
+Asked to compare two architectures, an assistant will fill in a complete table, with "high" and "low" in every cell. Add a column for the **evidence**:
+
+| Quality | Monolith | Microservices | Evidence |
+|:---|:---|:---|:---|
+| Cost in the first year | Lower | Higher | Quotation for one server and for five |
+| 500 simultaneous searches | Probably sufficient | Sufficient | Load test with a prototype |
+| Independent releases | No | Yes | Is there a need? One team, one release per week |
+
+: A comparison that can be checked {#tbl-comparison tbl-colwidths="[24,20,20,36]"}
+
+A cell without evidence is an opinion. It may be correct, and the team should know that it is one. When the answer matters and nobody knows it, build a small prototype and measure. AI makes these prototypes cheaper too, which may be one of its best contributions to architecture.
+
+## Recording the Decision
+
+Six months later, someone will ask why the system is a monolith. The code does not answer. An **architecture decision record** (ADR) does. The format proposed by Michael Nygard has a title, a status, the context, the decision, and the consequences, in one or two pages ([Nygard, 2011](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)):
+
+```text
+ADR-001: Start as a modular monolith
+Status: accepted, 10 March, by the development team
+
+Context: Three developers, one store, and no data about traffic.
+The launch is in six months.
+
+Decision: One Spring Boot application, with separate modules
+for catalog, orders, and customers.
+
+Consequences:
++ One deployment to operate and monitor.
+- Modules cannot be scaled separately.
+- The boundaries depend on discipline and code review.
+Review this decision when a module needs its own release cycle.
+```
+
+Note that the consequences include the negative ones, and that the record says when to reconsider. If the decision changes, write a new record that replaces it and keep the old one. The history is part of the value.
+
+## Can AI Write the Rationale?
+
+In a study with 100 real architecture problems, five models generated the reasons for a known decision. Their answers covered between 63% and 72% of the arguments given by the human experts. Most of what they wrote was not in the experts' answers, and the evaluators considered between 64% and 69% of these additional arguments helpful. Between 1.6% and 3.2% were potentially misleading ([Zhou et al., 2025](https://arxiv.org/abs/2504.20781v1)).
+
+The result is encouraging, and it needs a careful reading. The models produced *good arguments* for a decision. An ADR should record *the* reason, the one that actually convinced the team. If the choice was made because the company already pays for a certain database, an elegant paragraph about performance is false documentation, even when each sentence about performance is true.
+
+Use the assistant to organize notes, to suggest consequences that were forgotten, and to criticize the text. Supply the context and the reason yourself.
+
+## Human Review and Approval
+
+The final approval belongs to those who will answer for the system. As in Chapter 4, it needs a name, a version, and a date. The approval also records the **accepted risks**. "We know that a failure of the server interrupts the sales, and we accept this in the first year" is a legitimate decision. The same fact, discovered on a Saturday afternoon, is an accident.
+
+::: {.callout-important title="Key takeaways"}
+- **Review with scenarios.** Follow each one through the components.
+- **People first, AI second.** Compare the findings afterwards.
+- **Demand evidence in comparisons,** and use a prototype when it is missing.
+- **An ADR records the real reason.** AI can improve the text, not supply the motive.
+:::
+
+## Reflection: Judging a Proposal
+
+1. Write a scenario that would show the weakest point of the architecture of your project.
+2. A decision was made because the technical leader prefers a certain framework. How would you write the ADR?
+3. The AI review found twelve risks, and the team had found four. How would you use both lists?
+4. Which risk would you accept in the first year of BlueVelvet? Who should approve it?

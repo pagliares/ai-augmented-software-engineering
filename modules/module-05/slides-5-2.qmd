@@ -1,0 +1,601 @@
+---
+pagetitle: "Module 5 · Lesson 5.2 · UML and System Modeling"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-5-2.pdf) · [Course website](../../index.html)
+:::
+
+## UML and<br>System Modeling {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-5-2/control-center.jpg){alt="Illustration of a team at a round control center"}
+:::
+
+Communicating software designs effectively, visualizing systems from multiple perspectives, and using AI to generate models.
+
+[UML]{.tag} [AI-ASSISTED]{.tag}
+
+## [THE FOUNDATION]{.tag}<br>Why Model Software Systems?
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-2/blueprint-desk.jpg){alt="Architect drawing a plan on a large table"}
+
+:::::: {.item}
+Models simplify complexity. They help engineers to:
+
+- Understand complex systems
+- Communicate design decisions
+- Analyze alternatives
+- Document architectures
+- Support collaboration
+::::::
+:::::::
+
+## What Is UML?
+
+The **Unified Modeling Language** is a standard notation for software modeling.
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Standard Notation
+A common visual language across teams and tools
+:::
+
+::: {.item}
+![](images/icons/layers.svg)
+
+### Multiple Diagrams
+Distinct diagram types for different needs
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Many Viewpoints
+Captures structure, behavior, and deployment
+:::
+::::
+
+## Different Questions, Different Models
+
+No single diagram answers every question.
+
+| Question | Diagram |
+|---|---|
+| What does the system do? | Use Case Diagram |
+| What concepts exist? | Class Diagram |
+| How do components interact? | Sequence Diagram |
+| How is the software organized? | Component Diagram |
+| Where does the software run? | Deployment Diagram |
+
+## Modeling the BlueVelvet Music Store
+
+Different diagrams support different stakeholders.
+
+:::: {.ruled}
+::: {.item}
+[01]{.number}
+
+### Customer Interactions
+:::
+
+::: {.item}
+[02]{.number}
+
+### Domain Concepts
+:::
+
+::: {.item}
+[03]{.number}
+
+### Purchase Workflows
+:::
+
+::: {.item}
+[04]{.number}
+
+### Software Components
+:::
+
+::: {.item}
+[05]{.number}
+
+### Deployment Architecture
+:::
+::::
+
+## [BEHAVIORAL VIEW]{.tag}<br>Use Case Diagrams
+
+:::: {.cards .two}
+::: {.card .light}
+### Purpose
+Understand system functionality from the user's perspective.
+:::
+
+::: {.card}
+### Focus On
+- Actors
+- Goals
+- System capabilities
+:::
+::::
+
+Useful during requirements engineering.
+
+## BlueVelvet Use Case Example
+
+:::: {.cards .two}
+::: {.card .light}
+### Actors
+- Customer
+- Administrator
+:::
+
+::: {.card}
+### Use Cases
+- Browse Products
+- Search Products
+- Add to Cart
+- Place Order
+- Manage Products
+:::
+::::
+
+::: {.info}
+Use cases connect requirements and design.
+:::
+
+## [AI-ASSISTED]{.tag}<br>Use Case Modeling with AI
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt Example
+*"Generate a UML Use Case Diagram for BlueVelvet Music Store."*
+:::
+
+::: {.card}
+### AI Can Help
+- Identify actors
+- Suggest use cases
+- Point to functionality that may be missing
+:::
+::::
+
+## [STRUCTURAL VIEW]{.tag}<br>Class Diagrams
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-2/library-shelves.jpg){alt="Library shelves in warm light"}
+
+:::::: {.item}
+### Purpose
+Model the structure of the domain.
+
+### Focus On
+
+- Classes
+- Attributes
+- Relationships
+
+Useful during design and implementation.
+::::::
+:::::::
+
+## BlueVelvet Class Diagram Example
+
+Class diagrams capture domain knowledge.
+
+:::: {.cards .three-two}
+::: {.card}
+### Customer
+:::
+
+::: {.card}
+### Product
+:::
+
+::: {.card}
+### ShoppingCart
+:::
+
+::: {.card}
+### Order
+:::
+
+::: {.card}
+### Payment
+:::
+::::
+
+::: {.note}
+The names are the easy part. The knowledge is in the relationships: can an order have more than one payment? Can a customer have several carts?
+:::
+
+## [AI-ASSISTED]{.tag}<br>Class Modeling with AI
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt Example
+*"Generate a UML Class Diagram for an online music store."*
+:::
+
+::: {.card}
+### AI Can Assist
+- Entity identification
+- Relationship discovery
+- Initial model creation
+:::
+::::
+
+::: {.warn}
+Human review remains necessary to validate correctness and intent.
+:::
+
+## [BEHAVIORAL VIEW]{.tag}<br>Sequence Diagrams
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-2/dominoes.jpg){alt="Row of falling dominoes"}
+
+:::::: {.item}
+### Purpose
+Understand interactions over time.
+
+### Focus On
+
+- Messages
+- Objects
+- Execution order
+
+Useful for understanding workflows.
+::::::
+:::::::
+
+## BlueVelvet Sequence Example {.compact}
+
+![](../../book/figures/checkout-sequence.svg){.figure-wide alt="Sequence diagram with five participants. The customer confirms the order in the checkout controller, which calls the order service. The service reserves the items, requests the payment from the provider, receives the approval, and confirms the order."}
+
+Sequence diagrams show which part sends each message, and in what order.
+
+## [AI-ASSISTED]{.tag}<br>Sequence Modeling with AI
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt Example
+*"Generate a sequence diagram for the checkout process."*
+:::
+
+::: {.card}
+### Useful For
+- Workflow analysis
+- Service interactions
+- API design
+:::
+::::
+
+## [ARCHITECTURE VIEW]{.tag}<br>Component Diagrams
+
+:::: {.cards .two}
+::: {.card .light}
+### Purpose
+Understand the logical structure of the software.
+:::
+
+::: {.card}
+### Focus On
+- Components
+- Dependencies
+- Interfaces
+:::
+::::
+
+Useful during architecture design.
+
+## BlueVelvet Components
+
+:::: {.layers}
+::: {.item}
+### Presentation
+Controllers and web pages
+:::
+
+::: {.item}
+### Business Logic
+Catalog, cart, order, and payment services
+:::
+
+::: {.item}
+### Data Access
+Repositories
+:::
+
+::: {.item}
+### Data
+Persistent database storage
+:::
+::::
+
+Components describe how the system is organized internally. Each arrow is a dependency.
+
+## [AI-ASSISTED]{.tag}<br>Component Modeling with AI
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt Example
+*"Generate a UML Component Diagram for BlueVelvet Music Store."*
+:::
+
+::: {.card}
+### AI Can Help Identify
+- Components
+- Interfaces
+- Dependencies
+:::
+::::
+
+## Deployment<br>Diagrams {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-5-2/data-center-corridor.jpg){alt="Corridor of a data center in blue light"}
+:::
+
+Understand where the software executes: servers, containers, databases, and external systems.
+
+Useful for modern software architectures.
+
+## BlueVelvet Deployment Example
+
+:::: {.cards .four}
+::: {.card}
+### Browser
+The customer interacts through web pages
+:::
+
+::: {.card}
+### Spring Boot application
+Handles requests and business logic
+:::
+
+::: {.card}
+### PostgreSQL database
+Persistent data storage
+:::
+
+::: {.card}
+### Payment provider API
+External payment processing
+:::
+::::
+
+::: {.note}
+The application is in the center: the browser calls it, and it calls the database and the payment provider.
+:::
+
+Deployment diagrams connect software and infrastructure.
+
+## [AI-AUGMENTED]{.tag}<br>Deployment Scenarios with an LLM
+
+:::: {.cards .two}
+::: {.card}
+### Scenario A: cloud model
+- Browser → Spring Boot application
+- Spring Boot application → PostgreSQL
+- Spring Boot application → **OpenAI API**
+:::
+
+::: {.card}
+### Scenario B: local model
+- Browser → Spring Boot application
+- Spring Boot application → PostgreSQL
+- Spring Boot application → **Local LLM (Ollama)**
+:::
+::::
+
+::: {.note}
+Only one node changes, and so do the cost, the privacy, and the hardware. Deployment models support this discussion.
+:::
+
+## [BROWNFIELD EXAMPLE]{.tag}<br>Sparkling Waters Hostel
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-2/hostel-courtyard.jpg){alt="Hostel with balconies and a courtyard at sunset"}
+
+:::::: {.item}
+AI can help to generate models from existing assets:
+
+- Source code
+- Package structure
+- Database schema
+- Existing documentation
+
+Useful for architecture recovery.
+::::::
+:::::::
+
+## Architecture Recovery with UML
+
+Models help us to understand legacy systems.
+
+:::: {.cards .two .numbered-cards}
+::: {.card}
+### Class Diagrams
+Recovered domain structure
+:::
+
+::: {.card}
+### Component Diagrams
+Recovered module organization
+:::
+
+::: {.card}
+### Deployment Diagrams
+Recovered runtime topology
+:::
+
+::: {.card}
+### Interaction Flows
+Recovered behavioral paths
+:::
+::::
+
+## AI as a Modeling Assistant
+
+AI accelerates modeling activities.
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Diagram Generation
+:::
+
+::: {.item}
+![](images/icons/pencil-square.svg)
+
+### Model Refinement
+:::
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Documentation Creation
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Consistency Checking
+:::
+
+::: {.item}
+![](images/icons/search.svg)
+
+### Architecture Recovery
+:::
+::::
+
+## [VERIFICATION]{.tag}<br>Checking a Generated Diagram
+
+A diagram can be well drawn and wrong. Four checks:
+
+:::: {.cards .two .numbered-cards}
+::: {.card}
+### Source
+Does each element come from a requirement or from the code?
+:::
+
+::: {.card}
+### Absence
+What should be there and is not?
+:::
+
+::: {.card}
+### Consistency
+Do the diagrams use the same names and relationships?
+:::
+
+::: {.card}
+### Notation
+Do the arrows and symbols say what we mean?
+:::
+::::
+
+## Common Modeling Mistakes
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-2/tangled-board.jpg){alt="Board covered with notes connected by tangled strings"}
+
+:::::: {.item}
+- Modeling everything
+- Excessive detail
+- Outdated diagrams
+- Treating UML as the goal
+- Blindly accepting AI-generated models
+
+::: {.warn}
+Models should serve communication.
+:::
+::::::
+:::::::
+
+## Best Practices
+
+:::: {.arrows}
+::: {.item}
+### Model only what is useful
+:::
+
+::: {.item}
+### Choose the appropriate diagram
+:::
+
+::: {.item}
+### Keep diagrams simple
+:::
+
+::: {.item}
+### Review AI-generated models
+:::
+
+::: {.item}
+### Use models to support decisions
+:::
+::::
+
+## Key Takeaways {.photo-left}
+
+::: {.photo}
+![](images/lesson-5-2/glass-wall-diagram.jpg){alt="Illustration of a person studying diagrams on a glass wall"}
+:::
+
+- UML provides multiple views of a system
+- Different diagrams answer different questions
+- Models support communication and analysis
+- AI can accelerate model creation and recovery
+- Models are tools, not objectives
+
+## [LET'S DISCUSS]{.tag}<br>Open Floor Discussion
+
+:::: {.cards .two}
+::: {.card .outline}
+Which UML diagram do you find most **useful**?
+:::
+
+::: {.card .outline}
+Which diagram would you generate **first** for BlueVelvet?
+:::
+
+::: {.card .outline}
+Which diagram suits **Sparkling Waters Hostel** best?
+:::
+
+::: {.card .outline}
+How can AI **improve** software modeling activities?
+:::
+::::

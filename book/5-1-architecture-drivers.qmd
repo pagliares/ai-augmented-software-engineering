@@ -1,0 +1,96 @@
+---
+title: "5.1 Architecture Drivers, Constraints, and AI-Generated Alternatives"
+subtitle: "Chapter 5 · AI-Assisted Software Architecture and Design"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 5](../modules/module-05/index.qmd).
+
+Chapter 4 ended with requirements that someone approved. This chapter turns them into a structure: which parts the system has, what each part does, and how they communicate.
+
+**Software architecture** is the set of structures and decisions that shape a system and are expensive to change later. Choosing the color of a button is not architecture. Choosing to split the system into five services that communicate over a network is.
+
+Ask an assistant for "an architecture for an online music store" and you will receive one in seconds, with boxes, technologies, and justifications. The text is usually coherent. The difficulty is that the request contains almost nothing that would distinguish your store from any other. This section shows what is missing.
+
+## What Drives an Architecture
+
+An **architectural driver** is something that has a strong influence on the structure. Not every requirement does. Showing the price in the product page affects one screen. Accepting payments affects security, integrations, and the behavior of the system when another company is unavailable.
+
+Drivers come from five sources:
+
+- **Functional requirements** that cross several parts of the system, such as checkout.
+- **Quality requirements**, such as performance, security, availability, and maintainability.
+- **Business goals**, such as opening the store before a certain date.
+- **Technical constraints**, such as a database that the company already operates.
+- **Organizational constraints**, such as the size and experience of the team.
+
+A **constraint** is a decision that has already been made for you. It deserves attention because it removes alternatives before the comparison starts. A team of three people that knows only Java and has no one to operate servers at night cannot choose freely, whatever the diagrams say.
+
+An assistant can extract candidate drivers from a requirements document. It has no access to the constraints that nobody wrote down, and these are often the decisive ones.
+
+## Quality in Concrete Terms
+
+"The system must be scalable" does not help to choose an architecture. Section 4.2 showed how to write quality requirements that can be verified. Architects often use a **scenario** with the same purpose:
+
+> On the day of a special vinyl release, 500 customers search the catalog at the same time. The results appear within 2 seconds for 95% of the searches.
+
+The scenario has a situation, a load, and an expected response. With it, we can ask whether one server is enough. Without it, an assistant tends to supply its own idea of "scalable", which usually means a much larger company.
+
+Different qualities also require different means. @tbl-qualities shows examples, which are possibilities and not rules.
+
+| Quality | Possible means | What it costs |
+|:---|:---|:---|
+| Scalability | Several instances, caching, separate services | More infrastructure and operation |
+| Availability | Redundancy, automatic recovery | Duplicated resources |
+| Security | Additional controls, isolation of sensitive data | Development time, less convenience |
+| Simplicity | One deployable unit | Parts cannot be scaled separately |
+
+: Qualities and their consequences {#tbl-qualities tbl-colwidths="[20,44,36]"}
+
+## Styles Are Vocabulary
+
+An **architectural style** names a known way to organize a system. In a **layered** architecture, each layer uses the one below it. A **monolith** is deployed as one unit. **Microservices** are deployed independently. In an **event-driven** system, parts react to events, and in a **client-server** system, one part requests and another responds.
+
+These terms answer different questions and can be combined. An application can be layered inside, monolithic in its deployment, and client-server in its communication. When an assistant offers "layered or monolithic?" as if they were opposites, the comparison itself is wrong.
+
+## Asking for Alternatives
+
+A request for *the* architecture returns one answer and hides the others. Ask for alternatives, and give the context that makes them different from generic ones:
+
+```text
+Act as a software architect. Attached are the approved requirements
+of BlueVelvet and three quality scenarios.
+Constraints: three developers with Java experience, one small server,
+launch in six months.
+Propose three architectures that differ in structure,
+not only in technology.
+For each one, give: main components, how it meets each scenario,
+what it makes difficult, and what would have to be true
+for it to be the best choice.
+Mark every assumption that is not in the documents.
+```
+
+Two lines do most of the work. "Differ in structure, not only in technology" avoids three versions of the same design with different databases. "What would have to be true for it to be the best choice" turns each proposal into conditions that the team can check.
+
+## Technology Bias
+
+Generated proposals also reflect what is popular. In a study with eight models, the assistants strongly favored widely used libraries, and in up to 45% of the cases the library was not necessary. For projects in which Python was not the most suitable language, it was still chosen in 58% of the cases ([Twist et al., 2025](https://arxiv.org/abs/2503.17181)).
+
+The study concerns code, not architecture, but the lesson applies. The frequency of a technology in the training data says little about its suitability for three developers and one server. When a proposal mentions a product, ask which driver requires it. If the answer is "it is widely used", keep looking.
+
+## What Remains Human
+
+AI makes it cheap to explore. It can list drivers, describe styles, produce alternatives, and point to consequences that nobody mentioned. The team still decides which qualities matter most, which risks are acceptable, and which constraints can be negotiated. It is the team that will live with the result.
+
+::: {.callout-important title="Key takeaways"}
+- **Drivers before diagrams.** Identify the few requirements and constraints that shape the structure.
+- **State the constraints.** The assistant cannot know what nobody wrote.
+- **Ask for alternatives that differ in structure,** with the conditions in which each one would win.
+- **Popular is not the same as suitable.** Every technology needs a driver.
+:::
+
+## Reflection: Finding the Drivers
+
+1. Choose a system you use every day. Which three requirements probably had the greatest influence on its architecture?
+2. List two constraints of your project that an assistant would not know. How would they change its proposal?
+3. An assistant recommends microservices for a system with 50 users. What would you ask before rejecting or accepting the idea?
+4. Rewrite "the system must be highly available" as a scenario for BlueVelvet.

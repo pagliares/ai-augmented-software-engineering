@@ -1,0 +1,717 @@
+---
+pagetitle: "Module 5 · Lesson 5.6 · Brownfield Example: Architecture Recovery and Analysis with AI"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-5-6.pdf) · [Course website](../../index.html)
+:::
+
+## Brownfield<br>Architecture<br>Recovery and<br>Analysis with AI {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-5-6/developers-room.jpg){alt="Developers in an office with many screens"}
+:::
+
+Understanding, recovering, and modernizing an existing system with AI: a case study with the Sparkling Waters Hostel.
+
+## Introducing<br>Sparkling<br>Waters Hostel {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-5-6/balcony-facade.jpg){alt="Old facade with a wooden door and balconies with plants"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+### Technology
+Two Spring Boot applications; pages in HTML, CSS, JavaScript, and Bootstrap; built around 2020
+:::
+
+::: {.card .outline}
+### Existing Functions
+Guest management, authentication with two roles, data persistence
+:::
+
+::: {.card .outline}
+### The Challenge
+The functions exist, but the understanding does not. The challenge is no longer creation. It is **comprehension**.
+:::
+::::
+
+## Why Architecture Recovery Matters
+
+:::: {.cards .three-two .with-icons}
+::: {.card}
+![](images/icons/file-earmark-text.svg)
+
+### Missing Documents
+Never written or lost over time
+:::
+
+::: {.card}
+![](images/icons/clock-history.svg)
+
+### Outdated Documents
+Reality drifted from intent
+:::
+
+::: {.card}
+![](images/icons/signpost-split.svg)
+
+### Architectural Drift
+Design eroded by incremental changes
+:::
+
+::: {.card}
+![](images/icons/exclamation-triangle.svg)
+
+### Technical Debt
+Shortcuts that accumulate into risk
+:::
+
+::: {.card}
+![](images/icons/people.svg)
+
+### Knowledge Loss
+Experts leave, and the context goes with them
+:::
+::::
+
+## Architecture Recovery Workflow
+
+:::: {.process .four}
+::: {.item}
+### Source Code
+:::
+
+::: {.item}
+### System Analysis
+:::
+
+::: {.item}
+### Architecture Recovery
+:::
+
+::: {.item}
+### Modernization
+:::
+::::
+
+AI can support each phase, from the source code to the modernization plan, and reduce the time needed to understand a legacy system.
+
+## Sources of Architectural Knowledge {.dense}
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-6/data-corridor.jpg){alt="Corridor of a data center"}
+
+:::::: {.item}
+The architecture is often hidden throughout the system:
+
+- Source code
+- Package structure
+- Database schema
+- Build and configuration files
+- Deployment scripts
+
+::: {.note}
+Sparkling Waters has no deployment scripts. The addresses are in the configuration files.
+:::
+::::::
+:::::::
+
+## Step 1:<br>Understanding<br>the System {.photo-right}
+
+::: {.photo}
+![](images/lesson-5-6/blue-desk.jpg){alt="Developer at a desk with monitors in blue light"}
+:::
+
+::: {.note}
+**Prompt:** "Act as a Software Architect. Analyze this project and explain its overall structure."
+:::
+
+### Goal
+
+- Obtain a high-level understanding of the system
+- Accelerate onboarding for new team members
+- Establish a shared vocabulary for further analysis
+
+## Step 2: Identifying Components {.dense}
+
+::: {.note}
+**Prompt:** "Identify the major software components and their responsibilities."
+:::
+
+:::: {.cards .two}
+::: {.card .light}
+### Front-end application
+- **Authentication:** sign-in, session, and roles
+- **Guest pages:** list, registration, and update
+- **`CustomerService`:** calls the back end through HTTP
+:::
+
+::: {.card}
+### Back-end application
+- **Guest API:** `CustomerServicesController`
+- **Persistence:** `CustomerRepository` and the `GUEST` table
+:::
+::::
+
+Architecture begins to emerge from the code. There is no user administration: the two users come from a script.
+
+## Step 3: Recovering the Architectural Style
+
+::: {.note}
+**Prompt:** "Analyze the project structure and identify the architectural style."
+:::
+
+:::: {.cards .three}
+::: {.card .bar}
+### Client-Server
+The browser calls the front end, which calls the back end
+:::
+
+::: {.card .bar}
+### MVC
+Controllers, pages, and model in the front end
+:::
+
+::: {.card .bar}
+### Layered
+Clear in part: the back-end controller calls the repository directly
+:::
+::::
+
+AI can classify structures quickly. Ask for the evidence of each style, because "layered" is a safe guess for almost any Spring application.
+
+## [SPARKLING WATERS HOSTEL]{.tag}<br>The Recovered Architecture {.dense}
+
+![](../../book/figures/hostel-architecture.svg){.figure-wide alt="Component diagram. The browser accesses the front-end application on port 8080, with a controller, a service, and user repositories that access a database of users. The service calls the back-end application on port 8100 through HTTP, with a controller and a repository that access a database of guests."}
+
+Two applications, two in-memory databases. With only one in the context, AI cannot see this.
+
+## Step 4: Recovering<br>UML Models {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-5-6/whiteboard-explain.jpg){alt="Person explaining a diagram on a whiteboard"}
+:::
+
+::: {.note}
+**Prompt:** "Generate UML diagrams from the recovered architecture."
+:::
+
+:::: {.cards}
+::: {.card}
+### Class Diagram
+:::
+
+::: {.card}
+### Component Diagram
+:::
+
+::: {.card}
+### Sequence Diagram
+:::
+
+::: {.card}
+### Deployment Diagram
+:::
+::::
+
+## [CHECK THE DIAGRAM]{.tag}<br>Registering One Guest {.dense .tight}
+
+![](../../book/figures/hostel-sequence.svg){.figure-wide alt="Sequence diagram for the registration of a guest. The browser sends POST /customers to the front end, which sends POST /customers to the back end and receives 201. The front end answers with redirect 307. The browser repeats the POST to /customers/24, and the front end sends PUT /customers/24 to the back end."}
+
+A plausible diagram ends after the first call. The system makes **two**: status 307 repeats the POST.
+
+## Step 5: Identifying Design Patterns {.dense}
+
+::: {.note}
+**Prompt:** "Identify design patterns used in this system. Give the file for each one."
+:::
+
+| Pattern | Evidence | Conclusion |
+|---|---|---|
+| Repository | `CustomerRepository`, `UserRepository` | Confirmed |
+| Front Controller | `DispatcherServlet`, in the framework | Confirmed, supplied by Spring |
+| Facade | None: `CustomerService` represents a single service | Not found |
+| Strategy | Spring Security accepts different password encoders | In the framework, not in the project's code |
+
+## Front Controller in Spring MVC
+
+:::: {.process .three}
+::: {.item}
+### `DispatcherServlet`
+Spring's front controller
+:::
+
+::: {.item}
+### Controllers
+Handle requests and map actions
+:::
+
+::: {.item}
+### Services
+Business logic and processing
+:::
+::::
+
+The `DispatcherServlet` is Spring's built-in Front Controller, a pattern that you can discover inside the framework itself.
+
+::: {.info}
+Recognizing patterns of the framework builds a deeper understanding of the architecture.
+:::
+
+## Step 6: Evaluating<br>Architectural Quality {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-5-6/magnifier-plans.jpg){alt="Hand holding a magnifying glass over plans"}
+:::
+
+::: {.note}
+**Prompt:** "Review the architecture and identify strengths and weaknesses."
+:::
+
+:::: {.cards}
+::: {.card .bar}
+### Strength: small classes
+Each one has a clear responsibility
+:::
+
+::: {.card .bar}
+### Strength: conventions
+Spring conventions are followed
+:::
+
+::: {.card .bar}
+### Weakness: dependence
+If the back end stops, the guest pages return an error
+:::
+
+::: {.card .bar}
+### Weakness: duplication
+The guest classes exist in both applications
+:::
+::::
+
+## Step 7: Identifying Technical Debt {.dense}
+
+::: {.note}
+**Prompt:** "Analyze the architecture and identify technical debt."
+:::
+
+| Candidate | Evidence in Sparkling Waters | Conclusion |
+|---|---|---|
+| Outdated dependencies | Spring Boot 2.0 and Java 8 | Confirmed |
+| Duplicated code | `Customer` and `CustomerModel` in both applications | Confirmed |
+| Few tests | They only check that each application starts | Confirmed |
+| Large controllers | The largest has eleven short methods | Not found |
+
+"Large controllers" is a common answer about old systems. Here, it would be wrong.
+
+## Step 8: Dependency Analysis
+
+::: {.note}
+**Prompt:** "Identify problematic dependencies and coupling."
+:::
+
+:::: {.cards .two}
+::: {.card .light}
+### Questions
+- Which components depend on too many others?
+- Which modules are most difficult to modify?
+- Which dependencies introduce the highest risk?
+:::
+
+::: {.card}
+### In Sparkling Waters
+- The guest pages depend on the back end
+- A new guest field changes both applications
+- The address of the back end is in one configuration file
+:::
+::::
+
+Dependency analysis is fundamental to safe, incremental evolution.
+
+## Step 9: Security and<br>Maintainability Review {.photo-right .dense .tight}
+
+::: {.photo}
+![](images/lesson-5-6/world-map-room.jpg){alt="Control room with a world map on the wall"}
+:::
+
+::: {.note}
+**Prompt:** "Review the architecture from a security and maintainability perspective."
+:::
+
+:::: {.cards}
+::: {.card}
+### Authentication Weakness
+The back end accepts any request, even to delete a guest
+:::
+
+::: {.card}
+### Disabled Protection
+The front end turns off its CSRF protection
+:::
+
+::: {.card}
+### Exposed Credentials
+The README publishes both passwords
+:::
+
+::: {.card}
+### Limited Testability
+There are no tests of the current behavior
+:::
+::::
+
+## Step 10: Recovering the<br>Deployment Architecture {.dense}
+
+::: {.note}
+**Prompt:** "Infer the deployment architecture from the project structure and configuration."
+:::
+
+:::: {.process .three}
+::: {.item}
+### Browser
+Pages for the staff
+:::
+
+::: {.item}
+### Front end, port 8080
+Pages, sign-in, and a database of users
+:::
+
+::: {.item}
+### Back end, port 8100
+Guest API and a database of guests
+:::
+::::
+
+Both databases are in memory: **the data disappears when the applications stop**. The deployment architecture is often undocumented, and it is essential for understanding operational risk.
+
+## Step 11: Modernization Opportunities {.dense}
+
+::: {.note}
+**Prompt:** "Identify modernization opportunities for this system."
+:::
+
+:::: {.cards .three-two}
+::: {.card}
+### Framework Upgrade
+Move to a supported version of Spring Boot
+:::
+
+::: {.card}
+### Persistent Database
+Replace the in-memory databases
+:::
+
+::: {.card}
+### API Improvements
+Add authentication and validation
+:::
+
+::: {.card}
+### Containerization
+Package both applications with Docker
+:::
+
+::: {.card}
+### User Interface
+Update the pages if users need it
+:::
+::::
+
+Cloud deployment is another option. Each one needs a reason, not only an opportunity.
+
+## Example Modernization Roadmap
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/search.svg)
+
+### Assessment
+Review the current architecture and its dependencies
+:::
+
+::: {.item}
+![](images/icons/exclamation-triangle.svg)
+
+### Risk Evaluation
+Identify threats and prioritize mitigation
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Modernization Plan
+Define phases and the target state
+:::
+
+::: {.item}
+![](images/icons/arrow-repeat.svg)
+
+### Incremental Improvements
+Deliver small validated changes continuously
+:::
+::::
+
+Architectural evolution should be **gradual and validated**. Complete rewrites concentrate the risk, while incremental improvement helps to preserve business continuity.
+
+## AI-Assisted<br>Architecture<br>Recovery {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-5-6/robot-desk.jpg){alt="A robot and a person working side by side at computers"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Analyze source code
+Quick reading of many files
+:::
+
+::: {.card}
+### Generate diagrams
+UML models from structure and behavior
+:::
+
+::: {.card}
+### Identify patterns
+Candidate architectural and design patterns
+:::
+
+::: {.card}
+### Document and highlight risks
+Debt, vulnerabilities, and coupling
+:::
+::::
+
+## Potential Benefits of AI-Assisted Recovery
+
+:::: {.cards .three}
+::: {.card}
+### Faster Onboarding
+New engineers can become familiar with the system sooner
+:::
+
+::: {.card}
+### Less Analysis Effort
+AI handles part of the mechanical discovery work
+:::
+
+::: {.card}
+### Better Documentation
+Recovered documents can reflect the actual system
+:::
+::::
+
+These benefits depend on verification. Measure them in your own project before quoting numbers.
+
+## Risks of AI-Assisted<br>Recovery {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-5-6/caution-lamp.jpg){alt="Caution sign with a warning light in the fog"}
+:::
+
+:::: {.cards}
+::: {.card .bar}
+### Hallucinated Dependencies
+AI may infer relationships that do not exist
+:::
+
+::: {.card .bar}
+### Missing Business Context
+Code alone cannot explain domain intent
+:::
+
+::: {.card .bar}
+### Incomplete Recovery
+Edge cases and implicit conventions are missed
+:::
+
+::: {.card .bar}
+### Overconfidence
+Confident output can mask errors
+:::
+::::
+
+::: {.warn}
+Validation by experienced people remains **essential**. AI accelerates discovery; humans own the conclusions.
+:::
+
+## Greenfield vs. Brownfield Architecture {.dense}
+
+| Greenfield | Brownfield |
+|---|---|
+| Create the architecture | Recover the architecture |
+| Define components | Discover components |
+| Select patterns | Identify patterns |
+| Design the deployment | Recover the deployment |
+
+Greenfield projects start from intent. Brownfield projects start from reality. Both require architectural rigor, in opposite directions.
+
+::: {.info}
+Many software engineers spend much of their careers in **brownfield** environments.
+:::
+
+## Human<br>Responsibilities {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-5-6/typing-charts.jpg){alt="Hands typing on a laptop with holographic charts"}
+:::
+
+:::: {.cards}
+::: {.card .light}
+### AI Can
+- Analyze many files quickly
+- Summarize structures
+- Generate models and suggest patterns
+:::
+
+::: {.card}
+### Humans Must
+- Make architectural decisions
+- Accept or reject risk
+- Define the modernization strategy
+- Provide final approval
+:::
+::::
+
+## [SPARKLING WATERS HOSTEL CASE STUDY]{.tag}<br>Lessons Learned {.dense}
+
+:::: {.steps}
+::: {.item}
+### Architecture Recovery
+Two applications, not one, understood from the code
+:::
+
+::: {.item}
+### Pattern Identification
+Repository, MVC, and Front Controller found; Facade not found
+:::
+
+::: {.item}
+### Technical Debt Analysis
+Old versions, duplicated classes, and few tests
+:::
+
+::: {.item}
+### Architecture Evaluation
+Strengths and weaknesses assessed with evidence
+:::
+
+::: {.item}
+### Modernization Planning
+Incremental roadmap defined
+:::
+::::
+
+**Understanding comes before change.**
+
+## Key Takeaways {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-5-6/engineer-plans.jpg){alt="Person in front of a wall with plans"}
+:::
+
+:::: {.steps}
+::: {.item}
+### Many engineers work with existing systems
+Brownfield work is common, not an exception
+:::
+
+::: {.item}
+### Architecture recovery is a discipline
+Not an afterthought
+:::
+
+::: {.item}
+### AI accelerates understanding
+But recovered architectures must be validated
+:::
+
+::: {.item}
+### Modernization requires understanding
+It is hard to improve what you do not comprehend
+:::
+::::
+
+## Conclusion
+
+:::: {.cards .two}
+::: {.card}
+### Greenfield
+Create architectures from intent
+:::
+
+::: {.card}
+### Brownfield
+Recover architectures from reality
+:::
+
+::: {.card}
+### AI-Supported
+AI can accelerate both activities
+:::
+
+::: {.card}
+### Evolution
+Understanding is the foundation of change
+:::
+::::
+
+::: {.success}
+Architecture reviews reveal risks and opportunities. **Understanding is the foundation of successful evolution.**
+:::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-5-6/team-coffee.jpg){alt="Team talking around a table with laptops and coffee"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+### Hardest to Recover
+Which architectural information is most elusive in legacy systems?
+:::
+
+::: {.card .outline}
+### Unfamiliar Codebase
+How would you approach a system you have never seen?
+:::
+
+::: {.card .outline}
+### First Modernization Move
+Which opportunity would you prioritize, and why?
+:::
+
+::: {.card .outline}
+### Reducing Recovery Cost
+How can AI make recovery faster and cheaper?
+:::
+::::
