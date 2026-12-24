@@ -125,7 +125,7 @@ Perception, planning, navigation
 ![](images/lesson-2-1/coding-assistant.jpg){alt="Developer with a code editor at night"}
 
 ### AI Coding Assistants
-Copilot, Cursor, Tabnine
+Copilot, Grok Build (formerly Cursor), Tabnine
 :::
 ::::
 

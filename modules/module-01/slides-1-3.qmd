@@ -244,7 +244,7 @@ Generative AI can provide meaningful assistance at every phase — not just codi
 :::: {.cards .three-two}
 ::: {.card}
 ### AI Coding Assistants
-GitHub Copilot, Cursor, Tabnine
+GitHub Copilot, Grok Build (formerly Cursor), Tabnine
 :::
 
 ::: {.card}

@@ -186,7 +186,7 @@ ChatGPT, Claude, Gemini, Grok — familiar chat-based AI tools
 ![](images/icons/code-slash.svg)
 
 ### Developer Copilots
-GitHub Copilot, Cursor, Claude Code — AI embedded in your IDE
+GitHub Copilot, Grok Build (formerly Cursor), Claude Code — AI embedded in your IDE
 :::
 
 ::: {.item}
@@ -267,8 +267,8 @@ In-editor completions and chat for VS Code and JetBrains
 ::: {.item}
 ![](images/tool-cursor.jpg){width="100%" alt="Laptop with an AI-native code editor"}
 
-### Cursor
-AI-native editor with deep codebase context and refactoring
+### Grok Build
+Formerly Cursor: AI-native editor with deep codebase context and refactoring
 :::
 
 ::: {.item}
@@ -410,7 +410,7 @@ Techniques for effective, reliable AI interactions
 
 ::: {.item}
 ### AI Coding Assistants
-Use tools like Copilot, Claude Code, and Cursor professionally
+Use tools like Copilot, Claude Code, and Grok Build professionally
 :::
 
 ::: {.item}
