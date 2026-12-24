@@ -1,0 +1,92 @@
+---
+title: "AI-Assisted Brownfield Requirements Engineering"
+subtitle: "Module 4 · Home exercise 4.10"
+---
+
+Recover the requirements of one function of your existing system from at least two kinds of source, test them, and record what only people can confirm. The recovered requirements are part of Milestone 1, Requirements and Design, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 39 minutes. **Work:** individually or with your project team. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), running, and an AI assistant to which you can attach files. A free one is enough.
+
+## Steps
+
+### 1. Observe one function without AI (8 min)
+
+Choose a function that **more than one kind of user** can reach, or that treats some inputs differently. If you chose Sparkling Waters, do not use registering or changing guests, which were used in the demonstration. You could use signing in and out, or what a visitor can open without signing in.
+
+Create `brownfield/requirements.md` with:
+
+- the function, and who uses it;
+- **three behaviors that you observed**, each with what you did and what happened. Include one action that the system refuses, or one unusual input;
+- one rule that you **expected** to find and did not see.
+
+Commit the file before you use AI.
+
+### 2. Gather the sources (5 min)
+
+Choose three to six files that take part in the function. Include at least **two kinds of source**, such as code, screens, database, tests, or documentation. If the system has no documentation, write that down.
+
+Remove passwords and personal data from what you will share.
+
+### 3. Ask for candidates (7 min)
+
+Create `prompts/recover-requirements.md`. Your prompt must:
+
+- name the function and ask for **at most six** candidate requirements;
+- ask for the file, the line, and a quotation for each one;
+- ask for contradictions between the sources;
+- ask for the usual rules that have no evidence in a **separate list**.
+
+Run it in a new conversation with the files attached. Save the answer in `brownfield/recovered-answer.md`.
+
+### 4. Check the candidates (10 min)
+
+Open every cited line. For at least **two** candidates, also run the system. Add this table to `brownfield/requirements.md`.
+
+| Candidate | Evidence in the files | Evidence from running it | Conclusion |
+|---|---|---|---|
+| | | | |
+
+Use one of these conclusions:
+
+- **Recovered:** the system behaves this way.
+- **Partly recovered:** it is true for one user, screen, or part of the system.
+- **Not in the system:** you found no evidence, or the evidence says the opposite.
+
+Check also whether the assistant found the three behaviors that you had observed.
+
+### 5. Record three requirements (5 min)
+
+Write three records in `brownfield/requirements.md`, with these fields:
+
+```text
+RR-01  One sentence that says who may do what, or which rule applies.
+Evidence:
+Confidence:
+Contradiction:
+Open question:
+Status: recovered, not validated
+```
+
+For each open question, write **who could answer it**. If you can talk to someone who uses or maintains the system, ask one of the questions and record the answer, the role of the person, and the date. Change the status to *validated* only if that person has the authority to decide.
+
+### 6. Record the activity (4 min)
+
+At the end of `prompts/recover-requirements.md`, note the date, the tool, the model if shown, and one limitation of the prompt.
+
+Then create `portfolio/04-brownfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, name one behavior that may be accidental, and say how you would find out whether people depend on it.
+
+## Before you finish
+
+- [ ] The three behaviors were committed before any use of AI.
+- [ ] The sources include at least two kinds, or the file says why this was not possible.
+- [ ] Every cited line was opened, and two candidates were tested by running the system.
+- [ ] The three records have evidence, an open question, and a status.
+- [ ] You can explain every requirement without the assistant.
+
+You do not need to find a contradiction. If all the sources agree, the evidence that shows it is the result of the exercise.
+
+::: {.callout-important}
+Do not send passwords, personal data, or confidential code to the assistant. Check the data files and the configuration files before you share them.
+:::
+
+[Module 4](../modules/module-04/index.qmd) · [Greenfield exercise](module-04-greenfield.qmd) · [All exercises](index.qmd)

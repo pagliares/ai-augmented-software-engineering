@@ -1,0 +1,81 @@
+---
+title: "AI-Assisted Greenfield Requirements Engineering"
+subtitle: "Module 4 · Home exercise 4.9"
+---
+
+Talk to one person about your new system, turn the conversation into two user stories, and return to the same person to validate them. The approved stories are part of Milestone 1, Requirements and Design, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 39 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, an AI assistant to which you can attach files, and **one person** who could use the system you are planning. A free assistant is enough.
+
+The person can be a classmate from another team, a relative, or a colleague, and the conversation can be by message or by call. Arrange it before you start. An AI assistant cannot take this role.
+
+## Steps
+
+### 1. Prepare and hold the conversation (12 min)
+
+Choose one need from your scope. If your project is BlueVelvet, do not use following, shipping, or cancelling an order, which were used in the demonstration, or the search by artist, which is in the book.
+
+Ask the assistant for eight open questions about this need. Choose **four** and rewrite any question that suggests an answer.
+
+Talk to the person for about five minutes. Create `greenfield/interview.md` with **five to eight numbered items**, using the person's own words whenever you can. Write the role of the person, such as "frequent customer", and not the name.
+
+### 2. Write your own list (4 min)
+
+Before you use AI again, add to the end of the file:
+
+- the needs that you heard;
+- **one sentence that could be understood in two ways**;
+- one subject that the person did not mention and that you will have to ask about.
+
+Commit the file.
+
+### 3. Draft two stories (7 min)
+
+Create `prompts/write-stories.md`. Your prompt must:
+
+- ask for two user stories, with two to four acceptance criteria each;
+- ask for a quotation from the interview after each story and each criterion;
+- say that missing rules must be marked `TO DECIDE`, with the question to ask.
+
+Run it in a new conversation with `interview.md` attached. Save the answer in `greenfield/requirements.md`.
+
+### 4. Check the words and the meaning (7 min)
+
+Search for each quotation in `interview.md`. Then add this table to the end of `greenfield/requirements.md`, with **at least four criteria**.
+
+| Criterion | Is the quotation in the interview? | Does the criterion say more than the quotation? | Decision |
+|---|---|---|---|
+| | | | Keep, correct, remove, or ask |
+
+Compare the stories with your own list. If a need is missing, write which one.
+
+### 5. Validate with the person (5 min)
+
+Write a short scenario for one of the stories, with a name, a situation, and something that goes wrong. You may ask the assistant for a first version. Read it to the person and ask: **"Is this how it should work?"**
+
+Add the answer to `interview.md` as a new item and correct the story. Below each story, write its status:
+
+- **Approved**, with the role of the person, the version, and the date; or
+- **Not approved yet**, with the question that is still open.
+
+### 6. Record the activity (4 min)
+
+At the end of `prompts/write-stories.md`, note the date, the tool, the model if shown, and one limitation of the prompt.
+
+Then create `portfolio/04-greenfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say what the person told you that the assistant could not have known.
+
+## Before you finish
+
+- [ ] The interview and your own list were committed before the stories were generated.
+- [ ] Every story and every criterion has a quotation or is marked `TO DECIDE`.
+- [ ] At least four criteria were compared with their quotations.
+- [ ] A real person heard the scenario, and the answer is in the interview file.
+- [ ] You can explain every criterion without the assistant.
+
+The person does not have to approve the stories. If the answer was "no, that is not how it works", the correction is the result of the exercise.
+
+::: {.callout-important}
+Tell the person that you will use an AI assistant, and ask for permission. Do not send names, contact details, passwords, or confidential information to the assistant.
+:::
+
+[Module 4](../modules/module-04/index.qmd) · [Brownfield exercise](module-04-brownfield.qmd) · [All exercises](index.qmd)
