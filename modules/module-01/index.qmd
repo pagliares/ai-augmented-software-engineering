@@ -38,6 +38,8 @@ Durations are recording estimates.
 - **Lesson 1.3:** [slides](slides-1-3.qmd) · [PDF](slides-1-3.pdf){download="ai-augmented-se-lesson-1-3-slides.pdf"}
 - **Lesson 1.4:** [slides](slides-1-4.qmd) · [PDF](slides-1-4.pdf){download="ai-augmented-se-lesson-1-4-slides.pdf"}
 - **Lesson 1.5:** [slides](slides-1-5.qmd) · [PDF](slides-1-5.pdf){download="ai-augmented-se-lesson-1-5-slides.pdf"}
+- **Exercise 1.8:** [Exploring AI-Augmented Greenfield Development](../../exercises/module-01-greenfield.qmd)
+- **Exercise 1.9:** [Exploring AI-Augmented Brownfield Development](../../exercises/module-01-brownfield.qmd)
 - **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones

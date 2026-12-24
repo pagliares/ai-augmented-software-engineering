@@ -1,0 +1,84 @@
+---
+title: "Exploring AI-Augmented Greenfield Development"
+subtitle: "Module 1 · Home exercise 1.8"
+---
+
+Choose the new system you will build this semester, describe its first feature, and map where AI will help and who will decide. The result is the first part of your [greenfield project](../projects/index.qmd) and feeds Milestone 1, Requirements and Design.
+
+**Time:** about 54 minutes. **Work:** individually or with your project team. **You need:** a Git repository for the project and any AI assistant. A free one is enough.
+
+## Steps
+
+### 1. Choose the project and one feature (10 min)
+
+Pick a system that does not exist yet. You may use your own idea or BlueVelvet Music Store. If you choose BlueVelvet, select a feature other than catalog search, which was used in the demonstration.
+
+Check that your choice meets these conditions:
+
+- You can name at least two kinds of users.
+- You can describe the first feature in one sentence.
+- The feature is small enough to build and test this semester, alongside your brownfield project.
+
+### 2. Write the brief without AI (10 min)
+
+Create `greenfield/scope.md` with:
+
+- the problem, in two or three sentences;
+- the users and other stakeholders;
+- three to five rules that you have already decided for the first feature;
+- at least two questions that are still open, and who should answer each one.
+
+Commit the file before you use AI. This keeps a record of what you decided yourself.
+
+### 3. Ask AI for a first map (10 min)
+
+Give your brief to the assistant. Ask for a table that covers requirements, design, implementation, testing, documentation, and delivery. For each activity, ask what AI could contribute, what a person must decide, and what evidence would show that the result is acceptable. Ask it to list the assumptions it made.
+
+Write your own prompt and save it.
+
+### 4. Review it and write your own map (14 min)
+
+Create `greenfield/ai-map.md` with one row for each of the six activities:
+
+| Activity | AI contribution | Level | Who decides what | Evidence before accepting |
+|---|---|---|---|---|
+| Requirements | | | | |
+
+For the level, use one of these:
+
+- **Augmentation:** AI proposes and a person decides on each result.
+- **Automation:** a fixed procedure runs the same way every time, such as tests on every commit.
+- **Autonomy:** an agent chooses and carries out its own steps within limits that people set.
+
+Below the table, list:
+
+- **two assumptions** that the assistant made and that your brief does not support. For each one, say who should decide it;
+- **one suggestion** that you rejected or rewrote, and why.
+
+If you find fewer than two assumptions, ask the assistant for acceptance criteria for your feature and check those as well.
+
+### 5. Record the activity (10 min)
+
+Create `portfolio/01-greenfield.md`. Answer each item in one to three sentences.
+
+- **Objective:** what problem did you address?
+- **AI assistance:** which tool or model did you use, on what date, and with what prompt and context?
+- **Result:** what did it produce?
+- **Verification:** how did you check it?
+- **Corrections and decisions:** what did you accept, change, or reject, and why?
+- **Related evidence:** links to your files and commits.
+- **Reflection:** what limitation or risk did you notice?
+
+## Before you finish
+
+- [ ] The brief was committed before any use of AI.
+- [ ] The map has six rows, and each one names who decides.
+- [ ] Each item of evidence is something another person could look at.
+- [ ] Two unsupported assumptions and one rejected or rewritten suggestion are listed.
+- [ ] You can explain every line without the assistant.
+
+::: {.callout-important}
+Do not send passwords, personal data, or confidential information to the assistant.
+:::
+
+[Module 1](../modules/module-01/index.qmd) · [Brownfield exercise](module-01-brownfield.qmd) · [All exercises](index.qmd)
