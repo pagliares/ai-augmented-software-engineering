@@ -1,0 +1,112 @@
+---
+title: "3.6 Brownfield Example: Prompting with Existing Code and Documentation"
+subtitle: "Chapter 3 · Prompt and Context Engineering for Software Engineers"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 3](../modules/module-03/index.qmd).
+
+**Sparkling Waters Hostel** presents the opposite situation. The code exists, decisions were made, and people may depend on the current behavior. The problem is no longer the lack of material. It is **finding the relevant material and not believing explanations without evidence**.
+
+One rule guides the whole section: *understand before changing*.
+
+## Asking for Evidence
+
+A request such as "Explain the purpose of this application" gives a reasonable overview. For engineering work, ask for statements that can be checked:
+
+```text
+Act as a software maintainer. The attached files are the back-end
+service of a hostel system (Java 8, Spring Boot 2.0).
+Explain what the service does and identify its main components.
+For each statement, give the file and the lines that support it.
+Separate what the code shows from what you infer.
+```
+
+Opening the cited lines takes seconds. If they do not exist, or say something else, you have found a hallucination before it entered your documentation.
+
+The distinction between **observed** and **inferred** matters throughout brownfield work. That the front end offers no way to delete a guest is observed. That this protects historical records is inferred, as Section 1.5 discussed.
+
+## Recovering Requirements
+
+Source code can be used to infer what a system is supposed to do. For Sparkling Waters, the evidence supports, for example:
+
+- staff can list, register, and update guests in the front end;
+- users must sign in to see guests;
+- only administrators can register or update them.
+
+Reservations are not on the list, because the system does not have them. An assistant asked for "the requirements of this hostel system" may include them, since hostels usually take reservations. The word in the name is stronger evidence for the model than the absence of code. A request that demands supporting lines makes this error easier to detect.
+
+Recovered requirements describe what the system **does**. Whether that is what it **should** do is a separate question, to be confirmed with users, documents, or the project history.
+
+## Recovering Architecture and Documentation
+
+For the architecture, supply the structure of the folders, the configuration files, and the classes that connect the parts. In Sparkling Waters, the relevant fact is a connection: the front-end class `CustomerService` calls the back-end service through HTTP, at an address defined in a configuration file. With only one of the applications in the context, the model cannot see that there are two.
+
+Generated documentation is useful when none exists, and dangerous when it is wrong, because people trust documents. Ask for the purpose, responsibilities, dependencies, and important classes of **one module at a time**, review the text against the code, and record the date and the version it describes.
+
+## Analyzing Quality and Security
+
+Requests for technical debt, code smells, and refactoring opportunities usually return long lists. Ask for the consequence of each item and for an order of priority. An old style is not necessarily a problem. A defect that affects users is.
+
+The security review illustrates the role of the context. Reading the code of the two applications reveals at least three points for investigation:
+
+- the front end disables the protection against cross-site request forgery (CSRF);
+- the README publishes the user names and passwords of both roles;
+- the back-end service has no authentication of its own.
+
+Each one is visible in a **different file**. A review limited to the class that handles the login would miss the last two. This does not mean that the assistant fails at security reviews. It means that the person who chose the files decided what could be found.
+
+An AI review is one source among others. It can miss vulnerabilities and report false ones, so it complements analysis tools and specialists without replacing them.
+
+## Modernizing with Protection
+
+The applications use Spring Boot 2.0 and Java 8. A modernization involves the framework, the libraries, the language, and the security configuration. Before any change, the current behavior needs protection, and the existing tests only check that each application starts.
+
+**Characterization tests** record what the system does now, right or wrong, so that a change in behavior becomes visible. A possible request is:
+
+```text
+Write tests that record the current behavior of
+CustomerServicesController, using JUnit 4 and Spring Boot 2.0.
+Cover each operation, including a guest that does not exist.
+If the current behavior looks wrong, keep the test
+and add a comment instead of changing the code.
+```
+
+Run the tests on the unchanged code. If one fails, either the test is wrong or the assistant misunderstood the system. In both cases, you have learned something before touching the code.
+
+**Impact analysis** comes next: "If we make the phone number mandatory, which files may be affected?" The answer should include the class, the table, the web form, and the data already stored, in both applications. Compare it with a text search for the field name. The search finds exact names, and the assistant may find indirect relations. Neither is complete alone.
+
+With this information, the team can plan. One reasonable order is tests first, then upgrades and security corrections, then new features such as reservations. The order depends on the business: a serious vulnerability may not be able to wait.
+
+## Greenfield and Brownfield Compared
+
+@tbl-mindset contrasts the two contexts from the point of view of this chapter.
+
+| Aspect | Greenfield | Brownfield |
+|:---|:---|:---|
+| Main verb | Create | Recover, then evolve |
+| Context | Must be built from decisions | Must be selected from what exists |
+| Typical request | Propose, with these constraints | Explain, with this evidence |
+| Main risk | Unexamined assumption | Unsupported explanation |
+| First verification | Stakeholders | Code and execution |
+
+: Prompting in the two contexts {#tbl-mindset tbl-colwidths="[24,38,38]"}
+
+The techniques are the same: roles, structured outputs, comparison, critique, and refinement. What changes is where the information comes from and what counts as evidence.
+
+AI can shorten the time needed to become familiar with a system, and improve its documentation. The risks are wrong assumptions, misunderstood business rules, incomplete recovery, unsafe refactoring, and dependencies that do not exist. Changes in production remain a human decision, with human responsibility.
+
+::: {.callout-important title="Key takeaways"}
+- **Understand before changing.** Ask for explanations with files and lines, and open them.
+- **Separate observation from inference.** The code shows what the system does, rarely why.
+- **The files you select limit what can be found,** especially in security reviews.
+- **Protect the current behavior with tests** before refactoring or upgrading.
+:::
+
+## Reflection: Inheriting a System
+
+1. Which brownfield activity seems most difficult to you: recovering requirements, architecture, or tests? Why?
+2. An assistant lists "manage reservations" among the requirements of Sparkling Waters. How would you show that it is wrong, and how would you change the prompt?
+3. A characterization test records a behavior that looks like a defect. Should you correct it immediately? What would you need to know?
+4. Which three files would you read first in an unfamiliar system, and what would you ask about them?
+
+This chapter completes Unit I. The next chapters follow the software lifecycle and apply these techniques to each activity, beginning with requirements engineering.

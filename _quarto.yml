@@ -72,6 +72,14 @@ website:
             - book/2-2-large-language-models.qmd
             - book/2-3-tokens-context-embeddings.qmd
             - book/2-4-reasoning-hallucinations-limitations.qmd
+        - section: "Chapter 3 · Prompt and Context Engineering for Software Engineers"
+          contents:
+            - book/3-1-task-framing.qmd
+            - book/3-2-context-selection.qmd
+            - book/3-3-structured-outputs.qmd
+            - book/3-4-prompt-patterns.qmd
+            - book/3-5-greenfield-prompting.qmd
+            - book/3-6-brownfield-prompting.qmd
   page-footer:
     center: '[![](/resources/cover/professor-mini.jpg){.rodape-foto width="40" height="40" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(224,145,86,0.6)" fig-alt="Photo of Rodrigo Martins Pagliares"} [[AI-Augmented Software Engineering]{style="display:block"} [Prof. Rodrigo Martins Pagliares](https://pagliares.github.io/) · UNIFAL-MG]{style="display:block;line-height:1.45"}]{style="display:inline-flex;align-items:center;gap:0.7rem;text-align:left"}'
 

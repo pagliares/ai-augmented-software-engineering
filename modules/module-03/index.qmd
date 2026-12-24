@@ -11,6 +11,7 @@ Particular attention will be given to context selection. Students will learn to 
 
 The module also emphasizes that prompts and contextual materials are integral parts of an engineering process. Their effectiveness should be evaluated based on the quality, correctness, relevance, reproducibility, and verifiability of the resulting software artifacts.
 
+**In the book:** [3.1 Task Framing and Prompt Design Principles](../../book/3-1-task-framing.qmd) · [3.2 Context Selection and Repository Instructions](../../book/3-2-context-selection.qmd) · [3.3 Structured Outputs, Templates, and Constraints](../../book/3-3-structured-outputs.qmd) · [3.4 Prompt Patterns, Task Decomposition, and Iterative Refinement](../../book/3-4-prompt-patterns.qmd) · [3.5 Greenfield Example: Prompting for New Development](../../book/3-5-greenfield-prompting.qmd) · [3.6 Brownfield Example: Prompting with Existing Code and Documentation](../../book/3-6-brownfield-prompting.qmd)
 
 ## Video lessons
 
@@ -33,7 +34,13 @@ Durations are recording estimates.
 
 ## Materials
 
-Slides and videos will be linked here as they are published.
+- **Lesson 3.1:** [slides](slides-3-1.qmd) · [PDF](slides-3-1.pdf){download="ai-augmented-se-lesson-3-1-slides.pdf"}
+- **Lesson 3.3:** [slides](slides-3-3.qmd) · [PDF](slides-3-3.pdf){download="ai-augmented-se-lesson-3-3-slides.pdf"}
+- **Lesson 3.4, part 1, Advanced Prompting Techniques:** [slides](slides-3-4-part-1.qmd) · [PDF](slides-3-4-part-1.pdf){download="ai-augmented-se-lesson-3-4-part-1-slides.pdf"}
+- **Lesson 3.4, part 2, Prompt Patterns:** [slides](slides-3-4-part-2.qmd) · [PDF](slides-3-4-part-2.pdf){download="ai-augmented-se-lesson-3-4-part-2-slides.pdf"}
+- **Lesson 3.5:** [slides](slides-3-5.qmd) · [PDF](slides-3-5.pdf){download="ai-augmented-se-lesson-3-5-slides.pdf"}
+- **Lesson 3.6:** [slides](slides-3-6.qmd) · [PDF](slides-3-6.pdf){download="ai-augmented-se-lesson-3-6-slides.pdf"}
+- **Other lessons:** slides and videos will be linked here as they are published. Lesson 3.2 is covered in [section 3.2 of the book](../../book/3-2-context-selection.qmd).
 
 ## Assessment and milestones
 

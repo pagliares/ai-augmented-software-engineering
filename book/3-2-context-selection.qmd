@@ -1,0 +1,108 @@
+---
+title: "3.2 Context Selection and Repository Instructions"
+subtitle: "Chapter 3 · Prompt and Context Engineering for Software Engineers"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 3](../modules/module-03/index.qmd).
+
+Two developers send the same sentence to the same assistant: "Add a rule that validates the guest's phone number." One receives code that fits the project. The other receives code for a class that does not exist. The difference is not in the prompt. It is in what else the assistant could see.
+
+**Context engineering** is the activity of selecting, organizing, and maintaining the information a model receives for a task. The prompt is one part of it. The rest includes instructions, files, documentation, conversation history, and the results of tools. An influential description of the goal is to find the smallest set of highly relevant tokens that makes the desired result likely ([Anthropic, 2025](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents)).
+
+## What the Model Receives
+
+@fig-context shows the usual parts. You write some of them directly. Others are added by the tool, sometimes without being shown.
+
+![What can reach the model in one request](figures/context-parts.svg){#fig-context width="92%" fig-alt="Four boxes, standing instructions, task, project material, and conversation and tool results, feed a single box labeled context window, which feeds the model."}
+
+When an answer is surprisingly bad, ask what the model actually received. Perhaps the relevant file was not attached, or an old message still describes a decision that was later changed.
+
+## Selecting Project Material
+
+Section 2.3 suggested a question: *what would a competent colleague need to read to do this task?* It leads to a short procedure:
+
+1. **Start from the task.** Which behavior will be created, changed, or explained?
+2. **Follow the dependencies.** Which files define it, call it, store its data, or test it?
+3. **Add what the code does not say.** Which requirement, decision, or convention applies?
+4. **Remove what does not contribute.** Would the answer change without this item?
+5. **Check for conflicts.** Does any item contradict another, or describe an old version?
+
+@tbl-material relates common kinds of material to the questions they answer.
+
+| Material | What it tells the model |
+|:---|:---|
+| Requirements and acceptance criteria | What the software should do, and how success is judged |
+| Source code | What the software does today |
+| Architectural decisions | Why it is organized this way, and what must not change |
+| Coding conventions | How new code should look |
+| Tests and their results | Which behavior is protected, and what is failing now |
+| Error messages and logs | What happened in a specific execution |
+| Versions of languages and libraries | Which features and interfaces are available |
+
+: Project material and what it contributes {#tbl-material tbl-colwidths="[40,60]"}
+
+### Too Little and Too Much
+
+Sparkling Waters Hostel shows the danger of **too little**. Its front end checks the role of each user before showing or changing guests. If you attach only the front end and ask whether guest data is protected, the assistant may praise the access control. The back-end service, however, includes no security library. Whoever can reach its address can read, change, or delete guests without signing in. The answer about the front end is right, and the conclusion about the system is wrong.
+
+**Too much** has other costs. It increases the price and the response time, makes relevant details harder to find, and brings in contradictions. The hostel repository, for example, contains a folder named `Begin` with another copy of the project. If both copies enter the context, the assistant may examine or modify the wrong one.
+
+### Letting the Tool Search
+
+Many development tools can search the repository and open files by themselves. This is convenient, but it moves the selection to the tool. It does not remove the need for it. You can help by naming the starting point: "Begin with `CustomerServicesController` in the back end". Afterward, check which files were opened. A file that was never read cannot have influenced the answer, even if the answer mentions it.
+
+## Repository Instructions
+
+Some information is relevant to almost every task: how to run the tests, which conventions to follow, which folders to leave alone. Repeating it in each prompt is tedious and easy to forget. **Repository instructions** are files, kept with the code, that a tool loads automatically.
+
+Their names depend on the tool. [`AGENTS.md`](https://agents.md/) is an open format read by many coding tools. GitHub Copilot, for example, supports it in addition to its own `.github/copilot-instructions.md` ([GitHub, 2025](https://github.blog/changelog/2025-08-28-copilot-coding-agent-now-supports-agents-md-custom-instructions)), and Claude Code has its own `CLAUDE.md`. Since these conventions change, consult the documentation of the tool you use.
+
+A file for Sparkling Waters could be:
+
+```markdown
+# Sparkling Waters Hostel
+
+- Two applications: `Hostel_App_Back_End_API` (port 8100) and
+  `Hostel_App_Front_End_MVC`, which calls it. Start the back end first.
+- Java 8 and Spring Boot 2.0. Do not use features of later versions.
+- The class `Customer` is stored in the table `GUEST`.
+- Tests use JUnit 4. They only check that each application starts,
+  so passing tests do not show that a change is safe.
+- Do not read or change the `Begin` folder.
+```
+
+Each line states something that a newcomer would probably get wrong. That is a good criterion for what to include.
+
+### Do Instructions Help?
+
+Not automatically. A 2026 study compared coding agents with and without these files. In general, the files did not improve the rate of solved tasks, and they increased the cost by more than 20% on average. The agents followed the instructions, but general overviews of the repository did not help. The authors found the files useful for practices that are not standard ([Gloaguen et al., 2026](https://arxiv.org/abs/2602.11988)).
+
+The practical consequences are simple:
+
+- keep the file short, and leave out what the code already shows;
+- write what is particular to the project;
+- review it like code, since an outdated instruction misleads every request;
+- observe whether it changes the results, and remove the lines that do not help.
+
+An instruction is also not a guarantee. If a rule must never be broken, enforce it with a mechanism, such as an automated check or an access permission.
+
+## Security and Privacy
+
+What enters the context leaves your computer when the model runs on an external service. Before attaching a file, look for passwords, access keys, and personal data. The names and addresses of real hostel guests should not be sent to explain an error in a form. Fictional data serves the same purpose. Follow the rules of your organization about which tools may receive its code.
+
+There is a second risk, in the opposite direction. Text that you include, such as a web page or an issue written by someone else, may contain instructions intended to manipulate the model. This is called **prompt injection**, and it is one of the main risks listed by [OWASP](https://genai.owasp.org/initiative/owasp-top-10-for-llm-and-genai/) for LLM applications. It becomes more serious when the tool can run commands, a subject of Unit III.
+
+::: {.callout-important title="Key takeaways"}
+- **The prompt is only part of what the model receives.** Context engineering deals with all of it.
+- **Select by task and dependencies.** Include what would change the answer, and remove what would not.
+- **Missing context produces confident partial answers.** Ask what the assistant did not see.
+- **Repository instructions should be short, specific, and maintained.** Their benefit must be observed, not assumed.
+- **Protect secrets and personal data,** and be careful with text from unknown sources.
+:::
+
+## Reflection: What Should It See?
+
+1. You will ask for a phone validation rule in Sparkling Waters. List the files you would include and justify each one.
+2. Write five lines for the instructions file of a project you know. Which ones could a newcomer discover in the code?
+3. An assistant says that your project "follows best security practices". What would you ask about its context before believing it?
+4. Your instructions file says "always run the tests", but the assistant sometimes does not. What would you change?

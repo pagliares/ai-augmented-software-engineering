@@ -21,7 +21,7 @@ The contents show the status of each chapter:
 |:-:|---|:-:|
 | 1 | Introduction | [In progress]{.status .status-draft} |
 | 2 | Foundations of Generative AI and Large Language Models | [In progress]{.status .status-draft} |
-| 3 | Prompt and Context Engineering for Software Engineers | [Coming soon]{.status .status-soon} |
+| 3 | Prompt and Context Engineering for Software Engineers | [In progress]{.status .status-draft} |
 | 4 | AI-Assisted Requirements Engineering | [Coming soon]{.status .status-soon} |
 | 5 | AI-Assisted Software Architecture and Design | [Coming soon]{.status .status-soon} |
 | 6 | AI Coding Assistants and AI-Powered Development Environments | [Coming soon]{.status .status-soon} |
@@ -51,3 +51,12 @@ The contents show the status of each chapter:
 - [2.2 Large Language Models](2-2-large-language-models.qmd)
 - [2.3 Tokens, Context Windows, and Embeddings](2-3-tokens-context-embeddings.qmd)
 - [2.4 Reasoning Models, Hallucinations, and Limitations](2-4-reasoning-hallucinations-limitations.qmd)
+
+### Chapter 3 sections
+
+- [3.1 Task Framing and Prompt Design Principles](3-1-task-framing.qmd)
+- [3.2 Context Selection and Repository Instructions](3-2-context-selection.qmd)
+- [3.3 Structured Outputs, Templates, and Constraints](3-3-structured-outputs.qmd)
+- [3.4 Prompt Patterns, Task Decomposition, and Iterative Refinement](3-4-prompt-patterns.qmd)
+- [3.5 Greenfield Example: Prompting for New Development](3-5-greenfield-prompting.qmd)
+- [3.6 Brownfield Example: Prompting with Existing Code and Documentation](3-6-brownfield-prompting.qmd)

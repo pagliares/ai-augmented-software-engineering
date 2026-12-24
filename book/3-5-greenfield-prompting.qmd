@@ -1,0 +1,107 @@
+---
+title: "3.5 Greenfield Example: Prompting for New Development"
+subtitle: "Chapter 3 · Prompt and Context Engineering for Software Engineers"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 3](../modules/module-03/index.qmd).
+
+This section applies the chapter to **BlueVelvet Music Store**, our new system. At the start, there is no code, no approved requirement, and no architecture. The features and the technology are open.
+
+For prompt and context engineering, this has a particular consequence: **there is almost nothing to attach**. The context must be created. Each decision the team makes and records becomes material for the next request.
+
+## A Chain of Reviewed Results
+
+@fig-chain shows the idea. The output of one step feeds the next one, but only after a person reviews it.
+
+![From one step to the next, through human review](figures/prompt-chain.svg){#fig-chain width="95%" fig-alt="Five steps from left to right: problem, requirements, architecture, implementation plan, code and tests. A review mark separates each step from the next."}
+
+Without the reviews, the chain amplifies errors. An invented stakeholder generates an invented story, which generates a component, which generates code and tests. Each artifact is consistent with the previous one, and this consistency makes the original error more difficult to notice.
+
+## Understanding the Problem
+
+A first request could be "Act as a business analyst. Identify stakeholders for an online music store." It will probably return customers, administrators, inventory managers, payment providers, and shipping services. The list is a good starting point, and it describes *any* online store. An improved version is:
+
+```text
+We are planning BlueVelvet, a new online store that sells guitars,
+vinyl records, and CDs. We have not talked to stakeholders yet.
+List the people and organizations that may affect or be affected by
+the store. For each one, write one question we should ask them.
+Do not answer the questions.
+```
+
+The request does not ask the model for knowledge it cannot have. It asks for help in preparing the conversations that will produce that knowledge.
+
+## From Requirements to Priorities
+
+With notes from those conversations, the team can ask for user stories based **on the notes**, not on online stores in general:
+
+```text
+Using only the interview notes below, write user stories with
+acceptance criteria. After each story, quote the sentence in the notes
+that supports it. List separately the questions the notes do not answer.
+```
+
+A second request can look for ambiguities and inconsistencies. A third can propose a classification into *must have*, *should have*, *could have*, and *won't have this time*, a scheme known as MoSCoW. The model can organize arguments about value and effort. The priorities themselves belong to the stakeholders, since they depend on a budget and a strategy that the model does not know.
+
+## Architecture and Data
+
+"Propose an architecture for BlueVelvet using Spring Boot and PostgreSQL" states a constraint, but not the forces that should guide the decision. Add the approved requirements, the size of the team, the expected number of users, and the deadline.
+
+When comparing alternatives, such as a monolith and microservices, avoid slogans. A monolith is not necessarily a disorganized system, and it can serve many users. Microservices allow parts to be deployed and scaled independently, at the cost of more infrastructure, more monitoring, and communication failures between services. For a new store maintained by a small team, the simpler option is often adequate. Ask the model **in which situation its recommendation would change**. The answer shows on which assumptions it depends.
+
+For the data model, a request about customers, products, orders, and payments produces entities, attributes, and relationships. Review the relationships with concrete questions. Can an order have two payments? If the price of a record changes tomorrow, what does yesterday's order show? A diagram can look complete and leave these questions open.
+
+## Implementation, Tests, and Documentation
+
+At this point, the chain has something valuable: requirements, decisions, and a data model. They belong in the context of the requests for code.
+
+```text
+Generate the JPA entity Product for our Spring Boot application.
+Context: data model and coding conventions attached.
+Rules: the price is mandatory and cannot be negative;
+the title has at most 200 characters.
+Do not add fields that are not in the data model. If you think one is
+missing, tell me instead of adding it.
+```
+
+For the tests, give the **rules** and not only the code. "Generate unit tests for the product service" may produce tests that confirm whatever the service does. "Generate tests for these rules, including a price of zero and a title with 200 and 201 characters" produces tests that can fail when the code is wrong.
+
+The same principle applies to a README. The model can organize the purpose, the features, and the installation instructions. Someone must follow the instructions on a clean computer to find out whether they work.
+
+## Combining the Techniques
+
+The example used most of the techniques in this chapter, as @tbl-greenfield shows.
+
+| Activity | Main techniques | Who or what confirms the result |
+|:---|:---|:---|
+| Stakeholders and questions | Role, constraints | The stakeholders themselves |
+| User stories | Structured output, evidence | Interview notes and stakeholders |
+| Review of stories | Self-critique | The team |
+| Priorities | Comparison | Stakeholders |
+| Architecture | Comparison, constraints | Requirements and technical review |
+| Code | Context, constraints | Compilation, tests, code review |
+| Tests | Examples and limits | Validated rules |
+
+: Techniques and verification in the greenfield example {#tbl-greenfield tbl-colwidths="[28,34,38]"}
+
+## Benefits and Risks
+
+AI can help a new project to explore alternatives, produce a first prototype, and reduce repetitive work. As Section 1.3 showed, the gains vary considerably with the task and the people involved.
+
+The risks are those of a project without a past: invented requirements, architectures larger than the problem, incorrect or insecure code, and excessive confidence. In a greenfield project, nothing contradicts a wrong assumption at first. The team must create the evidence: a stakeholder who confirms, a test that fails, a prototype that someone uses.
+
+People remain responsible for the decisions, their validation, and the quality of the final product. The assistant can propose. It cannot answer for the consequences.
+
+::: {.callout-important title="Key takeaways"}
+- **In a new project, context is built.** Recorded decisions become the input of the next request.
+- **Review between steps.** A chain without reviews amplifies its first error.
+- **Ask for questions, not only for answers,** when the knowledge belongs to the stakeholders.
+- **Supply rules when requesting tests,** so that the tests can detect wrong code.
+:::
+
+## Reflection: Starting from Nothing
+
+1. Which greenfield activity do you think benefits most from AI? Which should remain mainly human?
+2. Write the first request you would make for your own greenfield project. What does it ask the model not to assume?
+3. Choose a generated user story and trace it back to a person or a document. What happens if you cannot?
+4. How would you record decisions so that both your team and an assistant can use them next month?

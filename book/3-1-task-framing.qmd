@@ -1,0 +1,105 @@
+---
+title: "3.1 Task Framing and Prompt Design Principles"
+subtitle: "Chapter 3 · Prompt and Context Engineering for Software Engineers"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 3](../modules/module-03/index.qmd).
+
+Chapter 2 explained that an LLM continues the text it receives, that it sees only what is in its context, and that a fluent answer may be wrong. This chapter turns that knowledge into practice: how to ask for engineering work, what information to supply, and how to judge the result.
+
+A **prompt** is the input that tells an AI system what to do. It can contain instructions, a description of the task, supporting material, and a description of the expected result. **Prompt engineering** is the activity of designing, testing, and improving prompts for a purpose.
+
+It has little to do with magic words. Most of it is what software engineers already do when they write a good requirement or a good issue: state what is needed, for whom, within which limits, and how the result will be evaluated.
+
+## Framing the Task
+
+Before writing a prompt, decide what you want. **Task framing** means answering four questions:
+
+- **What is the objective?** The decision or artifact the result will support.
+- **What is given?** The requirements, code, and decisions that already exist.
+- **What should come back?** The type of artifact, its format, and its level of detail.
+- **How will I check it?** The evidence that would show the result is acceptable.
+
+The last question is the one most often forgotten. If you cannot say how you would recognize a wrong answer, the task is not yet ready to be delegated, to a person or to an AI system.
+
+Suppose you want help with the BlueVelvet shopping cart. "Help me with the cart" has no objective. "List the decisions the team must make before implementing the cart, so that we can ask the store manager" has an objective, a type of output, and a way of being checked: the store manager can tell whether the decisions are relevant.
+
+## Seven Principles
+
+The principles below apply to most tasks. @tbl-principles summarizes them.
+
+| Principle | Weak version | Stronger version |
+|:---|:---|:---|
+| Be clear and specific | Generate requirements. | Generate user stories for an online music store that sells guitars, vinyl records, and CDs. |
+| Provide context | Design a database. | Design a database for an online music store that manages products, customers, orders, and payments. |
+| Define the output | Explain the architecture. | Describe the architecture using components, responsibilities, advantages, and risks. |
+| Assign a role | Review this design. | Review this design as a security analyst. |
+| Specify constraints | Design a web application. | Design a web application using Spring Boot, PostgreSQL, and Bootstrap. |
+| Break down complex tasks | Design the entire system. | First, identify the stakeholders. |
+| Iterate and refine | Accept the first answer | Point out what is wrong and ask again |
+
+: Seven principles of prompt design {#tbl-principles tbl-colwidths="[24,28,48]"}
+
+### Be Clear and Specific
+
+A vague request leaves the model to fill the gaps with what is most common in its training data. "Generate requirements" may return requirements for an imaginary online store, not for yours. Specific terms reduce the number of reasonable interpretations.
+
+Specific does not mean long. A short prompt with the right facts is better than a long one that repeats itself or contradicts itself.
+
+### Provide Context
+
+The model does not know your business domain, your stakeholders, your goals, or the decisions already made, unless you supply them. The word that matters is **relevant**. As Section 2.3 showed, additional material can distract the model or mislead it. Section 3.2 discusses how to choose.
+
+### Define the Desired Output
+
+State the format, the structure, the audience, and the level of detail. A list of expected parts works as a checklist, both for the model and for you. If the answer omits the risks you asked for, the omission is visible. Section 3.3 develops this idea.
+
+### Assign a Role
+
+A role, such as "act as a software tester", suggests a perspective and a vocabulary. It is a quick way to indicate that you want test cases instead of an implementation.
+
+Roles have a limit that is easy to overlook: they do not add knowledge. In a study with 162 roles and 2,410 factual questions, adding a role did not improve accuracy overall ([Zheng et al., 2024](https://arxiv.org/abs/2311.10054)). The study did not evaluate software engineering tasks, but it suggests caution. "Act as a senior architect" does not make the answer senior. What helps more is to say what a senior architect would examine: coupling, failure modes, cost of operation.
+
+### Specify Constraints
+
+Constraints exclude solutions that would be useless to you: technologies the team does not use, a budget, a law, a response time. State the versions as well. For Sparkling Waters Hostel, "Spring Boot 2.0 and Java 8" rules out suggestions that depend on newer features.
+
+When a constraint has a reason, include it. "Do not use microservices, because two people will maintain the system" helps the model to handle cases that the rule did not foresee, and helps your colleagues to understand the prompt later.
+
+### Break Down Complex Tasks
+
+A request to design an entire system produces a long answer in which an early mistake affects everything that follows. Smaller steps create points at which you can check a result before building on it. Section 3.4 returns to this technique.
+
+### Iterate and Refine
+
+First answers are rarely final. Read the answer, identify what is wrong or missing, and change the request. The useful question is *why* the result was unsatisfactory: missing context, an ambiguous term, an unstated constraint, or a task too large? Each cause calls for a different correction.
+
+## Prompts Are Sensitive to Details
+
+Two prompts with the same meaning can produce results of different quality. In one study, changes in formatting alone, such as separators and spacing, changed the accuracy of an open model by up to 76 percentage points on a task ([Sclar et al., 2024](https://arxiv.org/abs/2310.11324)). That is an extreme case with a model of 2023, but the lesson remains: one good answer does not show that a prompt is good.
+
+For an occasional question, this matters little. For a prompt that your team will reuse, test it on several inputs, more than once, and record which model you used. A new model version may respond differently.
+
+## Common Mistakes
+
+- **Too vague:** the request has no clear objective.
+- **Missing context:** the domain, the goals, or the assumptions are not stated.
+- **Ignoring constraints:** the result cannot be used in the real project.
+- **Too much at once:** a single request mixes several tasks.
+- **Blind trust:** the output is accepted without verification.
+
+The last mistake is different in nature. The first four reduce the quality of the answer. The fifth allows any defect to enter the project, however good the prompt was. A better prompt makes a correct result more likely. It does not make verification unnecessary.
+
+::: {.callout-important title="Key takeaways"}
+- **Frame the task before writing the prompt.** Know the objective, the inputs, the output, and how you will check it.
+- **Clarity, context, and constraints** reduce the gaps that the model would fill on its own.
+- **Roles set a perspective.** They do not add knowledge.
+- **Prompts can be tested.** Evaluate reusable prompts on several inputs, not by one good answer.
+:::
+
+## Reflection: Asking Well
+
+1. Take a prompt you used recently. Which of the four framing questions did it leave unanswered?
+2. Rewrite "Create tests for my system" for a system you know. Which principles did you apply?
+3. An assistant receives the role of "expert in Brazilian tax law" and answers with confidence. What has the role changed, and what has it not changed?
+4. Which principle would have prevented the last unsatisfactory answer you received?
