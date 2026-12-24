@@ -35,9 +35,8 @@ By the end of the course, students will be prepared not only to use modern AI de
 - **Greenfield and brownfield hands-on demonstrations:** 30
 - **Greenfield and brownfield home-exercise introduction videos:** 30
 - **Total planned video lessons:** 138
-- **Estimated video-based instruction:** 60 hours (4 hours per week; recording estimates subject to revision)
-- **Independent home exercises:** 60 hours (4 hours per week)
-- **Total student workload:** 120 hours (15 weeks × 8 hours)
+- **Estimated video content:** approximately 32 hours (recording estimates subject to revision)
+- **Total student workload:** 60 hours (15 weeks × 4 hours), including videos, living book reading, exercises, projects, and two written examinations
 
 
 [Back to top](#top)
@@ -79,7 +78,7 @@ By the end of the course, students will be prepared not only to use modern AI de
 
 ## Course Structure
 
-The course is organized into **5 units, 15 modules, and 138 planned video lessons**, progressing from foundational concepts to the responsible development, delivery, and evolution of AI-augmented software systems. Each module includes theoretical instruction, two instructor-led hands-on demonstrations (greenfield and brownfield), and two short videos introducing the corresponding home exercises. The estimated weekly workload is **4 hours of video instruction plus 4 hours of independent exercises**. The lesson durations are recording estimates and may be refined during production; longer hands-on lessons may be split into shorter recordings.
+The course is organized into **5 units, 15 modules, and 138 planned video lessons**, progressing from foundational concepts to the responsible development, delivery, and evolution of AI-augmented software systems. Each module includes theoretical instruction, two instructor-led hands-on demonstrations (greenfield and brownfield), and two short videos introducing the corresponding home exercises. The estimated weekly workload is **4 hours**, covering the videos, about 30 minutes of living book reading, and home exercises that also advance the projects. Modules 9 and 15 also include a 60-minute in-person written examination. The lesson durations are recording estimates and may be refined during production; longer demonstrations may be split into shorter recordings.
 
 <a id="unit-1"></a>
 
@@ -89,7 +88,7 @@ The course is organized into **5 units, 15 modules, and 138 planned video lesson
 
 <a id="module-1"></a>
 
-#### Module 1 — Introduction to AI-Augmented Software Engineering (~4h video + 4h home exercises)
+#### Module 1 — Introduction to AI-Augmented Software Engineering (~102 min video + 108 min exercises and projects + 30 min reading)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -107,15 +106,15 @@ The module also introduces the greenfield and brownfield running examples that w
 1.3 Generative AI Across the Software Development Life Cycle (~10 min)  
 1.4 Levels of AI Involvement: Augmentation, Automation, Autonomy, and Human Accountability (~12 min)  
 1.5 Introducing the Greenfield and Brownfield Examples (~10 min)  
-1.6 Greenfield Hands-On: Map AI Involvement Across the BlueVelvet Development Lifecycle (~90 min)  
-1.7 Brownfield Hands-On: Identify AI Assistance Opportunities and Human Responsibilities in Sparkling Waters (~88 min)  
+1.6 Greenfield Hands-On: Map AI Involvement Across the BlueVelvet Development Lifecycle (~20 min)  
+1.7 Brownfield Hands-On: Identify AI Assistance Opportunities and Human Responsibilities in Sparkling Waters (~20 min)  
 1.8 Greenfield Home Exercise: Exploring AI-Augmented Greenfield Development (~5 min)  
 1.9 Brownfield Home Exercise: Exploring AI-Augmented Brownfield Development (~5 min)
 
 
 <a id="module-2"></a>
 
-#### Module 2 — Foundations of Generative AI and Large Language Models (~4h video + 4h home exercises)
+#### Module 2 — Foundations of Generative AI and Large Language Models (~102 min video + 108 min exercises and projects + 30 min reading)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -132,15 +131,15 @@ Students will study tokens, context windows, embeddings, non-deterministic behav
 2.2 How Large Language Models Are Trained and Generate Outputs (~14 min)  
 2.3 Tokens, Context Windows, Embeddings, and Retrieval Foundations (~14 min)  
 2.4 Capabilities, Reasoning Behavior, Hallucinations, and Limitations (~12 min)  
-2.5 Greenfield Hands-On: Investigate LLM Capabilities and Hallucinations Using BlueVelvet Scenarios (~90 min)  
-2.6 Brownfield Hands-On: Test LLM Code Explanations Against Evidence from the Sparkling Waters Repository (~88 min)  
+2.5 Greenfield Hands-On: Investigate LLM Capabilities and Hallucinations Using BlueVelvet Scenarios (~20 min)  
+2.6 Brownfield Hands-On: Test LLM Code Explanations Against Evidence from the Sparkling Waters Repository (~20 min)  
 2.7 Greenfield Home Exercise: Investigating LLM Behavior in Greenfield Development (~5 min)  
 2.8 Brownfield Home Exercise: Investigating LLM Behavior in Brownfield Development (~5 min)
 
 
 <a id="module-3"></a>
 
-#### Module 3 — Prompt and Context Engineering for Software Engineers (~4h video + 4h home exercises)
+#### Module 3 — Prompt and Context Engineering for Software Engineers (~134 min video + 76 min exercises and projects + 30 min reading)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -159,8 +158,8 @@ The module also emphasizes that prompts and contextual materials are integral pa
 3.4 Prompt Patterns, Task Decomposition, and Iterative Refinement (~12 min)  
 3.5 Greenfield Example: Prompting for New Software Development (~10 min)  
 3.6 Brownfield Example: Prompting with Existing Code and Documentation (~10 min)  
-3.7 Greenfield Hands-On: Engineer Prompts and Context for BlueVelvet Feature Planning (~85 min)  
-3.8 Brownfield Hands-On: Build Repository-Aware Prompts for Sparkling Waters Code Comprehension (~81 min)  
+3.7 Greenfield Hands-On: Engineer Prompts and Context for BlueVelvet Feature Planning (~30 min)  
+3.8 Brownfield Hands-On: Build Repository-Aware Prompts for Sparkling Waters Code Comprehension (~30 min)  
 3.9 Greenfield Home Exercise: Prompt and Context Engineering for Greenfield Development (~5 min)  
 3.10 Brownfield Home Exercise: Prompt and Context Engineering for Brownfield Development (~5 min)
 
@@ -175,7 +174,7 @@ The module also emphasizes that prompts and contextual materials are integral pa
 
 <a id="module-4"></a>
 
-#### Module 4 — AI-Assisted Requirements Engineering (~4h video + 4h home exercises)
+#### Module 4 — AI-Assisted Requirements Engineering (~132 min video + 78 min exercises and projects + 30 min reading)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -194,15 +193,15 @@ Greenfield and brownfield contexts will be examined separately. In greenfield de
 4.4 Requirements Validation, Traceability, and Human Approval (~10 min)  
 4.5 Greenfield Example: Developing Requirements for a New System (~10 min)  
 4.6 Brownfield Example: Recovering and Validating Existing Requirements (~10 min)  
-4.7 Greenfield Hands-On: Elicit and Validate BlueVelvet User Stories and Acceptance Criteria (~85 min)  
-4.8 Brownfield Hands-On: Recover and Validate Sparkling Waters Requirements from Existing Behavior (~83 min)  
+4.7 Greenfield Hands-On: Elicit and Validate BlueVelvet User Stories and Acceptance Criteria (~30 min)  
+4.8 Brownfield Hands-On: Recover and Validate Sparkling Waters Requirements from Existing Behavior (~30 min)  
 4.9 Greenfield Home Exercise: AI-Assisted Greenfield Requirements Engineering (~5 min)  
 4.10 Brownfield Home Exercise: AI-Assisted Brownfield Requirements Engineering (~5 min)
 
 
 <a id="module-5"></a>
 
-#### Module 5 — AI-Assisted Software Architecture and Design (~4h video + 4h home exercises)
+#### Module 5 — AI-Assisted Software Architecture and Design (~136 min video + 74 min exercises and projects + 30 min reading)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -221,15 +220,15 @@ Greenfield and brownfield development will be considered separately. In greenfie
 5.4 Architecture Evaluation, Decision Records, and Human Review (~10 min)  
 5.5 Greenfield Example: Designing a New Software Architecture (~10 min)  
 5.6 Brownfield Example: Architecture Recovery and Design Improvement (~10 min)  
-5.7 Greenfield Hands-On: Compare AI-Generated Architecture and Design Alternatives for BlueVelvet (~80 min)  
-5.8 Brownfield Hands-On: Recover and Evaluate the Sparkling Waters Architecture (~84 min)  
+5.7 Greenfield Hands-On: Compare AI-Generated Architecture and Design Alternatives for BlueVelvet (~30 min)  
+5.8 Brownfield Hands-On: Recover and Evaluate the Sparkling Waters Architecture (~30 min)  
 5.9 Greenfield Home Exercise: AI-Assisted Greenfield Architecture and Design (~5 min)  
 5.10 Brownfield Home Exercise: AI-Assisted Brownfield Architecture and Design (~5 min)
 
 
 <a id="module-6"></a>
 
-#### Module 6 — AI Coding Assistants and AI-Powered Development Environments (~4h video + 4h home exercises)
+#### Module 6 — AI Coding Assistants and AI-Powered Development Environments (~145 min video + 65 min exercises and projects + 30 min reading)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -246,15 +245,15 @@ Representative tools may include GitHub Copilot, Cursor, Claude Code, Codex, Goo
 6.4 Documentation Generation and Maintenance (~8 min)  
 6.5 Greenfield Example: Implementing a New Feature with AI Assistance (~9 min)  
 6.6 Brownfield Example: Understanding and Improving Existing Code (~9 min)  
-6.7 Greenfield Hands-On: Implement and Review a BlueVelvet Feature with an AI Coding Assistant (~90 min)  
-6.8 Brownfield Hands-On: Debug, Refactor, and Document a Sparkling Waters Component with AI Assistance (~80 min)  
+6.7 Greenfield Hands-On: Implement and Review a BlueVelvet Feature with an AI Coding Assistant (~40 min)  
+6.8 Brownfield Hands-On: Debug, Refactor, and Document a Sparkling Waters Component with AI Assistance (~35 min)  
 6.9 Greenfield Home Exercise: AI-Assisted Greenfield Software Implementation (~5 min)  
 6.10 Brownfield Home Exercise: AI-Assisted Brownfield Software Maintenance (~5 min)
 
 
 <a id="module-7"></a>
 
-#### Module 7 — Verification and Evaluation of AI-Generated Software Artifacts (~4h video + 4h home exercises)
+#### Module 7 — Verification and Evaluation of AI-Generated Software Artifacts (~135 min video + 75 min exercises and projects + 30 min reading)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -272,15 +271,15 @@ The module emphasizes systematic human review, traceability among software artif
 7.3 Evaluating AI-Generated Architectures and Designs (~10 min)  
 7.4 Evaluating AI-Generated Code and Tests (~15 min)  
 7.5 Human Review, Traceability, and Verification Evidence (~15 min)  
-7.6 Greenfield Hands-On: Audit AI-Generated BlueVelvet Requirements, Design, and Code (~80 min)  
-7.7 Brownfield Hands-On: Verify AI-Proposed Sparkling Waters Changes Against Repository Evidence (~90 min)  
+7.6 Greenfield Hands-On: Audit AI-Generated BlueVelvet Requirements, Design, and Code (~30 min)  
+7.7 Brownfield Hands-On: Verify AI-Proposed Sparkling Waters Changes Against Repository Evidence (~35 min)  
 7.8 Greenfield Home Exercise: Evaluating AI-Generated Greenfield Artifacts (~5 min)  
 7.9 Brownfield Home Exercise: Evaluating AI-Generated Brownfield Artifacts (~5 min)
 
 
 <a id="module-8"></a>
 
-#### Module 8 — AI-Assisted Testing and Quality Assurance (~4h video + 4h home exercises)
+#### Module 8 — AI-Assisted Testing and Quality Assurance (~142 min video + 68 min exercises and projects + 30 min reading)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -299,8 +298,8 @@ Students will also be introduced to testing strategies for software features tha
 8.4 Testing Non-Deterministic and LLM-Enabled Features (~10 min)  
 8.5 Greenfield Example: Designing and Implementing a Test Strategy (~10 min)  
 8.6 Brownfield Example: Characterization Testing and Increasing Legacy Test Coverage (~10 min)  
-8.7 Greenfield Hands-On: Generate and Critically Evaluate BlueVelvet Automated Tests (~80 min)  
-8.8 Brownfield Hands-On: Create Characterization and Regression Tests for Sparkling Waters (~88 min)  
+8.7 Greenfield Hands-On: Generate and Critically Evaluate BlueVelvet Automated Tests (~35 min)  
+8.8 Brownfield Hands-On: Create Characterization and Regression Tests for Sparkling Waters (~35 min)  
 8.9 Greenfield Home Exercise: AI-Assisted Testing for Greenfield Development (~5 min)  
 8.10 Brownfield Home Exercise: AI-Assisted Testing for Brownfield Development (~5 min)
 
@@ -315,7 +314,7 @@ Students will also be introduced to testing strategies for software features tha
 
 <a id="module-9"></a>
 
-#### Module 9 — Human–AI Collaboration and Developer Control (~4h video + 4h home exercises)
+#### Module 9 — Human–AI Collaboration and Developer Control (~100 min video + 50 min exercises and projects + 30 min reading + 60 min exam)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -332,15 +331,15 @@ The module also considers how AI assistance affects productivity, software quali
 9.2 Human-in-the-Loop Development, Approval, and Developer Control (~10 min)  
 9.3 Vibe Coding: Characteristics, Appropriate Uses, and Risks (~10 min)  
 9.4 Productivity, Quality, Learning, and Skill Retention (~10 min)  
-9.5 Greenfield Hands-On: Compare Controlled AI Assistance and Vibe Coding on a BlueVelvet Task (~95 min)  
-9.6 Brownfield Hands-On: Evaluate Developer Control and Understanding During Sparkling Waters Maintenance (~95 min)  
+9.5 Greenfield Hands-On: Compare Controlled AI Assistance and Vibe Coding on a BlueVelvet Task (~25 min)  
+9.6 Brownfield Hands-On: Evaluate Developer Control and Understanding During Sparkling Waters Maintenance (~25 min)  
 9.7 Greenfield Home Exercise: Evaluating Human–AI Collaboration in Greenfield Development (~5 min)  
 9.8 Brownfield Home Exercise: Evaluating Human–AI Collaboration in Brownfield Development (~5 min)
 
 
 <a id="module-10"></a>
 
-#### Module 10 — AI Agents (~4h video + 4h home exercises)
+#### Module 10 — AI Agents (~145 min video + 65 min exercises and projects + 30 min reading)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -357,15 +356,15 @@ Particular attention will be given to agent state, environmental interactions, t
 10.4 Agent Architectures: Reactive, Planning, Single-Agent, and Multi-Agent Systems (~12 min)  
 10.5 Greenfield Example: Creating an Agent for a New Application (~7 min)  
 10.6 Brownfield Example: Introducing an Agent into an Existing System (~7 min)  
-10.7 Greenfield Hands-On: Configure a Multi-Agent Software Development Team for BlueVelvet (~90 min)  
-10.8 Brownfield Hands-On: Configure Repository-Aware AI Agent Roles for Sparkling Waters Evolution (~80 min)  
+10.7 Greenfield Hands-On: Configure a Multi-Agent Software Development Team for BlueVelvet (~40 min)  
+10.8 Brownfield Hands-On: Configure Repository-Aware AI Agent Roles for Sparkling Waters Evolution (~35 min)  
 10.9 Greenfield Home Exercise: Configuring AI Agents for Greenfield Development (~5 min)  
 10.10 Brownfield Home Exercise: Configuring AI Agents for Brownfield Development (~5 min)
 
 
 <a id="module-11"></a>
 
-#### Module 11 — Agentic Workflows, Human Oversight, and MCP (~4h video + 4h home exercises)
+#### Module 11 — Agentic Workflows, Human Oversight, and MCP (~145 min video + 65 min exercises and projects + 30 min reading)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -382,8 +381,8 @@ The emphasis is placed on task decomposition, orchestration, execution control, 
 11.4 Agentic Software Development Workflows (~12 min)  
 11.5 Introduction to the Model Context Protocol (MCP) (~8 min)  
 11.6 MCP Servers, Tools, and Development Environments (~8 min)  
-11.7 Greenfield Hands-On: Orchestrate AI Agents to Implement a BlueVelvet Requirement with Human Approval (~90 min)  
-11.8 Brownfield Hands-On: Orchestrate AI Agents to Refactor or Evolve Sparkling Waters with Human Approval (~80 min)  
+11.7 Greenfield Hands-On: Orchestrate AI Agents to Implement a BlueVelvet Requirement with Human Approval (~40 min)  
+11.8 Brownfield Hands-On: Orchestrate AI Agents to Refactor or Evolve Sparkling Waters with Human Approval (~35 min)  
 11.9 Greenfield Home Exercise: Agentic Workflows for Greenfield Development (~5 min)  
 11.10 Brownfield Home Exercise: Agentic Workflows for Brownfield Development (~5 min)
 
@@ -398,7 +397,7 @@ The emphasis is placed on task decomposition, orchestration, execution control, 
 
 <a id="module-12"></a>
 
-#### Module 12 — Building AI-Augmented Applications (~4h video + 4h home exercises)
+#### Module 12 — Building AI-Augmented Applications (~151 min video + 59 min exercises and projects + 30 min reading)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -415,15 +414,15 @@ The module emphasizes appropriate architectural and integration patterns, reliab
 12.4 Integration Patterns, Reliability, and Observability (~12 min)  
 12.5 AI-Assisted UI/UX Design and Rapid Prototyping (~8 min)  
 12.6 Generating and Evaluating Front-End Applications with AI (~10 min)  
-12.7 Greenfield Hands-On: Prototype a BlueVelvet LLM Feature with Retrieval and a User Interface (~85 min)  
-12.8 Brownfield Hands-On: Design and Prototype a Repository-Grounded AI Assistance Feature for Sparkling Waters (~79 min)  
+12.7 Greenfield Hands-On: Prototype a BlueVelvet LLM Feature with Retrieval and a User Interface (~40 min)  
+12.8 Brownfield Hands-On: Design and Prototype a Repository-Grounded AI Assistance Feature for Sparkling Waters (~35 min)  
 12.9 Greenfield Home Exercise: Developing AI-Augmented Greenfield Applications (~5 min)  
 12.10 Brownfield Home Exercise: Integrating AI Capabilities into Brownfield Applications (~5 min)
 
 
 <a id="module-13"></a>
 
-#### Module 13 — Local and Open Models (~4h video + 4h home exercises)
+#### Module 13 — Local and Open Models (~104 min video + 106 min exercises and projects + 30 min reading)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -440,15 +439,15 @@ The module also examines trade-offs involving privacy, confidentiality, hardware
 13.2 Running and Managing Local Models with Ollama (~12 min)  
 13.3 Exploring and Serving Local Models with LM Studio (~10 min)  
 13.4 Model Selection and Deployment Trade-Offs (~12 min)  
-13.5 Greenfield Hands-On: Evaluate a Local Model for BlueVelvet Development Tasks (~90 min)  
-13.6 Brownfield Hands-On: Evaluate Local-Model Use for Privacy-Aware Sparkling Waters Code Analysis (~96 min)  
+13.5 Greenfield Hands-On: Evaluate a Local Model for BlueVelvet Development Tasks (~25 min)  
+13.6 Brownfield Hands-On: Evaluate Local-Model Use for Privacy-Aware Sparkling Waters Code Analysis (~25 min)  
 13.7 Greenfield Home Exercise: Evaluating Local Models for Greenfield Development (~5 min)  
 13.8 Brownfield Home Exercise: Evaluating Local Models for Brownfield Development (~5 min)
 
 
 <a id="module-14"></a>
 
-#### Module 14 — AI-Assisted DevOps, Software Delivery, and Operational Reliability (~4h video + 4h home exercises)
+#### Module 14 — AI-Assisted DevOps, Software Delivery, and Operational Reliability (~127 min video + 83 min exercises and projects + 30 min reading)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -465,8 +464,8 @@ Particular attention will be given to traceability, least-privilege access, huma
 14.2 AI-Assisted CI/CD Pipeline Development and Maintenance (~12 min)  
 14.3 Quality Gates, Security Checks, and Release Readiness (~14 min)  
 14.4 Deployment, Release Management, Monitoring, and Rollback (~14 min)  
-14.5 Greenfield Hands-On: Build and Validate a CI/CD Pipeline for BlueVelvet (~85 min)  
-14.6 Brownfield Hands-On: Improve Sparkling Waters CI Checks and Plan Safe Release and Rollback (~93 min)  
+14.5 Greenfield Hands-On: Build and Validate a CI/CD Pipeline for BlueVelvet (~30 min)  
+14.6 Brownfield Hands-On: Improve Sparkling Waters CI Checks and Plan Safe Release and Rollback (~35 min)  
 14.7 Greenfield Home Exercise: AI-Assisted DevOps for Greenfield Development (~5 min)  
 14.8 Brownfield Home Exercise: AI-Assisted DevOps for Brownfield Development (~5 min)
 
@@ -481,7 +480,7 @@ Particular attention will be given to traceability, least-privilege access, huma
 
 <a id="module-15"></a>
 
-#### Module 15 — Responsible AI-Augmented Software Engineering and Future Trends (~4h video + 4h home exercises)
+#### Module 15 — Responsible AI-Augmented Software Engineering and Future Trends (~100 min video + 50 min exercises and projects + 30 min reading + 60 min exam)
 
 <details>
 <summary><strong>Module Description</strong></summary>
@@ -496,8 +495,8 @@ The module concludes by examining how software engineers can adapt to technologi
 15.2 Privacy, Copyright, Licensing, and Intellectual Property (~12 min)  
 15.3 Governance, Ethics, and Responsible Professional Practice (~14 min)  
 15.4 The Future of Software Engineering Work and Education (~12 min)  
-15.5 Greenfield Hands-On: Assess Security, Privacy, Licensing, and Governance Risks in BlueVelvet (~85 min)  
-15.6 Brownfield Hands-On: Audit AI-Assisted Sparkling Waters Evolution for Responsible Engineering Risks (~95 min)  
+15.5 Greenfield Hands-On: Assess Security, Privacy, Licensing, and Governance Risks in BlueVelvet (~20 min)  
+15.6 Brownfield Hands-On: Audit AI-Assisted Sparkling Waters Evolution for Responsible Engineering Risks (~20 min)  
 15.7 Greenfield Home Exercise: Responsible AI-Augmented Greenfield Development (~5 min)  
 15.8 Brownfield Home Exercise: Responsible AI-Augmented Brownfield Development (~5 min)
 
@@ -531,7 +530,7 @@ By the end of this course, students will be able to:
 
 ## Target Audience
 
-This course is intended for **undergraduate Computer Science students** who have completed introductory courses in programming and software engineering. It is particularly suitable for students who are comfortable reading, writing, testing, and modifying software systems.
+This course is intended for **undergraduate Computer Science and Data Science students**, from the fifth semester on, who have completed introductory courses in programming and software engineering. It is particularly suitable for students who are comfortable reading, writing, testing, and modifying software systems.
 
 **No prior experience with Artificial Intelligence (AI), Machine Learning (ML), Large Language Models (LLMs), or AI coding assistants is required.** The necessary conceptual foundations and practical techniques will be introduced progressively throughout the course.
 
@@ -542,11 +541,11 @@ This course is intended for **undergraduate Computer Science students** who have
 
 ## Weekly Workload
 
-The course spans **15 weeks**, with an expected workload of **8 hours per week**, totaling **120 hours**. Each week allocates approximately **4 hours to video-based instruction** and **4 hours to independent home exercises**.
+The course spans **15 weeks**, with an expected workload of **4 hours per week**, totaling **60 hours**. Each week combines approximately **100–150 minutes of video**, **30 minutes of living book reading**, and **50–110 minutes of home exercises and project work**. Weeks 9 and 15 also include a 60-minute in-person written examination.
 
 The video component includes theoretical lessons, a greenfield hands-on demonstration using BlueVelvet Music Store, a brownfield hands-on demonstration using Sparkling Waters Hostel, and two short videos introducing the respective home exercises.
 
-The independent exercises provide opportunities to apply the techniques to students' own greenfield and brownfield projects. Students may also work on BlueVelvet or Sparkling Waters, provided they select requirements, features, defects, or improvements different from those developed in the instructor demonstrations. **The combined workload for both home-exercise contexts is approximately 4 hours per week**, not 4 hours each.
+The independent exercises provide opportunities to apply the techniques to students' own greenfield and brownfield projects. Students may also work on BlueVelvet or Sparkling Waters, provided they select requirements, features, defects, or improvements different from those developed in the instructor demonstrations. **The weekly time for exercises and projects covers both contexts together**, not each one separately.
 
 Depending on the module, students may produce **prompts, requirements, user stories, architectural models, source code, automated tests, documentation, evaluation reports, or working software increments**. Students are expected to document **how AI outputs were reviewed, verified, corrected, and refined**, including relevant engineering decisions. Complete exercise statements and submission details will be available through the course website.
 
@@ -618,7 +617,7 @@ Unlike a traditional textbook, the living book is intended to evolve as AI techn
 
 The living book will complement the video lessons, hands-on activities, and greenfield and brownfield projects. It is intended as an evolving reference for students, educators, and software engineering practitioners.
 
-**Status:** Under development. Access details will be provided when the initial chapters are available.
+**Status:** Under development. The first section is available on the [course website](https://pagliares.github.io/ai-augmented-software-engineering/book/).
 
 
 [Back to top](#top)
@@ -631,7 +630,9 @@ The course website will serve as the primary instructional hub for detailed hand
 
 This GitHub repository complements the website by providing the course overview, module outline, source code, running examples, and technical artifacts.
 
-**Status:** In development. The website link will be added when available.
+**Website:** <https://pagliares.github.io/ai-augmented-software-engineering/>
+
+**Status:** Under development. Materials are added as they are published.
 
 [Back to top](#top)
 
