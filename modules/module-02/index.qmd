@@ -36,6 +36,8 @@ Durations are recording estimates.
 - **Lesson 2.2:** [slides](slides-2-2.qmd) · [PDF](slides-2-2.pdf){download="ai-augmented-se-lesson-2-2-slides.pdf"}
 - **Lesson 2.3:** [slides](slides-2-3.qmd) · [PDF](slides-2-3.pdf){download="ai-augmented-se-lesson-2-3-slides.pdf"}
 - **Lesson 2.4:** [slides](slides-2-4.qmd) · [PDF](slides-2-4.pdf){download="ai-augmented-se-lesson-2-4-slides.pdf"}
+- **Exercise 2.7:** [Investigating LLM Behavior in Greenfield Development](../../exercises/module-02-greenfield.qmd)
+- **Exercise 2.8:** [Investigating LLM Behavior in Brownfield Development](../../exercises/module-02-brownfield.qmd)
 - **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones
