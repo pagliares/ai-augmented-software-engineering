@@ -1,0 +1,570 @@
+---
+pagetitle: "Module 3 · Lesson 3.4, Part 1 · Advanced Prompting Techniques"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-3-4-part-1.pdf) · [Course website](../../index.html)
+:::
+
+## Advanced Prompting<br>Techniques {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-3-4/screens-wall.jpg){alt="Engineers in front of a wall of diagrams"}
+:::
+
+Moving beyond the basics to guide AI through complex software engineering tasks, reducing ambiguity and mistakes.
+
+[LESSON 3.4 · PART 1]{.tag}
+
+## [THE CASE FOR DEPTH]{.tag}<br>Why Advanced Prompting Matters
+
+::::::: {.split}
+:::::: {.item}
+Simple prompts work well for simple tasks. But real software engineering demands more.
+
+::: {.info}
+Advanced prompting helps you guide AI through complexity.
+:::
+::::::
+
+:::: {.cards .two}
+::: {.card}
+### Analysis
+:::
+
+::: {.card}
+### Planning
+:::
+
+::: {.card}
+### Trade-off evaluation
+:::
+
+::: {.card}
+### Multi-step reasoning
+:::
+::::
+
+:::::::
+
+## The Evolution of a Prompt
+
+:::: {.cards .two}
+::: {.card .light}
+### Basic Prompt
+*"Design an e-commerce system."*
+:::
+
+::: {.card}
+### Improved Prompt
+*"Act as a software architect. Design an e-commerce system using Spring Boot and PostgreSQL. Include architectural decisions and trade-offs."*
+:::
+::::
+
+Small improvements in the prompt can produce noticeably better outputs.
+
+## [TECHNIQUE #1]{.tag}<br>Role Prompting
+Assign a professional role to shape perspective and vocabulary.
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements Engineer
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Software Architect
+:::
+
+::: {.item}
+![](images/icons/bug.svg)
+
+### Software Tester
+:::
+
+::: {.item}
+![](images/icons/shield-lock.svg)
+
+### Security Analyst
+:::
+
+::: {.item}
+![](images/icons/gear.svg)
+
+### DevOps Engineer
+:::
+::::
+
+## Example: Role<br>Prompting {.photo-right}
+
+::: {.photo}
+![](images/lesson-3-4/architect-glass.jpg){alt="Architect drawing diagrams on a glass wall"}
+:::
+
+:::: {.cards}
+::: {.card .light}
+### Instead of
+*"Review this architecture."*
+:::
+
+::: {.card}
+### Use
+*"Act as a senior software architect. Review this architecture and identify strengths, weaknesses, and risks."*
+:::
+::::
+
+The role sets the perspective. The list of what to identify does much of the work.
+
+## [TECHNIQUE #2]{.tag}<br>Step-by-Step Prompting {.compact}
+Break complex problems into manageable, incremental steps.
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/person.svg)
+
+### Identify stakeholders
+List users, owners, and constraints
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Identify requirements
+Capture functional and nonfunctional needs
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Propose architecture
+Outline components and interactions
+:::
+
+::: {.item}
+![](images/icons/sliders.svg)
+
+### Evaluate trade-offs
+Assess performance, cost, and risks
+:::
+::::
+
+Complex tasks become easier to manage, and easier to validate.
+
+## [WORKED EXAMPLE]{.tag}<br>BlueVelvet Music Store
+
+::::::: {.split}
+
+:::: {.steps}
+::: {.item}
+### Identify stakeholders
+:::
+
+::: {.item}
+### Generate user stories
+:::
+
+::: {.item}
+### Propose a software architecture
+:::
+::::
+
+:::: {.cards}
+::: {.card .light}
+### Benefits
+- Better organization
+- Easier validation
+- Errors found earlier
+:::
+::::
+
+:::::::
+
+## [TECHNIQUE #3]{.tag}<br>Chain-of-Thought Prompting {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-4/notebook-sketch.jpg){alt="Hand drawing a diagram in a notebook"}
+
+:::::: {.item}
+Encourage intermediate reasoning before the conclusion.
+
+> "Explain your reasoning before presenting the final recommendation."
+
+Useful for architecture decisions, trade-off analysis, and requirements evaluation.
+::::::
+:::::::
+
+::: {.note}
+Reasoning models already do this internally; asking for it tends to add little.
+:::
+
+## Why Chain-of-Thought Helps
+
+:::: {.icons .two}
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Decomposes problems
+Breaks them into smaller parts
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Visible steps
+Shows a line of argument you can follow
+:::
+
+::: {.item}
+![](images/icons/bug.svg)
+
+### Exposes mistakes
+Errors become easier to spot
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Eases review
+Each step can be checked
+:::
+::::
+
+::: {.warn}
+The steps shown may not reflect how the answer was really produced.
+:::
+
+## [TECHNIQUE #4]{.tag}<br>Few-Shot Prompting
+Provide examples before asking for the task.
+
+::: {.note}
+**Example User Story:** "As a customer, I want to add products to my cart, so that I can purchase them later."<br><br>Now generate 5 similar user stories.
+:::
+
+Examples establish clear expectations.
+
+## Why Examples<br>Improve Results {.photo-left}
+
+::: {.photo}
+![](images/lesson-3-4/clay-cups.jpg){alt="Row of matching ceramic cups on a shelf"}
+:::
+
+Examples show the model what you expect:
+
+:::: {.cards}
+::: {.card}
+### Format
+:::
+
+::: {.card}
+### Quality
+:::
+
+::: {.card}
+### Level of detail
+:::
+
+::: {.card}
+### Expected style
+:::
+::::
+
+## [TECHNIQUE #5]{.tag}<br>Constraint-Based Prompting {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-4/blueprint-drafting.jpg){alt="Person drafting a large blueprint"}
+
+:::::: {.item}
+Explicitly define limitations to improve realism.
+
+- Budget constraints
+- Technology constraints
+- Security requirements
+- Regulatory requirements
+::::::
+:::::::
+
+## Example: Constraint-Based
+
+::::::: {.split}
+
+:::: {.cards}
+::: {.card .light}
+### The Prompt
+Design a web application using:
+
+- Spring Boot
+- PostgreSQL
+- Bootstrap
+
+**Do not use microservices.**
+:::
+::::
+
+:::::: {.item}
+Clear constraints reduce irrelevant suggestions and keep proposals grounded in your actual context.
+
+::: {.success}
+More focus, fewer detours.
+:::
+::::::
+
+:::::::
+
+## [TECHNIQUE #6]{.tag}<br>Self-Critique Prompting
+Ask the AI to review its own work.
+
+:::: {.process .three}
+::: {.item}
+![](images/icons/building.svg)
+
+### Draft Architecture
+:::
+
+::: {.item}
+![](images/icons/exclamation-triangle.svg)
+
+### Identify Risks
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Human Review
+:::
+::::
+
+It can bring additional analysis and alternative perspectives.
+
+::: {.warn}
+A review by the same model is not independent evidence. Without tests or other feedback, it can miss its own errors.
+:::
+
+## Example:<br>Self-Critique {.photo-right}
+
+::: {.photo}
+![](images/lesson-3-4/red-pen-review.jpg){alt="Hand reviewing printed pages with a red pen"}
+:::
+
+:::: {.steps}
+::: {.item}
+### Generate user stories
+:::
+
+::: {.item}
+### Review them
+:::
+
+::: {.item}
+### Identify ambiguities and missing requirements
+:::
+::::
+
+Especially useful during requirements engineering.
+
+## [TECHNIQUE #7]{.tag}<br>Comparative Prompting {.compact}
+Ask the AI to compare alternatives.
+
+> "Compare a monolithic architecture and a microservices architecture for BlueVelvet Music Store."
+
+:::: {.cards .two}
+::: {.card}
+### Asking for one solution
+- A single option explored
+- Limited view of alternatives
+:::
+
+::: {.card .light}
+### Asking for a comparison
+- Several options side by side
+- Supports architecture decisions, technology selection, and trade-off analysis
+:::
+::::
+
+## [TECHNIQUE #8]{.tag}<br>Iterative Prompting {.compact}
+
+:::: {.cycle}
+::: {.item .card}
+### Prompt
+Ask
+:::
+
+::: {.item .card}
+### Response
+Read and test
+:::
+
+::: {.item .card}
+### Feedback
+Say what is wrong or missing
+:::
+
+::: {.item .card}
+### Refinement
+Adjust the request
+:::
+::::
+
+::: {.closing}
+A common professional workflow: refine until the result meets your criteria.
+:::
+
+## [GREENFIELD]{.tag}<br>BlueVelvet<br>Music Store {.photo-left}
+
+::: {.photo}
+![](images/lesson-3-4/empty-room.jpg){alt="Empty bright room with large windows"}
+:::
+
+Advanced prompting supports building from scratch:
+
+- Requirements generation
+- Architecture design
+- Technology selection
+- Risk analysis & project planning
+
+## [BROWNFIELD]{.tag}<br>Sparkling<br>Waters Hostel {.photo-left}
+
+::: {.photo}
+![](images/lesson-3-4/building-renovation.jpg){alt="Old building under renovation"}
+:::
+
+Advanced prompting supports modernizing the existing:
+
+- Architecture recovery
+- Code analysis & refactoring
+- Technical debt assessment
+- Modernization planning
+
+## Combining Techniques {.compact}
+Good prompts often layer multiple techniques together.
+
+:::: {.steps}
+::: {.item}
+### Role
+:::
+
+::: {.item}
+### Step-by-step
+:::
+
+::: {.item}
+### Constraints
+:::
+
+::: {.item}
+### Examples
+:::
+
+::: {.item}
+### Structured outputs
+:::
+::::
+
+## Common Mistakes
+
+:::: {.cards .three-two}
+::: {.card .bar}
+### Excessively long prompts
+:::
+
+::: {.card .bar}
+### Conflicting instructions
+:::
+
+::: {.card .bar}
+### Too many objectives
+:::
+
+::: {.card .bar}
+### Missing context
+:::
+
+::: {.card .bar}
+### Blind trust in results
+:::
+::::
+
+## Choosing the Right Technique {.compact}
+| Situation | Technique |
+|---|---|
+| Define perspective | Role Prompting |
+| Complex problem | Step-by-Step |
+| Need to show the expected result | Few-Shot |
+| Need alternatives | Comparative |
+| Need a first review | Self-Critique |
+| Need realism | Constraints |
+
+## Key Takeaways
+
+:::: {.arrows}
+::: {.item}
+### Advanced prompting can improve output quality
+:::
+
+::: {.item}
+### Different techniques solve different problems
+:::
+
+::: {.item}
+### Complex tasks benefit from decomposition
+:::
+
+::: {.item}
+### Examples and constraints often improve results
+:::
+
+::: {.item}
+### Effective prompting is iterative
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right}
+
+::: {.photo}
+![](images/lesson-3-4/boardroom.jpg){alt="Team meeting around a long table"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+Which **technique** seems most useful?
+:::
+
+::: {.card .outline}
+Which would help during **requirements engineering**?
+:::
+
+::: {.card .outline}
+Which would help during **software design**?
+:::
+
+::: {.card .outline}
+How might advanced prompting improve **your workflows**?
+:::
+::::

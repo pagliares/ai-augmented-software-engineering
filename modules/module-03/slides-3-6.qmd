@@ -1,0 +1,618 @@
+---
+pagetitle: "Module 3 · Lesson 3.6 · Brownfield Example: Prompting for Software Maintenance"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-3-6.pdf) · [Course website](../../index.html)
+:::
+
+## Brownfield Example:<br>Prompting for Software<br>Maintenance {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-3-6/digital-office.jpg){alt="Engineers in an office with holographic figures"}
+:::
+
+Applying prompt engineering to existing systems: understanding before changing, and using AI to support maintenance and evolution.
+
+[SPARKLING WATERS HOSTEL CASE STUDY]{.tag}
+
+## Introducing<br>Sparkling<br>Waters Hostel {.photo-left}
+
+::: {.photo}
+![](images/lesson-3-6/hostel-desk.jpg){alt="Reception desk of a small hostel"}
+:::
+
+An existing guest management system, built around 2020.
+
+:::: {.cards .two}
+::: {.card}
+### Backend
+Spring Boot
+:::
+
+::: {.card}
+### Frontend
+HTML, CSS, JavaScript, Bootstrap
+:::
+
+::: {.card .wide}
+### State
+Functionality already implemented
+:::
+::::
+
+## Current System Capabilities {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-6/server-corridor.jpg){alt="Corridor of servers and file cabinets"}
+
+:::::: {.item}
+### Already Built
+
+- Guest management
+- CRUD operations (deletion only in the back-end service)
+- Authentication
+- Role-based authorization
+- Existing source code & architecture
+
+::: {.note}
+The challenge is no longer creation. It is understanding and evolution.
+:::
+::::::
+
+:::::::
+
+## The Brownfield Challenge
+Unlike greenfield projects, you inherit a living system.
+
+:::: {.cards .two}
+::: {.card .bar}
+### Code exists
+Working logic already in place
+:::
+
+::: {.card .bar}
+### Decisions exist
+Design choices already made
+:::
+
+::: {.card .bar}
+### Constraints exist
+Boundaries you must respect
+:::
+
+::: {.card .bar}
+### Debt may exist
+Documentation often incomplete
+:::
+::::
+
+## AI Across the Brownfield Lifecycle
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/search.svg)
+
+### Understanding
+Comprehend current system behavior
+:::
+
+::: {.item}
+![](images/icons/file-earmark-text.svg)
+
+### Recovery
+Recover requirements, architecture, and documentation
+:::
+
+::: {.item}
+![](images/icons/graph-up-arrow.svg)
+
+### Analysis
+Identify technical debt, security concerns, and risks
+:::
+
+::: {.item}
+![](images/icons/diagram-2.svg)
+
+### Refactoring
+Improve design and code quality
+:::
+::::
+
+Prompt engineering supports every step of the maintenance journey.
+
+## [STEP 1]{.tag}<br>Understanding the System
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Act as a Software Maintainer. Explain the purpose of this application and identify its main components."*
+:::
+
+::: {.card}
+### Goal
+- Initial system comprehension
+- Faster onboarding
+:::
+::::
+
+## [STEP 2]{.tag}<br>Understanding Source Code
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Analyze this Spring Boot controller. Explain its responsibilities, dependencies, and interactions."*
+:::
+
+::: {.card}
+### Goal
+Understand unfamiliar code faster, and check the explanation against the code.
+:::
+::::
+
+## [STEP 3]{.tag}<br>Recovering Requirements {.compact}
+> "Analyze the following source code and infer possible functional requirements. Cite the code that supports each one."
+
+:::: {.icons .two}
+::: {.item}
+![](images/icons/person-plus.svg)
+
+### Guest Registration
+:::
+
+::: {.item}
+![](images/icons/lock.svg)
+
+### Authentication
+:::
+
+::: {.item}
+![](images/icons/pencil.svg)
+
+### Guest Update
+:::
+
+::: {.item}
+![](images/icons/person-badge.svg)
+
+### Role-Based Access
+:::
+::::
+
+::: {.warn}
+The system does **not** manage reservations. An assistant may infer them from the word "hostel", so ask for evidence.
+:::
+
+Requirements recovery is a common brownfield activity.
+
+## [STEP 4]{.tag}<br>Recovering Architecture
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Analyze the project structure and identify the software architecture."*
+:::
+
+::: {.card}
+### Potential Output
+- Layers
+- Components
+- Dependencies
+- Architectural style
+:::
+::::
+
+## [STEP 5]{.tag}<br>Generating Documentation {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-6/technical-manual.jpg){alt="Open technical manual under a desk lamp"}
+
+:::::: {.item}
+> "Generate technical documentation for this module."
+
+- Purpose
+- Responsibilities
+- Dependencies
+- Important classes
+
+::: {.info}
+Especially useful when documentation is missing.
+:::
+::::::
+
+:::::::
+
+## [STEP 6]{.tag}<br>Identifying Technical Debt
+> "Review this code and identify code smells, maintainability issues, and technical debt."
+
+:::: {.cards .three .with-icons}
+::: {.card}
+![](images/icons/exclamation-triangle.svg)
+
+### Code Smells
+:::
+
+::: {.card}
+![](images/icons/wrench.svg)
+
+### Maintainability Issues
+:::
+
+::: {.card}
+![](images/icons/hourglass-split.svg)
+
+### Technical Debt
+:::
+::::
+
+AI can support software quality assessments.
+
+## [STEP 7]{.tag}<br>Refactoring Analysis
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Suggest refactoring opportunities. Explain expected benefits and risks."*
+:::
+
+::: {.card}
+### Potential Benefits
+- Improved maintainability
+- Reduced complexity
+- Better readability
+:::
+::::
+
+## [STEP 8]{.tag}<br>Modernization Opportunities
+The system was originally developed around 2020, with Spring Boot 2.0 and Java 8. Identify what to modernize.
+
+:::: {.icons .two}
+::: {.item}
+![](images/icons/box.svg)
+
+### Framework Upgrades
+:::
+
+::: {.item}
+![](images/icons/puzzle.svg)
+
+### Dependency Updates
+:::
+
+::: {.item}
+![](images/icons/brush.svg)
+
+### UI Improvements
+:::
+
+::: {.item}
+![](images/icons/shield-check.svg)
+
+### Security Improvements
+:::
+::::
+
+## [STEP 9]{.tag}<br>Security Review {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-6/circuit-padlock.jpg){alt="Metal padlock on a circuit board"}
+
+:::::: {.item}
+> "Review this authentication module. Identify possible security concerns."
+
+### Useful For
+
+- Security analysis
+- Risk assessment
+- Compliance activities
+::::::
+:::::::
+
+## [STEP 10]{.tag}<br>Test Recovery
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Generate test cases for the following controller."*
+:::
+
+::: {.card}
+### Benefits
+- Increase test coverage
+- Support safe evolution
+- Reduce regression risk
+:::
+::::
+
+::: {.note}
+Today, the automated tests of Sparkling Waters only check that each application starts.
+:::
+
+## [STEP 11]{.tag}<br>Impact Analysis
+> "If we modify this module, which components may be affected?"
+
+:::: {.arrows .three}
+::: {.item}
+### Change Management
+:::
+
+::: {.item}
+### Risk Reduction
+:::
+
+::: {.item}
+### Release Planning
+:::
+::::
+
+## [STEP 12]{.tag}<br>Planning Enhancements {.compact}
+> "Propose a roadmap for evolving this system over the next 12 months."
+
+### One possible order
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Tests
+Protect the current behavior
+:::
+
+::: {.item}
+![](images/icons/box.svg)
+
+### Upgrades
+Framework, language, and dependencies
+:::
+
+::: {.item}
+![](images/icons/shield-check.svg)
+
+### Security
+Fix the concerns found in the review
+:::
+
+::: {.item}
+![](images/icons/calendar-plus.svg)
+
+### New features
+For example, reservations
+:::
+::::
+
+## Example Workflow
+::: {.ladder}
+1. Source Code
+2. System Understanding
+3. Requirements Recovery
+4. Architecture Recovery
+:::
+
+AI can support each step of the maintenance workflow, as long as each result is checked against the system.
+
+## Greenfield vs. Brownfield Prompting {.compact}
+| Greenfield | Brownfield |
+|---|---|
+| Create requirements | Recover requirements |
+| Create architecture | Recover architecture |
+| Generate code | Understand code |
+| Design solutions | Analyze solutions |
+| Build systems | Evolve systems |
+
+The same tools, but a fundamentally different mindset. **Greenfield** creates something new. **Brownfield** recovers and evolves what exists.
+
+## Combining Prompting Techniques {.compact}
+Brownfield activities often blend multiple techniques.
+
+:::: {.steps}
+::: {.item}
+### Role Prompting
+:::
+
+::: {.item}
+### Structured Outputs
+:::
+
+::: {.item}
+### Comparative Analysis
+:::
+
+::: {.item}
+### Self-Critique
+:::
+
+::: {.item}
+### Iterative Refinement
+:::
+::::
+
+The same techniques, applied differently.
+
+## Human Responsibilities
+
+:::: {.cards .two}
+::: {.card .light}
+### AI Can Help
+- Understand
+- Analyze
+- Document
+- Suggest
+:::
+
+::: {.card}
+### Humans Stay Responsible For
+- Decisions
+- Validation
+- Testing
+- Production changes
+:::
+::::
+
+## Potential Benefits of AI in Brownfield Projects
+
+:::: {.cards}
+::: {.card .bar}
+### Faster onboarding
+:::
+
+::: {.card .bar}
+### Better understanding
+:::
+
+::: {.card .bar}
+### Improved documentation
+:::
+
+::: {.card .bar}
+### Reduced maintenance effort
+:::
+
+::: {.card .bar}
+### Accelerated modernization
+:::
+::::
+
+## Risks of AI in Brownfield Projects
+
+:::: {.cards .three-two}
+::: {.card .bar}
+### Incorrect assumptions
+:::
+
+::: {.card .bar}
+### Misinterpreted rules
+:::
+
+::: {.card .bar}
+### Incomplete recovery
+:::
+
+::: {.card .bar}
+### Unsafe refactoring
+:::
+
+::: {.card .bar}
+### Hallucinated dependencies
+:::
+::::
+
+::: {.warn}
+Verification remains essential.
+:::
+
+## Lessons Learned
+
+:::: {.arrows}
+::: {.item}
+### Understanding comes before change
+:::
+
+::: {.item}
+### Existing constraints matter
+:::
+
+::: {.item}
+### Recovery activities are critical
+:::
+
+::: {.item}
+### AI can accelerate analysis
+:::
+
+::: {.item}
+### Human validation is necessary
+:::
+::::
+
+## Key Takeaways
+
+:::: {.steps}
+::: {.item}
+### Much professional software work is brownfield
+:::
+
+::: {.item}
+### AI can accelerate system understanding
+:::
+
+::: {.item}
+### Prompting supports maintenance & evolution
+:::
+
+::: {.item}
+### Sparkling Waters shows realistic activities
+:::
+
+::: {.item}
+### Verification stays a core responsibility
+:::
+::::
+
+## Conclusion {.photo-right}
+
+::: {.photo}
+![](images/lesson-3-6/forest-path.jpg){alt="Sunlit path through a forest"}
+:::
+
+:::: {.cards .two}
+::: {.card}
+### Greenfield
+Focus on creation
+:::
+
+::: {.card}
+### Brownfield
+Focus on understanding & evolution
+:::
+::::
+
+AI supports both, but each context needs different prompt patterns. Effective engineers know when and how to apply them.
+
+## Open Floor<br>Discussion {.photo-left}
+
+::: {.photo}
+![](images/lesson-3-6/sunset-meeting-room.jpg){alt="Round table in a meeting room at sunset"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+Which **brownfield activity** seems most challenging?
+:::
+
+::: {.card .outline}
+How would you approach an **unfamiliar codebase**?
+:::
+
+::: {.card .outline}
+Which task would **benefit most** from AI?
+:::
+
+::: {.card .outline}
+What **risks** concern you most with legacy systems?
+:::
+::::

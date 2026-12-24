@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" font-family="Tomorrow, Helvetica, Arial, sans-serif">
+<rect x="2" y="2" width="250" height="72" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="127.0" y="35" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d1d1b">Standing instructions</text>
+<text x="127.0" y="55" text-anchor="middle" font-size="13.5" fill="#3b3b39">from the tool and the repository</text>
+<path d="M256 38 H308 M302 32 l6 6 l-6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<rect x="2" y="86" width="250" height="72" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="127.0" y="119" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d1d1b">Task</text>
+<text x="127.0" y="139" text-anchor="middle" font-size="13.5" fill="#3b3b39">your prompt</text>
+<path d="M256 122 H308 M302 116 l6 6 l-6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<rect x="2" y="170" width="250" height="72" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="127.0" y="203" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d1d1b">Project material</text>
+<text x="127.0" y="223" text-anchor="middle" font-size="13.5" fill="#3b3b39">code, requirements, decisions</text>
+<path d="M256 206 H308 M302 200 l6 6 l-6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<rect x="2" y="254" width="250" height="72" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="127.0" y="287" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d1d1b">Conversation and tools</text>
+<text x="127.0" y="307" text-anchor="middle" font-size="13.5" fill="#3b3b39">earlier messages, search results</text>
+<path d="M256 290 H308 M302 284 l6 6 l-6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<rect x="314" y="2" width="160" height="324" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="394.0" y="152" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d1d1b">Context window</text>
+<text x="394.0" y="172" text-anchor="middle" font-size="13.5" fill="#3b3b39">limited space</text>
+<text x="394.0" y="190" text-anchor="middle" font-size="13.5" fill="#3b3b39">shared by all</text>
+<path d="M478 164 H530 M524 158 l6 6 l-6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<rect x="536" y="118" width="162" height="92" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="617.0" y="161" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d1d1b">Model</text>
+<text x="617.0" y="181" text-anchor="middle" font-size="13.5" fill="#3b3b39">sees only this</text>
+</svg>

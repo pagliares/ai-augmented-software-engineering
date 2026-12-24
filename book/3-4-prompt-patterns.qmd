@@ -1,0 +1,132 @@
+---
+title: "3.4 Prompt Patterns, Task Decomposition, and Iterative Refinement"
+subtitle: "Chapter 3 · Prompt and Context Engineering for Software Engineers"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 3](../modules/module-03/index.qmd).
+
+The previous sections covered the parts of a good request. This section covers strategies for tasks that a single simple request does not solve well: showing examples, dividing the work, comparing alternatives, criticizing a result, and refining it. It then shows how to turn strategies that work into reusable patterns.
+
+## Techniques for Complex Tasks
+
+@tbl-techniques summarizes the techniques. No technique is always better. Each one answers a particular need.
+
+| Need | Technique | Example of request |
+|:---|:---|:---|
+| Set a perspective | Role | Review this design as a security analyst. |
+| Show what you expect | Few-shot | Here are two user stories in our style. Write three more. |
+| Handle a large problem | Decomposition | First, list only the stakeholders. |
+| Follow the argument | Chain of thought | Explain the criteria before the recommendation. |
+| Stay within limits | Constraints | Use PostgreSQL. Do not propose microservices. |
+| Examine options | Comparison | Compare a monolith and microservices for BlueVelvet. |
+| Look for problems | Self-critique | Review the stories and list ambiguities. |
+
+: Prompting techniques and when to use them {#tbl-techniques tbl-colwidths="[24,22,54]"}
+
+### Few-Shot Prompting
+
+In **few-shot prompting**, you include examples of the expected result before the request. The name became known with the study of GPT-3, a model that could perform new tasks from a few examples in the prompt ([Brown et al., 2020](https://arxiv.org/abs/2005.14165)). A request without examples is called *zero-shot*.
+
+Examples communicate format, style, and level of detail better than a description. They also communicate what you did not intend. If your three sample stories are all about customers, the model may forget the administrators. If one contains a mistake, the mistake may be copied. Choose few examples, correct and varied.
+
+### Chain-of-Thought Prompting
+
+**Chain-of-thought prompting** asks the model to develop intermediate steps before the conclusion. In 2022, it produced clear gains on problems with several steps ([Wei et al., 2022](https://arxiv.org/abs/2201.11903)).
+
+The advice has aged. Reasoning models, presented in Section 2.4, already generate these steps. In a 2025 evaluation, asking them to think step by step brought little benefit and took more time, while other models had small average gains and more variable answers ([Meincke et al., 2025](https://arxiv.org/abs/2506.07142)). OpenAI advises against such requests for its reasoning models ([OpenAI, n.d.](https://developers.openai.com/api/docs/guides/reasoning-best-practices)).
+
+It is still useful to ask for a **justification**, for a different reason: you need something to review. "List the criteria, evaluate each option against them, and then recommend" produces an argument that can be contested. Remember that this argument is not a faithful record of how the model arrived at the answer.
+
+### Self-Critique
+
+You can ask the model to review its own result: "Identify ambiguities and missing requirements in these stories." This often reveals real problems at a low cost.
+
+It has a limit. In reasoning tasks, one study found that models had difficulty correcting themselves without external feedback, and sometimes replaced a right answer with a wrong one ([Huang et al., 2024](https://arxiv.org/abs/2310.01798)). Treat the critique as a list of suspicions to investigate. When possible, supply feedback that does not come from the model, such as a compiler error, a failing test, or a comment from a stakeholder.
+
+### Comparison
+
+Asking for "the best architecture" encourages the model to defend one option. Asking for a comparison shows the trade-offs. State the criteria that matter to you, such as team size, budget, and expected load. Otherwise, the model will choose its own.
+
+## Task Decomposition
+
+**Decomposition** divides a task into steps, each with a result that can be checked. For BlueVelvet, "Design the system" could become:
+
+1. Identify the stakeholders and their goals.
+2. Write user stories for the goals the team selects.
+3. Propose two architectures for the approved stories.
+4. Compare them using the project's criteria.
+
+The benefit comes less from the number of steps than from what happens **between** them. After each step, someone reviews the result, corrects it, and decides what moves forward. If step 1 forgets the person who controls the stock, the mistake is corrected in a list of ten lines, not in a finished design.
+
+Good places to divide a task are the points where a decision is needed, where the type of artifact changes, or where evidence can be obtained. If a step has no result that can be checked, it is probably not a useful step.
+
+## Iterative Refinement
+
+Refinement is a cycle: request, response, evaluation, and new request. What makes it productive is **precise feedback**. Compare:
+
+- "This is not good. Try again."
+- "Story 3 assumes that customers can cancel a paid order. We have not decided this. Remove the assumption and list it as an open question."
+
+The second message says what is wrong, why, and what to do. Two other habits help:
+
+- **Know when to stop.** Define the acceptance criteria before starting, and stop when they are met.
+- **Know when to restart.** After many corrections, the conversation contains abandoned ideas that continue to influence the answers. It is often better to start a new conversation with an improved prompt that includes what you learned.
+
+If you are correcting the same kind of error for the third time, the problem is probably in the prompt or the context, not in the last answer.
+
+## Prompt Patterns
+
+A **prompt pattern** is a reusable prompt structure for a recurring task. The idea was inspired by software patterns: White and colleagues proposed documenting prompts with a name, an intention, and a structure, so that they can be shared and combined ([White et al., 2023](https://arxiv.org/abs/2302.11382)).
+
+@tbl-patterns presents patterns for the software lifecycle. All of them need the project context described in Section 3.2.
+
+| Pattern | Ask for | Check with |
+|:---|:---|:---|
+| Requirements | User stories with acceptance criteria | Stakeholders |
+| Requirements review | Ambiguities, gaps, inconsistencies | Stakeholders and existing documents |
+| Software design | Components, responsibilities, risks, trade-offs | Requirements and constraints |
+| Architecture review | Strengths, weaknesses, risks, alternatives | People who know the system |
+| Programming | Code for a feature, with stack and constraints | Compilation, tests, review |
+| Code review | Bugs, code smells, security concerns | The code, tests, analysis tools |
+| Testing | Test cases, edge cases, expected results | Requirements |
+| Test review | Missing coverage, weak tests | Coverage reports, deliberate defects |
+| Documentation | Text for a stated audience | The code and its readers |
+| Refactoring | Technical debt, opportunities, risks | Tests before and after |
+| Root cause analysis | Possible causes, evidence, actions | Logs and reproduction of the failure |
+
+: Prompt patterns and the evidence that verifies them {#tbl-patterns tbl-colwidths="[24,42,34]"}
+
+The last column is as important as the second. A pattern that asks for something nobody can check only produces text faster.
+
+Here is the code review pattern, prepared for real use:
+
+```text
+Act as a code reviewer.
+Context: <purpose of the change, versions, related files>
+Task: Review the code below. Look for bugs, code smells,
+security concerns, and refactoring opportunities.
+Output format: for each finding, give the line, the problem,
+a situation in which it causes harm, and a suggested correction.
+Constraints: Order by severity. If you find nothing serious, say so.
+```
+
+Asking for a concrete situation reduces generic comments. A reviewer, human or not, who cannot describe when a problem occurs may not have found one.
+
+### Building a Library
+
+A team can keep its patterns in the repository. For each one, record its purpose, the text, an example of use, its known limitations, and the model with which it was tested. Remove those nobody uses. A small, maintained library is more useful than a large collection copied from the internet.
+
+::: {.callout-important title="Key takeaways"}
+- **Choose the technique by the need.** Combining all of them makes prompts long and contradictory.
+- **Techniques age.** Advice that helped older models may be unnecessary with reasoning models.
+- **Decompose to create checkpoints.** The review between steps is what prevents errors from spreading.
+- **Give precise feedback, and restart when the conversation is confused.**
+- **A good pattern includes the way to verify its result.**
+:::
+
+## Reflection: Choosing a Strategy
+
+1. Divide a task from your project into steps. What would you check after each one?
+2. Write two few-shot examples for a user story in your project. What might the model wrongly generalize from them?
+3. An assistant reviews its own code and declares it correct. What evidence would convince you?
+4. Which pattern would you add to a team library first? How would you test it?

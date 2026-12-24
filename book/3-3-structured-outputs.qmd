@@ -1,0 +1,128 @@
+---
+title: "3.3 Structured Outputs, Templates, and Constraints"
+subtitle: "Chapter 3 · Prompt and Context Engineering for Software Engineers"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 3](../modules/module-03/index.qmd).
+
+Ask three colleagues to "describe the risks of the project" and you will receive three texts that are difficult to compare. Software engineering deals with this problem by using agreed formats: user stories, test cases, decision records. The same solution works with AI systems.
+
+A **structured output** is a response that follows a defined organization, such as sections, a table, or a data format. A **template** is a reusable definition of that organization.
+
+## Why Structure Helps
+
+Structure makes the result easier to **review**, because each part is where you expect it. It makes gaps **visible**: an empty "Risks" section is easier to notice than a risk nobody mentioned. It allows **comparison** between versions, and it makes **reuse** possible, by people or by programs.
+
+Consider two requests about BlueVelvet:
+
+- "Describe an e-commerce system."
+- "Describe an e-commerce system for BlueVelvet, with these sections: stakeholders, functional requirements, non-functional requirements, and risks. In each section, mark as *assumption* anything that I did not state."
+
+The second request guides the content as well as the format. The last instruction is particularly useful. It asks the model to separate what you supplied from what it added, which is where review should begin. The marking may be incomplete, so it directs the review without replacing it.
+
+## Templates for Common Artifacts
+
+### User Stories
+
+```text
+As a <role>,
+I want <goal>,
+so that <benefit>.
+
+Acceptance criteria:
+- <condition that can be checked>
+```
+
+The template prevents some omissions. It does not guarantee quality. "As a customer, I want a good search, so that I find products" fits the template and cannot be tested. The acceptance criteria are what make the story verifiable.
+
+### Test Cases
+
+A test case usually has an identifier, an objective, preconditions, steps, and an expected result. When you ask for test cases, add one more field: **the requirement or rule that justifies the expected result**. Without it, the model may take the expected result from the current behavior of the code, including its defects.
+
+### Architecture Reviews
+
+For a design decision, useful sections are context, decision, advantages, disadvantages, and risks. This is close to an architecture decision record, which Chapter 5 will use. Asking for disadvantages explicitly matters, because a request for a recommendation tends to produce arguments in its favor.
+
+## Choosing a Format
+
+@tbl-formats compares the most common formats.
+
+| Format | Suitable for | Attention |
+|:---|:---|:---|
+| Table | Comparing items with the same attributes | Long explanations do not fit in cells |
+| Markdown | Documents read by people and kept in version control | Structure is a convention, not checked |
+| JSON | Results that a program will process | Must be validated before use |
+| Code | Implementation, tests, configuration | Must be compiled, run, and reviewed |
+
+: Output formats and their use {#tbl-formats tbl-colwidths="[16,46,38]"}
+
+### Outputs for Programs
+
+When a program will read the result, "answer in JSON" is not enough. A model may add a comment before the data or invent a field. Several services offer a **structured output** feature, in which the developer supplies a schema that the response must follow ([OpenAI, n.d.](https://developers.openai.com/api/docs/guides/structured-outputs)).
+
+Suppose a team wants to import BlueVelvet stories into a project tool:
+
+```json
+{
+  "id": "US-07",
+  "story": "As a customer, I want to search the catalog by artist...",
+  "priority": "High",
+  "source": "Interview with the store manager"
+}
+```
+
+A program can check that `priority` contains an accepted value. It cannot check that the interview took place. A schema guarantees the **form**, and the **content** still needs review.
+
+### When Structure Gets in the Way
+
+A rigid format can harm the result. One study found that models performed worse on reasoning tasks when they had to answer in a restricted format, and that stricter formats generally caused larger losses ([Tam et al., 2024](https://arxiv.org/abs/2408.02442)). The effect varies with the model and the task.
+
+If a problem requires analysis, you can work in two steps: first ask for the analysis in free text, then ask for its conversion into the final format. Too many mandatory sections also invite filler. A model asked for five risks will give five, even if only two are real. Prefer "up to five" and allow the answer "none found".
+
+## Constraints as Part of the Template
+
+A complete prompt template joins the principles of Section 3.1:
+
+```text
+Act as a <role>.
+Context: <relevant facts about the project>
+Task: <what must be done>
+Output format: <sections, fields, or schema>
+Constraints: <limits, and what to do when information is missing>
+```
+
+For Sparkling Waters, it could become:
+
+```text
+Act as a software maintainer.
+Context: CustomerServicesController is the entry point of the back-end
+service of a hostel system (Java 8, Spring Boot 2.0). File attached.
+Task: Analyze the controller.
+Output format: a table with the columns finding, type (responsibility,
+dependency, or issue), and lines that support it.
+Constraints: Report only what the attached file shows. If a conclusion
+depends on another file, name the file instead of guessing.
+```
+
+The constraints say what to do in the case of doubt. Without them, the model tends to complete the table anyway. The column with supporting lines turns each finding into something you can check in seconds.
+
+## Templates as Team Assets
+
+A template that works can be stored in the repository, reviewed, and improved like any other artifact. The team saves effort and obtains results that are easier to compare.
+
+Avoid three problems. Templates that differ from person to person lose their purpose. Templates that try to cover every case become too long to use. And a filled template can give an impression of completeness that its content does not deserve. The final step is always the same: someone reads the result and compares it with the evidence.
+
+::: {.callout-important title="Key takeaways"}
+- **Structure supports review.** It makes parts easy to find and gaps easy to see.
+- **A schema guarantees form, not content.** Valid JSON can carry false information.
+- **Ask for evidence inside the structure,** such as the source of a requirement or the lines of code.
+- **Do not force structure too early.** For difficult analysis, reason first and format later.
+- **Templates are engineering assets.** Version, review, and simplify them.
+:::
+
+## Reflection: Designing the Output
+
+1. Choose an artifact from your project. Which fields would make an AI-generated version easier to verify?
+2. A generated table of requirements has a "source" column filled with "stakeholder" in every row. What is wrong, and how would you change the template?
+3. When would you prefer free text to a table or JSON?
+4. Which template could your team share, and who would maintain it?

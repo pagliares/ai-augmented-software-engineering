@@ -1,0 +1,502 @@
+---
+pagetitle: "Module 3 · Lesson 3.1 · Prompt Design Principles"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-3-1.pdf) · [Course website](../../index.html)
+:::
+
+## Prompt Design<br>Principles {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-3-1/team-monitors.jpg){alt="Team working around several monitors"}
+:::
+
+Foundations of effective AI interaction for software engineers.
+
+[PROMPT QUALITY]{.tag} [COMMON MISTAKES]{.tag} [ENGINEERING SKILL]{.tag}
+
+## [THE STAKES]{.tag}<br>Why Prompt Engineering Matters {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-1/typing-hands.jpg){alt="Hands typing on a laptop keyboard"}
+
+:::: {.arrows}
+::: {.item}
+### AI systems depend on user instructions
+:::
+
+::: {.item}
+### Prompt quality directly shapes output quality
+:::
+
+::: {.item}
+### Better prompts reduce ambiguity
+:::
+
+::: {.item}
+### Better prompts can reduce rework
+:::
+
+::: {.item}
+### Effective prompting is a learnable skill
+:::
+::::
+
+:::::::
+
+## What Is a Prompt?
+The communication interface between humans and AI.
+
+:::: {.icons .two}
+::: {.item}
+![](images/icons/chat-square-text.svg)
+
+### Instructions
+Directions provided to an AI system
+:::
+
+::: {.item}
+![](images/icons/bullseye.svg)
+
+### Task Definition
+Defines tasks and expectations clearly
+:::
+
+::: {.item}
+![](images/icons/compass.svg)
+
+### Behavior Guide
+Guides the behavior of the model
+:::
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Output Driver
+Influences generated results
+:::
+::::
+
+## [PRINCIPLE #1]{.tag}<br>Be Clear and Specific
+
+:::: {.cards .two}
+::: {.card}
+### Poor Prompt
+"Generate requirements."
+:::
+
+::: {.card .light}
+### Better Prompt
+"Generate user stories for an online music store that sells guitars, vinyl records, and CDs."
+:::
+::::
+
+::: {.success}
+Specificity improves relevance. Clear objectives reduce ambiguity.
+:::
+
+## [PRINCIPLE #2]{.tag}<br>Provide Context {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-1/context-board.jpg){alt="Team discussing notes on a glass board"}
+
+:::::: {.item}
+AI performs better when it is told about:
+
+:::: {.cards}
+::: {.card .bar}
+### Business domain
+:::
+
+::: {.card .bar}
+### Stakeholders
+:::
+
+::: {.card .bar}
+### Goals
+:::
+
+::: {.card .bar}
+### Constraints
+:::
+
+::: {.card .bar}
+### Existing assumptions
+:::
+::::
+
+::::::
+:::::::
+
+## Context in Action
+
+:::: {.cards .two}
+::: {.card}
+### Without Context
+"Design a database."
+:::
+
+::: {.card .light}
+### With Context
+"Design a database for an online music store that manages products, customers, orders, and payments."
+:::
+::::
+
+::: {.note}
+**Relevant** context leads to more useful outputs.
+:::
+
+## [PRINCIPLE #3]{.tag}<br>Define the Desired Output
+
+::::::: {.split}
+:::::: {.item}
+### Specify
+
+:::: {.cards .two}
+::: {.card .bar}
+### Format
+:::
+
+::: {.card .bar}
+### Structure
+:::
+
+::: {.card .bar}
+### Audience
+:::
+
+::: {.card .bar}
+### Level of detail
+:::
+::::
+
+::::::
+
+:::::: {.item}
+### Examples
+
+- User stories
+- UML diagrams
+- Test cases
+- Architecture descriptions
+::::::
+:::::::
+
+## Output Example
+
+:::: {.cards .two}
+::: {.card}
+### Instead of
+"Explain the architecture."
+:::
+
+::: {.card .light}
+### Use
+"Describe the architecture using:"
+
+- Components
+- Responsibilities
+- Advantages
+- Risks
+:::
+::::
+
+## [PRINCIPLE #4]{.tag}<br>Assign a Role
+Roles influence the perspective of the response.
+
+:::: {.cards .three-two}
+::: {.card}
+### Requirements Engineer
+:::
+
+::: {.card}
+### Software Architect
+:::
+
+::: {.card}
+### Software Tester
+:::
+
+::: {.card}
+### Security Analyst
+:::
+
+::: {.card}
+### DevOps Engineer
+:::
+::::
+
+## Role Example {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-1/architect-screens.jpg){alt="Professional in front of three monitors with diagrams"}
+
+:::::: {.item}
+> "Act as an experienced software architect. Suggest an architecture for an e-commerce application."
+
+::: {.success}
+A role can set focus, tone, and vocabulary. It does not add knowledge or replace context.
+:::
+::::::
+
+:::::::
+
+## [PRINCIPLE #5]{.tag}<br>Specify Constraints
+Constraints improve realism.
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/layers.svg)
+
+### Technology Stack
+:::
+
+::: {.item}
+![](images/icons/cash-coin.svg)
+
+### Budget Limits
+:::
+
+::: {.item}
+![](images/icons/bank.svg)
+
+### Regulatory Rules
+:::
+
+::: {.item}
+![](images/icons/shield-lock.svg)
+
+### Security Needs
+:::
+
+::: {.item}
+![](images/icons/speedometer2.svg)
+
+### Performance Goals
+:::
+::::
+
+## Constraint Example
+
+:::: {.cards .two}
+::: {.card}
+### Vague
+"Design a web application."
+:::
+
+::: {.card .light}
+### Constrained
+"Design a web application using Spring Boot, PostgreSQL, and Bootstrap."
+:::
+::::
+
+## [PRINCIPLE #6]{.tag}<br>Break Down Complex Tasks
+Complex problems become easier to solve when decomposed.
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/person.svg)
+
+### Identify Stakeholders
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Generate Requirements
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Propose Architecture
+:::
+
+::: {.item}
+![](images/icons/gear.svg)
+
+### Plan the Implementation
+:::
+::::
+
+Avoid "Design the entire system." Prefer ordered, manageable steps, and review each result before the next one.
+
+## [PRINCIPLE #7]{.tag}<br>Iterate and Refine {.compact}
+
+:::: {.cycle}
+::: {.item .card}
+### Prompt
+State the task
+:::
+
+::: {.item .card}
+### Response
+The AI answers
+:::
+
+::: {.item .card}
+### Feedback
+You evaluate and point out problems
+:::
+
+::: {.item .card}
+### Improved Prompt
+You clarify, add, or remove
+:::
+::::
+
+::: {.closing}
+First responses are rarely final.
+:::
+
+## [GREENFIELD EXAMPLE]{.tag}<br>BlueVelvet Music Store {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-1/guitar-records.jpg){alt="Acoustic guitar among vinyl records"}
+
+:::::: {.item}
+> "Act as a requirements engineer. Generate user stories for an online music store. Include acceptance criteria."
+
+### Result
+
+- Requirements that are easier to review
+- More structured outputs
+::::::
+:::::::
+
+## [BROWNFIELD EXAMPLE]{.tag}<br>Sparkling Waters Hostel {.compact}
+
+::::::: {.split .wide-photo}
+:::::: {.item}
+> "Act as a software maintainer. Analyze this Spring Boot controller and identify responsibilities, dependencies, and refactoring opportunities."
+
+### Result
+
+- Better system understanding
+- Input for maintenance decisions
+::::::
+
+![](images/lesson-3-1/maintainer-code.jpg){alt="Programmer reading code on two monitors"}
+
+:::::::
+
+## Common Prompting Mistakes
+
+:::: {.cards .three-two}
+::: {.card .bar}
+### Too Vague
+Lacks specificity and clear objectives
+:::
+
+::: {.card .bar}
+### Missing Context
+Omits domain, goals, or assumptions
+:::
+
+::: {.card .bar}
+### Ignoring Constraints
+Produces unrealistic results
+:::
+
+::: {.card .bar}
+### Too Much at Once
+Overloads a single request
+:::
+
+::: {.card .bar}
+### Blind Trust
+Accepts outputs without verification
+:::
+::::
+
+## Prompting Across the Lifecycle {.compact}
+
+::::::: {.split}
+:::::: {.item}
+Prompt engineering supports every phase of modern, AI-augmented software development.
+::::::
+
+::: {.hub}
+[Prompt<br>engineering]{.core}
+[Require-<br>ments]{.node}
+[Design]{.node}
+[Program-<br>ming]{.node}
+[Testing]{.node}
+[Docs]{.node}
+[Mainte-<br>nance]{.node}
+:::
+:::::::
+
+## Key Takeaways
+
+:::: {.steps}
+::: {.item}
+### Prompt quality affects output quality
+:::
+
+::: {.item}
+### Context improves relevance
+:::
+
+::: {.item}
+### Constraints improve realism
+:::
+
+::: {.item}
+### Iteration improves results
+:::
+
+::: {.item}
+### Prompt engineering is a core AI-assisted development skill
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right}
+
+::: {.photo}
+![](images/lesson-3-1/hologram-meeting.jpg){alt="Team around a table with a holographic brain"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+Which **principle** seems most important?
+:::
+
+::: {.card .outline}
+What **prompting mistakes** have you encountered?
+:::
+
+::: {.card .outline}
+How can **prompting** improve software engineering?
+:::
+
+::: {.card .outline}
+Which principle will you **start using today**?
+:::
+::::

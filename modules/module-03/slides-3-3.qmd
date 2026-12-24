@@ -1,0 +1,577 @@
+---
+pagetitle: "Module 3 · Lesson 3.3 · Structured Outputs and Templates"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-3-3.pdf) · [Course website](../../index.html)
+:::
+
+## Structured Outputs<br>and Templates {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-3-3/pair-screens.jpg){alt="Two engineers working at facing desks with large screens"}
+:::
+
+Moving from free-form responses to reusable engineering artifacts that improve consistency, quality, and reuse.
+
+[STRUCTURE]{.tag} [TEMPLATES]{.tag} [REUSE]{.tag}
+
+## [THE CORE PROBLEM]{.tag}<br>Why Structure Matters
+
+:::: {.cards .two}
+::: {.card}
+### Unstructured Outputs
+- Vary in quality
+- May omit important information
+- Are difficult to compare
+- Often require additional editing
+:::
+
+::: {.card .light}
+### Structured Outputs
+- Easier to review
+- Easier to validate
+- Easier to reuse
+:::
+::::
+
+## Unstructured vs Structured Requests {.compact}
+
+::::::: {.split}
+:::::: {.item}
+
+:::: {.cards}
+::: {.card}
+### Unstructured Prompt
+"Describe an e-commerce system."
+:::
+
+::: {.card .light}
+### Structured Prompt
+"Describe an e-commerce system. Use these sections:"
+
+- Stakeholders
+- Functional requirements
+- Non-functional requirements
+- Risks
+:::
+::::
+
+::::::
+
+:::::: {.item}
+Asking for specific sections guides the model toward complete, organized answers.
+
+::: {.success}
+Structured requests often produce more useful, actionable results.
+:::
+::::::
+
+:::::::
+
+## What Is a Template? {.photo-left}
+
+::: {.photo}
+![](images/lesson-3-3/floor-plans.jpg){alt="Architectural plans on a wooden table"}
+:::
+
+:::: {.icons}
+::: {.item}
+![](images/icons/layout-text-window.svg)
+
+### Predefined Format
+A consistent shape for every response, with expected sections
+:::
+
+::: {.item}
+![](images/icons/bullseye.svg)
+
+### Reduces Ambiguity
+Clarifies what is expected from each output
+:::
+
+::: {.item}
+![](images/icons/people.svg)
+
+### Aids Collaboration
+Improves consistency and makes teamwork easier
+:::
+::::
+
+## [THE PAYOFF]{.tag}<br>Benefits of Templates
+
+:::: {.cards .three-two .with-icons}
+::: {.card}
+![](images/icons/sliders.svg)
+
+### Consistency
+:::
+
+::: {.card}
+![](images/icons/card-checklist.svg)
+
+### Completeness
+:::
+
+::: {.card}
+![](images/icons/search.svg)
+
+### Easier Reviews
+:::
+
+::: {.card}
+![](images/icons/chat-dots.svg)
+
+### Communication
+:::
+
+::: {.card}
+![](images/icons/arrow-repeat.svg)
+
+### Repeatable Work
+:::
+::::
+
+## Structured Outputs in<br>Software Engineering
+
+:::: {.cards .three .with-icons}
+::: {.card}
+![](images/icons/person.svg)
+
+### User Stories
+:::
+
+::: {.card}
+![](images/icons/diagram-2.svg)
+
+### Use Cases
+:::
+
+::: {.card}
+![](images/icons/file-text.svg)
+
+### Requirements Specs
+:::
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Test Cases
+:::
+
+::: {.card}
+![](images/icons/building.svg)
+
+### Architecture Reviews
+:::
+
+::: {.card}
+![](images/icons/exclamation-triangle.svg)
+
+### Risk Analyses
+:::
+::::
+
+## [TEMPLATE 01]{.tag}<br>User Story Template
+
+::::::: {.split}
+```
+As a <role>,
+I want <goal>,
+So that <benefit>.
+```
+
+:::::: {.item}
+### Acceptance Criteria
+
+- Criterion 1
+- Criterion 2
+- Criterion 3
+::::::
+:::::::
+
+## [WORKED EXAMPLE]{.tag}<br>BlueVelvet Music Store
+
+:::: {.cards .two}
+::: {.card .light}
+### The Prompt
+Generate user stories using the template *"As a role, I want goal, so that benefit"* and include acceptance criteria.
+:::
+
+::: {.card}
+### The Result
+- Standardized requirements
+- Easier backlog creation
+- Easier review
+:::
+::::
+
+::: {.warn}
+The template organizes the content. Stakeholders still need to confirm it.
+:::
+
+## Test Case Template
+
+:::: {.cards .three-two .numbered-cards}
+::: {.card}
+### Test ID
+:::
+
+::: {.card}
+### Objective
+:::
+
+::: {.card}
+### Preconditions
+:::
+
+::: {.card}
+### Steps
+:::
+
+::: {.card}
+### Expected Result
+:::
+::::
+
+::: {.success}
+Promotes completeness and supports quality assurance.
+:::
+
+## [TEMPLATE 02]{.tag}<br>Architecture Review Template {.compact}
+
+::::::: {.split}
+
+:::: {.steps}
+::: {.item}
+### Context
+Define the system environment
+:::
+
+::: {.item}
+### Decision
+The architectural choice made
+:::
+
+::: {.item}
+### Advantages
+Key benefits and trade-offs
+:::
+
+::: {.item}
+### Disadvantages
+Known drawbacks of the choice
+:::
+
+::: {.item}
+### Risks
+Potential negative outcomes
+:::
+::::
+
+:::::: {.item}
+A repeatable structure encourages systematic analysis of every architectural choice.
+
+- Encourages systematic analysis
+- Supports decision making
+::::::
+:::::::
+
+## Structured Tables {.compact}
+| Requirement ID | Description | Priority | Stakeholder |
+|---|---|---|---|
+| REQ-01 | User login | High | Security |
+| REQ-02 | Search catalog | Medium | Customer |
+
+:::: {.cards .three}
+::: {.card .bar}
+### Easier comparison
+:::
+
+::: {.card .bar}
+### Easier prioritization
+:::
+
+::: {.card .bar}
+### Easier import into project tools
+:::
+::::
+
+## [MACHINE-READABLE]{.tag}<br>JSON Outputs {.compact}
+
+::::::: {.split}
+```
+{
+  "userStory": "...",
+  "priority": "High"
+}
+```
+
+:::::: {.item}
+### Unlocks Automation
+
+- System integration
+- Automation pipelines
+- Agent workflows
+- API consumption
+::::::
+:::::::
+
+::: {.warn}
+Valid JSON can still contain wrong information. The format is checked by a program; the content needs review.
+:::
+
+## Markdown Templates {.photo-right}
+
+::: {.photo}
+![](images/lesson-3-3/laptop-writing.jpg){alt="Person working on a laptop at night"}
+:::
+
+:::: {.icons}
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Documentation
+Clean, readable docs and README files
+:::
+
+::: {.item}
+![](images/icons/bar-chart.svg)
+
+### Technical Reports
+Architecture descriptions and analysis
+:::
+
+::: {.item}
+![](images/icons/folder.svg)
+
+### Project Artifacts
+Reusable, version-controlled assets
+:::
+::::
+
+## [BROWNFIELD EXAMPLE]{.tag}<br>Sparkling Waters Hostel
+
+:::: {.cards .two}
+::: {.card .light}
+### The Prompt
+Analyze the controller and produce:
+
+- Responsibilities
+- Dependencies
+- Potential Issues
+- Refactoring Opportunities
+:::
+
+::: {.card}
+### The Benefits
+- Standardized code reviews
+- Easier maintenance analysis
+:::
+::::
+
+## Reusable Prompt<br>Templates {.photo-left}
+
+::: {.photo}
+![](images/lesson-3-3/toolbox.jpg){alt="Open toolbox on a workbench"}
+:::
+
+Instead of creating prompts from scratch every time:
+
+:::: {.arrows}
+::: {.item}
+### Create reusable templates
+:::
+
+::: {.item}
+### Adapt to different projects
+:::
+
+::: {.item}
+### Improve consistency and save time
+:::
+::::
+
+::: {.note}
+Templates can become lasting organizational assets.
+:::
+
+## [TEMPLATE 03]{.tag}<br>Prompt Template Example
+```
+Act as a <ROLE>.
+Context: <PROJECT CONTEXT>
+Task: <TASK>
+Output Format: <EXPECTED STRUCTURE>
+Constraints: <CONSTRAINTS>
+```
+
+A simple template can support many software engineering activities.
+
+## Structured Outputs for<br>AI-Augmented Development
+
+:::: {.cards .three .with-icons}
+::: {.card}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+:::
+
+::: {.card}
+![](images/icons/building.svg)
+
+### Architecture
+:::
+
+::: {.card}
+![](images/icons/code-slash.svg)
+
+### Programming
+:::
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Testing
+:::
+
+::: {.card}
+![](images/icons/journal-text.svg)
+
+### Documentation
+:::
+
+::: {.card}
+![](images/icons/kanban.svg)
+
+### Project Management
+:::
+::::
+
+## [WATCH OUT]{.tag}<br>Common Mistakes
+
+:::: {.cards .three-two}
+::: {.card .bar}
+### No Output Format
+Leaving structure undefined
+:::
+
+::: {.card .bar}
+### Mixed Objectives
+Combining unrelated goals in one request
+:::
+
+::: {.card .bar}
+### Inconsistent Templates
+Varying formats across the team
+:::
+
+::: {.card .bar}
+### Excessive Detail
+Overloading the request
+:::
+
+::: {.card .bar}
+### Ignoring Validation
+Skipping the review step
+:::
+::::
+
+## From Prompting to Workflow Design
+
+:::: {.process .three}
+::: {.item}
+![](images/icons/chat-square-text.svg)
+
+### Good Prompts
+Produce better AI outputs
+:::
+
+::: {.item}
+![](images/icons/layout-text-window.svg)
+
+### Good Templates
+Create repeatable prompts
+:::
+
+::: {.item}
+![](images/icons/arrow-repeat.svg)
+
+### Consistent Outputs
+Enable AI-assisted workflows
+:::
+::::
+
+Structure scales individual effort into more consistent team workflows. The structure repeats; the content may still vary.
+
+## Key Takeaways
+
+:::: {.steps}
+::: {.item}
+### Structure makes outputs easier to use and check
+:::
+
+::: {.item}
+### Templates improve consistency
+:::
+
+::: {.item}
+### Standard formats simplify review
+:::
+
+::: {.item}
+### Structured outputs support automation
+:::
+
+::: {.item}
+### Templates are valuable engineering assets
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right}
+
+::: {.photo}
+![](images/lesson-3-3/round-table.jpg){alt="Empty round table beside a large window"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+Which artifacts **benefit most** from templates?
+:::
+
+::: {.card .outline}
+Have you used AI-generated **tables or JSON**?
+:::
+
+::: {.card .outline}
+How might structure improve **collaboration**?
+:::
+
+::: {.card .outline}
+What **templates** would you create?
+:::
+::::

@@ -1,0 +1,615 @@
+---
+pagetitle: "Module 3 · Lesson 3.5 · Greenfield Example: Prompting for New Development"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-3-5.pdf) · [Course website](../../index.html)
+:::
+
+## Greenfield Example:<br>Prompting for<br>New Development {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-3-5/busy-team.jpg){alt="Team at workstations with holographic icons"}
+:::
+
+Applying prompt engineering to a new software project: using AI throughout the lifecycle to build the BlueVelvet Music Store, from idea to implementation.
+
+[AI-ASSISTED DEVELOPMENT]{.tag}
+
+## Introducing<br>BlueVelvet<br>Music Store {.photo-right}
+
+::: {.photo}
+![](images/lesson-3-5/record-crates.jpg){alt="Wooden crates full of vinyl records"}
+:::
+
+An online music store built as a true **greenfield** project.
+
+:::: {.cards}
+::: {.card .outline}
+### No Codebase
+:::
+
+::: {.card .outline}
+### No Requirements
+:::
+
+::: {.card .outline}
+### No Architecture
+:::
+::::
+
+*Everything starts from scratch.*
+
+## The Greenfield Challenge {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-5/blank-paper.jpg){alt="Blank sheet of paper on a drafting table"}
+
+:::::: {.item}
+At project inception, almost nothing is settled:
+
+:::: {.arrows}
+::: {.item}
+### Requirements unknown
+:::
+
+::: {.item}
+### Architecture undefined
+:::
+
+::: {.item}
+### Features open-ended
+:::
+
+::: {.item}
+### Technology unchosen
+:::
+::::
+
+::: {.info}
+AI can assist throughout this entire process.
+:::
+::::::
+
+:::::::
+
+## AI Across the Greenfield Lifecycle
+
+:::: {.process}
+::: {.item}
+![](images/icons/lightbulb.svg)
+
+### Vision
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+:::
+
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Architecture
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Implementation
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Testing
+:::
+::::
+
+Prompt engineering can support every stage, from the first spark of vision to the final line of documentation.
+
+## [STEP 1]{.tag}<br>Understanding the Problem
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Act as a Business Analyst. Identify stakeholders for an online music store."*
+:::
+
+::: {.card}
+### Potential Output
+- Customers
+- Administrators
+- Inventory Managers
+- Payment Providers
+- Shipping Services
+:::
+::::
+
+## [STEP 2]{.tag}<br>Requirements Elicitation
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Act as a Requirements Engineer. Generate user stories for an online music store."*
+:::
+
+::: {.card}
+### Potential User Stories
+- Browse products
+- Search catalog
+- Add items to cart
+- Complete purchases
+- Track orders
+:::
+::::
+
+::: {.warn}
+These are candidates. Stakeholders confirm which ones are real requirements.
+:::
+
+## [STEP 3]{.tag}<br>Refining<br>Requirements {.photo-left}
+
+::: {.photo}
+![](images/lesson-3-5/magnifier-notes.jpg){alt="Magnifying glass over handwritten notes"}
+:::
+
+> "Review these user stories. Identify ambiguities, missing requirements, and inconsistencies."
+
+:::: {.cards}
+::: {.card .bar}
+### Improves quality
+:::
+
+::: {.card .bar}
+### Reduces omissions
+:::
+
+::: {.card .bar}
+### Supports validation
+:::
+::::
+
+## [STEP 4]{.tag}<br>Prioritizing Requirements {.compact}
+> "Classify the following user stories as Must Have, Should Have, Could Have, or Won't Have this time. Explain each choice."
+
+:::: {.cards .four}
+::: {.card}
+### Must Have
+Key functionality, critical user needs
+:::
+
+::: {.card}
+### Should Have
+Important features of high value
+:::
+
+::: {.card}
+### Could Have
+Desirable enhancements
+:::
+
+::: {.card}
+### Won't Have this time
+Agreed to stay out of this increment
+:::
+::::
+
+::: {.success}
+Supports planning and facilitates incremental development. The stakeholders decide the final priorities.
+:::
+
+## [STEP 5]{.tag}<br>Architecture Design
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Act as a Software Architect. Propose an architecture for BlueVelvet using Spring Boot and PostgreSQL."*
+:::
+
+::: {.card}
+### Potential Output
+- Components
+- Responsibilities
+- Interactions
+- Risks
+:::
+::::
+
+## [STEP 6]{.tag}<br>Evaluating Alternatives {.compact}
+> "Compare Monolithic vs. Microservices architecture for BlueVelvet Music Store."
+
+| | Monolithic | Microservices |
+|---|---|---|
+| Deployment | A single unit | Independent services |
+| Scaling | The whole application | Each service separately |
+| Operation | Simpler to run and test | More infrastructure |
+| Fits better | Small teams | Several teams |
+
+::: {.note}
+Encourages structured trade-off analysis and better decisions.
+:::
+
+## [STEP 7]{.tag}<br>Data Modeling {.compact}
+> "Generate an initial domain model for Customers, Products, Orders, and Payments."
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/person.svg)
+
+### Customer
+places orders
+:::
+
+::: {.item}
+![](images/icons/cart.svg)
+
+### Order
+lists products
+:::
+
+::: {.item}
+![](images/icons/disc.svg)
+
+### Product
+appears in orders
+:::
+
+::: {.item}
+![](images/icons/credit-card.svg)
+
+### Payment
+settles an order
+:::
+::::
+
+### Potential Output
+
+- Entities
+- Relationships
+- Attributes
+
+## [STEP 8]{.tag}<br>Planning the Implementation {.compact}
+> "Generate an implementation roadmap for BlueVelvet Music Store."
+
+:::: {.process .four}
+::: {.item}
+### Foundation
+Planning, setup, core technology stack
+:::
+
+::: {.item}
+### Development
+First increment, key features, code reviews
+:::
+
+::: {.item}
+### Testing & QA
+Unit and integration tests, bug fixing
+:::
+
+::: {.item}
+### Deployment
+Staging, beta release, feedback
+:::
+::::
+
+::: {.note}
+Surfaces milestones, features, development phases, and risks. Testing and risk management happen in every phase, not only near the end.
+:::
+
+## [STEP 9]{.tag}<br>Code Generation {.photo-left}
+
+::: {.photo}
+![](images/lesson-3-5/hands-code.jpg){alt="Hands on a laptop keyboard with code on the screen"}
+:::
+
+> "Generate a JPA entity for Product in our Spring Boot application."
+
+:::: {.cards}
+::: {.card}
+### Validation rules
+:::
+
+::: {.card}
+### JPA annotations
+:::
+
+::: {.card}
+### Documentation
+:::
+::::
+
+## [STEP 10]{.tag}<br>Test Generation {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-5/test-results.jpg){alt="Monitor showing passing tests in green"}
+
+:::::: {.item}
+> "Generate unit tests for the Product service."
+
+### Potential Output
+
+- Test cases
+- Edge cases
+- Validation scenarios
+::::::
+:::::::
+
+## [STEP 11]{.tag}<br>Documentation Generation
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Generate a README for BlueVelvet Music Store."*
+:::
+
+::: {.card}
+### Include
+- Purpose
+- Features
+- Technology stack
+- Installation instructions
+:::
+::::
+
+## Example Workflow
+
+:::: {.process}
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Architecture
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Implementation
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Testing
+:::
+
+::: {.item}
+![](images/icons/journal-text.svg)
+
+### Documentation
+:::
+::::
+
+A chain of prompts can support the whole lifecycle. Each **reviewed** result becomes context for the next step.
+
+## Combining Prompting Techniques
+The techniques learned earlier work together on this project.
+
+:::: {.icons .two}
+::: {.item}
+![](images/icons/person-badge.svg)
+
+### Role Prompting
+:::
+
+::: {.item}
+![](images/icons/layout-text-window.svg)
+
+### Structured Outputs
+:::
+
+::: {.item}
+![](images/icons/lightbulb.svg)
+
+### Few-Shot Prompting
+:::
+
+::: {.item}
+![](images/icons/sliders.svg)
+
+### Comparative Analysis
+:::
+
+::: {.item}
+![](images/icons/search.svg)
+
+### Self-Critique
+:::
+
+::: {.item}
+![](images/icons/arrow-repeat.svg)
+
+### Iterative Refinement
+:::
+::::
+
+## Human Responsibilities
+
+:::: {.cards .two}
+::: {.card .light}
+### AI Can Assist With
+- Ideas
+- Requirements
+- Designs
+- Code
+:::
+
+::: {.card}
+### Humans Remain Responsible For
+- Decisions
+- Validation
+- Testing
+- Quality
+:::
+::::
+
+## Potential Benefits of AI in Greenfield Projects
+
+:::: {.cards}
+::: {.card .bar}
+### Faster ideation
+:::
+
+::: {.card .bar}
+### Faster prototyping
+:::
+
+::: {.card .bar}
+### Improved productivity
+:::
+
+::: {.card .bar}
+### Better exploration of alternatives
+:::
+
+::: {.card .bar}
+### Less repetitive work
+:::
+::::
+
+Gains vary with the task, the tool, and the team (Lesson 1.3).
+
+## Risks of AI in Greenfield Projects {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-5/warning-road.jpg){alt="Yellow warning sign beside a road under storm clouds"}
+
+:::::: {.item}
+
+:::: {.arrows}
+::: {.item}
+### Invented requirements
+:::
+
+::: {.item}
+### Unrealistic architectures
+:::
+
+::: {.item}
+### Incorrect code
+:::
+
+::: {.item}
+### Security issues
+:::
+
+::: {.item}
+### Overconfidence
+:::
+::::
+
+::: {.warn}
+Verification remains essential.
+:::
+::::::
+
+:::::::
+
+## Lessons Learned
+
+:::: {.steps}
+::: {.item}
+### AI can accelerate creation
+:::
+
+::: {.item}
+### Prompt quality shapes artifact quality
+:::
+
+::: {.item}
+### Iterative refinement improves results
+:::
+
+::: {.item}
+### Human oversight stays critical
+:::
+
+::: {.item}
+### AI works best as a collaborator
+:::
+::::
+
+## Key Takeaways {.photo-right}
+
+::: {.photo}
+![](images/lesson-3-5/sticky-laptop.jpg){alt="Laptop covered with sticky notes"}
+:::
+
+:::: {.arrows}
+::: {.item}
+### Prompt engineering supports every greenfield activity
+:::
+
+::: {.item}
+### BlueVelvet demonstrates AI-assisted software creation
+:::
+
+::: {.item}
+### Prompt patterns can be combined
+:::
+
+::: {.item}
+### AI can boost productivity, but accountability stays with people
+:::
+
+::: {.item}
+### Verification stays a core engineering responsibility
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right}
+
+::: {.photo}
+![](images/lesson-3-5/sunny-chairs.jpg){alt="Chairs in a circle in a sunlit room"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+Which greenfield activity **benefits most** from AI?
+:::
+
+::: {.card .outline}
+Which should stay **primarily human-driven**?
+:::
+
+::: {.card .outline}
+How would you **start** the BlueVelvet project?
+:::
+
+::: {.card .outline}
+Which **prompting technique** would you use first?
+:::
+::::

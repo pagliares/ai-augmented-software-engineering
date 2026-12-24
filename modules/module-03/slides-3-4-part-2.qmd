@@ -1,0 +1,536 @@
+---
+pagetitle: "Module 3 · Lesson 3.4, Part 2 · Prompt Patterns for Software Development"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-3-4-part-2.pdf) · [Course website](../../index.html)
+:::
+
+## Prompt Patterns<br>for Software<br>Development {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-3-4/workstations.jpg){alt="Engineers at workstations with stacked monitors"}
+:::
+
+Reusable prompting strategies that bring consistency to AI-assisted engineering, applied across the entire software lifecycle.
+
+[LESSON 3.4 · PART 2]{.tag}
+
+## [FOUNDATION]{.tag}<br>What Is a Prompt Pattern? {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-4/blueprint-tools.jpg){alt="Blueprint with drawing tools on a table"}
+
+:::: {.arrows}
+::: {.item}
+### A reusable prompt structure for a recurring task
+:::
+
+::: {.item}
+### Captures prompting practices that have worked before
+:::
+
+::: {.item}
+### Improves consistency and saves effort
+:::
+
+::: {.item}
+### Adaptable across projects and teams
+:::
+::::
+
+:::::::
+
+## Why Prompt Patterns Matter
+
+:::: {.cards .two}
+::: {.card}
+### Without Patterns
+- Reinvent prompts repeatedly
+- Inconsistent results
+- Higher variability
+:::
+
+::: {.card .light}
+### With Patterns
+- Faster interactions
+- More predictable outputs
+- Artifacts that are easier to compare
+:::
+::::
+
+## Prompt Patterns Across the SDLC {.compact}
+
+:::: {.cards .three .with-icons}
+::: {.card}
+![](images/icons/card-checklist.svg)
+
+### Requirements Engineering
+Define user needs
+:::
+
+::: {.card}
+![](images/icons/building.svg)
+
+### Software Design
+Architecture and components
+:::
+
+::: {.card}
+![](images/icons/code-slash.svg)
+
+### Programming
+Write application code
+:::
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Testing
+Validate and verify function
+:::
+
+::: {.card}
+![](images/icons/journal-text.svg)
+
+### Documentation
+Record details
+:::
+
+::: {.card}
+![](images/icons/tools.svg)
+
+### Maintenance
+Maintain and upgrade
+:::
+::::
+
+Prompt patterns provide structured support at every stage, turning ad-hoc AI use into a repeatable engineering practice.
+
+## [REQUIREMENTS ENGINEERING]{.tag}<br>Requirements Engineering Pattern
+```
+Act as a Requirements Engineer.
+Context: <domain, stakeholders, goals>
+Task: Generate user stories.
+Output: User stories with acceptance criteria.
+```
+
+::: {.info}
+Turns stakeholder needs into structured, testable backlog items. The needs must come from you.
+:::
+
+## [EXAMPLE]{.tag}<br>BlueVelvet Music Store {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-4/headphones-records.jpg){alt="Headphones and records on a wooden table"}
+
+:::::: {.item}
+> "Act as a Requirements Engineer. Generate user stories for an online music store. Include acceptance criteria."
+
+### Supports
+
+- Product backlog
+- Initial requirements
+- Conversations about stakeholder needs
+::::::
+:::::::
+
+## [REQUIREMENTS]{.tag}<br>Requirements Review Pattern
+```
+Act as a Requirements Reviewer.
+Review the following requirements.
+Identify:
+- Ambiguities
+- Missing information
+- Inconsistencies
+```
+
+::: {.success}
+A quick first check before requirements move downstream.
+:::
+
+## [SOFTWARE DESIGN]{.tag}<br>Software Design Pattern {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-4/building-model.jpg){alt="Building model on top of plans"}
+
+```
+Act as a Software Architect.
+Context: <requirements, constraints>
+Task: Propose an architecture.
+Include:
+- Components
+- Responsibilities
+- Risks
+- Trade-offs
+```
+:::::::
+
+Here, "pattern" means a prompt structure for design tasks, not a design pattern such as Observer or Factory.
+
+## [DESIGN]{.tag}<br>Architecture Review Pattern
+```
+Act as a Senior Architect.
+Review the proposed architecture.
+Identify:
+- Strengths
+- Weaknesses
+- Risks
+- Alternatives
+```
+
+::: {.note}
+Best used during design reviews to pressure-test key decisions early.
+:::
+
+## [PROGRAMMING]{.tag}<br>Programming Pattern {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-4/code-keyboard.jpg){alt="Monitor with code and an illuminated keyboard"}
+
+```
+Act as a Software Developer.
+Generate code for: <feature>
+Technology Stack: <versions>
+Constraints: <rules, style>
+```
+:::::::
+
+## [CODE REVIEW]{.tag}<br>Code Review Pattern
+```
+Act as a Code Reviewer.
+Review the following code.
+Identify:
+- Bugs
+- Code smells
+- Security concerns
+- Refactoring opportunities
+```
+
+::: {.success}
+A valuable complement to human review. It does not replace it.
+:::
+
+## [TESTING]{.tag}<br>Testing Pattern {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-4/test-checklist.jpg){alt="Checklist with green and red marks beside a keyboard"}
+
+```
+Act as a Software Tester.
+Generate:
+- Test cases
+- Edge cases
+- Expected results
+```
+:::::::
+
+Useful during quality assurance activities. Expected results should come from the requirements, not from the code.
+
+## [TESTING]{.tag}<br>Test Review Pattern
+```
+Act as a QA Engineer.
+Evaluate the following test suite.
+Identify:
+- Missing coverage
+- Weak test cases
+- Potential risks
+```
+
+::: {.warn}
+Can reveal blind spots before they become production incidents.
+:::
+
+## [DOCUMENTATION]{.tag}<br>Documentation Pattern {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-4/open-notebook.jpg){alt="Open notebook and pen on a white desk"}
+
+```
+Act as a Technical Writer.
+Generate documentation for: <module>
+Audience: <readers>
+Format: <structure>
+```
+:::::::
+
+## [MAINTENANCE]{.tag}<br>Refactoring Pattern
+```
+Act as a Software Maintainer.
+Analyze the following code.
+Identify:
+- Technical debt
+- Refactoring opportunities
+- Maintainability issues
+```
+
+::: {.note}
+Particularly useful for brownfield systems carrying legacy weight.
+:::
+
+## [BROWNFIELD EXAMPLE]{.tag}<br>Sparkling Waters Hostel {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-4/old-hostel.jpg){alt="Weathered building by the sea"}
+
+:::::: {.item}
+> "Act as a Software Maintainer. Analyze this Spring Boot controller."
+
+### Ask it to identify
+
+- Responsibilities
+- Dependencies
+- Risks
+- Modernization opportunities
+::::::
+:::::::
+
+## [DEBUGGING]{.tag}<br>Root Cause Analysis Pattern
+```
+Act as a Software Engineer.
+Analyze the following problem.
+Identify:
+- Possible causes
+- Evidence
+- Recommended actions
+```
+
+::: {.danger}
+Useful for debugging and post-incident analysis. Check the evidence before acting on a cause.
+:::
+
+## Comparative Analysis Pattern {.compact}
+
+::::::: {.split}
+```
+Compare the following alternatives.
+Evaluate:
+- Advantages
+- Disadvantages
+- Risks
+- Recommendation
+```
+
+:::::: {.item}
+| | Option A | Option B |
+|---|---|---|
+| Advantages | … | … |
+| Disadvantages | … | … |
+| Risks | … | … |
+
+One **recommendation**, with its reasons.
+::::::
+:::::::
+
+Structure technology and architecture decisions with clear, side-by-side reasoning, not gut feeling.
+
+## Prompt Pattern Library
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+Capture and review needs
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Design Reviews
+Validate architecture
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Coding Standards
+Consistent code quality
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Testing
+Coverage and edge cases
+:::
+
+::: {.item}
+![](images/icons/journal-text.svg)
+
+### Documentation
+Generate clear docs
+:::
+::::
+
+Prompt patterns can become reusable organizational assets.
+
+## Combining Patterns
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+Gather and refine stakeholder needs
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Architecture
+Design system structure and interfaces
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Programming
+Implement features with best practices
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Testing
+Validate functionality and reliability
+:::
+::::
+
+Chained together, prompt patterns can support the software development lifecycle. Review each result before it feeds the next step.
+
+## [AI-AUGMENTED DEVELOPMENT]{.tag}<br>Scaling AI Workflows {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-3-4/hologram-room.jpg){alt="Team around a holographic figure"}
+
+:::: {.arrows}
+::: {.item}
+### Standardize interactions
+:::
+
+::: {.item}
+### Improve repeatability
+:::
+
+::: {.item}
+### Reduce prompting effort
+:::
+
+::: {.item}
+### Make output quality more consistent
+:::
+
+::: {.item}
+### Scale AI-assisted workflows
+:::
+::::
+
+:::::::
+
+## Common Mistakes
+
+:::: {.cards .three-two}
+::: {.card .bar}
+### Generic prompts
+Vague requests yield vague results
+:::
+
+::: {.card .bar}
+### Ignoring context
+No system background, no relevance
+:::
+
+::: {.card .bar}
+### Mixing objectives
+Unrelated goals confuse the output
+:::
+
+::: {.card .bar}
+### Missing constraints
+No stack, no boundaries
+:::
+
+::: {.card .bar}
+### Skipping review
+Unverified output ships risk
+:::
+::::
+
+## Key Takeaways {.compact}
+
+:::: {.cards .three-two .numbered-cards}
+::: {.card}
+### Reusable strategies
+Patterns capture prompting practices that have worked
+:::
+
+::: {.card}
+### Activity-specific
+Different SDLC activities benefit from different patterns
+:::
+
+::: {.card}
+### Consistency
+Patterns make results easier to compare and review
+:::
+
+::: {.card}
+### Organizational assets
+Prompt libraries can become shared infrastructure
+:::
+
+::: {.card}
+### AI-augmented engineering
+Patterns support a repeatable, reviewable practice
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right}
+
+::: {.photo}
+![](images/lesson-3-4/chair-circle.jpg){alt="Circle of chairs in a bright room"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+Which **prompt pattern** would you use most often?
+:::
+
+::: {.card .outline}
+Which **SDLC activity** benefits most from prompting?
+:::
+
+::: {.card .outline}
+Should organizations maintain **prompt libraries**?
+:::
+
+::: {.card .outline}
+How might prompt patterns **evolve** in the future?
+:::
+::::

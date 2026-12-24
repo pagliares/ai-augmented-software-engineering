@@ -189,12 +189,17 @@ $presentation-h2-font-size: 1.65em;
 .reveal .cards.four { grid-template-columns: repeat(4, 1fr); }
 .reveal .cards.five { grid-template-columns: repeat(5, 1fr); }
 .reveal .cards.four, .reveal .cards.five { margin-top: 28px; }
-.reveal .cards + p, .reveal .cards + .warn + p, .reveal .slides section .cards + blockquote { margin-top: 18px; }
+.reveal .slides section .cards + p, .reveal .slides section .ladder + p, .reveal .cards + .warn + p, .reveal .slides section .cards + blockquote { margin-top: 18px; }
 .reveal .row-icons .card { display: flex; align-items: center; gap: 20px; p { margin: 0; line-height: 0; } .item-title { margin: 0; } }
 .reveal .numbered-cards { counter-reset: item; .card { counter-increment: item; position: relative; padding-left: 78px;
   &::before { content: counter(item); position: absolute; left: 20px; top: 18px; width: 40px; line-height: 40px; text-align: center; background: $bg; color: $ink; font-weight: 600; } } }
 .reveal .process.three { grid-template-columns: repeat(3, 1fr); }
 .reveal h2 .tag { font-size: 16px; font-weight: 400; vertical-align: middle; }
+
+// ---- Prompt templates and short code --------------------------------------
+.reveal .slides section pre { width: 100%; margin: 0 0 24px; padding: 18px 24px; box-sizing: border-box; box-shadow: none; background: $panel; font-size: 1em; line-height: 1.45;
+  code { padding: 0; font-size: 1em; max-height: none; background: none; color: $ink; font-family: "Tomorrow", "Segoe UI", Arial, sans-serif; white-space: pre-wrap; } }
+.reveal .closing { margin-top: 28px; text-align: center; }
 
 // ---- Large names and quotes ----------------------------------------------
 .reveal .headline { font-size: 2.6em; font-weight: 700; line-height: 1.15; color: $ink; margin-bottom: 28px; }
