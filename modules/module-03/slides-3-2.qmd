@@ -1,0 +1,471 @@
+---
+pagetitle: "Module 3 · Lesson 3.2 · Context Selection and Repository Instructions"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-3-2.pdf) · [Course website](../../index.html)
+:::
+
+## Context Selection<br>and Repository<br>Instructions {.photo-right .opening}
+
+::: {.photo}
+![](../module-02/images/lesson-2-3/office-displays.jpg){alt="Office team working with translucent displays"}
+:::
+
+Deciding what the AI sees: enough to do the task well, and nothing that misleads it.
+
+[CONTEXT]{.tag} [SELECTION]{.tag} [REPOSITORY]{.tag}
+
+## [THE CORE PROBLEM]{.tag}<br>Same Prompt, Different Results
+> "Add a rule that validates the guest's phone number."
+
+:::: {.cards .two}
+::: {.card}
+### Without the project files
+Code for a class that does not exist
+:::
+
+::: {.card .light}
+### With the relevant files
+Code that fits the project
+:::
+::::
+
+::: {.note}
+The difference is not in the prompt. It is in what else the assistant could see.
+:::
+
+## What Is Context Engineering?
+**Selecting, organizing, and maintaining** the information a model receives for a task.
+
+:::: {.icons .two}
+::: {.item}
+![](images/icons/search.svg)
+
+### Selecting
+What does this task need?
+:::
+
+::: {.item}
+![](images/icons/layers.svg)
+
+### Organizing
+Is it clear and free of conflicts?
+:::
+
+::: {.item}
+![](images/icons/arrow-repeat.svg)
+
+### Maintaining
+Is it still up to date?
+:::
+
+::: {.item}
+![](images/icons/chat-square-text.svg)
+
+### Prompting
+The prompt is one part of the whole
+:::
+::::
+
+## What the Model Receives {.compact}
+
+:::: {.cards .two .with-icons}
+::: {.card}
+![](images/icons/journal-text.svg)
+
+### Standing Instructions
+From the tool and from the repository
+:::
+
+::: {.card}
+![](images/icons/bullseye.svg)
+
+### Task
+Your prompt
+:::
+
+::: {.card}
+![](images/icons/folder.svg)
+
+### Project Material
+Code, requirements, decisions
+:::
+
+::: {.card}
+![](images/icons/chat-dots.svg)
+
+### Conversation and Tools
+Earlier messages, search results
+:::
+::::
+
+::: {.info}
+Everything shares one limited **context window**. The model works only with what reaches it.
+:::
+
+You write some parts. The tool adds others, sometimes without showing them.
+
+## The Guiding Question {.statement}
+::: {.big}
+What would a competent colleague need to read to do this task?
+:::
+
+Include what would change the answer. Leave out what would not.
+
+## Selecting Project Material {.compact}
+
+:::: {.steps}
+::: {.item}
+### Start from the task
+Which behavior will be created, changed, or explained?
+:::
+
+::: {.item}
+### Follow the dependencies
+Which files define it, call it, store its data, or test it?
+:::
+
+::: {.item}
+### Add what the code does not say
+Which requirement, decision, or convention applies?
+:::
+
+::: {.item}
+### Remove what does not contribute
+Would the answer change without it?
+:::
+
+::: {.item}
+### Check for conflicts
+Does any item contradict another, or describe an old version?
+:::
+::::
+
+## What Each Material Contributes {.compact}
+| Material | What it tells the model |
+|---|---|
+| Requirements and acceptance criteria | What the software should do |
+| Source code | What the software does today |
+| Architectural decisions | Why it is organized this way |
+| Coding conventions | How new code should look |
+| Tests and their results | Which behavior is protected |
+| Error messages and logs | What happened in one execution |
+| Versions of languages and libraries | Which features are available |
+
+## [TOO LITTLE]{.tag}<br>Sparkling Waters Hostel {.compact}
+**Question:** is guest data protected?
+
+:::: {.cards .two}
+::: {.card}
+### Only the front end in the context
+- Checks the role of each user
+- Assistant may answer: "Yes, access is controlled"
+:::
+
+::: {.card .light}
+### Front end and back end
+- The back-end service has no authentication
+- Whoever reaches its address can read, change, or delete guests
+:::
+::::
+
+::: {.warn}
+The answer about the front end is right. The conclusion about the system is wrong.
+:::
+
+## [TOO MUCH]{.tag}<br>More Is Not Better {.photo-left}
+
+::: {.photo}
+![](../module-02/images/lesson-2-3/file-cabinet.jpg){alt="Overflowing file cabinet"}
+:::
+
+:::: {.cards}
+::: {.card .bar}
+### Higher cost and slower answers
+:::
+
+::: {.card .bar}
+### Relevant details harder to find
+:::
+
+::: {.card .bar}
+### Contradictions between versions
+:::
+::::
+
+::: {.note}
+In Sparkling Waters, the **Begin** folder holds another copy of the project. The assistant may change the wrong one.
+:::
+
+## Letting the Tool Search {.compact}
+Many tools search the repository and open files by themselves.
+
+:::: {.process .three}
+::: {.item}
+![](images/icons/compass.svg)
+
+### Name a starting point
+"Begin with CustomerServicesController in the back end"
+:::
+
+::: {.item}
+![](images/icons/search.svg)
+
+### Let the tool explore
+It selects and opens files
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Check what was read
+Which files were opened? Which were not?
+:::
+::::
+
+::: {.info}
+The selection moves to the tool. The responsibility for checking it stays with you.
+:::
+
+## What Are Repository Instructions? {.compact}
+Files kept with the code that a tool loads **automatically**, so that you do not repeat the same information in every prompt.
+
+:::: {.cards .three}
+::: {.card}
+### AGENTS.md
+Open format, read by many coding tools
+:::
+
+::: {.card}
+### copilot-instructions.md
+In the .github folder, for GitHub Copilot
+:::
+
+::: {.card}
+### CLAUDE.md
+For Claude Code
+:::
+::::
+
+::: {.note}
+Names and rules change. Check the documentation of the tool you use.
+:::
+
+## [BROWNFIELD EXAMPLE]{.tag}<br>Instructions for Sparkling Waters {.compact}
+```
+- Two applications: Hostel_App_Back_End_API (port 8100) and
+  Hostel_App_Front_End_MVC, which calls it. Start the back end first.
+- Java 8 and Spring Boot 2.0. Do not use features of later versions.
+- The class Customer is stored in the table GUEST.
+- Tests use JUnit 4. They only check that each application starts.
+- Do not read or change the Begin folder.
+```
+
+::: {.success}
+Each line states something a newcomer would probably get wrong.
+:::
+
+## [GREENFIELD EXAMPLE]{.tag}<br>Context for BlueVelvet
+There is almost nothing to select yet. The team creates the context as it decides.
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/people.svg)
+
+### Stakeholder answers
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Approved requirements
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Architectural decisions
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Coding conventions
+:::
+::::
+
+Recorded decisions become the context of the next request.
+
+## Do Instructions Help? {.compact}
+
+::::::: {.split}
+:::::: {.item}
+### What a 2026 study found
+
+- In general, no improvement in the rate of solved tasks
+- Cost more than 20% higher on average
+- General overviews of the repository did not help
+- Useful for practices that are not standard
+
+[Gloaguen et al., 2026](https://arxiv.org/abs/2602.11988)
+::::::
+
+:::: {.cards}
+::: {.card .light}
+### In practice
+- Keep the file short
+- Write what is particular to the project
+- Review it like code
+- Remove lines that do not help
+:::
+::::
+
+:::::::
+
+::: {.warn}
+An instruction is not a guarantee. Enforce critical rules with automated checks and permissions.
+:::
+
+## Protect What You Share
+What enters the context leaves your computer when the model runs on an external service.
+
+:::: {.cards .three .with-icons}
+::: {.card}
+![](images/icons/lock.svg)
+
+### Secrets
+Remove passwords and access keys
+:::
+
+::: {.card}
+![](images/icons/person.svg)
+
+### Personal Data
+Use fictional guests, never real ones
+:::
+
+::: {.card}
+![](images/icons/bank.svg)
+
+### Organization Rules
+Check which tools may receive the code
+:::
+::::
+
+## Be Careful with What You Bring In
+**Prompt injection:** text inside the context that tries to give orders to the model.
+
+:::: {.cards .two}
+::: {.card .bar}
+### Where it hides
+Web pages, issues, documents, and comments written by others
+:::
+
+::: {.card .bar}
+### Why it matters
+More serious when the tool can run commands or change files
+:::
+::::
+
+::: {.danger}
+Treat text from unknown sources as data to examine, not as instructions to follow.
+:::
+
+## Common Mistakes
+
+:::: {.cards .three-two}
+::: {.card .bar}
+### Attaching everything
+Relevant details get lost
+:::
+
+::: {.card .bar}
+### Forgetting a dependency
+The answer covers half of the system
+:::
+
+::: {.card .bar}
+### Outdated instructions
+Every request is misled
+:::
+
+::: {.card .bar}
+### Not checking what was read
+Conclusions without a basis
+:::
+
+::: {.card .bar}
+### Sharing secrets
+Sensitive data leaves the project
+:::
+::::
+
+## Key Takeaways
+
+:::: {.steps}
+::: {.item}
+### The prompt is only part of what the model receives
+:::
+
+::: {.item}
+### Select by task and dependencies
+:::
+
+::: {.item}
+### Ask what the assistant did not see
+:::
+
+::: {.item}
+### Keep repository instructions short and specific
+:::
+
+::: {.item}
+### Protect secrets and personal data
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right}
+
+::: {.photo}
+![](../module-02/images/lesson-2-3/discussion-table.jpg){alt="Colleagues talking around a table with laptops"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+Which files would you include to **validate a phone number** in Sparkling Waters?
+:::
+
+::: {.card .outline}
+Which five lines would you write in **your project's instructions**?
+:::
+
+::: {.card .outline}
+What would you ask before believing that a project is **"secure"**?
+:::
+::::
