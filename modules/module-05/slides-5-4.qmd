@@ -1,0 +1,732 @@
+---
+pagetitle: "Module 5 · Lesson 5.4 · Architecture Reviews and Trade-Off Analysis"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-5-4.pdf) · [Course website](../../index.html)
+:::
+
+## Architecture<br>Reviews and<br>Trade-Off Analysis {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-5-4/team-monitors.jpg){alt="Team working at several monitors"}
+:::
+
+Evaluating architectural decisions, understanding trade-offs, and reviewing with the help of AI.
+
+## Why Review Architectures?
+
+Even well-designed systems can hide serious problems. Reviews help to find them early.
+
+:::: {.cards .three-two .with-icons}
+::: {.card}
+![](images/icons/exclamation-triangle.svg)
+
+### Hidden Risks
+:::
+
+::: {.card}
+![](images/icons/graph-up-arrow.svg)
+
+### Scalability Gaps
+:::
+
+::: {.card}
+![](images/icons/shield-lock.svg)
+
+### Security Concerns
+:::
+
+::: {.card}
+![](images/icons/puzzle.svg)
+
+### Excessive Complexity
+:::
+
+::: {.card}
+![](images/icons/question-circle.svg)
+
+### Poor Assumptions
+:::
+::::
+
+## Architecture Is About Decisions
+
+Every architectural choice has consequences for cost, quality, and future flexibility.
+
+:::: {.icons .two}
+::: {.item}
+![](images/icons/layers.svg)
+
+### Architectural Style
+Monolith, microservices, event-driven, serverless
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Technology Stack
+Languages, frameworks, databases, platforms
+:::
+
+::: {.item}
+![](images/icons/box.svg)
+
+### Component Decomposition
+Boundaries, responsibilities, dependencies
+:::
+
+::: {.item}
+![](images/icons/puzzle.svg)
+
+### Integration Mechanisms
+APIs, messaging, event buses, direct calls
+:::
+::::
+
+## There Is No Perfect<br>Architecture {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-5-4/brass-scales.jpg){alt="Brass scales on a wooden table"}
+:::
+
+Architecture is the art of navigating trade-offs. These qualities often pull in opposite directions:
+
+:::: {.cards}
+::: {.card}
+### Simplicity
+vs. Flexibility
+:::
+
+::: {.card}
+### Performance
+vs. Maintainability
+:::
+
+::: {.card}
+### Security
+vs. Usability
+:::
+
+::: {.card}
+### Cost
+vs. Availability
+:::
+::::
+
+## What Is a Trade-Off?
+
+A trade-off occurs when improving one architectural quality degrades another.
+
+:::: {.cards .two}
+::: {.card}
+### More flexibility → more complexity
+Every extension point is one more part to understand, test, and maintain.
+:::
+
+::: {.card}
+### Higher availability → higher cost
+A second server must be paid for, monitored, and kept in agreement with the first.
+:::
+::::
+
+::: {.info}
+Recognizing trade-offs is the first step toward making them deliberately, rather than accidentally.
+:::
+
+## Common Quality Attributes
+
+These attributes are the vocabulary of architectural decision-making.
+
+:::: {.cards .three .with-icons}
+::: {.card}
+![](images/icons/lightning-charge.svg)
+
+### Performance
+:::
+
+::: {.card}
+![](images/icons/graph-up-arrow.svg)
+
+### Scalability
+:::
+
+::: {.card}
+![](images/icons/shield-check.svg)
+
+### Security
+:::
+
+::: {.card}
+![](images/icons/clock-history.svg)
+
+### Availability
+:::
+
+::: {.card}
+![](images/icons/wrench.svg)
+
+### Maintainability
+:::
+
+::: {.card}
+![](images/icons/pencil-square.svg)
+
+### Modifiability
+:::
+::::
+
+## [MONOLITHIC ARCHITECTURE]{.tag}<br>Monolith vs. Microservices {.dense}
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-4/glass-building.jpg){alt="Single glass building under a clear sky"}
+
+:::::: {.item}
+### Advantages
+
+- Simpler deployment pipeline
+- Easier local development
+- Lower operational overhead
+
+### Disadvantages
+
+- Parts cannot be scaled independently
+- Boundaries between components are easy to violate
+- Releases need more coordination as teams grow
+::::::
+:::::::
+
+## [MICROSERVICES ARCHITECTURE]{.tag}<br>Monolith vs. Microservices {.dense}
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-4/night-towers.jpg){alt="Many office towers lit at night"}
+
+:::::: {.item}
+### Advantages
+
+- Independent deployment per service
+- Targeted scalability
+- Technology flexibility per team
+
+### Disadvantages
+
+- Increased distributed system complexity
+- Heavier operational burden
+
+::: {.note}
+Neither is universally superior. Context decides.
+:::
+::::::
+:::::::
+
+## BlueVelvet<br>Case Study {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-5-4/record-shelves.jpg){alt="Shelves of records in a warmly lit store"}
+:::
+
+Should BlueVelvet launch as a monolith or as microservices?
+
+:::: {.cards}
+::: {.card .outline}
+### Team Size
+Small teams tend to favor a monolith
+:::
+
+::: {.card .outline}
+### Budget
+Microservices usually need more infrastructure
+:::
+
+::: {.card .outline}
+### Complexity
+Match the architecture to the actual problem
+:::
+
+::: {.card .outline}
+### Growth
+Expected scale influences the starting point
+:::
+::::
+
+## What Architecture<br>Reviews Seek to Answer
+
+Reviews confront assumptions with evidence.
+
+:::: {.cards .two}
+::: {.card}
+### Alignment
+Is the architecture aligned with business and functional requirements?
+:::
+
+::: {.card}
+### Risk Awareness
+Are risks understood, accepted, or mitigated?
+:::
+
+::: {.card}
+### Quality Goals
+Can the system achieve its non-functional targets?
+:::
+
+::: {.card}
+### Alternatives
+Have better design options been considered?
+:::
+::::
+
+## What Reviewers<br>Look For {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-5-4/review-whiteboard.jpg){alt="Team in front of a whiteboard with notes"}
+:::
+
+Architecture reviews are collaborative, not adversarial. The goal is shared understanding.
+
+:::: {.cards}
+::: {.card}
+### Decisions
+Key architectural choices and their rationale
+:::
+
+::: {.card}
+### Assumptions
+What is being taken for granted?
+:::
+
+::: {.card}
+### Risks
+What could go wrong under load, attack, or change?
+:::
+
+::: {.card}
+### Constraints
+Technical, organizational, and regulatory limits
+:::
+::::
+
+## AI-Assisted Architecture Reviews {.dense}
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-4/code-diagram-screen.jpg){alt="Screens with code and a diagram"}
+
+:::::: {.item}
+> "Review the following architecture. Identify strengths, weaknesses, risks, and improvement opportunities."
+
+AI is an always-available reviewer. It can remember points that people overlook, and it can raise problems that do not exist.
+
+::: {.info}
+AI accelerates the review cycle. Humans validate the output.
+:::
+::::::
+:::::::
+
+## AI-Assisted Trade-Off Analysis
+
+> "Compare these two architectures. Evaluate scalability, maintainability, security, and cost. Recommend an option with rationale."
+
+| Quality | Architecture A | Architecture B | Evidence |
+|---|---|---|---|
+| Scalability | | | |
+| Maintainability | | | |
+| Security | | | |
+| Cost | | | |
+
+AI produces a first comparison in minutes. The last column is the slow part, and the important one.
+
+## [DOCUMENTING THE DECISION]{.tag}<br>Architecture Decision Record {.compact}
+
+:::: {.cards .two}
+::: {.card .light}
+### ADR-001: Start as a modular monolith
+**Status:** accepted by the team on 10 March
+
+**Context:** three developers, one store, no traffic data yet
+
+**Decision:** one Spring Boot application, with modules for catalog, orders, and customers
+
+**Consequences:** one deployment to operate; modules cannot be scaled separately; review when a module needs its own release cycle
+:::
+
+::: {.card}
+### Why It Matters
+- Records the **reason**, which the code does not show
+- Short enough to be read
+- Replaced by a new record when the decision changes
+- AI can draft it, but the team supplies the context and approves it
+:::
+::::
+
+## Architecture Review: BlueVelvet
+
+::::: {.split}
+:::: {.layers}
+::: {.item}
+### Controllers and web pages
+:::
+
+::: {.item}
+### Services
+:::
+
+::: {.item}
+### Repositories
+:::
+
+::: {.item}
+### Database
+:::
+::::
+
+::: {.item}
+### Review Questions
+
+- Is responsibility separation clear at each layer?
+- Where are the scalability bottlenecks?
+- Are risks understood and documented?
+- Does this architecture support expected growth?
+:::
+:::::
+
+::: {.warn}
+Layered architectures can silently accumulate coupling over time.
+:::
+
+## Reviewing Non-Functional Requirements
+
+Architecture must satisfy quality expectations, not just functional behavior.
+
+:::: {.cards .three-two}
+::: {.card}
+### Performance
+Response times, throughput, latency targets
+:::
+
+::: {.card}
+### Security
+Authentication, authorization, data protection
+:::
+
+::: {.card}
+### Availability
+Uptime targets, failover, disaster recovery
+:::
+
+::: {.card}
+### Scalability
+Growth and traffic peaks
+:::
+
+::: {.card}
+### Compliance
+Regulatory, legal, and audit requirements
+:::
+::::
+
+## Architecture Risks
+
+Risk identification is a primary objective of an architecture review.
+
+:::: {.cards .three-two .with-icons}
+::: {.card}
+![](images/icons/exclamation-triangle.svg)
+
+### Single Points of Failure
+:::
+
+::: {.card}
+![](images/icons/link-45deg.svg)
+
+### Tight Coupling
+:::
+
+::: {.card}
+![](images/icons/puzzle.svg)
+
+### Excessive Complexity
+:::
+
+::: {.card}
+![](images/icons/shield-lock.svg)
+
+### Security Weaknesses
+:::
+
+::: {.card}
+![](images/icons/speedometer2.svg)
+
+### Scalability Bottlenecks
+:::
+::::
+
+## Brownfield Review:<br>Sparkling Waters Hostel {.dense}
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-4/scaffolding.jpg){alt="Old building covered with scaffolding"}
+
+:::::: {.item}
+### Review Questions
+
+- Does the architecture remain maintainable?
+- Are there viable modernization paths?
+- Is technical debt growing?
+- Which components pose the highest risk?
+
+::: {.info}
+Brownfield reviews support intentional evolution, not just firefighting.
+:::
+::::::
+:::::::
+
+## AI for Risk Identification
+
+> "Analyze this architecture and identify possible technical risks across dependency management, scalability, security, and maintainability."
+
+:::: {.cards .two}
+::: {.card .outline}
+### Dependency Issues
+Fragile third-party integrations
+:::
+
+::: {.card .outline}
+### Scalability Concerns
+Unplanned bottlenecks under load
+:::
+
+::: {.card .outline}
+### Security Vulnerabilities
+Exposure points in the data flow
+:::
+
+::: {.card .outline}
+### Maintainability Debt
+Complexity that slows down changes
+:::
+::::
+
+AI can raise risk categories outside the expertise of the main reviewer.
+
+## Human Responsibilities<br>Remain {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-5-4/architect-drawing.jpg){alt="Architect drawing plans at a desk"}
+:::
+
+AI is a useful reviewer, but it does not bear accountability.
+
+:::: {.cards}
+::: {.card .light}
+### AI Can
+- Analyze architectures quickly
+- Compare design options
+- Suggest improvements and flag risks
+:::
+
+::: {.card}
+### Humans Must
+- Make final architectural decisions
+- Accept or mitigate risks
+- Ensure business alignment
+- Own the design outcome
+:::
+::::
+
+## Architecture Review Workflow
+
+:::: {.process}
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Definition
+:::
+
+::: {.item}
+![](images/icons/people.svg)
+
+### Review
+:::
+
+::: {.item}
+![](images/icons/exclamation-triangle.svg)
+
+### Risk
+:::
+
+::: {.item}
+![](images/icons/sliders.svg)
+
+### Trade-Offs
+:::
+
+::: {.item}
+![](images/icons/wrench.svg)
+
+### Refine
+:::
+::::
+
+A structured review process turns a first proposal into a design whose risks are known before implementation.
+
+## Common Mistakes to Avoid
+
+Architecture failure often comes from the wrong focus, not only from technical gaps.
+
+:::: {.cards .two}
+::: {.card}
+### Technology-First Thinking
+Choosing tools before understanding requirements
+:::
+
+::: {.card}
+### Ignoring Quality Attributes
+Designing for features while neglecting performance, security, and scalability
+:::
+
+::: {.card}
+### Overengineering
+Building for a hypothetical future scale that never arrives
+:::
+
+::: {.card}
+### Blindly Trusting AI
+Accepting AI recommendations without critical validation
+:::
+::::
+
+## Potential Benefits of AI-Assisted Reviews
+
+:::: {.cards .three-two}
+::: {.card}
+### Faster Reviews
+A first list of findings in minutes
+:::
+
+::: {.card}
+### More Alternatives
+Options that might otherwise be missed
+:::
+
+::: {.card}
+### Better Documentation
+Structured drafts of review artifacts
+:::
+
+::: {.card}
+### Broader Risk Coverage
+Risks across more technical domains
+:::
+
+::: {.card}
+### Decision Support
+Structured trade-off analysis on demand
+:::
+::::
+
+## Key Takeaways
+
+:::: {.ruled}
+::: {.item}
+[01]{.number}
+
+### Trade-offs are inevitable
+:::
+
+::: {.item}
+[02]{.number}
+
+### Reviews reduce risk: they find weaknesses before implementation
+:::
+
+::: {.item}
+[03]{.number}
+
+### Quality attributes shape architectural choices as much as features do
+:::
+
+::: {.item}
+[04]{.number}
+
+### AI accelerates evaluation and can expand its coverage
+:::
+
+::: {.item}
+[05]{.number}
+
+### Humans own the outcome of every design decision
+:::
+::::
+
+## Conclusion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-5-4/window-silhouette.jpg){alt="Person looking at a city through a window at dusk"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Design
+Architecture creates solutions to complex problems
+:::
+
+::: {.card}
+### Review
+Architecture reviews evaluate those solutions
+:::
+
+::: {.card}
+### Trade-Off Analysis
+Supports informed, deliberate decision-making
+:::
+
+::: {.card}
+### AI + Human
+Faster exploration, with accountable decisions
+:::
+::::
+
+## Open Floor Discussion
+
+Let's explore what this means for your projects and teams.
+
+:::: {.cards .two}
+::: {.card .bar}
+### Which quality attribute is **hardest to satisfy** in practice?
+:::
+
+::: {.card .bar}
+### Should **every project**, regardless of size, conduct architecture reviews?
+:::
+
+::: {.card .bar}
+### How can AI meaningfully **improve** architectural decision-making?
+:::
+
+::: {.card .bar}
+### What **risks** concern you most when evaluating a new architecture?
+:::
+::::

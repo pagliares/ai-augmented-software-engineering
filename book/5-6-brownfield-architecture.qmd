@@ -1,0 +1,138 @@
+---
+title: "5.6 Brownfield Example: Architecture Recovery and Design Improvement"
+subtitle: "Chapter 5 · AI-Assisted Software Architecture and Design"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 5](../modules/module-05/index.qmd).
+
+Every running system has an architecture, even if nobody drew it. **Architecture recovery** reconstructs it from the evidence: code, configuration, database, and execution. The documents, when they exist, may describe the system as it was planned or as it was three years ago.
+
+This section recovers the architecture of **Sparkling Waters Hostel**, evaluates it, and plans improvements. The facts come from its [source code](https://github.com/pagliares/ai-augmented-software-engineering/tree/main/running-examples/sparkling-waters-hostel) and from running it with Java 8.
+
+## Step 1: Find the Parts
+
+Begin with the files that connect things, not with the largest ones: the build files, the configuration, and the classes that receive requests.
+
+```text
+Act as a software architect. Attached are the folder tree,
+the configuration files, the build files, and the controllers
+of both applications.
+List the components that are deployed, how they communicate,
+and where each one stores data.
+Give the file and the line for each statement.
+Say what you could not determine.
+```
+
+The words "both applications" are the most important. Sparkling Waters is not one program. The front end produces the pages and calls the back end through HTTP, at an address written in `application.properties`. If you attach only the front end, the assistant sees a class called `CustomerService` and will probably describe it as the business layer. It contains no business rule. It forwards requests to another application.
+
+@fig-hostel-architecture shows the result.
+
+![The recovered architecture of Sparkling Waters](figures/hostel-architecture.svg){#fig-hostel-architecture width="100%" fig-alt="Component diagram. The browser accesses the front-end application on port 8080, with a controller, a service, a sign-in component, and user repositories connected to a database of users. The service calls the back-end application on port 8100 through HTTP, with a controller and a repository connected to a database of guests."}
+
+There are two databases, one for users and one for guests. Both are H2 databases that exist **in memory**. When an application stops, its data disappears and the initial script runs again. For a demonstration, this is convenient. For a hostel, it would be the most serious problem of the system, and it is visible only to someone who asks where the data is stored.
+
+## Step 2: Name the Style, with Care
+
+Asked for the style, an assistant will probably answer "layered", which is a safe guess for almost any Spring application. The evidence supports a more precise description:
+
+- **Client-server**, between the browser and the front end, and again between the front end and the back end.
+- **MVC** in the front end, with controllers, pages, and a model.
+- **Layered** only in part. In the back end, the controller calls the repository directly, and there is no layer for business rules.
+
+The last observation is not necessarily a defect. The back end has almost no rules to put there. It will matter when the first rule arrives, such as preventing duplicate guests.
+
+## Step 3: Follow One Request
+
+Static reading suggests how the system works. Following one operation confirms it. Consider the registration of a guest. A plausible sequence is: the browser sends the form, the front end calls the back end, the guest is saved, and the page appears.
+
+@fig-hostel-sequence shows what happens when we run it.
+
+![What happens when a guest is registered](figures/hostel-sequence.svg){#fig-hostel-sequence width="100%" fig-alt="Sequence diagram. The browser sends POST /customers to the front end, which sends POST /customers to the back end and receives 201 Created with id 24. The front end answers with a 307 redirect to /customers/24. The browser repeats the POST to /customers/24, and the front end sends PUT /customers/24 to the back end, which answers 200 OK."}
+
+The guest is created and then immediately **updated** with the same data. The cause is one line of `CustomerController`:
+
+```java
+request.setAttribute(View.RESPONSE_STATUS_ATTRIBUTE,
+                     HttpStatus.TEMPORARY_REDIRECT);
+```
+
+This status, 307, tells the browser to repeat the request with the same method. The POST is repeated at the address of the new guest, and in this application a POST to that address means "update". The usual status for this situation is 303, which makes the browser request the page with a GET.
+
+Nobody notices the problem in daily use, because the second operation writes the same data. It would be noticed on the day someone added a rule such as "send an e-mail when a guest is changed". The example shows why a recovered diagram must be confirmed with the running system, through the logs or the network panel of the browser.
+
+## Step 4: Identify the Patterns
+
+| Candidate | Evidence | Conclusion |
+|:---|:---|:---|
+| Repository | `CustomerRepository`, `UserRepository`, `AuthGroupRepository` | Confirmed |
+| Front Controller | `DispatcherServlet` | Confirmed, supplied by Spring |
+| Facade | None: `CustomerService` represents one service, not several | Not found |
+| Strategy | Spring Security accepts different password encoders | In the framework, not in the project |
+
+: Candidate patterns in Sparkling Waters {#tbl-hostel-patterns tbl-colwidths="[18,50,32]"}
+
+The two last lines are answers that an assistant may give with confidence. Both contain some truth, which makes them harder to reject. The study cited in Section 5.3 found the same tendency: general-purpose models were useful for structure and style, and struggled with relationships and fine-grained patterns.
+
+## Step 5: Evaluate
+
+The architecture has qualities. The classes are small, the responsibilities are clear, and the conventions of Spring are respected. A new developer can find things.
+
+It also has weaknesses, and each one below was confirmed in the code or by running the system:
+
+| Finding | Evidence | Consequence |
+|:---|:---|:---|
+| Data in memory | No database address in the configuration | Guests are lost when the back end stops |
+| Back end without authentication | A direct request can delete a guest | The roles protect only the front end |
+| Dependence between applications | With the back end stopped, the guest list returns error 500 | No useful message for the staff |
+| Duplicated classes | `Customer` and `CustomerModel` in both applications | A new field must be changed in several places |
+| Old versions | Spring Boot 2.0 and Java 8 | No free updates, difficult to run today |
+| Tests | They only check that each application starts | Changes are not protected |
+
+: Findings with evidence {#tbl-hostel-findings tbl-colwidths="[26,40,34]"}
+
+A generic request for technical debt usually includes "large controllers" and "complex business logic". They are common in old systems, and they do not exist here. The largest controller has eleven short methods. A list of debts without evidence describes the average system.
+
+## Step 6: Plan the Improvement
+
+An assistant asked for modernization opportunities will suggest containers, a new framework for the pages, and the cloud. All are possible, and none responds to the findings above. Order the improvements by risk and by dependence:
+
+1. **Characterization tests** for the existing operations, as in Section 3.6. They protect everything that follows.
+2. **A persistent database.** Without it, the system cannot be used.
+3. **Authentication in the back end**, and the removal of the passwords from the README.
+4. **The redirect**, from 307 to 303. It is a small change, now protected by a test.
+5. **The upgrade** of Spring Boot and Java, in steps.
+6. **Structural decisions**, such as whether two applications are still necessary.
+
+The order is debatable, and it should be debated. If the system is accessible from the internet, the third item becomes the first. What matters is that each item has a reason, is small enough to be validated, and leaves the system working. A complete rewrite concentrates the risk in a single day.
+
+The last item deserves an ADR. Nobody recorded why the system was divided into two applications. Perhaps the course for which it was created needed to demonstrate a service. If the reason no longer exists, joining them would eliminate the duplicated classes and the unprotected interface. An assistant can present arguments for both sides. It cannot tell you what the authors were thinking, and it may try.
+
+## Greenfield and Brownfield Compared
+
+| Activity | Greenfield | Brownfield |
+|:---|:---|:---|
+| Structure | Choose among alternatives | Recover the one that exists |
+| Diagrams | Describe the intention | Must match the running system |
+| Patterns | Justify with a problem | Confirm with evidence |
+| Typical error of AI | Too much architecture | The architecture of the average system |
+| Decision records | Written when deciding | Reasons sought, or declared unknown |
+
+: Architecture in the two contexts {#tbl-architecture-contexts tbl-colwidths="[24,36,40]"}
+
+In both contexts, AI shortens the distance to a first description. The work of the engineer is to compare this description with something external to it: the constraints of the team, or the behavior of the system.
+
+::: {.callout-important title="Key takeaways"}
+- **Give the assistant all the deployed parts.** With half of the system, it describes half of the architecture.
+- **Ask where the data is stored and who can reach each part.** Diagrams of classes do not show it.
+- **Confirm a recovered sequence by running it.** The code suggests, and the execution decides.
+- **Improve in small steps,** ordered by risk, with tests first.
+:::
+
+## Reflection: Understanding Before Improving
+
+1. Which finding of this section would you present first to the owner of the hostel, and in which words?
+2. The registration works, even with the two calls. Would you correct it? When?
+3. How would you find out why the system has two applications? What would you do if nobody knew?
+4. Choose an operation of a system you know. Predict its sequence, then observe it. What was different?
+
+With an architecture defined or recovered, the next chapter moves to the code and to the assistants that help to write it.

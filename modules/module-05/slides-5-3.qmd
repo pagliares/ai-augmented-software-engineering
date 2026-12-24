@@ -1,0 +1,628 @@
+---
+pagetitle: "Module 5 · Lesson 5.3 · Design Patterns with AI Assistance"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-5-3.pdf) · [Course website](../../index.html)
+:::
+
+## Design Patterns<br>with AI Assistance {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-5-3/team-glass-boards.jpg){alt="Team in an office with diagrams on glass boards"}
+:::
+
+Reusable solutions to recurring problems, explored with the help of AI.
+
+## Why Design<br>Patterns Matter {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-5-3/whiteboard-architect.jpg){alt="Person writing on a glass board"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Reduce Complexity
+Break problems into proven structures
+:::
+
+::: {.card}
+### Improve Maintainability
+Change one part with less effect on others
+:::
+
+::: {.card}
+### Encourage Reuse
+Proven solutions across projects
+:::
+
+::: {.card}
+### Shared Language
+Communicate design ideas clearly
+:::
+::::
+
+## What Is a Design Pattern?
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-3/open-notebook.jpg){alt="Open notebook on a wooden desk"}
+
+:::::: {.item}
+:::: {.arrows}
+::: {.item}
+### Reusable design solution
+Addresses a recurring structural problem
+:::
+
+::: {.item}
+### Not a finished implementation
+A guide, not a copy-and-paste template
+:::
+
+::: {.item}
+### Largely language-independent
+The idea applies across many technologies
+:::
+::::
+::::::
+:::::::
+
+## Design<br>Patterns and AI {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-5-3/purple-laptop.jpg){alt="Hands on a keyboard in front of a screen with a chat assistant"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Recommend
+Suggest a pattern for the problem
+:::
+
+::: {.card}
+### Explain
+Clarify intent, structure, and trade-offs
+:::
+
+::: {.card}
+### Generate
+Produce interfaces and implementations
+:::
+
+::: {.card}
+### Identify
+Find candidate patterns in existing code
+:::
+::::
+
+## When Should We Use Patterns?
+
+:::: {.cards .three}
+::: {.card .bar}
+### Recurring Problem
+The same challenge appears across contexts
+:::
+
+::: {.card .bar}
+### Flexibility Required
+Behavior must vary without rewriting core logic
+:::
+
+::: {.card .bar}
+### Expected Evolution
+There is evidence that this part will change
+:::
+::::
+
+::: {.warn}
+Patterns should solve **real problems**, not be applied for their own sake.
+:::
+
+## [PATTERN #1]{.tag}<br>Strategy {.dense}
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-3/chess-player.jpg){alt="Person concentrating on a chessboard"}
+
+:::::: {.item}
+### Purpose
+Encapsulate interchangeable behaviors behind a common interface.
+
+### Use When
+
+- Multiple algorithms exist for the same task
+- Behavior must change at runtime
+- Conditional logic grows excessively
+::::::
+:::::::
+
+## [BLUEVELVET MUSIC STORE]{.tag}<br>Strategy in Practice
+
+::: {.fan}
+[`PaymentStrategy` · defines the payment interface]{.core} [`CreditCard` · card processing]{.node} [`Pix` · instant transfer]{.node} [`PayPal` · online wallet]{.node} [`BankTransfer` · traditional bank]{.node}
+:::
+
+Each payment method is an interchangeable strategy. A new method becomes a new class, with little or no change to the existing ones.
+
+## AI-Assisted<br>Strategy Design {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-5-3/purple-code.jpg){alt="Person typing in front of a screen with code"}
+:::
+
+> "Recommend a Strategy pattern implementation for supporting multiple payment methods in a Java Spring application."
+
+:::: {.cards}
+::: {.card}
+### Interfaces
+AI drafts the strategy contract
+:::
+
+::: {.card}
+### Implementations
+Concrete classes for each method
+:::
+
+::: {.card}
+### Usage Example
+Context class that connects them
+:::
+::::
+
+## [PATTERN #2]{.tag}<br>Factory Method
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-3/assembly-line.jpg){alt="Automated assembly line in a factory"}
+
+:::::: {.item}
+### Purpose
+Create objects without exposing the creation logic to the client.
+
+### Use When
+
+- Multiple object types need to be created
+- Creation rules vary by context
+- Extensibility is required
+::::::
+:::::::
+
+## [BLUEVELVET MUSIC STORE]{.tag}<br>A Factory in Practice
+
+::: {.fan}
+[`ProductFactory` · centralized creator of products]{.core} [`Guitar`]{.node} [`VinylRecord`]{.node} [`CD`]{.node}
+:::
+
+Callers request a product type without knowing how it is created.
+
+::: {.note}
+One class that creates every type is often called a *simple factory*. In the **Factory Method** pattern, subclasses of the creator decide which object to create. AI answers often mix the two.
+:::
+
+## AI-Assisted<br>Factory Design {.photo-right}
+
+::: {.photo}
+![](images/lesson-5-3/two-monitors.jpg){alt="Desk with two monitors that display code"}
+:::
+
+> "Generate a Factory Method implementation for creating different music products in a Spring Boot application."
+
+::: {.info}
+AI accelerates repetitive implementations, which leaves more time for design decisions. The first decision: do we need a factory here?
+:::
+
+## [PATTERN #3]{.tag}<br>Observer
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-3/radio-tower.jpg){alt="Radio tower with waves over a city at dusk"}
+
+:::::: {.item}
+### Purpose
+Notify interested objects automatically when state changes occur.
+
+### Use When
+
+- Building event-driven systems
+- Multiple components react to the same event
+- Components should remain decoupled
+::::::
+:::::::
+
+## [BLUEVELVET MUSIC STORE]{.tag}<br>Observer in Practice
+
+::: {.fan}
+[Order Created · the event reaches independent subscribers]{.core} [Customer · send the confirmation email]{.node} [Inventory · update the stock]{.node} [Shipping · prepare the shipment]{.node}
+:::
+
+The part that creates the order does not know who is listening.
+
+::: {.warn}
+The price: the flow is harder to follow, and each failure needs a decision. What happens to the order if the stock update fails?
+:::
+
+## AI-Assisted<br>Observer Design {.photo-left}
+
+::: {.photo}
+![](images/lesson-5-3/flipchart.jpg){alt="Person pointing at a flip chart"}
+:::
+
+> "Suggest an Observer pattern implementation for order notifications in a Spring Boot e-commerce application."
+
+::: {.info}
+AI can suggest places in existing code where events could replace tight coupling or polling.
+:::
+
+## [PATTERN #4]{.tag}<br>Repository
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-3/archive-shelves.jpg){alt="Person in front of shelves full of colored folders"}
+
+:::::: {.item}
+### Purpose
+Abstract data access logic behind a clean, domain-focused interface.
+
+### Use When
+
+- Persistence complexity increases
+- Data access should be isolated from business logic
+- Testability is important
+::::::
+:::::::
+
+## [BLUEVELVET MUSIC STORE]{.tag}<br>Repository in Practice
+
+:::: {.cards .three}
+::: {.card}
+### `ProductRepository`
+Find, save, and delete music products
+:::
+
+::: {.card}
+### `CustomerRepository`
+Manage customer records and lookups
+:::
+
+::: {.card}
+### `OrderRepository`
+Persist and query order history
+:::
+::::
+
+::: {.note}
+Common in Spring Data JPA: repositories are often interfaces, and the framework supplies the implementation.
+:::
+
+## AI-Assisted<br>Repository Design {.photo-left}
+
+::: {.photo}
+![](images/lesson-5-3/cafe-laptop.jpg){alt="Laptop with code on a table in a café"}
+:::
+
+> "Generate Spring Data JPA repositories for the BlueVelvet domain model, including custom query methods."
+
+::: {.success}
+AI can draft repositories and custom queries quickly. Test the queries with real data: a query can run and return the wrong records.
+:::
+
+## [PATTERN #5]{.tag}<br>Facade
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-3/hotel-reception.jpg){alt="Receptionist at the desk of an elegant hotel"}
+
+:::::: {.item}
+### Purpose
+Provide a simplified, unified interface to a complex subsystem.
+
+### Use When
+
+- Multiple services must collaborate
+- Complexity should be hidden from callers
+- APIs need to be simplified for clients
+::::::
+:::::::
+
+## [BLUEVELVET MUSIC STORE]{.tag}<br>Facade in Practice
+
+::: {.fan}
+[`CheckoutFacade` · a single `checkout()` entry point]{.core} [`InventoryService` · reserve items]{.node} [`PaymentService` · process the payment]{.node} [`ShippingService` · arrange the delivery]{.node}
+:::
+
+Callers use `checkout()` and do not need to know the services behind it.
+
+## AI-Assisted<br>Facade Design {.photo-left}
+
+::: {.photo}
+![](images/lesson-5-3/sticky-notes-window.jpg){alt="Person placing notes on a glass wall"}
+:::
+
+> "Design a Facade for the checkout process that coordinates inventory, payment, shipping, and notification services."
+
+::: {.info}
+AI can help to identify which subsystems belong behind the facade and what the public interface should expose.
+:::
+
+## [PATTERN #6]{.tag}<br>Front Controller
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-3/monitoring-desk.jpg){alt="Operator in front of several monitoring screens"}
+
+:::::: {.item}
+### Purpose
+Centralize request handling through a single entry point.
+
+### Use When
+
+- Building web applications
+- Consistent request processing is needed
+- Concerns such as logging apply to all requests
+::::::
+:::::::
+
+## [SPRING MVC]{.tag}<br>Front Controller in Spring
+
+:::: {.process .three}
+::: {.item}
+### `DispatcherServlet`
+Front controller: receives the requests of the application
+:::
+
+::: {.item}
+### Controllers
+Handle each request and choose the response
+:::
+
+::: {.item}
+### Services
+Business logic and application operations
+:::
+::::
+
+Spring's `DispatcherServlet` **is** the Front Controller. Requests handled by Spring MVC pass through it before they reach the controllers.
+
+## [SPARKLING WATERS HOSTEL]{.tag}<br>Identifying<br>Patterns with AI {.photo-right}
+
+::: {.photo}
+![](images/lesson-5-3/dark-workstation.jpg){alt="Person from behind in front of several monitors"}
+:::
+
+:::: {.arrows}
+::: {.item}
+### Trace the request flow
+Identify how HTTP requests enter each application
+:::
+
+::: {.item}
+### Locate the `DispatcherServlet`
+It is in the framework, not in the project's code
+:::
+
+::: {.item}
+### Ask AI for candidates
+Request the file and the line for each pattern
+:::
+::::
+
+## Facade vs. Front Controller
+
+:::: {.cards .two}
+::: {.card .light}
+### Facade
+- Simplifies a subsystem
+- Focus on application operations
+- Hides internal complexity
+- Internal design concern
+:::
+
+::: {.card}
+### Front Controller
+- Centralizes request handling
+- Focus on request processing
+- Coordinates interactions
+- Entry point design concern
+:::
+::::
+
+::: {.note}
+These patterns often appear together in the same application.
+:::
+
+## Pattern<br>Identification with AI {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-5-3/printed-diagrams.jpg){alt="Table covered with printed diagrams and charts"}
+:::
+
+> "Analyze this codebase and identify which design patterns are being used. Explain where and why."
+
+:::: {.cards}
+::: {.card}
+### Architecture Reviews
+Compare the design with its intent
+:::
+
+::: {.card}
+### Legacy Systems
+Recover design ideas from undocumented code
+:::
+
+::: {.card}
+### Brownfield Projects
+Understand structure before adding features
+:::
+::::
+
+## Pattern<br>Selection with AI {.photo-left}
+
+::: {.photo}
+![](images/lesson-5-3/whiteboard-discussion.jpg){alt="Two people discussing in front of a glass board"}
+:::
+
+> "Given these requirements, recommend appropriate design patterns and justify each recommendation."
+
+::: {.success}
+AI can present trade-offs and alternatives at design time. Add one question to the prompt: *"What would the solution look like without a pattern?"*
+:::
+
+## [TRADE-OFFS]{.tag}<br>What Each Pattern Costs {.dense}
+
+| Pattern | What we gain | What we pay |
+|---|---|---|
+| Strategy | New behaviors without long conditionals | More classes, and someone must choose one |
+| Factory | Creation in one place | One more level between the caller and the object |
+| Observer | Independent reactions to an event | A flow that is harder to follow and to test |
+| Facade | Simple entry point | A class that can grow without limit |
+| Repository | Data access isolated from the rules | Queries whose cost is less visible |
+
+## Common Pattern Misuse {.dense}
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-3/brass-gears.jpg){alt="Complicated machine of brass gears"}
+
+:::::: {.item}
+:::: {.cards}
+::: {.card .bar}
+### Overengineering
+Adding patterns where simple code suffices
+:::
+
+::: {.card .bar}
+### Pattern Obsession
+Forcing patterns to fit unrelated problems
+:::
+
+::: {.card .bar}
+### Increased Complexity
+More abstraction layers than the problem warrants
+:::
+::::
+
+::: {.warn}
+Patterns should solve real problems, not demonstrate engineering ambition.
+:::
+::::::
+:::::::
+
+## Human<br>Responsibilities {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-5-3/night-developer.jpg){alt="Developer thinking in front of screens at night"}
+:::
+
+:::: {.cards}
+::: {.card .light}
+### AI Can
+- Suggest and explain patterns
+- Generate implementations
+- Review and critique designs
+:::
+
+::: {.card}
+### Humans Must
+- Select the right pattern
+- Evaluate trade-offs
+- Own architecture decisions
+- Ensure code quality
+:::
+::::
+
+## Patterns in Our Examples {.dense}
+
+:::: {.cards .two}
+::: {.card .light}
+### BlueVelvet Music Store
+- **Strategy:** interchangeable payment methods
+- **Factory:** centralized product creation
+- **Observer:** order event notifications
+- **Repository and Facade:** data access and checkout
+:::
+
+::: {.card}
+### Sparkling Waters Hostel
+- **Repository:** data access in both applications
+- **Front Controller:** supplied by Spring MVC
+- **Facade:** not present, a possible improvement
+:::
+::::
+
+::: {.note}
+In BlueVelvet we choose patterns. In Sparkling Waters we look for evidence of them.
+:::
+
+## Key Takeaways {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-5-3/whiteboard-sketch.jpg){alt="Person beside a whiteboard with a sketch"}
+:::
+
+:::: {.steps}
+::: {.item}
+### Patterns solve recurring problems
+Proven solutions, not invented from scratch each time
+:::
+
+::: {.item}
+### AI accelerates learning and application
+Recommend, explain, generate, and review
+:::
+
+::: {.item}
+### Apply intentionally
+Fit the pattern to the problem, never the reverse
+:::
+
+::: {.item}
+### Human judgment remains necessary
+Architecture decisions are a human responsibility
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-5-3/evening-meeting.jpg){alt="Team in a meeting room in the evening"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+### Most Used
+Which pattern have you applied most often?
+:::
+
+::: {.card .outline}
+### Best Fit
+Which pattern is most useful for BlueVelvet?
+:::
+
+::: {.card .outline}
+### Easiest to Misuse
+Which pattern is most frequently over-applied?
+:::
+
+::: {.card .outline}
+### AI + Legacy Code
+How can AI help to identify patterns in existing systems?
+:::
+::::

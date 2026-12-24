@@ -11,6 +11,7 @@ The module emphasizes that AI-generated architectures and models are proposals t
 
 Greenfield and brownfield development will be considered separately. In greenfield development, AI can assist with exploring and comparing alternative designs. In brownfield development, AI can support architecture recovery, dependency analysis, identification of design problems, and planning of incremental improvements.
 
+**In the book:** [5.1 Architecture Drivers, Constraints, and AI-Generated Alternatives](../../book/5-1-architecture-drivers.qmd) · [5.2 UML and System Modeling with AI Assistance](../../book/5-2-uml-modeling.qmd) · [5.3 Design Patterns, Responsibilities, and Trade-Offs](../../book/5-3-design-patterns.qmd) · [5.4 Architecture Evaluation, Decision Records, and Human Review](../../book/5-4-architecture-evaluation.qmd) · [5.5 Greenfield Example: Designing a New Software Architecture](../../book/5-5-greenfield-architecture.qmd) · [5.6 Brownfield Example: Architecture Recovery and Design Improvement](../../book/5-6-brownfield-architecture.qmd)
 
 ## Video lessons
 
@@ -33,7 +34,13 @@ Durations are recording estimates.
 
 ## Materials
 
-Slides and videos will be linked here as they are published.
+- **Lesson 5.1:** [slides](slides-5-1.qmd) · [PDF](slides-5-1.pdf){download="ai-augmented-se-lesson-5-1-slides.pdf"}
+- **Lesson 5.2:** [slides](slides-5-2.qmd) · [PDF](slides-5-2.pdf){download="ai-augmented-se-lesson-5-2-slides.pdf"}
+- **Lesson 5.3:** [slides](slides-5-3.qmd) · [PDF](slides-5-3.pdf){download="ai-augmented-se-lesson-5-3-slides.pdf"}
+- **Lesson 5.4:** [slides](slides-5-4.qmd) · [PDF](slides-5-4.pdf){download="ai-augmented-se-lesson-5-4-slides.pdf"}
+- **Lesson 5.5:** [slides](slides-5-5.qmd) · [PDF](slides-5-5.pdf){download="ai-augmented-se-lesson-5-5-slides.pdf"}
+- **Lesson 5.6:** [slides](slides-5-6.qmd) · [PDF](slides-5-6.pdf){download="ai-augmented-se-lesson-5-6-slides.pdf"}
+- **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones
 

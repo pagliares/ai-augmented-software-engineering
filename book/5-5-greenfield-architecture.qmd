@@ -1,0 +1,108 @@
+---
+title: "5.5 Greenfield Example: Designing a New Software Architecture"
+subtitle: "Chapter 5 · AI-Assisted Software Architecture and Design"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 5](../modules/module-05/index.qmd).
+
+In Section 4.5, the team of **BlueVelvet Music Store** obtained two requirements. In US-12, customers search for products by artist, and small spelling mistakes are tolerated: "Zepelin" must find "Led Zeppelin". In US-13, the manager sees the searches without results. This section follows the path from these and other requirements to a reviewed architecture. As before, the team and the dialogues are fictional.
+
+## Step 1: Find the Drivers
+
+The team gives the requirements to an assistant and asks for architectural drivers. The answer lists scalability, security, integration, and maintainability. It would be the same for any store.
+
+The team keeps the categories and looks for what is specific:
+
+- **Payment.** The store will use an external provider, so card numbers never pass through its own system.
+- **Search.** Tolerance to spelling mistakes is not a common database query. It deserves a decision.
+- **Stock.** The store also sells at the counter. A record sold there cannot be sold on the site.
+- **Team.** Three developers with Java experience, one small server, and six months.
+
+The third item did not come from the assistant or from the requirements. One of the developers remembered having bought there. It may be the most important of all.
+
+## Step 2: Generate Alternatives
+
+With the drivers and the constraints, the team uses the request of Section 5.1 and receives three proposals:
+
+- **A.** A layered monolith, with one database.
+- **B.** A monolith divided into modules for catalog, orders, and customers, each with its own layers.
+- **C.** Four services, a message broker, and a dedicated search engine.
+
+Proposal C is the most detailed and has the best diagram. The assistant says that it "prepares the store for future growth".
+
+## Step 3: Compare with Evidence
+
+The team asks what would have to be true for C to be the best choice. The answer is honest: several teams, independent releases, and parts with very different loads. None of the three is true, and C is discarded.
+
+Between A and B, the difference is smaller. Both are deployed as one application. B demands more care in the beginning and keeps the possibility of extracting a module later. The team chooses B and writes the ADR-001 presented in Section 5.4.
+
+## Step 4: Decide the Search
+
+The assistant recommends a dedicated search engine, a popular product for this purpose. It works well, and it would be one more server to operate, with a copy of the catalog to keep synchronized.
+
+One developer asks: "Can PostgreSQL, which we already use, do this?". It can. The `pg_trgm` extension compares texts by groups of three letters and finds similar ones. The assistant knew about it, and explained it correctly when asked. It had not mentioned it because the popular answer came first.
+
+The team tests the idea with a real list of artists before deciding. "Zepelin" finds "Led Zeppelin". The search for "U2" is less satisfactory, because very short names have few groups of letters, and it receives a separate rule. ADR-002 records the choice, the limitation, and the condition for reviewing it.
+
+## Step 5: Design the Checkout
+
+For the checkout, the assistant suggests five patterns. The team examines them one by one:
+
+| Suggestion | Problem that it solves here | Decision |
+|:---|:---|:---|
+| Repository | Access to data, supported by Spring | Accepted |
+| Strategy | Three payment methods at launch, others planned | Accepted |
+| Facade | The checkout coordinates stock, payment, and notification | Accepted |
+| Observer | Notification may fail without canceling the sale | Accepted for the e-mail only |
+| Factory Method | None: the products are created in a single form | Rejected |
+
+: Patterns suggested and decided {#tbl-checkout-patterns tbl-colwidths="[20,52,28]"}
+
+The stock was left out of the observers on purpose. If reserving the item fails, the sale must stop. An independent reaction is exactly what the team does **not** want there.
+
+US-13 brought a last suggestion: an event for each search without results, sent through a message broker to an analysis service. The team creates a table with two columns, the term and the date.
+
+## Step 6: Model and Check
+
+The assistant generates four diagrams. The team applies the checks of Section 5.2 and finds two problems. In the sequence diagram, the payment comes before the reservation of the items, and a customer could pay for a record that was just sold. In the class diagram, `Payment` belongs to `Customer`, and it should be related to `Order`.
+
+The corrected sequence is the diagram shown in Section 5.2. Neither error was visible in the drawing. Both appeared when someone told the story of a sale while following the arrows with a finger.
+
+## Step 7: Review
+
+The team reviews the proposal with four scenarios, first alone and then with the assistant. The most productive one is simple: *the last copy of a record is sold at the counter while a customer pays for it on the site*.
+
+Nobody had an answer. The counter uses a separate cash register, and the site does not know about its sales. The team takes the question to the manager, who offers a solution without any technology: the site shows as available only the records with two or more copies, and rare items are confirmed by phone.
+
+The assistant contributed two useful points: the absence of a time limit for abandoned reservations, and the need to handle a second confirmation of the same payment. It also reported a "single point of failure", which is true. The team registers it as an accepted risk for the first year.
+
+## The Path of the Decisions
+
+@tbl-architecture-path shows who contributed to each decision.
+
+| Decision | First suggestion | What changed it |
+|:---|:---|:---|
+| Modular monolith | Alternatives by the assistant | The constraints of the team |
+| Search in PostgreSQL | Dedicated search engine | A question, then a test |
+| Reservation before payment | Payment first, in the diagram | Reading the sequence aloud |
+| Stock at the counter | Nobody | A memory, a scenario, and the manager |
+
+: The path of four decisions {#tbl-architecture-path tbl-colwidths="[28,34,38]"}
+
+The assistant saved a good deal of time. It produced alternatives, explained an extension, drew diagrams, and found two gaps in the review. The proposals were at their best when the team supplied constraints and asked precise questions, and at their worst when it asked for "an architecture".
+
+The deployment is simple: one server with the application and the database, and the external payment provider. If the store later adds a feature based on a language model, such as recommendations, there will be another decision to record: a cloud service, which receives data about the customers, or a local model, which the team must operate.
+
+::: {.callout-important title="Key takeaways"}
+- **Look for the driver that is specific to this business.** The generic ones are already in every answer.
+- **Ask what would make each alternative the best,** and check whether it is true.
+- **Before adding a product, ask whether an existing one is enough.** Then test.
+- **Read the diagrams as a story,** with a concrete customer and a concrete problem.
+:::
+
+## Reflection: Designing from Scratch
+
+1. Which driver of BlueVelvet would have changed the choice if it were different? How?
+2. The team rejected the message broker. Which new requirement would make you reconsider?
+3. Was the manager's solution for the stock an architectural decision? Explain.
+4. Which part of your own project resembles "the sale at the counter", something important that is in no document?

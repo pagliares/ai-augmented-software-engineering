@@ -1,0 +1,593 @@
+---
+pagetitle: "Module 5 · Lesson 5.1 · Architecture Design with AI"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-5-1.pdf) · [Course website](../../index.html)
+:::
+
+## Architecture<br>Design with AI {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-5-1/architecture-team.jpg){alt="Illustration of a team discussing diagrams on large screens"}
+:::
+
+Transforming requirements into resilient software structures, with AI as a partner, not a pilot.
+
+## What Is Software Architecture?
+
+:::: {.arrows}
+::: {.item}
+### System Structure
+:::
+
+::: {.item}
+### Major Components
+:::
+
+::: {.item}
+### Component Interactions
+:::
+
+::: {.item}
+### Technology Choices
+:::
+
+::: {.item}
+### Quality Strategies
+:::
+::::
+
+Architecture establishes the foundation of a software system.
+
+## Why Architecture Matters
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-1/concrete-pillars.jpg){alt="Concrete pillars of a building under construction at sunset"}
+
+:::::: {.item}
+Architecture quietly shapes a system's whole future.
+
+- Maintainability
+- Scalability
+- Security
+- Performance
+- Evolvability
+
+::: {.success}
+Good architecture can reduce future costs and risks.
+:::
+::::::
+:::::::
+
+## From Requirements to Architecture
+
+:::: {.process .four}
+::: {.item}
+### Requirements
+Capture business needs and goals
+:::
+
+::: {.item}
+### Architecture
+Define system structure and constraints
+:::
+
+::: {.item}
+### Design
+Create detailed modules and interfaces
+:::
+
+::: {.item}
+### Implementation
+Build, test, and deploy the solution
+:::
+::::
+
+Architecture is the bridge between business needs and technical solutions.
+
+## Architectural Drivers
+
+::::: {.split}
+::: {.item}
+Every architecture is shaped by forces beyond code.
+
+Requirements, both functional and non-functional, drive the decisions that follow. **Constraints** limit the options before any decision is made.
+:::
+
+::: {.fan}
+[Architectural Decisions]{.core} [Functional requirements]{.node} [Non-functional requirements]{.node} [Business goals]{.node} [Technical constraints]{.node} [Organizational constraints]{.node}
+:::
+:::::
+
+## Traditional Architecture Design
+
+:::: {.ruled}
+::: {.item}
+[01]{.number}
+
+### Analyze Requirements
+:::
+
+::: {.item}
+[02]{.number}
+
+### Evaluate Alternatives
+:::
+
+::: {.item}
+[03]{.number}
+
+### Define Components
+:::
+
+::: {.item}
+[04]{.number}
+
+### Select Technologies
+:::
+
+::: {.item}
+[05]{.number}
+
+### Document Decisions
+:::
+::::
+
+These core responsibilities remain unchanged in the AI era.
+
+## How AI Supports Architecture Design
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/lightbulb.svg)
+
+### Generate Alternatives
+Explore many options fast
+:::
+
+::: {.item}
+![](images/icons/layers.svg)
+
+### Suggest Styles
+Recommend patterns to fit the context
+:::
+
+::: {.item}
+![](images/icons/puzzle.svg)
+
+### Identify Components
+Propose a clear decomposition
+:::
+
+::: {.item}
+![](images/icons/sliders.svg)
+
+### Analyze Trade-offs
+List pros and cons
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Review Decisions
+Point to possible gaps and risks
+:::
+::::
+
+AI accelerates exploration. The architect still steers.
+
+## AI as an Architecture Assistant
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-1/hologram-desk.jpg){alt="Person at a computer beside a holographic screen"}
+
+:::::: {.item}
+- Brainstorming
+- Documentation
+- Pattern selection
+- Risk identification
+- Alternative evaluation
+
+::: {.info}
+AI assists architects. It does not replace them.
+:::
+::::::
+:::::::
+
+## Architectural Styles
+
+:::: {.cards .three-two}
+::: {.card}
+### Layered
+Organized into stacked layers
+:::
+
+::: {.card}
+### Monolithic
+Single deployable unit
+:::
+
+::: {.card}
+### Microservices
+Independent, focused services
+:::
+
+::: {.card}
+### Event-Driven
+Reacting to asynchronous events
+:::
+
+::: {.card}
+### Client-Server
+Requests answered by a host
+:::
+::::
+
+::: {.note}
+Styles can be combined. A web store can be layered, monolithic, and client-server at the same time.
+:::
+
+## Architecture Design Prompt
+
+:::: {.cards .two}
+::: {.card .light}
+### Example Prompt
+*"Act as a Software Architect. Design an architecture for an online music store using Spring Boot and PostgreSQL. Include components, responsibilities, and trade-offs."*
+:::
+
+::: {.card}
+### What It Contains
+A well-framed prompt sets a clear role, the stack, and the expected output.
+:::
+::::
+
+::: {.note}
+AI can quickly generate an initial architecture proposal: your starting point, not your final answer.
+:::
+
+## [BLUEVELVET EXAMPLE]{.tag}<br>A Layered Architecture
+
+:::: {.layers}
+::: {.item}
+### Browser
+User interface
+:::
+
+::: {.item}
+### Controllers
+HTTP endpoints
+:::
+
+::: {.item}
+### Services
+Business logic
+:::
+
+::: {.item}
+### Repositories
+Persistence access
+:::
+
+::: {.item}
+### Database
+Music catalog and customer data
+:::
+::::
+
+A layered architecture is often a sound starting point for web applications.
+
+## Component Identification
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-1/vinyl-headphones.jpg){alt="Vinyl records and headphones on a table"}
+
+:::::: {.item}
+### BlueVelvet Music Store
+
+- Product Management
+- Customer Management
+- Shopping Cart
+- Order Management
+- Payment Processing
+
+AI helps to decompose systems into clear, cohesive parts.
+::::::
+:::::::
+
+## Architecture Is About Decisions
+
+:::: {.cards .two}
+::: {.card}
+### Monolith or Microservices?
+:::
+
+::: {.card}
+### Relational or NoSQL?
+:::
+
+::: {.card}
+### Local or Cloud LLM?
+:::
+
+::: {.card}
+### Sync or Async?
+:::
+::::
+
+Every architectural decision involves a trade-off.
+
+## [ASK AI TO COMPARE]{.tag}<br>Evaluating Alternatives {.dense}
+
+| | Monolith | Microservices |
+|---|---|---|
+| **Advantages** | Simple to develop, test, and deploy | Services deployed and scaled separately |
+| **Disadvantages** | The whole application is deployed and scaled together | Network calls, distributed data, more operations |
+| **Risks** | Boundaries between modules erode | Complexity that the team does not need |
+
+The comparison becomes useful when it mentions BlueVelvet: its team, its budget, and its expected traffic.
+
+## Quality Goals Drive Architecture
+
+| Requirement | Possible Impact |
+|---|---|
+| Scalability | Several instances, caching, or separate services |
+| Simplicity | Monolith |
+| Security | Additional controls |
+| Availability | Redundancy |
+
+Architecture must satisfy non-functional quality goals.
+
+## AI-Assisted<br>Documentation {.photo-left}
+
+::: {.photo}
+![](images/lesson-5-1/binders-laptop.jpg){alt="Binders and a laptop on a desk"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+### Descriptions
+:::
+
+::: {.card .outline}
+### Component Summaries
+:::
+
+::: {.card .outline}
+### Decision Records
+:::
+
+::: {.card .outline}
+### Design Rationales
+:::
+::::
+
+Documentation becomes easier to write. Keeping it current still requires a responsible person.
+
+## AI-Assisted Risk Analysis
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-1/server-room-check.jpg){alt="Technician inspecting a server with a flashlight"}
+
+:::::: {.item}
+> "Review this architecture and identify risks."
+
+- Single points of failure
+- Scalability limitations
+- Security concerns
+- Maintainability risks
+
+::: {.info}
+AI can act as an additional reviewer. Its findings need confirmation.
+:::
+::::::
+:::::::
+
+## Common Architecture Mistakes
+
+:::: {.cards .three-two .with-icons}
+::: {.card}
+![](images/icons/gear.svg)
+
+### Overengineering
+:::
+
+::: {.card}
+![](images/icons/eye.svg)
+
+### Ignoring Quality Attributes
+:::
+
+::: {.card}
+![](images/icons/speedometer2.svg)
+
+### Premature Optimization
+:::
+
+::: {.card}
+![](images/icons/wrench.svg)
+
+### Technology-Driven Design
+:::
+
+::: {.card}
+![](images/icons/robot.svg)
+
+### Blind Acceptance of AI
+:::
+::::
+
+::: {.warn}
+Architecture should be driven by requirements, not trends.
+:::
+
+## Human Responsibilities
+
+:::: {.cards .two}
+::: {.card .light}
+### AI Can
+- Suggest
+- Compare
+- Analyze
+- Document
+:::
+
+::: {.card}
+### Humans Remain Responsible For
+- Decisions
+- Trade-offs
+- Risks
+- Architectural approval
+:::
+::::
+
+## Architecture Design Workflow
+
+:::: {.process}
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+:::
+
+::: {.item}
+![](images/icons/robot.svg)
+
+### AI-Assisted Exploration
+:::
+
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Architecture Proposal
+:::
+
+::: {.item}
+![](images/icons/pencil-square.svg)
+
+### Review and Refinement
+:::
+
+::: {.item}
+![](images/icons/shield-check.svg)
+
+### Approved Architecture
+:::
+::::
+
+AI supports the workflow, but it does not own it.
+
+## Potential Benefits of AI-Assisted Design
+
+:::: {.arrows}
+::: {.item}
+### Faster Exploration
+:::
+
+::: {.item}
+### More Alternatives
+:::
+
+::: {.item}
+### Better Documentation
+:::
+
+::: {.item}
+### Improved Productivity
+:::
+
+::: {.item}
+### Enhanced Brainstorming
+:::
+::::
+
+## Risks of AI-Assisted Design
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-1/broken-glass.jpg){alt="Cracked glass on a dark background"}
+
+:::::: {.item}
+- Unrealistic architectures
+- Inappropriate patterns
+- Hidden assumptions
+- Technology bias
+- Hallucinated best practices
+
+::: {.danger}
+Verification remains essential.
+:::
+::::::
+:::::::
+
+## Key Takeaways
+
+:::: {.steps}
+::: {.item}
+### Architecture connects requirements and implementation
+:::
+
+::: {.item}
+### Architectural decisions drive system quality
+:::
+
+::: {.item}
+### AI accelerates architecture design activities
+:::
+
+::: {.item}
+### AI helps to explore alternatives and surface risks
+:::
+
+::: {.item}
+### Human architects remain responsible for decisions
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-left}
+
+::: {.photo}
+![](images/lesson-5-1/meeting-room-city.jpg){alt="Empty meeting room with a view of the city"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+Which architectural decision is usually the **most difficult**?
+:::
+
+::: {.card .outline}
+How can AI **assist** architects effectively?
+:::
+
+::: {.card .outline}
+What **risks** come with using AI for architecture?
+:::
+
+::: {.card .outline}
+Should AI recommend styles **automatically**?
+:::
+::::

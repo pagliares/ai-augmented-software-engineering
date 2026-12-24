@@ -1,0 +1,103 @@
+---
+title: "5.2 UML and System Modeling with AI Assistance"
+subtitle: "Chapter 5 · AI-Assisted Software Architecture and Design"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 5](../modules/module-05/index.qmd).
+
+A model leaves things out on purpose. A map of the subway omits the streets, and for this reason it helps us to choose a line. Software models work in the same way: they show what matters for one question and hide the rest.
+
+The **Unified Modeling Language** (UML) is a standard notation for such models. It has many diagrams, and few projects need all of them.
+
+## One Question, One Diagram
+
+Begin with the question. @tbl-diagrams relates the most common ones to a diagram.
+
+| Question | Diagram | In BlueVelvet |
+|:---|:---|:---|
+| What does the system do, and for whom? | Use case | The customer places an order |
+| Which concepts exist, and how are they related? | Class | An order has items |
+| Who sends which message, and when? | Sequence | What happens at checkout |
+| How is the software organized? | Component | Catalog, orders, customers |
+| Where does it run? | Deployment | Server, database, payment provider |
+
+: Questions and diagrams {#tbl-diagrams tbl-colwidths="[42,20,38]"}
+
+If you cannot say which question a diagram answers, or who will read it, it probably does not need to exist. This matters more now that a diagram takes seconds to produce. AI reduces the cost of drawing. It does not reduce the cost of reading and keeping it up to date.
+
+## Diagrams as Text
+
+Assistants generate diagrams well in textual notations, such as PlantUML and Mermaid, which a tool converts into images. The text has practical advantages. It can be kept in version control beside the code, compared line by line in a review, and corrected without a drawing program.
+
+```text
+@startuml
+class Customer
+class Order
+class OrderItem
+class Product
+
+Customer "1" -- "0..*" Order
+Order "1" *-- "1..*" OrderItem
+OrderItem "0..*" --> "1" Product
+@enduml
+```
+
+Most of the knowledge here is in the numbers. `"1..*"` says that an order without items cannot exist. `OrderItem` exists because the store needs to record the quantity and the price paid, even if the price of the product changes later.
+
+A generated class diagram usually gets the names right: customer, product, cart, order, payment. The names come from every online store ever described. The numbers are decisions about *this* store. Can an order be paid with two methods? Can a visitor have a cart without an account? If the requirements do not say, the assistant chooses, and the choice looks like all the other lines.
+
+## Showing Behavior
+
+A **sequence diagram** shows messages between participants, from top to bottom. @fig-checkout presents a checkout in BlueVelvet.
+
+![A checkout in BlueVelvet](figures/checkout-sequence.svg){#fig-checkout width="100%" fig-alt="Sequence diagram with five participants: customer, checkout controller, order service, inventory, and payment provider. The service reserves the items, requests the payment, receives the approval, and confirms the order."}
+
+The diagram is useful because it raises questions that a list of steps would hide. The items are reserved **before** the payment. What happens to the reservation if the payment is refused? What if the provider does not answer?
+
+The figure shows only the case in which everything works. Generated diagrams tend to do the same, unless you ask otherwise:
+
+```text
+Generate a PlantUML sequence diagram for the checkout of BlueVelvet,
+based on the attached requirements.
+Include the alternatives "payment refused" and "provider does not answer".
+Use only participants that appear in the component list.
+After the diagram, list each message that has no source
+in the requirements.
+```
+
+## What the Studies Show
+
+A study with public and industrial requirements compared three models in the generation of sequence diagrams. The largest one, GPT-4o, had the best results in most criteria, and the authors concluded that the models can reduce manual effort but still need improvement in complex scenarios ([Xiao et al., 2025](https://research.chalmers.se/publication/548375)).
+
+This agrees with the experience of using them. The first version arrives quickly and is good enough to criticize. Criticizing is easier than starting from an empty page, provided that someone does criticize.
+
+## Checking a Diagram
+
+A visually clean diagram gives an impression of quality that a paragraph does not. Resist it with four checks:
+
+1. **Source.** Point to each element and ask where it comes from: a requirement, a decision, or the code. An element without a source is an assumption.
+2. **Absence.** Look for what is missing. Failures, external systems, and administrators are frequent omissions.
+3. **Consistency.** Compare the diagrams with one another. If the sequence diagram has an `OrderService` and the component diagram has a `CheckoutManager`, are they the same thing?
+4. **Notation.** Confirm that the symbols say what you mean. A filled diamond states that the items belong to the order and do not exist without it. An arrow in the wrong direction inverts a dependency.
+
+The third check is a good task for an assistant: give it all the diagrams and ask for contradictions. The second is the least suitable, because an assistant that omitted something may omit it again.
+
+## When There Is Already a System
+
+In a brownfield project, the diagram should describe the code and not the intention. The same questions apply, with a different source: package structure, database schema, configuration files, and the running system. Section 5.6 recovers two diagrams of Sparkling Waters and shows a message that a reading of the code can easily miss.
+
+Models also age. A diagram that was correct last year and is wrong today is worse than none, because people trust it. Keep the few that support decisions, record the date and the version they describe, and delete the others.
+
+::: {.callout-important title="Key takeaways"}
+- **Choose the diagram by the question,** and the question by the reader.
+- **Prefer textual notations,** which can be reviewed and versioned with the code.
+- **The names are easy, and the relationships are decisions.** Check the multiplicities.
+- **Verify source, absence, consistency, and notation** before you trust a clean drawing.
+:::
+
+## Reflection: Reading Diagrams
+
+1. Which diagram would you draw first for your project, and which question would it answer?
+2. In the class diagram of this section, what would change if a customer could buy without an account?
+3. Ask an assistant for a sequence diagram of a function you know. Which failure did it omit?
+4. Have you ever trusted an outdated diagram? How could you have noticed?

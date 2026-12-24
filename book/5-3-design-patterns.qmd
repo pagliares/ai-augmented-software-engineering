@@ -1,0 +1,113 @@
+---
+title: "5.3 Design Patterns, Responsibilities, and Trade-Offs"
+subtitle: "Chapter 5 · AI-Assisted Software Architecture and Design"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 5](../modules/module-05/index.qmd).
+
+Architecture defines the large parts. **Design** decides what happens inside them: which classes exist, and what each one is responsible for.
+
+A **design pattern** is a known solution to a problem that appears repeatedly. It has a name, a purpose, and consequences. The name has value by itself. "Use a strategy for the payments" transmits in six words a structure that would take a paragraph to describe, and assistants understand this vocabulary well.
+
+They understand it so well that they offer patterns even when nobody needs them. This section presents six patterns with the question that should come before each one: *which problem does it solve here?*
+
+## Responsibilities First
+
+A class with a clear responsibility has one main reason to change. When the tax rules, the layout of the receipt, and the communication with the bank are in the same class, any of the three changes can break the other two.
+
+Before asking for a pattern, ask for the responsibilities:
+
+```text
+List the responsibilities of the attached class, one per line.
+For each one, say who would request a change in it.
+Do not propose a solution yet.
+```
+
+If three different people could request changes, there is a problem to solve, and a pattern may help. If only one could, simple code is probably enough.
+
+## Strategy: Interchangeable Behaviors
+
+BlueVelvet accepts cards, Pix, and bank transfers. Without care, the checkout becomes a long sequence of conditions. **Strategy** gives each behavior its own class, behind a common interface:
+
+```java
+interface PaymentStrategy {
+    PaymentResult pay(Order order);
+}
+
+class PixPayment implements PaymentStrategy { /* ... */ }
+class CardPayment implements PaymentStrategy { /* ... */ }
+```
+
+A new method becomes a new class. The cost is having more classes, and some part of the code must still choose among them.
+
+The common interface is also a decision. A card is approved immediately, while a bank transfer may be confirmed the next day. If `pay` returns "approved" or "refused", the transfer does not fit. An assistant will generate the interface without mentioning this. Someone who knows the payment methods will notice it.
+
+## Factories: Creating Objects
+
+A **factory** concentrates the creation of objects, so that the rest of the code does not know the details. BlueVelvet could have a `ProductFactory` that creates guitars, vinyl records, and CDs.
+
+Two solutions share this name. When a single class creates all the types, it is often called a **simple factory**. In the **Factory Method** pattern, a class defines the method that creates the object, and its **subclasses** decide which object to create. Ask for a Factory Method and you will often receive a simple factory with the wrong name.
+
+The confusion matters less than the previous question. If all products have the same creation rules, a constructor solves the problem.
+
+## Observer: Reacting to Events
+
+When an order is created, the customer must be notified, the stock updated, and the shipment prepared. With **Observer**, the order announces the event, and each interested part reacts. The part that creates the order does not know who is listening.
+
+This independence has a price, and Spring offers a good example. By default, its events are processed **in the same thread** as the code that published them. If the class that sends the e-mail throws an exception, the exception returns to the code that created the order. The parts seem independent in the diagram, and a problem in the e-mail server can prevent a sale. There are ways to change this behavior, and each one raises new questions. What should happen if the notification fails after the order was saved?
+
+Generated code rarely discusses the point. Ask explicitly: "What happens to the order if each listener fails?".
+
+## Repository, Facade, and Front Controller
+
+**Repository** hides the access to data behind an interface expressed in terms of the domain, such as `findByArtist`. In Spring Data JPA, we write the interface, and the framework supplies the implementation. The convenience has a risk: queries become so easy to write that we stop thinking about what they cost.
+
+**Facade** offers a simple entry to a group of services. In BlueVelvet, a `CheckoutFacade` with a `checkout()` method would coordinate inventory, payment, shipping, and notification. The danger is growth. If business rules begin to accumulate there, the facade becomes the class with too many responsibilities that we wanted to avoid.
+
+**Front Controller** concentrates the reception of the requests of a web application. In Spring MVC, you do not write it, because it is the `DispatcherServlet` of the framework.
+
+The last two are sometimes confused, since both are "single entries". The front controller receives requests and directs them to a handler. The facade simplifies the use of a subsystem, and its caller is another part of the code.
+
+## The Price of Each Pattern
+
+@tbl-pattern-costs summarizes the trade-offs.
+
+| Pattern | What we gain | What we pay |
+|:---|:---|:---|
+| Strategy | New behaviors without long conditionals | More classes, and a place that chooses |
+| Factory | Creation in one place | One more level of indirection |
+| Observer | Independent reactions to an event | A flow that is harder to follow and test |
+| Repository | Data access separated from the rules | Queries whose cost is less visible |
+| Facade | A simple entry point | A class that can grow without limit |
+
+: Patterns and their price {#tbl-pattern-costs tbl-colwidths="[18,42,40]"}
+
+Every pattern adds structure. If the expected change never comes, we pay the price and receive nothing.
+
+## Two Useful Requests
+
+When you **choose** a pattern, demand the alternative without it:
+
+```text
+For the payment methods described in the requirements, propose:
+(a) the simplest solution, without any design pattern;
+(b) a solution with a pattern.
+Compare them now, with three methods, and with a fourth one added.
+Say from which point (b) becomes worth its cost.
+```
+
+When you **look for** patterns in existing code, demand evidence: the file, the classes that play each role, and the elements that are missing. A class called `UserFactory` proves only that someone chose this name. In a study of architecture recovery with four general-purpose models, the assistants helped with structure and style and had difficulty with relationships between classes and with fine-grained patterns ([Santilli et al., 2025](https://conf.researchr.org/details/ecsa-2025/ecsa-2025-call-for-research-papers/7/Automated-Software-Architecture-Design-Recovery-from-Source-Code-Using-LLMs)).
+
+::: {.callout-important title="Key takeaways"}
+- **Responsibilities come before patterns.** Ask who would request each change.
+- **A pattern without a problem is only a cost.** Compare it with the simplest solution.
+- **Check the details that the name hides:** the common interface, the failures, and the growth.
+- **A name in the code is not evidence.** Look for the roles.
+:::
+
+## Reflection: Patterns with a Purpose
+
+1. Which pattern have you used without needing it? What did it cost?
+2. BlueVelvet starts with a single payment method. Would you create a `PaymentStrategy` on the first day? Why?
+3. The notification of the customer fails after the payment was approved. What should the system do, and who should decide?
+4. Ask an assistant for a "Factory Method" and examine the answer. Is it one?

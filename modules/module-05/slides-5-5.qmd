@@ -1,0 +1,701 @@
+---
+pagetitle: "Module 5 · Lesson 5.5 · Greenfield Example: Designing a New Architecture with AI"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-5-5.pdf) · [Course website](../../index.html)
+:::
+
+## Greenfield<br>Architecture<br>Design with AI {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-5-5/control-desk.jpg){alt="Developers at screens with diagrams"}
+:::
+
+Using **BlueVelvet Music Store** as a case study, from requirements to a reviewed architecture.
+
+## Introducing<br>BlueVelvet<br>Music Store {.photo-right}
+
+::: {.photo}
+![](images/lesson-5-5/record-shop.jpg){alt="Interior of a warmly lit record store"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Greenfield
+No existing architecture: starting from scratch
+:::
+
+::: {.card}
+### Requirements Ready
+Business needs are defined and documented
+:::
+
+::: {.card}
+### The Challenge
+Transform requirements into a sound software structure
+:::
+::::
+
+## Architectural Drivers
+
+:::: {.cards .two}
+::: {.card .light}
+### Functional
+- Product Catalog
+- Shopping Cart
+- Checkout Process
+- Customer Management
+- Order Tracking
+:::
+
+::: {.card}
+### Non-Functional
+- Security
+- Maintainability
+- Scalability
+- Availability
+:::
+::::
+
+## Architecture Design Workflow
+
+:::: {.process}
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+:::
+
+::: {.item}
+![](images/icons/signpost-split.svg)
+
+### Architectural Drivers
+:::
+
+::: {.item}
+![](images/icons/layers.svg)
+
+### Architecture Alternatives
+:::
+
+::: {.item}
+![](images/icons/sliders.svg)
+
+### Trade-Off Analysis
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Architecture Selection
+:::
+::::
+
+AI can support every step, from listing drivers to comparing alternatives. The selection belongs to the team.
+
+## Step 1: Understanding<br>Requirements {.photo-left .dense .tight}
+
+::: {.photo}
+![](images/lesson-5-5/dark-desk.jpg){alt="Developer at two monitors in a dark room"}
+:::
+
+::: {.info}
+**Prompt:** "Act as a Software Architect. Analyze the requirements of BlueVelvet Music Store and identify architectural drivers."
+:::
+
+:::: {.cards}
+::: {.card .outline}
+### Scalability
+Traffic growth patterns
+:::
+
+::: {.card .outline}
+### Security
+Payment and customer data
+:::
+
+::: {.card .outline}
+### Integration
+External APIs and services
+:::
+
+::: {.card .outline}
+### Maintainability
+Long-term code health
+:::
+::::
+
+## Step 2: Identifying Components
+
+::: {.info}
+**Prompt:** "Identify the major software components of BlueVelvet Music Store."
+:::
+
+:::: {.cards .three-two}
+::: {.card}
+### Product Catalog
+Browse, sort, and view items
+:::
+
+::: {.card}
+### Shopping Cart
+Item selection and review
+:::
+
+::: {.card}
+### Order Management
+Order processing and tracking
+:::
+
+::: {.card}
+### Customer Management
+Accounts, profiles, and history
+:::
+
+::: {.card}
+### Payment Processing
+Communication with the payment provider
+:::
+::::
+
+AI proposes cohesive modules. The team checks whether each one has a clear responsibility.
+
+## Step 3: Proposing an Initial Architecture {.compact}
+
+::: {.info}
+**Prompt:** "Design a layered architecture for BlueVelvet Music Store using Spring Boot and PostgreSQL."
+:::
+
+:::: {.layers}
+::: {.item}
+### Controllers
+Web pages and REST endpoints
+:::
+
+::: {.item}
+### Services
+Business logic
+:::
+
+::: {.item}
+### Repositories
+Data access through Spring Data JPA
+:::
+
+::: {.item}
+### Database
+PostgreSQL, with the catalog, the customers, and the orders
+:::
+::::
+
+A layered architecture emerges. It separates responsibilities only while the team respects the layers.
+
+## Why Start<br>with a Layered<br>Architecture? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-5-5/glass-diagram.jpg){alt="Diagram of an API and services drawn on glass"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Simplicity
+Easy to understand and implement
+:::
+
+::: {.card}
+### Maintainability
+Clear responsibility boundaries
+:::
+
+::: {.card}
+### Familiarity
+Known to most development teams
+:::
+
+::: {.card}
+### Low Operational Complexity
+Here, a single deployable unit
+:::
+::::
+
+## Step 4: Generating UML Models
+
+::: {.info}
+**Prompt:** "Generate UML diagrams for the proposed architecture."
+:::
+
+:::: {.cards .two .numbered-cards}
+::: {.card}
+### Use Case Diagram
+:::
+
+::: {.card}
+### Class Diagram
+:::
+
+::: {.card}
+### Component Diagram
+:::
+
+::: {.card}
+### Deployment Diagram
+:::
+::::
+
+AI produces models that can communicate design intent across teams. Check whether the four diagrams describe the **same** system.
+
+## Step 5: Applying Design Patterns
+
+::: {.info}
+**Prompt:** "Recommend design patterns for this architecture."
+:::
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/archive.svg)
+
+### Repository
+Abstracts data access
+:::
+
+::: {.item}
+![](images/icons/signpost-split.svg)
+
+### Strategy
+Interchangeable payment methods
+:::
+
+::: {.item}
+![](images/icons/gear.svg)
+
+### Factory Method
+Flexible object creation
+:::
+
+::: {.item}
+![](images/icons/bell.svg)
+
+### Observer
+Event-driven notifications
+:::
+
+::: {.item}
+![](images/icons/door-open.svg)
+
+### Facade
+Simplified access to the checkout
+:::
+::::
+
+The assistant recommends. For each pattern, ask which requirement justifies it.
+
+## Example: Checkout Design with Facade
+
+::: {.fan}
+[`CheckoutFacade` · a single entry point]{.core} [`InventoryService` · stock validation]{.node} [`PaymentService` · transaction processing]{.node} [`ShippingService` · delivery]{.node} [`NotificationService` · customer communication]{.node}
+:::
+
+The Facade pattern hides the checkout subsystem from its callers.
+
+## Step 6: Evaluating<br>Alternatives {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-5-5/forked-road.jpg){alt="Road in a forest seen from above"}
+:::
+
+::: {.info}
+**Prompt:** "Compare a monolithic and a microservices architecture for BlueVelvet Music Store."
+:::
+
+:::: {.cards}
+::: {.card}
+### Complexity
+:::
+
+::: {.card}
+### Scalability
+:::
+
+::: {.card}
+### Maintainability
+:::
+
+::: {.card}
+### Cost
+:::
+::::
+
+## Trade-Off Analysis {.dense}
+
+:::: {.cards .two}
+::: {.card .light}
+### Monolith
+- Simpler development and deployment
+- Lower cost and less operational work
+- The whole application scales together
+:::
+
+::: {.card}
+### Microservices
+- Independent deployment and scaling
+- Higher cost and greater complexity
+- More teams can work in parallel
+:::
+::::
+
+::: {.warn}
+No option is universally superior. Context determines the choice.
+:::
+
+For a **greenfield project** with a small team and evolving requirements, starting as a monolith is often the pragmatic path.
+
+## Step 7: Deployment Architecture
+
+::: {.info}
+**Prompt:** "Generate a deployment architecture for BlueVelvet Music Store."
+:::
+
+:::: {.process .three}
+::: {.item}
+### Browser
+User interface and customer interactions
+:::
+
+::: {.item}
+### Spring Boot
+Back-end API and business logic
+:::
+
+::: {.item}
+### PostgreSQL
+Persistent relational data storage
+:::
+::::
+
+Deployment decisions influence operational complexity, cost, and reliability from day one.
+
+## Future AI-Augmented Deployment
+
+Architecture is never static. BlueVelvet can evolve to integrate AI capabilities, through a cloud API or a self-hosted model.
+
+:::: {.cards .two}
+::: {.card}
+### Cloud LLM
+- For example, the OpenAI API
+- Managed by the provider, which scales it
+- Customer data leaves the store
+:::
+
+::: {.card}
+### Local LLM
+- Runs on the store's own hardware
+- More control over the data
+- The team operates and updates it
+:::
+::::
+
+::: {.note}
+In both cases, the application needs authentication, a limit on costs, and a **plan for when the model does not answer**.
+:::
+
+## Step 8:<br>Architecture Review {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-5-5/architect-desk.jpg){alt="Architect reviewing plans under a lamp"}
+:::
+
+::: {.info}
+**Prompt:** "Review the proposed architecture and identify risks."
+:::
+
+:::: {.cards}
+::: {.card .bar}
+### Scalability Limitations
+Bottlenecks in a single server under load
+:::
+
+::: {.card .bar}
+### Security Concerns
+Exposure of payment data
+:::
+
+::: {.card .bar}
+### Growth Challenges
+Difficulty of changing a large monolith
+:::
+::::
+
+## Architecture Review Questions
+
+:::: {.cards .two .numbered-cards}
+::: {.card}
+### Does it support future growth?
+Compare the scale assumptions with the projected load
+:::
+
+::: {.card}
+### Are responsibilities clearly separated?
+Avoid hidden coupling between modules
+:::
+
+::: {.card}
+### Are dependencies manageable?
+Check for circular dependencies and tight coupling
+:::
+
+::: {.card}
+### Are quality attributes addressed?
+Security, performance, and reliability must be explicit
+:::
+::::
+
+::: {.warn}
+Challenge the architecture **before** implementation begins.
+:::
+
+## AI-Assisted Architecture Documentation
+
+::: {.info}
+**Prompt:** "Generate architecture documentation for BlueVelvet Music Store."
+:::
+
+:::: {.cards .two}
+::: {.card}
+### Architecture Overview
+:::
+
+::: {.card}
+### Component Descriptions
+:::
+
+::: {.card}
+### Design Decisions
+:::
+
+::: {.card}
+### Architectural Rationale
+:::
+::::
+
+AI reduces the effort of writing documentation. The rationale must come from the team: otherwise, the assistant will invent a plausible one.
+
+## End-to-End AI-Assisted Workflow
+
+:::: {.cards .three .numbered-cards}
+::: {.card}
+### Requirements
+:::
+
+::: {.card}
+### AI-Assisted Architecture Design
+:::
+
+::: {.card}
+### UML Models
+:::
+
+::: {.card}
+### Pattern Selection
+:::
+
+::: {.card}
+### Architecture Review
+:::
+
+::: {.card}
+### Approved Architecture
+:::
+::::
+
+Each phase builds on the last. AI accelerates the work, while human architects maintain oversight and accountability.
+
+## Potential Benefits of<br>AI-Assisted<br>Architecture Design {.photo-right}
+
+::: {.photo}
+![](images/lesson-5-5/celebrating-team.jpg){alt="Team celebrating in front of monitors"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Faster Exploration
+More alternatives evaluated in less time
+:::
+
+::: {.card}
+### Better Documentation
+Structured first drafts
+:::
+
+::: {.card}
+### Brainstorming
+Additional patterns and alternatives to consider
+:::
+::::
+
+## Risks of AI-Assisted<br>Architecture Design {.dense}
+
+::::::: {.split .photo-wide}
+![](images/lesson-5-5/warning-sign.jpg){alt="Warning sign with a light on a foggy night"}
+
+:::::: {.item}
+- **Overengineered solutions:** unnecessary complexity
+- **Inappropriate patterns:** the context is ignored
+- **Unrealistic assumptions:** idealized constraints
+- **Technology bias:** popular instead of suitable
+- **Hallucinated best practices:** confident but incorrect guidance
+
+::: {.danger}
+Validation and critical thinking remain essential.
+:::
+::::::
+:::::::
+
+## Human Responsibilities<br>Remain Central
+
+:::: {.cards .two}
+::: {.card .light}
+### AI Can
+- Suggest architectures
+- Compare alternatives
+- Generate UML models
+- Surface review findings
+:::
+
+::: {.card}
+### Humans Must
+- Evaluate trade-offs
+- Make final calls
+- Own risk decisions
+- Grant final approval
+:::
+::::
+
+## Lessons Learned from BlueVelvet
+
+:::: {.cards .two}
+::: {.card}
+### From Requirements to Architecture
+Structured analysis turns business needs into design drivers
+:::
+
+::: {.card}
+### AI-Assisted Decomposition
+Prompting gives a quick first list of components
+:::
+
+::: {.card}
+### AI-Assisted Modeling
+UML models are generated and then refined by the team
+:::
+
+::: {.card}
+### Pattern and Review Support
+AI recommends patterns and points to architectural risks
+:::
+::::
+
+## Key Takeaways {.photo-left}
+
+::: {.photo}
+![](images/lesson-5-5/city-model.jpg){alt="Person beside an illuminated model of a city"}
+:::
+
+:::: {.steps}
+::: {.item}
+### From requirements to structure
+Architecture is the bridge from business needs to software design
+:::
+
+::: {.item}
+### AI accelerates exploration
+More alternatives, faster, always validated by people
+:::
+
+::: {.item}
+### Trade-offs drive decisions
+No universally correct architecture exists
+:::
+::::
+
+## Conclusion
+
+:::: {.cards .three-two}
+::: {.card}
+### Requirements Guide
+Architecture starts with clear drivers
+:::
+
+::: {.card}
+### AI Assists Exploration
+Rapid alternatives and pattern suggestions
+:::
+
+::: {.card}
+### Models Communicate
+UML connects design and implementation
+:::
+
+::: {.card}
+### Balance Concerns
+Good architectures navigate competing forces
+:::
+
+::: {.card}
+### Reviews Improve Quality
+Structured reviews find risks early
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-5-5/team-discussion.jpg){alt="Team talking around a table in an office"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+### Monolith or Microservices?
+Where would you start BlueVelvet, and why?
+:::
+
+::: {.card .outline}
+### Most Critical Decision?
+Which architectural choice carries the highest risk?
+:::
+
+::: {.card .outline}
+### Effective AI Assistance?
+How should architects structure the collaboration?
+:::
+
+::: {.card .outline}
+### Top Risk Concerns?
+What worries you most when designing from scratch?
+:::
+::::

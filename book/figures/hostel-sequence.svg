@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Tomorrow, Helvetica, Arial, sans-serif" viewBox="0 0 860 386">
+<path d="M90 52 V382" stroke="#8a8a82" stroke-dasharray="5 4"/>
+<rect x="14" y="4" width="152" height="46" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="90" y="30" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Browser</text>
+<path d="M420 52 V382" stroke="#8a8a82" stroke-dasharray="5 4"/>
+<rect x="344" y="4" width="152" height="46" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="420" y="22" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Front end</text>
+<text x="420" y="40" text-anchor="middle" font-size="12.5"  fill="#3b3b39">port 8080</text>
+<path d="M770 52 V382" stroke="#8a8a82" stroke-dasharray="5 4"/>
+<rect x="694" y="4" width="152" height="46" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="770" y="22" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Back end</text>
+<text x="770" y="40" text-anchor="middle" font-size="12.5"  fill="#3b3b39">port 8100</text>
+<path d="M90 86 H418" fill="none" stroke="#1d1d1b" stroke-width="1.8" /><path d="M411 81 L418 86 L411 91" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="255.0" y="80" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#1d1d1b">POST /customers</text>
+<path d="M420 124 H768" fill="none" stroke="#1d1d1b" stroke-width="1.8" /><path d="M761 119 L768 124 L761 129" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="595.0" y="118" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#1d1d1b">POST /customers</text>
+<path d="M770 162 H422" fill="none" stroke="#1d1d1b" stroke-width="1.8" stroke-dasharray="6 4"/><path d="M429 157 L422 162 L429 167" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="595.0" y="156" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#1d1d1b">201 Created, id 24</text>
+<path d="M420 200 H92" fill="none" stroke="#1d1d1b" stroke-width="1.8" stroke-dasharray="6 4"/><path d="M99 195 L92 200 L99 205" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="255.0" y="194" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#1d1d1b">307 redirect to /customers/24</text>
+<path d="M90 238 H418" fill="none" stroke="#b5652b" stroke-width="1.8" /><path d="M411 233 L418 238 L411 243" fill="none" stroke="#b5652b" stroke-width="1.8"/>
+<text x="255.0" y="232" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#b5652b">POST /customers/24</text>
+<path d="M420 276 H768" fill="none" stroke="#b5652b" stroke-width="1.8" /><path d="M761 271 L768 276 L761 281" fill="none" stroke="#b5652b" stroke-width="1.8"/>
+<text x="595.0" y="270" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#b5652b">PUT /customers/24</text>
+<path d="M770 314 H422" fill="none" stroke="#b5652b" stroke-width="1.8" stroke-dasharray="6 4"/><path d="M429 309 L422 314 L429 319" fill="none" stroke="#b5652b" stroke-width="1.8"/>
+<text x="595.0" y="308" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#b5652b">200 OK</text>
+<path d="M420 352 H92" fill="none" stroke="#1d1d1b" stroke-width="1.8" stroke-dasharray="6 4"/><path d="M99 347 L92 352 L99 357" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="255.0" y="346" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#1d1d1b">page with the guest</text>
+</svg>

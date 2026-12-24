@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Tomorrow, Helvetica, Arial, sans-serif" viewBox="0 0 888 404">
+<path d="M80 50 V400" stroke="#8a8a82" stroke-dasharray="5 4"/>
+<rect x="4" y="4" width="152" height="44" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="80" y="30" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Customer</text>
+<path d="M256 50 V400" stroke="#8a8a82" stroke-dasharray="5 4"/>
+<rect x="180" y="4" width="152" height="44" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="256" y="22" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Checkout</text>
+<text x="256" y="40" text-anchor="middle" font-size="12.5"  fill="#3b3b39">controller</text>
+<path d="M440 50 V400" stroke="#8a8a82" stroke-dasharray="5 4"/>
+<rect x="364" y="4" width="152" height="44" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="440" y="30" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Order service</text>
+<path d="M624 50 V400" stroke="#8a8a82" stroke-dasharray="5 4"/>
+<rect x="548" y="4" width="152" height="44" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="624" y="30" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Inventory</text>
+<path d="M808 50 V400" stroke="#8a8a82" stroke-dasharray="5 4"/>
+<rect x="732" y="4" width="152" height="44" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="808" y="22" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Payment provider</text>
+<text x="808" y="40" text-anchor="middle" font-size="12.5"  fill="#3b3b39">external</text>
+<path d="M80 84 H254" fill="none" stroke="#1d1d1b" stroke-width="1.8" /><path d="M247 79 L254 84 L247 89" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="168.0" y="78" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#1d1d1b">confirm order</text>
+<path d="M256 120 H438" fill="none" stroke="#1d1d1b" stroke-width="1.8" /><path d="M431 115 L438 120 L431 125" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="348.0" y="114" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#1d1d1b">place order</text>
+<path d="M440 156 H622" fill="none" stroke="#1d1d1b" stroke-width="1.8" /><path d="M615 151 L622 156 L615 161" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="532.0" y="150" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#1d1d1b">reserve items</text>
+<path d="M624 192 H442" fill="none" stroke="#1d1d1b" stroke-width="1.8" stroke-dasharray="6 4"/><path d="M449 187 L442 192 L449 197" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="532.0" y="186" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#1d1d1b">reserved</text>
+<path d="M440 228 H806" fill="none" stroke="#1d1d1b" stroke-width="1.8" /><path d="M799 223 L806 228 L799 233" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="624.0" y="222" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#1d1d1b">request payment</text>
+<path d="M808 264 H442" fill="none" stroke="#1d1d1b" stroke-width="1.8" stroke-dasharray="6 4"/><path d="M449 259 L442 264 L449 269" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="624.0" y="258" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#1d1d1b">approved</text>
+<path d="M440 290 h26 v14 h-24 m6 -5 l-6 5 l6 5" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="474" y="302" text-anchor="start" font-size="13"  fill="#1d1d1b">confirm order</text>
+<path d="M440 336 H258" fill="none" stroke="#1d1d1b" stroke-width="1.8" stroke-dasharray="6 4"/><path d="M265 331 L258 336 L265 341" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="348.0" y="330" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#1d1d1b">order number</text>
+<path d="M256 372 H82" fill="none" stroke="#1d1d1b" stroke-width="1.8" stroke-dasharray="6 4"/><path d="M89 367 L82 372 L89 377" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="168.0" y="366" text-anchor="middle" font-size="13" paint-order="stroke" stroke="#fbfbf8" stroke-width="5"  fill="#1d1d1b">confirmation page</text>
+</svg>
