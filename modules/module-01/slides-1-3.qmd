@@ -1,0 +1,519 @@
+---
+pagetitle: "Module 1 · Lesson 1.3 · Generative AI and the Software Industry"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-1-3.pdf) · [Course website](../../index.html)
+:::
+
+## Generative AI and the<br>Software Industry {.photo-left}
+
+::: {.photo}
+![](images/lesson-1-3/ai-workplace.jpg){alt="Office team working with translucent AI displays"}
+:::
+
+How AI is reshaping software products, development teams, and the future of engineering
+
+:::: {.roadmap .straight}
+::: {.item}
+![](images/icons/stars.svg)
+
+### Emergence of AI
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Dev Impact
+:::
+
+::: {.item}
+![](images/icons/rocket-takeoff.svg)
+
+### New Opportunities
+:::
+
+::: {.item}
+![](images/icons/person.svg)
+
+### Future Engineers
+:::
+::::
+
+## The Generative<br>AI Revolution {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-1-3/launch-event.jpg){alt="Audience watching a product launch on a stage"}
+:::
+
+Late 2022 marked a turning point — ChatGPT brought AI capabilities to millions overnight, triggering a wave of investment, experimentation, and strategic urgency across every industry.
+
+:::: {.steps}
+::: {.item}
+### Nov 2022
+ChatGPT launches, reaches 100M users in 2 months
+:::
+
+::: {.item}
+### 2023
+Enterprise adoption surges; GPT-4, Gemini, Claude emerge
+:::
+
+::: {.item}
+### 2024
+AI becomes a core strategic priority across industries
+:::
+
+::: {.item}
+### Today
+AI-native products redefine software categories
+:::
+::::
+
+## What Is Generative AI? {.compact}
+
+::::::: {.split}
+![](images/lesson-1-3/neural-network.jpg){alt="Illustration of a glowing neural network"}
+
+:::::: {.item}
+### AI that creates new content
+Generative AI systems produce text, code, images, audio, and video — powered by Large Language Models trained on vast datasets.
+::::::
+:::::::
+
+:::: {.arrows .three}
+::: {.item}
+### Natural Language Interface
+Human language becomes a universal computing interface
+:::
+
+::: {.item}
+### Dual Role
+Serves end users *and* developers directly
+:::
+
+::: {.item}
+### Multimodal
+Text, code, images, audio, video — all within reach
+:::
+::::
+
+## Why Generative AI Matters
+
+:::: {.icons .two}
+::: {.item}
+![](images/icons/lightning-charge.svg)
+
+### Accelerates Creation
+Compress weeks of content and code work into hours
+:::
+
+::: {.item}
+![](images/icons/gear.svg)
+
+### Enables Automation
+New forms of intelligent workflow automation at scale
+:::
+
+::: {.item}
+![](images/icons/key.svg)
+
+### Expands Access
+Technical capabilities accessible to non-specialists
+:::
+
+::: {.item}
+![](images/icons/people.svg)
+
+### Reimagines Interaction
+Changes how people fundamentally engage with technology
+:::
+::::
+
+## Impact on<br>Software Products {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-1-3/phone-assistant.jpg){alt="Smartphone showing a conversation with an AI assistant"}
+:::
+
+### What's Changing
+
+- Conversational interfaces complementing traditional UX
+- Intelligent assistants embedded in every app layer
+- Search and recommendations powered by LLMs
+- AI-native products emerging as new category leaders
+
+::: {.info}
+AI features are shifting from **differentiator** to **baseline expectation** in modern software products.
+:::
+
+An AI feature creates value when it meets a user need well enough to justify its costs and limitations.
+
+## Impact on Software Development {.compact}
+
+::::::: {.split .wide-photo}
+:::::: {.item}
+### AI-Augmented Workflow
+
+:::: {.cards}
+::: {.card .bar}
+### Code Generation
+Natural language prompts produce working code drafts
+:::
+
+::: {.card .bar}
+### Testing & Docs
+AI generates test cases and documentation automatically
+:::
+
+::: {.card .bar}
+### Design Acceleration
+Architecture exploration and tradeoff analysis assisted by AI
+:::
+::::
+::::::
+
+![](images/lesson-1-3/developer-assistant.jpg){alt="Developer with a code editor and an AI chat on two monitors"}
+:::::::
+
+::: {.warn}
+Human review remains essential — AI outputs require engineering judgment to validate correctness, security, and intent.
+:::
+
+## AI Across the Software<br>Development Lifecycle
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+Capture needs with AI-assisted analysis
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Design
+Architect scalable systems with AI insights
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Implementation
+Accelerate coding with generative tools
+:::
+
+::: {.item}
+![](images/icons/bug.svg)
+
+### Testing
+Automate QA and generate test cases
+:::
+::::
+
+Generative AI can provide meaningful assistance at every phase — not just coding. The greatest gains come from applying AI systematically across the entire lifecycle rather than in isolated tasks.
+
+## New Categories of<br>Development Tools
+
+:::: {.cards .three-two}
+::: {.card}
+### AI Coding Assistants
+GitHub Copilot, Cursor, Tabnine
+:::
+
+::: {.card}
+### AI-Native IDEs
+Environments built around AI-first development
+:::
+
+::: {.card}
+### Autonomous Agents
+AI agents that execute multi-step dev tasks independently
+:::
+
+::: {.card}
+### AI Testing Tools
+Automated test generation and defect detection
+:::
+
+::: {.card}
+### AI-Powered DevOps
+Intelligent CI/CD pipelines and incident response
+:::
+::::
+
+## The Rise of AI-Native Companies {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-1-3/ai-company.jpg){alt="Team in an office discussing data on large screens"}
+
+:::::: {.item}
+### A new competitive landscape
+
+:::: {.steps}
+::: {.item}
+### Startups build *around* AI
+AI is architecture, not a feature
+:::
+
+::: {.item}
+### Incumbents integrate AI
+Retrofitting AI into existing products at speed
+:::
+
+::: {.item}
+### New business models emerge
+Usage-based, outcome-based, AI-as-a-service
+:::
+::::
+
+::: {.note}
+AI capability alone does not establish a sustainable product.
+:::
+::::::
+:::::::
+
+## How Roles Are Changing {.compact}
+
+::::::: {.split .text-wide}
+:::::: {.item}
+:::: {.cards .three}
+::: {.card}
+### Less Routine Coding
+Boilerplate, scaffolding, and repetitive tasks shift to AI
+:::
+
+::: {.card}
+### More Problem Solving
+Engineers focus on higher-order design and reasoning
+:::
+
+::: {.card}
+### Validation & Review
+Critical thinking applied to AI-generated artifacts
+:::
+
+::: {.card .wide}
+### New AI Skills
+Prompt engineering, model selection, AI workflow design
+:::
+::::
+::::::
+
+![](images/lesson-1-3/developer-review.jpg){alt="Developer reviewing code with AI suggestions"}
+:::::::
+
+## Opportunities Created by<br>Generative AI {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-1-3/prototyping-team.jpg){alt="Team building prototypes in a sunlit workshop"}
+:::
+
+:::: {.icons}
+::: {.item}
+![](images/icons/graph-up-arrow.svg)
+
+### Increased Productivity
+Results depend on the task: 55.8% faster in one controlled experiment, 19% slower in another study
+:::
+
+::: {.item}
+![](images/icons/rocket-takeoff.svg)
+
+### Faster Prototyping
+Ideas go from concept to working demo in hours, not weeks
+:::
+
+::: {.item}
+![](images/icons/door-open.svg)
+
+### Lower Barriers
+Non-experts can build functional software with AI assistance
+:::
+
+::: {.item}
+![](images/icons/shield-check.svg)
+
+### Enhanced Quality
+AI-assisted review catches bugs and improves consistency
+:::
+::::
+
+## Challenges Created by Generative AI {.compact}
+
+::::::: {.split}
+:::::: {.item}
+:::: {.cards .two .risks}
+::: {.card .outline}
+AI Confidently Produces Incorrect Outputs
+:::
+
+::: {.card .outline}
+Data Leakage and Prompt Injection Risks
+:::
+
+::: {.card .outline}
+Unclear Ownership of Generated Code and Content
+:::
+
+::: {.card .outline}
+Engineers Accepting Outputs Without Sufficient Review
+:::
+
+::: {.card .outline .wide}
+Need for Policies, Auditing, & Oversight Frameworks
+:::
+::::
+::::::
+
+::: {.item}
+### Risk demands governance
+Every opportunity created by AI comes paired with a corresponding risk. Organizations that adopt AI without governance frameworks face significant technical, legal, and reputational exposure.
+:::
+:::::::
+
+::: {.danger}
+AI outputs must always be validated by qualified humans before being integrated into production systems.
+:::
+
+## AI augments.<br>It does not replace. {.compact .statement}
+
+::::::: {.split .photo-wide}
+![](images/lesson-1-3/architecture-whiteboard.jpg){alt="Engineer explaining an architecture diagram on a whiteboard"}
+
+:::::: {.item}
+### Engineering discipline endures
+
+:::: {.arrows}
+::: {.item}
+### Requirements still need engineering
+Ambiguity and stakeholder complexity require human judgment
+:::
+
+::: {.item}
+### Architecture is irreplaceable
+Systems thinking and tradeoff decisions remain human work
+:::
+
+::: {.item}
+### Accountability cannot be delegated
+Engineers are responsible for what ships — AI is not
+:::
+::::
+::::::
+:::::::
+
+## The Emerging AI-Augmented<br>Software Engineer {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-1-3/augmented-engineer.jpg){alt="Engineer in front of monitors with code and AI illustrations"}
+:::
+
+:::: {.cards .two .with-icons}
+::: {.card}
+![](images/icons/tools.svg)
+
+### AI as a Pro Tool
+Wields AI deliberately and critically
+:::
+
+::: {.card}
+![](images/icons/sliders.svg)
+
+### Understands Limits
+Knows when to trust AI and when to override it
+:::
+
+::: {.card}
+![](images/icons/journal-check.svg)
+
+### Validates Outputs
+Reviews and tests all AI-generated artifacts
+:::
+
+::: {.card}
+![](images/icons/diagram-3.svg)
+
+### Integrates AI Fluently
+Embeds AI into every phase of the dev workflow
+:::
+::::
+
+## Key Takeaways
+
+:::: {.steps}
+::: {.item}
+### AI is transforming software
+Products, processes, and roles are all being reshaped
+:::
+
+::: {.item}
+### Both sides of the coin
+Opportunities and risks coexist — governance is essential
+:::
+
+::: {.item}
+### Tools are evolving fast
+New AI-native dev environments are redefining workflows
+:::
+
+::: {.item}
+### Engineering discipline remains
+AI augments human expertise — it does not replace it
+:::
+
+::: {.item}
+### Adapt now
+Software engineers who learn to work with AI will lead the field
+:::
+::::
+
+## Open Floor Discussion {.photo-left}
+
+::: {.photo}
+![](images/lesson-1-3/workshop.jpg){alt="Workshop participants around a table with laptops"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+"Which software engineering activities benefit **most** from AI assistance?"
+:::
+
+::: {.card .outline}
+"Which activities should remain **primarily human-driven**?"
+:::
+
+::: {.card .outline}
+"How might AI **change software careers** over the next decade?"
+:::
+
+::: {.card .outline}
+"What AI tools have had the **greatest impact** on your work so far?"
+:::
+::::

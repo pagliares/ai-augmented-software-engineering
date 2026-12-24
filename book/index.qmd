@@ -40,3 +40,7 @@ The contents show the status of each chapter:
 ### Chapter 1 sections
 
 - [1.1 Overview](1-1-overview.qmd)
+- [1.2 The Evolution of Software Engineering](1-2-evolution.qmd)
+- [1.3 Generative AI and the Software Industry](1-3-software-industry.qmd)
+- [1.4 The AI-Augmented Development Paradigm](1-4-development-paradigm.qmd)
+- [1.5 The Greenfield and Brownfield Examples](1-5-running-examples.qmd)

@@ -1,0 +1,500 @@
+---
+pagetitle: "Module 1 · Lesson 1.4 · The AI-Augmented Development Paradigm"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-1-4.pdf) · [Course website](../../index.html)
+:::
+
+## The AI-Augmented<br>Development Paradigm {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-1-4/collaborative-team.jpg){alt="Team working around a table with an AI display"}
+:::
+
+Foundations for AI-Augmented Software Engineering — where humans and intelligent systems build better software together.
+
+## From Software Development<br>to AI-Augmented Development {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-1-4/workplace-transition.jpg){alt="Office changing from paper files to digital workstations"}
+:::
+
+:::: {.steps}
+::: {.item}
+### Traditional
+Human effort drives every step — manual, sequential, labor-intensive
+:::
+
+::: {.item}
+### Transitional
+AI tools enter workflows — natural language becomes a development interface
+:::
+
+::: {.item}
+### AI-Augmented
+Developers and intelligent tools collaborate throughout the entire lifecycle
+:::
+::::
+
+## What Does "AI-Augmented" Mean? {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-1-4/human-robot-hands.jpg){alt="Human hand and robotic hand reaching toward each other"}
+
+:::::: {.item}
+:::: {.cards}
+::: {.card .bar}
+### AI Supports, Not Decides
+AI assists human decision-making — engineers remain accountable
+:::
+
+::: {.card .bar}
+### Acceleration, Not Replacement
+AI speeds up engineering activities without removing human judgment
+:::
+
+::: {.card .bar}
+### Collaboration is Central
+The relationship between engineer and AI defines the new paradigm
+:::
+::::
+::::::
+:::::::
+
+## Human + AI Collaboration
+
+:::: {.cards .two}
+::: {.card}
+### Humans Define
+Goals, constraints, and boundaries of the problem
+:::
+
+::: {.card}
+### AI Generates
+Alternatives, suggestions, and candidate solutions
+:::
+
+::: {.card}
+### Humans Evaluate
+Review generated artifacts for quality and correctness
+:::
+
+::: {.card}
+### Team Owns It
+Responsibility for outcomes stays with the engineering team
+:::
+::::
+
+## AI Throughout the Software Lifecycle {.compact}
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+AI surfaces ambiguities and suggests user stories
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Design
+AI proposes architectures and identifies trade-offs
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Programming
+AI generates, refactors, and documents code
+:::
+
+::: {.item}
+![](images/icons/journal-check.svg)
+
+### Testing & QA
+AI generates test cases and surfaces edge cases
+:::
+
+::: {.item}
+![](images/icons/cloud.svg)
+
+### Deployment
+AI assists with automation and monitoring pipelines
+:::
+::::
+
+## The New Development Workflow {.compact}
+
+::::::: {.split}
+:::::: {.item}
+::: {.ladder}
+1. Requirements
+2. Design
+3. Coding
+4. Testing
+:::
+
+Traditional: sequential and unidirectional
+::::::
+
+::::: {.item}
+:::: {.cards .two}
+::: {.card}
+### Requirements
+Define needs with AI feedback and refinement.
+:::
+
+::: {.card}
+### Design
+Co-create architectures with iterative AI suggestions.
+:::
+
+::: {.card}
+### Coding
+Develop code alongside AI-assisted implementation.
+:::
+
+::: {.card}
+### Testing
+Validate and adapt tests through AI analysis.
+:::
+::::
+
+AI-Augmented: AI as a collaborator at every stage
+:::::
+:::::::
+
+## The Generate–Review–Refine Cycle
+
+:::: {.cycle}
+::: {.card}
+### Generate
+AI produces a candidate artifact
+:::
+
+::: {.card}
+### Review
+Human evaluates the result critically
+:::
+
+::: {.card}
+### Feedback
+Engineer provides precise direction
+:::
+
+::: {.card}
+### Refine
+AI revises the artifact, and the engineer evaluates it again
+:::
+::::
+
+## Example: Requirements Engineering
+
+::::::: {.split}
+![](images/lesson-1-4/requirements-board.jpg){alt="Two professionals discussing requirements on a digital board"}
+
+:::::: {.item}
+:::: {.cards .two}
+::: {.card}
+### 👤 Human
+Defines the business problem and identifies stakeholders
+:::
+
+::: {.card}
+### 🤖 AI
+Suggests user stories, acceptance criteria, and flags ambiguities
+:::
+
+::: {.card .wide}
+### ✅ Human Validates
+Reviews and approves final requirements
+:::
+::::
+::::::
+:::::::
+
+## Example: Software Design
+
+::::::: {.split}
+:::::: {.item}
+:::: {.cards .two}
+::: {.card}
+### 👤 Human
+Defines architectural goals and non-functional requirements
+:::
+
+::: {.card}
+### 🤖 AI
+Suggests architectures, design patterns, and trade-offs
+:::
+
+::: {.card .wide}
+### ✅ Human Decides
+Makes all final design and architecture decisions
+:::
+::::
+::::::
+
+![](images/lesson-1-4/design-projection.jpg){alt="Engineer presenting a projected architecture diagram"}
+:::::::
+
+## Example: Programming
+
+::::::: {.split}
+![](images/lesson-1-4/programming-monitors.jpg){alt="Developer writing code on curved monitors"}
+
+:::::: {.item}
+:::: {.cards .two}
+::: {.card}
+### 👤 Human
+Defines intent, constraints, and design context
+:::
+
+::: {.card}
+### 🤖 AI
+Generates, refactors, and documents code at speed
+:::
+
+::: {.card .wide}
+### ✅ Human Reviews
+Verifies correctness, maintainability, and security
+:::
+::::
+::::::
+:::::::
+
+## Example: Testing
+
+::::::: {.split}
+:::::: {.item}
+:::: {.cards .two}
+::: {.card}
+### 👤 Human
+Defines quality goals and acceptance thresholds
+:::
+
+::: {.card}
+### 🤖 AI
+Generates test cases, test data, and surfaces edge cases
+:::
+
+::: {.card .wide}
+### ✅ Human Validates
+Evaluates test adequacy and coverage completeness
+:::
+::::
+::::::
+
+![](images/lesson-1-4/testing-dashboard.jpg){alt="Engineer analyzing test results on several monitors"}
+:::::::
+
+## AI as an Amplifier {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-1-4/speaker.jpg){alt="Loudspeaker with glowing blue rings"}
+:::
+
+::: {.warn}
+This is one of the most important ideas in this course.
+:::
+
+:::: {.cards .two}
+::: {.card}
+### ✅ Good Practices Amplified
+Strong engineering teams move faster and deliver higher quality
+:::
+
+::: {.card}
+### ⚠️ Poor Practices Amplified
+Weak processes produce defects and vulnerabilities at AI speed
+:::
+
+::: {.card .wide}
+### 📐 Fundamentals Still Matter
+Engineering principles are more essential than ever, not less
+:::
+::::
+
+## The Risks of AI-Augmented Development
+
+::::::: {.split}
+![](images/lesson-1-4/warning-screens.jpg){alt="Control room screens showing warning symbols"}
+
+:::::: {.item}
+:::: {.arrows}
+::: {.item}
+### Hallucinated Requirements
+AI may fabricate plausible but incorrect specifications
+:::
+
+::: {.item}
+### Defective Code
+Generated code can introduce subtle bugs and security vulnerabilities
+:::
+
+::: {.item}
+### Overconfidence
+Fluent AI output can mask critical errors — review is non-negotiable
+:::
+::::
+::::::
+:::::::
+
+## Why Verification<br>Matters {.photo-left}
+
+::: {.photo}
+![](images/lesson-1-4/circuit-inspection.jpg){alt="Technician inspecting a circuit board with a magnifying glass"}
+:::
+
+:::: {.cards .two}
+::: {.card .outline}
+### Suggestions, Not Guarantees
+AI outputs are probabilistic — they can and do contain errors
+:::
+
+::: {.card .outline}
+### Human Review is Mandatory
+Verification is a core engineering activity, not an optional step
+:::
+
+::: {.card .outline .wide}
+### Trust Through Validation
+Confidence in AI output must be earned through systematic validation
+:::
+::::
+
+## Emerging Development Models
+
+:::: {.cards .three .tools}
+::: {.item}
+![](images/lesson-1-4/model-assistant.jpg){width="100%" alt="Developer receiving inline code suggestions"}
+
+### AI Coding Assistants
+Inline suggestions within familiar development environments
+:::
+
+::: {.item}
+![](images/lesson-1-4/model-ai-native.jpg){width="100%" alt="Interface of an AI-native development environment"}
+
+### AI-Native Environments
+IDEs designed from the ground up for human-AI collaboration
+:::
+
+::: {.item}
+![](images/lesson-1-4/model-agents.jpg){width="100%" alt="Several connected agents around a central display"}
+
+### Agent-Based & Multi-Agent
+Autonomous agents collaborating across complex engineering tasks
+:::
+::::
+
+## The Role of the Modern<br>Software Engineer
+
+:::: {.cards .two}
+::: {.card .outline}
+### Less Time On
+
+- Boilerplate coding
+- Routine documentation
+- Repetitive, low-level tasks
+:::
+
+::: {.card}
+### More Time On
+
+- Complex problem solving
+- Systems thinking and architecture
+- Verification and decision making
+:::
+::::
+
+## Key Takeaways {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-1-4/confident-engineer.jpg){alt="Engineer standing in front of monitors"}
+:::
+
+:::: {.ruled}
+::: {.item}
+[01]{.number}
+
+### A New Paradigm
+AI-Augmented Development redefines how software is built
+:::
+
+::: {.item}
+[02]{.number}
+
+### Collaboration Throughout
+Humans and AI work together at every stage of the lifecycle
+:::
+
+::: {.item}
+[03]{.number}
+
+### Engineers Stay Accountable
+AI assists — it does not replace human judgment or responsibility
+:::
+
+::: {.item}
+[04]{.number}
+
+### Verification is Non-Negotiable
+Review and validation remain critical engineering disciplines
+:::
+::::
+
+## Open Floor Discussion {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-1-4/discussion-table.jpg){alt="Colleagues talking at a meeting table"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+### Biggest AI Benefit?
+Which engineering activity gains most from AI assistance?
+:::
+
+::: {.card .outline}
+### Stay Human?
+Which activity should remain primarily human-driven?
+:::
+
+::: {.card .outline}
+### Greatest Risk?
+What concerns you most about AI in software development?
+:::
+
+::: {.card .outline}
+### How to Collaborate?
+How should engineers best work alongside AI systems?
+:::
+::::
