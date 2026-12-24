@@ -1,0 +1,78 @@
+---
+title: "Prompt and Context Engineering for Brownfield Development"
+subtitle: "Module 3 · Home exercise 3.10"
+---
+
+Follow one piece of data through your existing system. You will choose the files the assistant receives, ask for an answer with lines you can open, and write the first instructions file of your repository. The confirmed path becomes part of the system analysis for Milestone 1, Requirements and Design, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 38 minutes. **Work:** individually or with your project team. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), running, and an AI assistant to which you can attach files. A free one is enough.
+
+## Steps
+
+### 1. Choose the data and search without AI (7 min)
+
+Choose a piece of data that a user enters and the system stores, such as a name, a date, or a price. If you chose Sparkling Waters, do not use the phone number or the email address, which were used in the demonstration. You could use the address or the country.
+
+Create `brownfield/trace.md` with:
+
+- the data you chose and the action you will follow, such as "save a new guest";
+- the files that a text search for its name finds;
+- the path you **expect**, from the screen or command to the place where it is stored.
+
+Commit the file before you use AI.
+
+### 2. Select the context (7 min)
+
+Add this table to `brownfield/trace.md`, with the files found by the search and the ones you found by following the calls.
+
+| File | Include or leave out | Reason |
+|---|---|---|
+| | | |
+
+Leave out **at least one** file and explain why the answer would not change without it. Look also for a file that takes part in the path but **does not mention** the data. If you find none, say where you looked.
+
+### 3. Write and run the prompt (7 min)
+
+Create `prompts/trace-field.md`. Your prompt must:
+
+- state the versions and how the parts of the system are related;
+- ask for one path, for one action;
+- ask for a table with the step, the file path, the line, and what happens to the value;
+- ask the assistant to separate what it **observed** from what it **inferred**;
+- say what to do when a step is not visible.
+
+Run it in a new conversation with the files you selected. If two files have the same name, identify each one by its path. Save the answer in `brownfield/trace-answer.md`.
+
+### 4. Check the path (7 min)
+
+Open **every line** cited in the table. In `brownfield/trace.md`, write the corrected path and mark each step as confirmed, corrected, or open. Then run the system once and record what you did and what was stored.
+
+Compare the result with the path you expected in step 1. If a step was missing from the answer, say if the cause was a file you left out or a mistake of the assistant.
+
+### 5. Write the repository instructions (5 min)
+
+Create an instructions file with **three to eight lines**. Use `AGENTS.md`, or the name that your tool requires. Each line must state something that a newcomer would probably get wrong, such as a required version, a folder to ignore, or a confusing name.
+
+Run the prompt again in a new conversation, now with this file attached. Remove from the prompt anything that the file already says. Write one sentence in `brownfield/trace.md` about what changed, even if nothing did.
+
+### 6. Record the activity (5 min)
+
+At the end of `prompts/trace-field.md`, note the date, the tool, the model if shown, and one limitation of the prompt.
+
+Then create `portfolio/03-brownfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say which file made the most difference in the answer, and how you found it.
+
+## Before you finish
+
+- [ ] The expected path was committed before any use of AI.
+- [ ] The table says why each file was included or left out.
+- [ ] Every cited line was opened, and the system was run once.
+- [ ] The instructions file has at most eight lines, and each one is specific to the project.
+- [ ] You can explain every step of the path without the assistant.
+
+The answer does not have to contain a mistake. If the whole path is correct, the lines you opened are the result of the exercise.
+
+::: {.callout-important}
+Do not send passwords, personal data, or confidential code to the assistant. Check the data files and the configuration files before you share them.
+:::
+
+[Module 3](../modules/module-03/index.qmd) · [Greenfield exercise](module-03-greenfield.qmd) · [All exercises](index.qmd)

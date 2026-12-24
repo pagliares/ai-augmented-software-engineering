@@ -1,0 +1,81 @@
+---
+title: "Prompt and Context Engineering for Greenfield Development"
+subtitle: "Module 3 · Home exercise 3.9"
+---
+
+Plan one feature of your new system with a short prompt and with an engineered one, and compare the results using checks that you wrote beforehand. The context file and the reviewed plan feed Milestone 1, Requirements and Design, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 38 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, with the `greenfield/scope.md` from [exercise 1.8](module-01-greenfield.qmd), and an AI assistant to which you can attach files. A free one is enough.
+
+## Steps
+
+### 1. Write the context and the checks without AI (10 min)
+
+Choose a feature from your scope. If your project is BlueVelvet, do not use the shopping cart, which was used in the demonstration.
+
+Create `greenfield/context.md` with:
+
+- two or three facts about the project, such as the users, the team, and the deadline;
+- **four to six decisions** about the feature, numbered D1, D2, and so on, each with who made it;
+- one or two things that are **out of scope**, numbered in the same list.
+
+At the end of `greenfield/scope.md`, write **four checks** that a good plan must pass, such as "every rule cites a decision". Another person should be able to apply them.
+
+Commit both files before you use AI.
+
+### 2. Run a short prompt (4 min)
+
+In a new conversation, with memory turned off if the tool allows it, ask for a plan of the feature in **one sentence**. Do not attach anything. Save the answer in `greenfield/plan-short.md`.
+
+### 3. Write and run an engineered prompt (8 min)
+
+Create `prompts/plan-feature.md` with these five parts:
+
+- **Role:** the perspective you want.
+- **Context:** what the attached file contains.
+- **Task:** one task only.
+- **Output format:** user stories with acceptance criteria, and the source of each criterion, such as `[D2]`.
+- **Constraints:** the limits, and what to do when information is missing.
+
+Run it in a new conversation with `context.md` attached. Save the answer in `greenfield/plan.md`.
+
+### 4. Compare the two plans (7 min)
+
+Create `greenfield/prompt-comparison.md` and apply your four checks to both plans.
+
+| Check | Short prompt | Engineered prompt | Evidence |
+|---|---|---|---|
+| | Pass or fail | Pass or fail | |
+
+Below the table, answer in one sentence each:
+
+- Which rule in either plan has no source?
+- Open two citations in the engineered plan. Does the criterion say the same as the decision?
+
+### 5. Improve the source, not the answer (4 min)
+
+Choose one problem that you found. Correct it in `context.md` or in the prompt, **not** in the conversation. Run the prompt again in a new conversation and replace `plan.md`. Write one sentence about what changed.
+
+If you found no problem, add one decision that was missing and run the prompt again.
+
+### 6. Record the activity (5 min)
+
+Review `plan.md` and remove what you do not accept. At the end of `prompts/plan-feature.md`, note the date, the tool, the model if shown, and one limitation of the prompt.
+
+Then create `portfolio/03-greenfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say which part of the prompt or the context made the most difference, and how you know.
+
+## Before you finish
+
+- [ ] The decisions and the four checks were committed before any use of AI.
+- [ ] The prompt has the five parts and says what to do when information is missing.
+- [ ] Both plans were evaluated with the same checks.
+- [ ] One correction was made in the context or the prompt, and the prompt was run again.
+- [ ] You can explain every line of the final plan without the assistant.
+
+The engineered prompt does not have to win. If the short one passed the same checks, the comparison that shows it is the result of the exercise.
+
+::: {.callout-important}
+Do not send passwords, personal data, or confidential information to the assistant.
+:::
+
+[Module 3](../modules/module-03/index.qmd) · [Brownfield exercise](module-03-brownfield.qmd) · [All exercises](index.qmd)

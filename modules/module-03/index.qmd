@@ -41,6 +41,8 @@ Durations are recording estimates.
 - **Lesson 3.4, part 2, Prompt Patterns:** [slides](slides-3-4-part-2.qmd) · [PDF](slides-3-4-part-2.pdf){download="ai-augmented-se-lesson-3-4-part-2-slides.pdf"}
 - **Lesson 3.5:** [slides](slides-3-5.qmd) · [PDF](slides-3-5.pdf){download="ai-augmented-se-lesson-3-5-slides.pdf"}
 - **Lesson 3.6:** [slides](slides-3-6.qmd) · [PDF](slides-3-6.pdf){download="ai-augmented-se-lesson-3-6-slides.pdf"}
+- **Exercise 3.9:** [Prompt and Context Engineering for Greenfield Development](../../exercises/module-03-greenfield.qmd)
+- **Exercise 3.10:** [Prompt and Context Engineering for Brownfield Development](../../exercises/module-03-brownfield.qmd)
 - **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones
