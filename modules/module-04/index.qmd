@@ -40,6 +40,8 @@ Durations are recording estimates.
 - **Lesson 4.4:** [slides](slides-4-4.qmd) · [PDF](slides-4-4.pdf){download="ai-augmented-se-lesson-4-4-slides.pdf"}
 - **Lesson 4.5:** [slides](slides-4-5.qmd) · [PDF](slides-4-5.pdf){download="ai-augmented-se-lesson-4-5-slides.pdf"}
 - **Lesson 4.6:** [slides](slides-4-6.qmd) · [PDF](slides-4-6.pdf){download="ai-augmented-se-lesson-4-6-slides.pdf"}
+- **Exercise 4.9:** [AI-Assisted Greenfield Requirements Engineering](../../exercises/module-04-greenfield.qmd)
+- **Exercise 4.10:** [AI-Assisted Brownfield Requirements Engineering](../../exercises/module-04-brownfield.qmd)
 - **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones
