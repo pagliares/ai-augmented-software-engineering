@@ -1,0 +1,601 @@
+---
+pagetitle: "Module 2 · Lesson 2.2 · Large Language Models (LLMs)"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-2-2.pdf) · [Course website](../../index.html)
+:::
+
+## Large Language<br>Models (LLMs) {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-2-2/team-dashboards.jpg){alt="Team discussing data on several screens"}
+:::
+
+The technology behind modern AI assistants — how systems like ChatGPT and Claude work, why they became so powerful, and what they mean for software engineering.
+
+## What Is a Large<br>Language Model? {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-2-2/network-sphere.jpg){alt="Sphere of connected points of light"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Specialized ML Model
+Built specifically to process and generate language
+:::
+
+::: {.card}
+### Trained on Text
+Massive collections of books, websites, code, articles
+:::
+
+::: {.card}
+### Pattern Learning
+Discovers structures and relationships in language automatically
+:::
+
+::: {.card}
+### Generates Content
+Produces new text based on user input
+:::
+::::
+
+## Why Are They Called "Large"? {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-2-2/data-center.jpg){alt="Aisle between server racks in a data center"}
+
+:::: {.cards}
+::: {.card .bar}
+### Billions of Parameters
+From a few billion to hundreds of billions of tunable weights, or more
+:::
+
+::: {.card .bar}
+### Enormous Datasets
+Frontier models are trained on trillions of tokens
+:::
+
+::: {.card .bar}
+### Vast Compute
+Frontier training runs require thousands of specialized GPUs
+:::
+
+::: {.card .bar}
+### Scale Expands Capability
+Data quality and training methods matter too
+:::
+::::
+:::::::
+
+## Popular LLM Families
+
+:::: {.cards .three-two}
+::: {.card}
+### GPT Family
+OpenAI — powers ChatGPT
+:::
+
+::: {.card}
+### Claude Family
+Anthropic — designed with safety focus
+:::
+
+::: {.card}
+### Gemini Family
+Google — deeply integrated with Google ecosystem
+:::
+
+::: {.card}
+### Llama Family
+Meta — open weights; smaller versions run locally
+:::
+
+::: {.card}
+### DeepSeek Family
+DeepSeek — open weights, high performance, cost-efficient
+:::
+::::
+
+## LLMs Power Modern AI Systems
+
+:::: {.cards .three .with-icons}
+::: {.card}
+![](images/icons/chat-dots.svg)
+
+### ChatGPT
+:::
+
+::: {.card}
+![](images/icons/code-slash.svg)
+
+### GitHub Copilot
+:::
+
+::: {.card}
+![](images/icons/cursor.svg)
+
+### Cursor
+:::
+
+::: {.card}
+![](images/icons/terminal.svg)
+
+### Claude Code
+:::
+
+::: {.card}
+![](images/icons/search.svg)
+
+### AI Search
+:::
+
+::: {.card}
+![](images/icons/robot.svg)
+
+### AI Agents
+:::
+::::
+
+## From User Prompt to Response
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/keyboard.svg)
+
+### User Prompt
+:::
+
+::: {.item}
+![](images/icons/window.svg)
+
+### Application
+:::
+
+::: {.item}
+![](images/icons/cpu.svg)
+
+### Large Language Model
+:::
+
+::: {.item}
+![](images/icons/reply.svg)
+
+### Response Returned
+:::
+::::
+
+The application layer handles UX and context management — the LLM handles language generation. Every interaction builds on this fundamental loop.
+
+## LLMs Learn<br>From Data {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-2-2/open-books.jpg){alt="Open books and papers on a wooden table"}
+
+:::::: {.item}
+- Books, articles, websites, documentation
+- Source code repositories
+- Learn statistical relationships between tokens
+- Pre-training discovers patterns — no manual labeling needed
+
+::: {.info}
+Training a frontier model can cost tens of millions of dollars in compute.
+:::
+::::::
+
+:::::::
+
+## Foundation Models {.compact}
+
+::::::: {.split}
+:::::: {.item}
+### What They Are
+Large-scale pre-trained models with broad, general language capabilities. Trained once — adapted many times.
+
+- Capture the structure of language
+- Generalize across domains
+- Serve as the base for specialized systems
+::::::
+
+::: {.fan}
+[Foundation Model]{.core}
+[Chat assistant]{.node}
+[Code assistant]{.node}
+[Document summarizer]{.node}
+[AI agent]{.node}
+[Search AI]{.node}
+:::
+
+:::::::
+
+## From Foundation<br>Model to AI Assistant
+
+:::: {.process .three}
+::: {.item}
+![](images/icons/cpu.svg)
+
+### Foundation Model
+Broad language capability and knowledge
+:::
+
+::: {.item}
+![](images/icons/sliders.svg)
+
+### Fine-Tuning
+Examples and human feedback
+:::
+
+::: {.item}
+![](images/icons/chat-square-text.svg)
+
+### Fine-Tuned Assistant
+Instruction-following, safer and more useful
+:::
+::::
+
+Fine-tuning shapes raw language capability into a product — teaching the model how to *behave*, not just what it *knows*.
+
+## What Can LLMs Do?
+
+:::: {.cards .two .with-icons .row-icons}
+::: {.card}
+![](images/icons/question-circle.svg)
+
+### Answer Questions
+:::
+
+::: {.card}
+![](images/icons/file-text.svg)
+
+### Summarize
+:::
+
+::: {.card}
+![](images/icons/pencil.svg)
+
+### Generate Text
+:::
+
+::: {.card}
+![](images/icons/code-slash.svg)
+
+### Write Code
+:::
+
+::: {.card}
+![](images/icons/lightbulb.svg)
+
+### Explain Concepts
+:::
+
+::: {.card}
+![](images/icons/signpost-split.svg)
+
+### Support Decisions
+:::
+::::
+
+## LLMs and Software Engineering {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-2-2/programmer-monitors.jpg){alt="Programmer in front of two monitors with code"}
+
+:::::: {.item}
+### AI Assists Across the SDLC
+
+:::: {.arrows}
+::: {.item}
+### Requirements Engineering
+Clarify and refine user needs
+:::
+
+::: {.item}
+### Architecture Discussions
+Explore design trade-offs
+:::
+
+::: {.item}
+### Code & Test Generation
+Draft, review, and test code
+:::
+
+::: {.item}
+### Documentation
+Draft clear technical docs
+:::
+::::
+::::::
+
+:::::::
+
+## Why LLMs Seem Intelligent
+
+:::: {.cards .two .with-icons}
+::: {.card}
+![](images/icons/chat-square-text.svg)
+
+### Coherent Responses
+Outputs read naturally and stay on-topic
+:::
+
+::: {.card}
+![](images/icons/arrow-repeat.svg)
+
+### Conversational Context
+Tracks the thread of a multi-turn dialogue
+:::
+
+::: {.card}
+![](images/icons/search.svg)
+
+### Detailed Explanations
+Produces thorough, structured explanations
+:::
+
+::: {.card}
+![](images/icons/puzzle.svg)
+
+### Practical Problem Solving
+Handles real-world tasks across many domains
+:::
+::::
+
+## Intelligence<br>vs. Prediction {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-2-2/calculator.jpg){alt="Close-up of calculator keys"}
+:::
+
+:::: {.cards .two}
+::: {.card}
+### What It Looks Like
+
+- Reasoning through problems
+- Understanding context
+- Providing insightful answers
+:::
+
+::: {.card}
+### What Is Actually Happening
+
+- Statistical next-token prediction
+- Patterns learned from training data
+- No built-in check that a statement is true
+:::
+::::
+
+::: {.warn}
+This distinction matters — it helps explain why LLMs fail in surprising ways.
+:::
+
+Whether this amounts to understanding is debated.
+
+## Strengths of LLMs
+
+:::: {.cards .three-two}
+::: {.card}
+### Broad Knowledge
+Trained across science, engineering, arts, and more
+:::
+
+::: {.card}
+### Natural Language Interface
+Interact in everyday language — no special syntax
+:::
+
+::: {.card}
+### Rapid Generation
+Produces drafts, summaries, and explanations in seconds
+:::
+
+::: {.card}
+### Coding Assistance
+Writes, reviews, refactors, and debugs code
+:::
+
+::: {.card}
+### Domain Versatility
+Assists with legal, medical, engineering, and creative tasks, under expert review
+:::
+::::
+
+## Limitations of LLMs {.compact}
+
+::::::: {.split .wide-photo}
+:::: {.cards}
+::: {.card .bar}
+### Hallucinations
+Generates plausible but incorrect facts
+:::
+
+::: {.card .bar}
+### Stale Knowledge
+Training data has a cutoff date
+:::
+
+::: {.card .bar}
+### Context Limits
+Can only process a finite window of text
+:::
+
+::: {.card .bar}
+### Needs Verification
+Outputs must be reviewed by a human
+:::
+::::
+![](images/lesson-2-2/broken-glass.jpg){alt="Broken glass in front of a circuit board"}
+
+:::::::
+
+## LLMs Are Part of Larger Systems {.compact}
+
+:::: {.cards .two .with-icons}
+::: {.card}
+![](images/icons/person.svg)
+
+### User
+Interacts and provides goals or queries
+:::
+
+::: {.card}
+![](images/icons/window.svg)
+
+### Application
+Orchestrates flow and enforces logic
+:::
+
+::: {.card}
+![](images/icons/cpu.svg)
+
+### LLM
+Serves as the reasoning and inference core
+:::
+
+::: {.card}
+![](images/icons/tools.svg)
+
+### External Tools
+Web search, DBs, APIs, code and dev tools
+:::
+::::
+
+::: {.note}
+The LLM is the reasoning core — but real-world systems wrap it with memory, retrieval, tool access, and application logic to make results more reliable and better grounded.
+:::
+
+## LLMs and AI Agents {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-2-2/robot-arm.jpg){alt="Robotic arm and human hand working on a circuit board"}
+:::
+
+:::: {.ruled}
+::: {.item}
+[01]{.number}
+
+### LLM as Reasoning Engine
+Interprets goals and generates plans
+:::
+
+::: {.item}
+[02]{.number}
+
+### Memory Components
+Short-term context + long-term stores
+:::
+
+::: {.item}
+[03]{.number}
+
+### Tool Use
+Calls APIs, searches the web, executes code
+:::
+
+::: {.item}
+[04]{.number}
+
+### Action & Feedback Loop
+Acts on outputs, observes results, iterates
+:::
+::::
+
+## Why Engineers Must<br>Understand LLMs {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-2-2/planning-glass.jpg){alt="Engineer behind a glass wall covered with diagrams and notes"}
+
+:::: {.arrows}
+::: {.item}
+### AI tools are now common
+Copilot, Cursor, and agents are part of many daily workflows
+:::
+
+::: {.item}
+### Knowing capabilities = better use
+Use AI where it excels, skip where it doesn't
+:::
+
+::: {.item}
+### Knowing limits = lower risk
+Catch hallucinations and stale answers before they ship
+:::
+::::
+:::::::
+
+## Looking Ahead {.photo-right}
+
+::: {.photo}
+![](images/lesson-2-2/path-ahead.jpg){alt="Person walking on a mountain path"}
+:::
+
+Next lessons will explore:
+
+- Tokens
+- Embeddings
+- Context windows
+- Reasoning models
+- Hallucinations
+- Practical limitations
+
+## Key Takeaways {.photo-left}
+
+::: {.photo}
+![](images/lesson-2-2/programmer-desk.jpg){alt="Programmer at a desk with diagrams on the monitors"}
+:::
+
+- LLMs are central to modern Generative AI
+- They are trained on massive datasets
+- Fine-tuning creates useful AI assistants
+- LLMs support many software engineering activities
+- Understanding both strengths and limitations is essential
+
+## Open Floor Discussion {.photo-left}
+
+::: {.photo}
+![](images/lesson-2-2/meeting.jpg){alt="Colleagues talking around a meeting table"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+Which LLMs have you used?
+:::
+
+::: {.card .outline}
+Which LLM performs best for software engineering tasks?
+:::
+
+::: {.card .outline}
+What capabilities impress you the most?
+:::
+
+::: {.card .outline}
+What limitations concern you the most?
+:::
+::::

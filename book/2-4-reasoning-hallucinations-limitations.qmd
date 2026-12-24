@@ -1,0 +1,141 @@
+---
+title: "2.4 Reasoning Models, Hallucinations, and Limitations"
+subtitle: "Chapter 2 · Foundations of Generative AI and Large Language Models"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 2](../modules/module-02/index.qmd).
+
+The previous sections explained how LLMs are trained, how they generate text, and what they can see. This section uses that knowledge to answer a practical question: **when can we rely on what they produce?**
+
+The short answer is that a convincing output and a correct output are different things. Knowing the typical limitations helps you direct verification to where it is most needed.
+
+## Reasoning Models
+
+A **reasoning model** is an LLM trained to generate intermediate steps before its final answer. Instead of replying immediately, it may break the problem into parts, try an approach, notice a contradiction, and correct it. These steps are often called a **chain of thought**.
+
+| Aspect | Standard generation | Reasoning |
+|:---|:---|:---|
+| Process | Answers directly | Produces intermediate steps first |
+| Time and cost | Lower | Higher, because the steps are also tokens |
+| Good fit | Simple transformations, short explanations | Multi-step problems with dependencies |
+| Example | Rename a method and update its comment | Find the cause of an intermittent failure |
+
+: Standard generation and reasoning {#tbl-reasoning tbl-colwidths="[20,38,42]"}
+
+The boundary is not rigid. Many current models can work in both ways, and some let you choose how much effort to spend. For most tasks, the choice is similar to other engineering trade-offs: use more effort when an error would be costly or when the problem has several dependent parts.
+
+In software engineering, reasoning can help to analyze requirements, compare architectures, and investigate the root cause of a defect.
+
+### Reasoning Does Not Guarantee Correctness
+
+Careful steps from a false premise lead to a false conclusion. Suppose you ask why the hostel application is slow and mention a cache. If the application has no cache, a reasoning model may still build a detailed and coherent explanation around it.
+
+The visible steps are not a reliable record of how the answer was produced either. In one study, reasoning models that used a hint placed in the question often did not mention the hint in their chain of thought ([Chen et al., 2025](https://arxiv.org/abs/2505.05410)). Read the steps as useful material for review, not as proof.
+
+## What Is a Hallucination?
+
+A **hallucination** occurs when an AI system generates incorrect information and presents it as fact. The output is usually fluent and well organized, which makes the error harder to notice.
+
+Not every AI error is a hallucination. A generated function that ignores an empty list has a defect, but it does not assert a false fact. The distinction is not always sharp, and both cases require verification. It is useful because the evidence differs: a claimed fact is checked against a source, while behavior is checked by testing.
+
+### Why Hallucinations Occur
+
+Several causes combine:
+
+- **Statistical prediction.** The model produces a plausible continuation. A plausible method name and a real one can look the same.
+- **No built-in verification.** Generation includes no step that checks the claim, unless the application provides one.
+- **Gaps in the training data.** Facts that appear rarely, or that sources contradict, are learned poorly.
+- **Rewarded guessing.** Training and evaluation often reward a guess more than an admission of uncertainty, as a student may guess in a test that does not penalize errors ([Kalai et al., 2025](https://arxiv.org/abs/2509.04664)).
+- **Ambiguous requests.** When information is missing, the model may fill the gap instead of asking.
+
+Hallucinations can be reduced, for example by supplying reliable sources and by allowing the model to say that it does not know. No current LLM is free of them.
+
+## Hallucinations and Errors in Software Engineering
+
+### In Code and Configuration
+
+An assistant may call a method that does not exist, suggest an invalid configuration option, or cite documentation that nobody wrote. It may also recommend a software package that does not exist. In a study of code generation, at least 5.2% of the packages suggested by commercial models and 21.7% of those suggested by open-source models were invented ([Spracklen et al., 2025](https://arxiv.org/abs/2406.10279)). The rates refer to the models tested. The risk is broader, because an attacker can publish a malicious package under a name that models tend to invent.
+
+Other errors do not reveal themselves so easily. Code may compile and return wrong results, contain a vulnerability, or fail at boundary conditions. Compilation detects a nonexistent method. It does not detect a misunderstood rule.
+
+### In Requirements
+
+Asked for BlueVelvet requirements, an assistant may write: "Customers can return an album within thirty days." The sentence is clear and resembles the policy of many stores. If no stakeholder defined it, it is an invention.
+
+Generated requirements can also distort a business rule, add features nobody requested, or contradict one another. Such errors are difficult to detect by reading alone, since the text is well written. They must be traced to a need or a decision, as Section 1.5 recommended.
+
+### In Architecture and Design
+
+A generated design may look sophisticated and still be unsuitable. It may recommend a pattern that does not fit the context, combine incompatible technologies, ignore a constraint, or add complexity without a reason. Because architectural decisions are expensive to reverse, their rationale deserves review by people who know the system.
+
+## Other Limitations
+
+### Knowledge Cutoff
+
+A model learns from data collected up to a certain date, its **training cutoff**. Later libraries, security advisories, and practices are unknown to it, unless they arrive through the context or a tool.
+
+The problem has two sides, and Sparkling Waters Hostel illustrates both. Its security configuration extends a class called `WebSecurityConfigurerAdapter`. This was usual with Spring Boot 2.0, but the class was removed in version 6.0 of Spring Security ([Spring, n.d.](https://docs.spring.io/spring-security/reference/5.8/migration/servlet/config.html)).
+
+- For a **new** project, an assistant that relies on old examples may suggest the removed class.
+- For the **existing** hostel code, an assistant that follows current practice may suggest a solution that its old version does not support.
+
+In both cases, the remedy is to state the versions in use and check the documentation for those versions.
+
+### Limited Context
+
+As Section 2.3 explained, a model works only with what is in its context window, and it can overlook information even when the window is not full. In a long session, check whether later results still respect the earlier decisions.
+
+### Dependence on Tools
+
+By itself, an LLM cannot open a file, search the web, or run a program. The application provides these tools. Before trusting a statement such as "I ran the tests and they passed", look for the evidence: the command, its output, and the result in your own environment.
+
+### Variation
+
+The same request can produce different results, as discussed in Section 2.2. Success in one attempt is weak evidence of reliability.
+
+## Verification as an Engineering Activity
+
+The limitations above do not make LLMs useless. They define the work that must accompany their use. @tbl-verification relates common artifacts to suitable evidence.
+
+| Artifact | What may be wrong | Evidence to seek |
+|:---|:---|:---|
+| Requirement | Invented need or distorted rule | Confirmation from stakeholders |
+| Architecture | Ignored constraint, needless complexity | Review against architectural drivers |
+| Code | Nonexistent API, wrong logic, vulnerability | Compilation, tests, static analysis, review |
+| Test | Expected result copied from the code | Comparison with the validated requirement |
+| Explanation of code | Unsupported claim about behavior or intent | The code itself, execution, project history |
+| Reference | Nonexistent or misquoted source | Opening the source |
+
+: Verifying AI-generated artifacts {#tbl-verification tbl-colwidths="[20,40,40]"}
+
+Four mistakes are common: accepting outputs without review, confusing confidence with correctness, skipping tests, and treating a draft as a final artifact. All of them replace evidence with appearance.
+
+Asking the model whether its answer is correct may reveal a problem, but the second answer has the same limitations as the first. Independent evidence, such as a test, a document, or a person who knows the domain, is stronger.
+
+### Keeping Humans in the Loop
+
+The **human-in-the-loop** principle means that people evaluate results and make the decisions that matter. Section 1.4 presented this as a cycle: AI generates, humans evaluate and give feedback, and AI revises. During a conversation, the feedback changes the context. It does not retrain the model, so a correction made today may be needed again in a new session.
+
+The amount of review should match the consequences. The name of a local variable needs little attention. A change in the access rules of the hostel needs a great deal.
+
+## Applying These Ideas to the Running Examples
+
+For **BlueVelvet**, there is no existing system to contradict a mistake. Trace each generated requirement to a stakeholder, review design choices with knowledge of the domain, and base tests on validated rules.
+
+For **Sparkling Waters**, the code is available as evidence. If an assistant states that the front end can delete guests, open the front end and look. Confirm inferred architectures against the real structure, and establish tests before refactoring.
+
+The two demonstrations of Module 2 practice these activities: one investigates hallucinations using BlueVelvet scenarios, and the other tests explanations of the Sparkling Waters code against the repository.
+
+::: {.callout-important title="Key takeaways"}
+- **Reasoning reduces errors but does not eliminate them.** Visible steps are not proof.
+- **Hallucinations are a known limitation of LLMs.** They are fluent, plausible, and sometimes false.
+- **Limitations affect every task.** Consider the knowledge cutoff, the context, the tools, and the variation.
+- **Trust comes from evidence.** The best users of AI are the ones who verify it well.
+:::
+
+## Reflection: Deciding When to Trust
+
+1. Describe a hallucination you have encountered. How did you discover it, and what evidence would have revealed it earlier?
+2. An assistant recommends a library you do not know. List the checks you would make before adding it to a project.
+3. Which AI-generated artifact in your project would be the most harmful if wrong? How would you verify it?
+4. A model shows convincing reasoning steps and reaches a conclusion that contradicts a test. Which would you trust, and what would you do next?

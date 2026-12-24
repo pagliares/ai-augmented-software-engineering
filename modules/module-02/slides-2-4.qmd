@@ -1,0 +1,673 @@
+---
+pagetitle: "Module 2 · Lesson 2.4 · Reasoning Models, Hallucinations, and Limitations"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-2-4.pdf) · [Course website](../../index.html)
+:::
+
+## Reasoning Models,<br>Hallucinations<br>& Limitations {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-2-4/control-room.jpg){alt="Team meeting in a room full of screens"}
+:::
+
+Understanding AI's boundaries is the foundation of responsible, effective engineering.
+
+## Why This<br>Lesson Matters {.photo-right}
+
+::: {.photo}
+![](images/lesson-2-4/engineer-screens.jpg){alt="Engineer analyzing data on several monitors"}
+:::
+
+:::: {.cards .two}
+::: {.card}
+### Convincing ≠ Correct
+AI outputs can sound authoritative while being wrong
+:::
+
+::: {.card}
+### Informed Skepticism
+Effective engineers question, verify, and validate
+:::
+
+::: {.card .wide}
+### Real Consequences
+Unreviewed AI artifacts create real engineering risk
+:::
+::::
+
+## What Are Reasoning Models? {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-2-4/circuit-light.jpg){alt="Glowing lines converging on a processor"}
+
+:::::: {.item}
+LLMs trained to **improve complex problem solving** by generating intermediate reasoning steps before producing a final answer.
+::::::
+
+:::::::
+
+:::: {.arrows .three}
+::: {.item}
+### Think step-by-step
+Analyze before answering
+:::
+
+::: {.item}
+### Better on analytical tasks
+Planning, evaluation, decisions
+:::
+
+::: {.item}
+### Increasingly common
+Deployed widely in modern AI systems
+:::
+::::
+
+## Reasoning vs. Standard Generation
+
+:::: {.cards .two}
+::: {.card}
+### Standard Generation
+Generates the response **directly** from the input
+
+- Faster, with fewer tokens
+- No separate reasoning phase
+- Adequate for simpler tasks
+:::
+
+::: {.card}
+### Reasoning Models
+Generate **intermediate steps** before answering
+
+- Analyze before concluding
+- Structured chain of thought
+- Often better on complex tasks, at higher cost
+:::
+::::
+
+::: {.note}
+Many current models combine both modes and let you adjust the reasoning effort.
+:::
+
+## Why Reasoning Helps
+
+:::: {.icons .two}
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Structured Thinking
+Organizes the problem before answering
+:::
+
+::: {.item}
+![](images/icons/list-ol.svg)
+
+### Breaks into Steps
+Handles one part of the problem at a time
+:::
+
+::: {.item}
+![](images/icons/arrow-repeat.svg)
+
+### Can Improve Consistency
+Gives the model room to revise intermediate results
+:::
+
+::: {.item}
+![](images/icons/shield-check.svg)
+
+### Can Reduce Errors
+Especially in tasks with several dependent steps
+:::
+::::
+
+Particularly valuable for software engineering tasks that require multi-step analysis, trade-off evaluation, and structured planning.
+
+## Examples of<br>Reasoning Tasks {.photo-left}
+
+::: {.photo}
+![](images/lesson-2-4/whiteboard-diagram.jpg){alt="Engineers discussing a flow diagram on a digital board"}
+:::
+
+:::: {.icons}
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements Analysis
+Decomposing complex stakeholder needs
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Architecture Evaluation
+Comparing patterns and trade-offs
+:::
+
+::: {.item}
+![](images/icons/bug.svg)
+
+### Root Cause Investigation
+Debugging complex system behavior
+:::
+::::
+
+## Reasoning Does Not<br>Guarantee Correctness
+
+::::::: {.split}
+:::::: {.item}
+### Even with reasoning steps…
+
+- Incorrect assumptions can still occur
+- Flawed premises produce flawed conclusions
+- Validation is always necessary
+- Human review remains essential
+::::::
+
+:::::: {.item}
+> Better reasoning narrows the gap — it does not close it. The chain of thought can be confidently, systematically wrong, and it may not show how the answer was really produced.
+::::::
+
+:::::::
+
+## What Is a<br>Hallucination? {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-2-4/system-error.jpg){alt="Screen with the words system error"}
+:::
+
+A **hallucination** occurs when an AI system generates **incorrect information presented as fact** — confidently, fluently, and convincingly.
+
+:::: {.cards}
+::: {.card .bar}
+### Sounds plausible
+The output is fluent and well-structured
+:::
+
+::: {.card .bar}
+### May be entirely false
+Facts, references, APIs, logic — all can be fabricated
+:::
+
+::: {.card .bar}
+### Known LLM limitation
+Occurs across all major AI systems
+:::
+::::
+
+## Why Hallucinations Occur {.compact}
+
+::::::: {.split}
+:::: {.cards}
+::: {.card}
+### Statistical Prediction
+Continues the text with what is likely
+:::
+
+::: {.card}
+### No Built-In Fact Verification
+Generation does not check the claim
+:::
+
+::: {.card}
+### Gaps in Training Data
+Rare facts are learned poorly
+:::
+
+::: {.card}
+### Rewarded Guessing
+Tests often reward a guess over "I don't know"
+:::
+::::
+:::::: {.item}
+LLMs are **next-token predictors**, not knowledge databases. They generate text that is statistically plausible — not guaranteed to be factually accurate.
+
+::: {.warn}
+Ambiguous or underspecified prompts can increase hallucination risk.
+:::
+::::::
+
+:::::::
+
+## [HALLUCINATION EXAMPLE]{.tag}<br>Software Engineering
+
+:::: {.cards .two .with-icons}
+::: {.card}
+![](images/icons/puzzle.svg)
+
+### Nonexistent APIs
+Methods that don't exist in the actual library
+:::
+
+::: {.card}
+![](images/icons/sliders.svg)
+
+### Invalid Configurations
+Framework or library settings that won't work
+:::
+
+::: {.card}
+![](images/icons/link-45deg.svg)
+
+### Fabricated References
+Citations to documentation or papers that don't exist
+:::
+
+::: {.card}
+![](images/icons/x-circle.svg)
+
+### Incorrect Recommendations
+Design advice that contradicts best practices
+:::
+::::
+
+## [HALLUCINATION EXAMPLE]{.tag}<br>Requirements Engineering
+
+:::: {.cards .two}
+::: {.card .bar}
+### Invented Stakeholder Needs
+AI assumes requirements never discussed
+:::
+
+::: {.card .bar}
+### Unnecessary Features
+Additions that inflate scope beyond intent
+:::
+
+::: {.card .bar}
+### Misinterpreted Business Rules
+Domain logic subtly or severely distorted
+:::
+
+::: {.card .bar}
+### Internal Inconsistencies
+Contradictions introduced across requirements
+:::
+::::
+
+::: {.danger}
+Requirements errors can be costly to fix when found late — AI-generated requirements demand rigorous review.
+:::
+
+## [AI ERROR EXAMPLE]{.tag}<br>Architecture & Design {.compact}
+
+::::::: {.split}
+![](images/lesson-2-4/architect-blueprint.jpg){alt="Architect examining a digital blueprint"}
+
+:::::: {.item}
+AI may generate architectures that appear sophisticated but are fundamentally flawed:
+
+- Recommend **inappropriate patterns** for the context
+- Suggest **incompatible technologies**
+- Ignore critical **constraints and trade-offs**
+- Overcomplicate solutions unnecessarily
+
+::: {.info}
+Architectural decisions have long-term consequences. Never accept AI-generated designs without expert review.
+:::
+::::::
+
+:::::::
+
+## [AI ERROR EXAMPLE]{.tag}<br>Programming {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-2-4/code-errors.jpg){alt="Monitor showing code with many errors highlighted"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Logical Defects
+Code compiles but produces wrong results
+:::
+
+::: {.card}
+### Security Vulnerabilities
+Injection flaws, insecure defaults, exposed secrets
+:::
+
+::: {.card}
+### Deprecated Features
+APIs or patterns removed in current versions
+:::
+
+::: {.card}
+### Edge Case Failures
+Untested boundary conditions silently break
+:::
+::::
+
+## The Knowledge Cutoff Problem {.compact}
+
+::::::: {.split}
+:::::: {.item}
+::: {.ladder}
+1. Training data
+2. Training cutoff
+3. Model release
+4. Your question, today
+:::
+
+What appeared after the cutoff is unknown to the model, unless it arrives through the context or a tool.
+::::::
+
+:::::: {.item}
+Every model has a **training cutoff date**. Later events, frameworks, libraries, and best practices were not in its training data.
+
+- New frameworks may be unrecognized
+- Security advisories may be missing
+- Deprecated APIs may still be recommended
+
+::: {.info}
+Always verify which model version you are using and its training cutoff before relying on technical recommendations.
+:::
+::::::
+
+:::::::
+
+## The Context Window Limitation
+
+:::: {.cards .three}
+::: {.card}
+### Fits Context
+Small project stays within window
+:::
+
+::: {.card}
+### Exceeds Context
+Large project goes beyond limits
+:::
+
+::: {.card}
+### Info Omitted
+Critical details may be left out, sometimes without warning
+:::
+::::
+
+::: {.note}
+As conversations grow or codebases scale, models can lose track of earlier information, even before the window is full — leading to inconsistent or incomplete outputs.
+:::
+
+Context management is an active engineering discipline.
+
+## The Tool Use Mental Model {.compact}
+
+::::::: {.split}
+::: {.ladder}
+1. User interaction
+2. Application layer
+3. Large Language Model
+4. Tools: search, code, DB, APIs
+:::
+
+:::::: {.item}
+LLMs do **not** inherently access the internet, files, or external systems. **Applications** mediate that access.
+
+- Applications provide tools to the model
+- The model requests a tool; the application runs it
+- Tools extend what the model can do
+- System design shapes model behavior
+- Understand the full stack, not just the model
+::::::
+
+:::::::
+
+## AI Systems Are Not<br>Autonomous Experts {.photo-right}
+
+::: {.photo}
+![](images/lesson-2-4/android-corridor.jpg){alt="Android standing in a dark data center corridor"}
+:::
+
+:::: {.cards}
+::: {.card .bar}
+### No Human Understanding
+Models match learned patterns — they do not reason like humans
+:::
+
+::: {.card .bar}
+### Prediction, Not Certainty
+Every output is a statistical estimate
+:::
+
+::: {.card .bar}
+### Context-Dependent
+Performance varies heavily with the context provided
+:::
+::::
+
+## Common Mistakes When Using AI
+
+:::: {.cards .two .numbered}
+::: {.item}
+### Accepting outputs without review
+Treating AI output as ground truth
+:::
+
+::: {.item}
+### Confusing confidence with correctness
+Fluent, assertive output can still be wrong
+:::
+
+::: {.item}
+### Skipping testing and validation
+Generated code must be tested like any code
+:::
+
+::: {.item}
+### Overreliance on generated artifacts
+AI drafts are starting points, not final deliverables
+:::
+::::
+
+## Verification as an<br>Engineering Activity {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-2-4/careful-review.jpg){alt="Engineer reviewing documents under a lamp"}
+:::
+
+:::: {.ruled}
+::: {.item}
+[01]{.number}
+
+### Verify Requirements
+Confirm alignment with actual stakeholder needs
+:::
+
+::: {.item}
+[02]{.number}
+
+### Review Architectures
+Validate patterns, constraints, and compatibility
+:::
+
+::: {.item}
+[03]{.number}
+
+### Test Generated Code
+Run tests, check for defects and vulnerabilities
+:::
+
+::: {.item}
+[04]{.number}
+
+### Validate Documentation
+Confirm accuracy against the actual system
+:::
+::::
+
+## The Human-in-the-Loop Principle {.compact}
+**Collaboration, not delegation.** AI is a powerful assistant. Responsibility, accountability, and judgment belong to the engineer.
+
+:::: {.cycle}
+::: {.card}
+### AI generates
+Suggestions, drafts, analysis
+:::
+
+::: {.card}
+### Humans evaluate
+Review, test, decide
+:::
+
+::: {.card}
+### Humans give feedback
+Specific defects and missing constraints
+:::
+
+::: {.card}
+### AI revises
+Iterative refinement, evaluated again
+:::
+::::
+
+## [PROJECT APPLICATION]{.tag}<br>Applying These Lessons:<br>BlueVelvet Music Store {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-2-4/requirements-meeting.jpg){alt="Team discussing requirements on a large screen"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Requirements Generation
+Verify every AI-generated requirement against real stakeholder intent
+:::
+
+::: {.card}
+### Architecture Design
+Review patterns and technology choices with domain knowledge
+:::
+
+::: {.card}
+### Code Generation
+Test all generated code; never ship unreviewed output
+:::
+
+::: {.card}
+### Test Generation
+Validate coverage and correctness of AI-generated tests
+:::
+::::
+
+## [PROJECT APPLICATION]{.tag}<br>Applying These Lessons:<br>Sparkling Waters Hostel {.compact}
+
+::::::: {.split}
+![](images/lesson-2-4/legacy-analysis.jpg){alt="Engineer studying diagrams and code on many monitors"}
+
+:::::: {.item}
+Working with an existing system requires **extra vigilance** — AI conclusions must be validated against the actual codebase.
+
+:::: {.arrows}
+::: {.item}
+### Architecture Recovery
+Confirm AI inferences match real structure
+:::
+
+::: {.item}
+### Program Comprehension
+Cross-check summaries against code
+:::
+
+::: {.item}
+### Refactoring & Modernization
+Validate every change before applying
+:::
+::::
+::::::
+
+:::::::
+
+## Key Takeaways
+
+:::: {.cards .two .numbered}
+::: {.item}
+### Reasoning ≠ Infallibility
+Better reasoning reduces — but does not eliminate — errors
+:::
+
+::: {.item}
+### Hallucinations Are Real
+A known limitation of all current LLMs
+:::
+
+::: {.item}
+### Limitations Affect All Tasks
+Knowledge cutoffs, context limits, and tool access all matter
+:::
+
+::: {.item}
+### Verify Everything
+AI outputs are inputs to your engineering judgment, not final answers
+:::
+::::
+
+## Conclusion {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-2-4/engineer-desk.jpg){alt="Engineer working at a desk with two monitors"}
+:::
+
+:::: {.cards .two}
+::: {.card}
+### Exceptional Assistant
+AI accelerates and augments engineering work
+:::
+
+::: {.card}
+### Not an Infallible Expert
+Capable of sophisticated, confident errors
+:::
+
+::: {.card .wide}
+### Verification Is a Core Skill
+Trust should be earned through evidence, not assumed from confidence
+:::
+::::
+
+> The most effective AI-augmented engineers are not those who trust AI the most — they are those who verify it the best.
+
+## Open Floor Discussion
+
+:::: {.cards .two}
+::: {.card .outline}
+Have you encountered hallucinations in AI systems? What happened?
+:::
+
+::: {.card .outline}
+Which software engineering activities require the most human verification?
+:::
+
+::: {.card .outline}
+Should AI-generated code ever be accepted without review?
+:::
+
+::: {.card .outline}
+How can organizations reduce the risks of AI-generated artifacts at scale?
+:::
+::::

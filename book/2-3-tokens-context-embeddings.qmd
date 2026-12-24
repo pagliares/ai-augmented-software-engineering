@@ -1,0 +1,130 @@
+---
+title: "2.3 Tokens, Context Windows, and Embeddings"
+subtitle: "Chapter 2 · Foundations of Generative AI and Large Language Models"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 2](../modules/module-02/index.qmd).
+
+Section 2.2 described an LLM as a model that generates text one token at a time. This section explains what tokens are, how many of them a model can consider at once, and how meaning can be represented as numbers.
+
+These concepts have direct practical effects. They influence what an assistant costs, how much of a project it can examine, and how it finds the relevant files.
+
+## From Text to Tokens
+
+Computers process numbers, so text must be converted before a model can use it. The first step is **tokenization**: dividing the text into units called **tokens** and replacing each one with a number, its **token ID**.
+
+A token can be a whole word, a piece of a word, a punctuation mark, or a single character. @tbl-tokens shows how one tokenizer, named `o200k_base` and published by OpenAI, divides some short texts. Spaces belong to the token that follows them.
+
+| Text | Tokens | Count |
+|:---|:---|:-:|
+| Software Engineering | `Software` · ` Engineering` | 2 |
+| BlueVelvet | `Blue` · `Vel` · `vet` | 3 |
+| CustomerServicesController | `Customer` · `Services` · `Controller` | 3 |
+| The guest cannot be deleted. | `The` · ` guest` · ` cannot` · ` be` · ` deleted` · `.` | 6 |
+| O hóspede não pode ser excluído. | `O` · ` hó` · `sp` · `ede` · ` não` · ` pode` · ` ser` · ` excl` · `uído` · `.` | 10 |
+
+: Examples of tokenization with `o200k_base` {#tbl-tokens tbl-colwidths="[33,54,13]"}
+
+Common words tend to remain whole, while rare words and names are split. The last two rows say the same thing in English and in Portuguese, but the Portuguese sentence needs more tokens. Other tokenizers would give other results, so token counts from different models are not directly comparable.
+
+### Why Models Use Pieces of Words
+
+A vocabulary with every possible word would be enormous and would still miss new names. A vocabulary of single characters would be small but would make every text very long. Pieces of words are a compromise, adopted in language processing before the current generation of LLMs ([Sennrich et al., 2016](https://arxiv.org/abs/1508.07909)).
+
+With a fixed set of pieces, a model can represent words it has never seen, several natural languages, and source code. An identifier such as `CustomerServicesController` becomes a sequence of familiar parts.
+
+### Tokens and Cost
+
+Commercial APIs usually charge per token, both for the **input** (instructions, documents, and conversation history) and for the **output**. Output tokens often cost more. Reasoning steps, discussed in Section 2.4, may also be charged as output.
+
+For a single question, the difference is negligible. For a workflow that runs hundreds of times a day, sending an entire document when one page is enough becomes a design decision with a cost. Shorter is not always better, however. Omitting a relevant requirement to save tokens may produce a result that must be redone.
+
+## Context Windows
+
+The **context window** is the maximum amount of text, measured in tokens, that a model can consider at one time. It works as the model's working memory. Everything must share the same space:
+
+- the instructions supplied by the application;
+- the conversation so far;
+- the documents and code included in the request;
+- the response being generated.
+
+Window sizes vary among models. Some offer 100,000 or 200,000 tokens, and several current models accept about one million. The documentation of the model you use states its limit.
+
+### What Fits in a Window?
+
+Numbers help here. The Java source files of the two Sparkling Waters Hostel applications add up to about 5,000 tokens with the tokenizer above. They fit easily in any current model, along with the web pages and the database scripts.
+
+This is a small teaching example. A commercial system with a million lines of code may need several million tokens, which exceeds the window of current models. BlueVelvet will also grow: each requirement, design document, test, and conversation adds to what could be sent.
+
+For large systems, then, someone must choose what the model sees. That may be the developer, who attaches files, or the tool, which searches the repository. When the choice leaves out something important, the model cannot know what is missing. If you ask for a change in the hostel front end without showing the back-end service, the assistant may invent an interface that does not exist.
+
+### Why More Context Is Not Always Better
+
+A text that fits in the window is not necessarily used well. An influential study found that models often used information at the beginning or the end of a long input better than information in the middle ([Liu et al., 2024](https://arxiv.org/abs/2307.03172)). Models have improved since then, but providers still warn that accuracy can fall as the context grows ([Anthropic, n.d.](https://platform.claude.com/docs/en/build-with-claude/context-windows)).
+
+Irrelevant material can also mislead. If the context contains an old version of a requirement and the current one, the model may follow the wrong one.
+
+Selecting context is therefore part of the engineering work. A useful question is: *what would a competent colleague need to read to do this task?* Chapter 3 turns this question into a set of techniques.
+
+### What Happens at the Limit
+
+When a request is larger than the window, the outcome depends on the application. Some services return an error. Some applications remove or summarize older messages so that the conversation can continue, possibly without making this obvious.
+
+In long sessions, a decision made early may no longer be available to the model. Recording important decisions in a file, and supplying that file when needed, is more reliable than trusting the conversation.
+
+## Embeddings
+
+Token IDs identify pieces of text, but the numbers themselves have no meaning. The token numbered 500 is not similar to the one numbered 501. To work with meaning, models use **embeddings**.
+
+An embedding is a list of numbers, or **vector**, that represents an item so that items with related meanings are close to one another. Texts about "customer", "buyer", and "client" tend to have nearby vectors, although the words look different.
+
+The term is used in two related situations:
+
+- **Inside an LLM**, each token is converted into a vector, which the model transforms as it processes the context.
+- **In search systems**, a separate **embedding model** converts a whole passage, such as a paragraph or a function, into a single vector that can be stored and compared.
+
+### Close Is Not Identical
+
+Nearby vectors indicate related meaning, not equivalence. In Sparkling Waters Hostel, the class `Customer` is stored in a table called `GUEST`. Embeddings can help to discover that the two names are related. Whether they mean the same thing in the business, for example whether the person who pays is always the person who stays, is a question about the domain. Only evidence from the project can answer it.
+
+## Semantic Search
+
+Traditional search looks for words. If the documentation says "cancel a booking" and you search for "delete reservation", you may find nothing. **Semantic search** compares embeddings and can return the passage because its meaning is close.
+
+Each approach has advantages, summarized in @tbl-search.
+
+| Situation | Keyword search | Semantic search |
+|:---|:---|:---|
+| Synonyms and paraphrases | May miss the result | Usually finds related text |
+| Exact identifiers and error codes | Precise | May return similar but wrong items |
+| Explaining why a result was returned | Simple: the words match | Difficult: the vectors are close |
+
+: Keyword search and semantic search {#tbl-search tbl-colwidths="[36,32,32]"}
+
+To find every use of `deleteCustomer`, a text search or the development environment is the right tool. To find where the system handles the removal of personal data, semantic search may help. Many systems combine both, because embeddings can miss exact matches such as an error code ([Anthropic, 2024](https://anthropic.com/news/contextual-retrieval)).
+
+## Retrieval-Augmented Generation
+
+**Retrieval-Augmented Generation**, or **RAG**, combines search with generation. Before the model answers, the application retrieves relevant passages and adds them to the context, as in @fig-rag. The name comes from a 2020 study that joined a language model to an index of Wikipedia passages ([Lewis et al., 2020](https://arxiv.org/abs/2005.11401)).
+
+![Retrieval-Augmented Generation](figures/rag.svg){#fig-rag width="90%" fig-alt="Four steps from left to right: question, search, context, and LLM. The search step reads documents that were indexed beforehand."}
+
+RAG allows a model to use information that was not in its training data, such as the documentation of your project. It also makes answers easier to check, because the application can show which passages were used.
+
+The answer still depends on each step. The search may return an outdated document or miss the relevant one. The model may misread a correct passage. If the documentation of the hostel is wrong, the answer can be faithful to the document and wrong about the system. A cited source is a place to begin verification, not proof that the answer is right.
+
+RAG is not always necessary. When all the relevant material fits comfortably in the context, supplying it directly is simpler. Chapter 12 shows how to build an application that uses RAG.
+
+::: {.callout-important title="Key takeaways"}
+- **LLMs process tokens.** Token counts affect cost and vary with the model and the language.
+- **Context windows are finite.** What the model cannot see, it cannot take into account.
+- **More context is not always better.** Selecting relevant and current material is engineering work.
+- **Embeddings represent meaning as numbers.** They support semantic search and many RAG systems, but close does not mean identical.
+:::
+
+## Reflection: Deciding What the Model Sees
+
+1. Use an online tokenizer to compare a sentence in English and in Portuguese, and then a Java method. What differences do you notice?
+2. You ask an assistant to add a phone validation rule to Sparkling Waters Hostel. Which files would you include, and which would you leave out?
+3. Give one question about a codebase that keyword search answers better and one that semantic search answers better.
+4. A RAG assistant cites a design document to support its answer. What could still be wrong?

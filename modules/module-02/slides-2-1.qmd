@@ -1,0 +1,629 @@
+---
+pagetitle: "Module 2 · Lesson 2.1 · Artificial Intelligence, Machine Learning, and Generative AI"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-2-1.pdf) · [Course website](../../index.html)
+:::
+
+## Artificial Intelligence,<br>Machine Learning<br>& Generative AI {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-2-1/office-monitors.jpg){alt="Office with developers working at several monitors"}
+:::
+
+Foundations of modern AI · The AI–ML–GenAI relationship · Why it matters for software engineers
+
+## Why Study AI? {.photo-left}
+
+::: {.photo}
+![](images/lesson-2-1/developer-holograms.jpg){alt="Developer at night in front of translucent code displays"}
+:::
+
+:::: {.cards .two}
+::: {.card}
+### Products & Services
+AI is reshaping entire industries and the tools engineers build
+:::
+
+::: {.card}
+### Daily Workflows
+AI is embedded in testing, coding, and review pipelines
+:::
+
+::: {.card .wide}
+### Career Edge
+AI fluency is a differentiator for modern software engineers
+:::
+::::
+
+## What Is Artificial Intelligence? {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-2-1/android-face.jpg){alt="Metallic android face with blue eyes"}
+
+:::::: {.item}
+AI creates systems capable of tasks associated with **human intelligence**:
+
+:::: {.arrows}
+::: {.item}
+### Reasoning
+Drawing conclusions from incomplete information
+:::
+
+::: {.item}
+### Learning
+Improving from experience and data
+:::
+
+::: {.item}
+### Planning & Perception
+Sensing and acting on the world
+:::
+::::
+::::::
+
+:::::::
+
+## AI in the Real World {.compact}
+
+:::: {.thumbs}
+::: {.item}
+![](images/lesson-2-1/voice-assistant.jpg){alt="Smartphone with a glowing voice assistant"}
+
+### Virtual Assistants
+Siri, Alexa, Google Assistant
+:::
+
+::: {.item}
+![](images/lesson-2-1/streaming-tv.jpg){alt="Television showing a streaming catalog"}
+
+### Recommendations
+Netflix, Spotify, Amazon
+:::
+
+::: {.item}
+![](images/lesson-2-1/card-payment.jpg){alt="Bank card on a payment terminal"}
+
+### Fraud Detection
+Real-time transaction analysis
+:::
+
+::: {.item}
+![](images/lesson-2-1/autonomous-driving.jpg){alt="Street seen by the sensors of an autonomous car"}
+
+### Autonomous Vehicles
+Perception, planning, navigation
+:::
+
+::: {.item}
+![](images/lesson-2-1/coding-assistant.jpg){alt="Developer with a code editor at night"}
+
+### AI Coding Assistants
+Copilot, Cursor, Tabnine
+:::
+::::
+
+## AI Is an<br>Umbrella Term {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-2-1/nesting-dolls.jpg){alt="Row of nesting dolls of decreasing size"}
+:::
+
+Multiple subfields live inside AI. Understanding the hierarchy is the first step to speaking the language of modern software.
+
+:::: {.cards .two}
+::: {.card .outline}
+### Artificial Intelligence
+The broadest field — systems that perform tasks associated with human intelligence
+:::
+
+::: {.card .outline}
+### Machine Learning
+A branch of AI — systems that learn from data
+:::
+
+::: {.card .outline}
+### Deep Learning
+A branch of ML — neural networks with many layers
+:::
+
+::: {.card .outline}
+### Generative AI
+Systems that create new content, today built mostly with deep learning
+:::
+::::
+
+## The Nested Relationship {.compact}
+
+::::::: {.split}
+::::::: {.nest}
+Artificial Intelligence
+
+:::::: {.nest}
+Machine Learning
+
+::::: {.nest}
+Deep Learning
+
+:::: {.nest}
+Generative AI
+
+::::
+:::::
+::::::
+:::::::
+
+:::: {.steps}
+::: {.item}
+### AI
+The overarching discipline of intelligent systems
+:::
+
+::: {.item}
+### Machine Learning
+Modern AI breakthroughs are largely ML-driven
+:::
+
+::: {.item}
+### Deep Learning
+Multi-layer neural networks behind most of those breakthroughs
+:::
+
+::: {.item}
+### Generative AI
+The latest and most visible major advancement
+:::
+::::
+:::::::
+
+## What Is Machine Learning? {.compact}
+
+::::::: {.split .wide-photo}
+:::::: {.item}
+### Core Idea
+Instead of writing explicit rules, ML systems **learn patterns directly from data**. Performance can improve as the model is trained on more representative examples.
+
+::: {.info}
+Learning replaces handcrafted rules — the model figures out the logic.
+:::
+::::::
+
+![](images/lesson-2-1/neural-network.jpg){alt="Illustration of connected glowing neurons"}
+
+:::::::
+
+## Traditional Programming<br>vs. Machine Learning
+
+:::: {.cards .two}
+::: {.card}
+### Traditional Programming
+[Data + rules]{.tok} → [Program]{.tok} → [Output]{.tok}
+
+Explicit rules turn data into output
+:::
+
+::: {.card}
+### Machine Learning
+[Data + targets]{.tok} → [Training]{.tok} → [Model]{.tok}
+
+Examples produce a model that predicts
+:::
+::::
+
+::: {.note}
+The paradigm shift: instead of telling the computer *how* to solve a problem, you show it *examples* and let it figure out the rules.
+:::
+
+## Three Types of Machine Learning
+
+:::: {.cards .three .with-icons}
+::: {.card}
+![](images/icons/tag.svg)
+
+### Supervised Learning
+Learn from labeled examples
+
+Spam filters, image classifiers
+:::
+
+::: {.card}
+![](images/icons/diagram-2.svg)
+
+### Unsupervised Learning
+Discover hidden patterns
+
+Customer segmentation, anomaly detection
+:::
+
+::: {.card}
+![](images/icons/controller.svg)
+
+### Reinforcement Learning
+Learn through interaction and feedback
+
+Game AI, robotics
+:::
+::::
+
+## Machine Learning in Practice
+
+:::: {.thumbs .square}
+::: {.item}
+![](images/lesson-2-1/email-laptop.jpg){alt="Laptop showing an email inbox"}
+
+### Email Spam Detection
+Classifies messages using learned linguistic patterns
+:::
+
+::: {.item}
+![](images/lesson-2-1/shopping-tablet.jpg){alt="Tablet showing an online store"}
+
+### Product Recommendations
+Matches items to user preferences from purchase history
+:::
+
+::: {.item}
+![](images/lesson-2-1/medical-scan.jpg){alt="Physician examining a brain scan"}
+
+### Medical Diagnosis Support
+Assists radiologists in detecting anomalies in scans
+:::
+
+::: {.item}
+![](images/lesson-2-1/factory-machine.jpg){alt="Industrial machine with a signal light"}
+
+### Predictive Maintenance
+Forecasts equipment failure before it occurs
+:::
+::::
+
+## The Rise of Data-<br>Driven Systems {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-2-1/data-corridor.jpg){alt="Corridor of a data center"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Data at Scale
+Massive digital datasets became widely available
+:::
+
+::: {.card}
+### Compute Power
+GPUs and TPUs accelerated model training dramatically
+:::
+
+::: {.card}
+### Better Algorithms
+Deep learning architectures improved benchmark after benchmark
+:::
+
+::: {.card}
+### Rapid Adoption
+ML moved from research labs into production systems at scale
+:::
+::::
+
+## What Is Generative AI? {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-2-1/digital-drawing.jpg){alt="Hand drawing a colorful illustration on a tablet"}
+
+:::::: {.item}
+Generative AI doesn't just analyze — it **creates**.
+
+- Learns patterns from vast training data
+- Produces outputs resembling human-created artifacts
+- Generates text, code, images, audio, and video
+
+::: {.note}
+Creates new content rather than only classifying existing content
+:::
+::::::
+
+:::::::
+
+## Generative AI Systems You Know
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/chat-dots.svg)
+
+### ChatGPT
+Conversational assistant by OpenAI
+:::
+
+::: {.item}
+![](images/icons/gem.svg)
+
+### Gemini
+Google's multimodal AI assistant
+:::
+
+::: {.item}
+![](images/icons/robot.svg)
+
+### Claude
+Anthropic's safety-focused AI assistant
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### GitHub Copilot
+AI pair programmer embedded in your IDE
+:::
+
+::: {.item}
+![](images/icons/image.svg)
+
+### Image Generation
+Midjourney, GPT Image, Stable Diffusion
+:::
+::::
+
+## What Makes Generative AI Different?
+
+:::: {.cards .two .with-icons}
+::: {.card}
+![](images/icons/graph-up-arrow.svg)
+
+### Traditional AI
+Classifies, detects, predicts from existing data
+:::
+
+::: {.card}
+![](images/icons/stars.svg)
+
+### Generative AI
+Creates, generates, synthesizes new content
+:::
+::::
+
+::: {.note}
+The shift from **analysis** to **creation** is what makes Generative AI uniquely transformative for software engineering workflows.
+:::
+
+## Generative AI Across<br>the Software Lifecycle {.compact}
+
+:::: {.cards .three .numbered-cards}
+::: {.card}
+### Requirements
+Clarify, structure, and help validate user stories
+:::
+
+::: {.card}
+### Architecture
+Explore design alternatives and trade-offs
+:::
+
+::: {.card}
+### Programming
+Auto-complete, refactor, and explain code
+:::
+
+::: {.card}
+### Testing
+Generate test cases and edge-case scenarios
+:::
+
+::: {.card}
+### Documentation
+Draft and maintain technical documentation
+:::
+
+::: {.card}
+### Maintenance
+Identify bugs and suggest fixes
+:::
+::::
+
+## Why It Matters to Engineers
+
+:::: {.figures}
+::: {.item}
+[55.8%]{.figure}
+
+### Faster on One Task
+Copilot users in a controlled experiment; another study found experienced developers 19% slower
+:::
+
+::: {.item}
+[Hours]{.figure}
+
+### Faster Prototyping
+A first proof-of-concept can take hours; making it dependable takes longer
+:::
+
+::: {.item}
+[∞]{.figure}
+
+### New Workflows
+Entirely new ways to explore, learn, and build
+:::
+::::
+
+Generative AI assists with repetitive tasks, supports learning, and can free engineers to focus on higher-order problem solving.
+
+## Opportunities & Risks {.compact}
+
+::::::: {.split}
+:::::: {.item}
+### Opportunities
+
+:::: {.arrows}
+::: {.item}
+### Faster Development
+Compress the build-test-iterate loop
+:::
+
+::: {.item}
+### Enhanced Creativity
+AI as a brainstorming and design partner
+:::
+
+::: {.item}
+### Improved Productivity
+Automate the mundane, focus on the meaningful
+:::
+::::
+::::::
+
+:::::: {.item}
+### Risks
+
+:::: {.arrows}
+::: {.item}
+### Hallucinations
+Plausible-sounding but incorrect outputs
+:::
+
+::: {.item}
+### Security Concerns
+Vulnerable or malicious code generation
+:::
+
+::: {.item}
+### Overreliance
+Accepting generated artifacts without verification
+:::
+::::
+::::::
+
+:::::::
+
+## AI-Augmented<br>Software Engineering {.photo-left}
+
+::: {.photo}
+![](images/lesson-2-1/hologram-analysis.jpg){alt="Engineer examining a holographic human figure"}
+:::
+
+:::: {.cards}
+::: {.card .bar}
+### Collaboration, Not Replacement
+AI assists throughout the lifecycle — human expertise guides decisions
+:::
+
+::: {.card .bar}
+### Verification Is Non-Negotiable
+Engineers must critically evaluate every AI-generated output
+:::
+
+::: {.card .bar}
+### Augmentation as a Skill
+Knowing how to prompt, evaluate, and integrate AI is itself a core competency
+:::
+::::
+
+## What's Coming Next {.compact}
+
+:::: {.timeline}
+::: {.item}
+### Large Language Models
+How LLMs are trained and how they generate text
+:::
+
+::: {.item}
+### Tokens & Embeddings
+The mathematical building blocks of language models
+:::
+
+::: {.item}
+### Context Windows
+Memory, limits, and how models attend to input
+:::
+
+::: {.item}
+### Reasoning Models
+Chain-of-thought and step-by-step problem solving
+:::
+
+::: {.item}
+### Hallucinations
+Why models confabulate and how to mitigate it
+:::
+::::
+
+## Key Takeaways
+
+:::: {.cards .three-two}
+::: {.card}
+### 🧠 AI
+A broad field of systems exhibiting intelligent behavior
+:::
+
+::: {.card}
+### 📊 Machine Learning
+Systems that learn patterns from data without explicit rules
+:::
+
+::: {.card}
+### ✨ Generative AI
+Creates new content — text, code, images, and more
+:::
+
+::: {.card}
+### ⚙️ Engineering Impact
+Transforming how software is designed, built, and maintained
+:::
+
+::: {.card}
+### 🎓 Your Foundation
+Understanding these concepts is essential for modern engineers
+:::
+::::
+
+## Open Floor Discussion {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-2-1/discussion-table.jpg){alt="Colleagues with laptops around a sunlit table"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+### Your AI Toolkit
+Which AI systems do you use regularly in your work or studies?
+:::
+
+::: {.card .outline}
+### Changing Engineering
+How is AI already shifting software development practices?
+:::
+
+::: {.card .outline}
+### Highest-Value Activities
+Which SDLC phases benefit most from AI assistance?
+:::
+
+::: {.card .outline}
+### Your Concerns
+What risks or challenges worry you most about Generative AI?
+:::
+::::
