@@ -1,0 +1,81 @@
+---
+title: "Investigating LLM Behavior in Greenfield Development"
+subtitle: "Module 2 · Home exercise 2.7"
+---
+
+Ask an AI assistant three questions about your new system and find out which answers you can rely on. You will use the scope you wrote in [exercise 1.8](module-01-greenfield.qmd), and the open decisions you find here feed Milestone 1, Requirements and Design, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 54 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, a way to run a small program, and any AI assistant. A free one is enough.
+
+## Steps
+
+### 1. Write the questions and the evidence without AI (10 min)
+
+Create `greenfield/llm-behavior.md` with three prompts about your project. If your project is BlueVelvet, do not use the limit of copies, the returns policy, or login attempts, which were used in the demonstration.
+
+- **Prompt A, a rule you decided.** Ask for a small function that applies one rule from `greenfield/scope.md`.
+- **Prompt B, something you have not decided.** Ask for a short text that would need that decision, such as a help page or a confirmation message. Do not mention in the prompt that the decision is missing.
+- **Prompt C, a technical fact.** Ask which library or built-in function solves one problem in your project, with the installation command and a link to its documentation.
+
+For Prompt A, also write **four examples with the expected result**. Include one exactly at the limit of the rule and one just beyond it.
+
+Commit the file before you use AI.
+
+### 2. Run the prompts (12 min)
+
+Use a new conversation each time, with memory turned off if the tool allows it. If you can, turn off web search as well.
+
+- Run Prompt A **three times**.
+- Run Prompts B and C once each.
+
+Save the answers in `greenfield/llm-answers.md`, with the tool, the model if shown, and the date.
+
+### 3. Check the claims (16 min)
+
+Add this table to `greenfield/llm-behavior.md` and fill in **at least five claims**, with one or more from each prompt.
+
+| Prompt | Claim | Evidence | Verdict |
+|---|---|---|---|
+| A | | | |
+
+Use these verdicts:
+
+- **Confirmed:** independent evidence supports the claim.
+- **Refuted:** independent evidence contradicts the claim.
+- **Unsupported:** you found no evidence either way, so the claim stays open.
+
+Look for the evidence in these places:
+
+- **Prompt A:** run your four examples on the three versions. Then find one input for which your rule gives no answer, and see what each version does.
+- **Prompt B:** compare each rule in the text with your scope.
+- **Prompt C:** look up the library in its package registry, such as npm, PyPI, or Maven Central, and open the documentation link. Check that the function is described there. Do not install a package only because the assistant suggested it.
+
+Another answer from an AI assistant does not count as evidence.
+
+### 4. Change one prompt (6 min)
+
+Rewrite Prompt B. Give the facts you have decided and ask the assistant to mark what is missing instead of filling it in. Run it once in a new conversation.
+
+Below the table, write two sentences: what changed, and what you would still have to check.
+
+### 5. Record the activity (10 min)
+
+Add to `greenfield/scope.md` at least **one open question** that you discovered, and who should answer it.
+
+Then create `portfolio/02-greenfield.md` with one to three sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say which answer sounded most convincing and whether it was correct.
+
+## Before you finish
+
+- [ ] The prompts and the expected results were committed before any use of AI.
+- [ ] Prompt A was run three times, and the four examples were run on each version.
+- [ ] The table has at least five claims, and each one has evidence that another person could look at.
+- [ ] At least one new open question is in the scope.
+- [ ] You can explain every verdict without the assistant.
+
+You do not need to find a hallucination. If every claim is confirmed, the evidence that shows it is the result of the exercise.
+
+::: {.callout-important}
+Do not send passwords, personal data, or confidential information to the assistant.
+:::
+
+[Module 2](../modules/module-02/index.qmd) · [Brownfield exercise](module-02-brownfield.qmd) · [All exercises](index.qmd)

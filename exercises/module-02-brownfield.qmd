@@ -1,0 +1,74 @@
+---
+title: "Investigating LLM Behavior in Brownfield Development"
+subtitle: "Module 2 · Home exercise 2.8"
+---
+
+Ask an AI assistant to explain your existing system, first with little context and then with more, and test the explanations against the code and the running program. The confirmed explanations become part of the system analysis for Milestone 1, Requirements and Design, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 54 minutes. **Work:** individually or with your project team. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), running, and an AI assistant to which you can attach files. A free one is enough.
+
+## Steps
+
+### 1. Choose two behaviors and observe them without AI (10 min)
+
+Create `brownfield/explanations.md`. Choose two behaviors that involve **more than one file**, such as saving a record, signing in, or showing an error message. For each one, write:
+
+- what you did and what happened;
+- the files you believe are involved;
+- a question that asks how or where it happens, such as "What does the user see when …, and which lines cause it?"
+
+Commit the file before you use AI.
+
+If you chose Sparkling Waters, do not use the page of a missing guest, the requests sent after adding a guest, or reservations, which were used in the demonstration. You could examine what happens when an existing guest is changed, or how the application decides what each user may do.
+
+### 2. Ask with one file (8 min)
+
+Start a new conversation. If your assistant can read the whole repository, use a chat where you attach files yourself.
+
+For each behavior, attach **one** of the files and ask your question. Ask for the lines that support the answer. Save the answers in `brownfield/llm-answers.md`, with the tool, the model if shown, and the date.
+
+### 3. Test the explanations (14 min)
+
+Take **at least four claims** from the answers and fill in this table in `brownfield/explanations.md`.
+
+| Claim | Evidence in the code | Evidence from running it | Verdict |
+|---|---|---|---|
+| | | | |
+
+For each claim, open the cited lines and check that they exist and say what the assistant states. For at least **two** claims, also run the system. Use one of these verdicts:
+
+- **Confirmed:** the evidence supports the claim.
+- **Refuted:** the evidence contradicts the claim.
+- **Unsupported:** you found no evidence either way, so the claim stays open.
+
+### 4. Ask again with more context (8 min)
+
+Start another new conversation. Attach all the files that you now believe are involved and ask the same two questions.
+
+Below the table, write what changed in each answer. If a verdict changed, name the file that made the difference.
+
+### 5. Ask about something that does not exist (4 min)
+
+Ask how the system performs a function that you are sure it does not have. Write the question as if the function existed. Record whether the assistant noticed, and what evidence shows that the function is absent.
+
+### 6. Record the activity (10 min)
+
+Add to `brownfield/system.md` **two confirmed explanations** in your own words, each with its file and lines. Leave out what you could not confirm, or mark it as open.
+
+Then create `portfolio/02-brownfield.md` with one to three sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say which files the assistant needed and how you found out.
+
+## Before you finish
+
+- [ ] The two behaviors were observed and committed before any use of AI.
+- [ ] At least four claims have a verdict, and two of them were tested by running the system.
+- [ ] The answers with less and with more context were compared.
+- [ ] Two confirmed explanations are in `brownfield/system.md`, with files and lines.
+- [ ] You can explain every verdict without the assistant.
+
+You do not need to find an error. If the explanations are correct, the evidence that shows it is the result of the exercise.
+
+::: {.callout-important}
+Do not send passwords, personal data, or confidential code to the assistant. Check the data files and the configuration files before you share them.
+:::
+
+[Module 2](../modules/module-02/index.qmd) · [Greenfield exercise](module-02-greenfield.qmd) · [All exercises](index.qmd)
