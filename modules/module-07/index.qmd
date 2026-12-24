@@ -37,6 +37,8 @@ Durations are recording estimates.
 - **Lesson 7.3:** [slides](slides-7-3.qmd) · [PDF](slides-7-3.pdf){download="ai-augmented-se-lesson-7-3-slides.pdf"}
 - **Lesson 7.4:** [slides](slides-7-4.qmd) · [PDF](slides-7-4.pdf){download="ai-augmented-se-lesson-7-4-slides.pdf"}
 - **Lesson 7.5:** [slides](slides-7-5.qmd) · [PDF](slides-7-5.pdf){download="ai-augmented-se-lesson-7-5-slides.pdf"}
+- **Exercise 7.8:** [Evaluating AI-Generated Greenfield Artifacts](../../exercises/module-07-greenfield.qmd)
+- **Exercise 7.9:** [Evaluating AI-Generated Brownfield Artifacts](../../exercises/module-07-brownfield.qmd)
 - **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones

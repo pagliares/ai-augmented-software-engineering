@@ -1,0 +1,95 @@
+---
+title: "Evaluating AI-Generated Brownfield Artifacts"
+subtitle: "Module 7 · Home exercise 7.9"
+---
+
+Ask an AI assistant for improvements to your existing system and verify what it says before you change anything. You will check the claims in the repository, try one change in a branch, and decide about each proposal. The record is part of Milestone 2, Implementation and Quality Assurance, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 37 minutes. **Work:** individually or with your project team. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), running, and an AI assistant. A free one is enough, in the editor or in a chat.
+
+## Steps
+
+### 1. Choose an area and record how it works today without AI (6 min)
+
+Choose one screen, class, or function, with **at most three files**. Create `brownfield/proposals.md` with:
+
+- the files;
+- **three behaviors that must continue**, each with the action and the result that you observed in the running system;
+- one thing that you would improve.
+
+Commit the file before you use AI.
+
+If you chose Sparkling Waters, you may use any area. Do not evaluate the four changes of the demonstration: the redirect after adding a guest, the CSRF protection, the security library of the pages, and the removal of `deleteCustomer`.
+
+### 2. Ask for three proposals (5 min)
+
+Create `prompts/propose-changes.md`. Attach the files, and do **not** attach your list of behaviors. Your prompt must:
+
+- ask for **three small and independent changes**, each with a reason and the difference in the code;
+- ask for the file and the line that support each reason;
+- say what version of the language and of the main library the system uses;
+- say that nothing may be applied yet.
+
+Save the answer in `brownfield/proposals-answer.md`.
+
+### 3. Check the claims (10 min)
+
+A proposal makes claims about the code, about the effect of the change, and about people. Choose **four claims**, with at least one from each proposal, and add this table to `brownfield/proposals.md`.
+
+| Claim | What would show that it is false | What I found | Conclusion |
+|---|---|---|---|
+| | A line, a search, a command, or an action | | True, false, or not verifiable here |
+
+Pay attention to expressions such as *never used*, *safe*, *no other change is necessary*, and *best practice*. A search in the repository shows who uses something **there**, and not who uses it from outside.
+
+### 4. Try one change (9 min)
+
+Choose the proposal that looks best. Before you apply it, write the action that should have a **different result** after the change, and execute it once.
+
+Create a branch, apply the change, and read the difference. Then:
+
+1. repeat the action, and compare the two results;
+2. repeat the three behaviors from step 1;
+3. run the tests of the system, if there are any, and write **which error would make them fail**.
+
+If something stopped working, discard the change and keep the notes.
+
+### 5. Decide and record (7 min)
+
+Give one decision to each of the three proposals.
+
+- **Accept:** the evidence supports the change and its description.
+- **Correct:** a part of the change or of the text is wrong.
+- **Reject:** the reason is false, the change breaks something, or nobody needs it.
+- **Ask first:** the answer is not in the repository. Write the question and who can answer it.
+
+For the proposal that you tried, add this record to `brownfield/proposals.md`. Commit the change only if you accepted it.
+
+```text
+Change:
+Use of AI:
+Reference:
+Evidence:
+Decision:
+Not verified:
+```
+
+At the end of `prompts/propose-changes.md`, note the date, the tool, the model if shown, and one limitation of the prompt.
+
+Then create `portfolio/07-brownfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, describe one claim that looked true and needed evidence.
+
+## Before you finish
+
+- [ ] The three behaviors were committed before any use of AI.
+- [ ] Four claims were checked with a line, a search, a command, or an action.
+- [ ] The same action was executed before and after the change.
+- [ ] Each proposal has a decision with a reason.
+- [ ] The record says what was not verified.
+
+You may reject the three proposals. The evidence for each decision is the result of the exercise.
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential code to the assistant. Work in a branch or in a copy, and never test on a system that other people are using.
+:::
+
+[Module 7](../modules/module-07/index.qmd) · [Greenfield exercise](module-07-greenfield.qmd) · [All exercises](index.qmd)

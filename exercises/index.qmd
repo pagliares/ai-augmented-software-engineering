@@ -15,7 +15,7 @@ Each module has two home exercises, one greenfield and one brownfield. They let 
 | 4 | [AI-Assisted Greenfield Requirements Engineering](module-04-greenfield.qmd) | [AI-Assisted Brownfield Requirements Engineering](module-04-brownfield.qmd) | [Published]{.status .status-published} |
 | 5 | AI-Assisted Greenfield Architecture and Design | AI-Assisted Brownfield Architecture and Design | [Coming soon]{.status .status-soon} |
 | 6 | AI-Assisted Greenfield Software Implementation | AI-Assisted Brownfield Software Maintenance | [Coming soon]{.status .status-soon} |
-| 7 | Evaluating AI-Generated Greenfield Artifacts | Evaluating AI-Generated Brownfield Artifacts | [Coming soon]{.status .status-soon} |
+| 7 | [Evaluating AI-Generated Greenfield Artifacts](module-07-greenfield.qmd) | [Evaluating AI-Generated Brownfield Artifacts](module-07-brownfield.qmd) | [Published]{.status .status-published} |
 | 8 | AI-Assisted Testing for Greenfield Development | AI-Assisted Testing for Brownfield Development | [Coming soon]{.status .status-soon} |
 | 9 | Evaluating Human–AI Collaboration in Greenfield Development | Evaluating Human–AI Collaboration in Brownfield Development | [Coming soon]{.status .status-soon} |
 | 10 | Configuring AI Agents for Greenfield Development | Configuring AI Agents for Brownfield Development | [Coming soon]{.status .status-soon} |

@@ -1,0 +1,84 @@
+---
+title: "Evaluating AI-Generated Greenfield Artifacts"
+subtitle: "Module 7 · Home exercise 7.8"
+---
+
+Audit one feature of your new system from the story to the tests. Compare each part with its source, find out which errors your tests do not notice, and decide what to accept, correct, or reject. The audit is part of Milestone 2, Implementation and Quality Assurance, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 37 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, with a feature that has a story, code, and tests, such as the one from exercise 6.9, and an AI assistant. A free one is enough, in the editor or in a chat.
+
+If you work in a team, audit a feature that another member implemented. If your project is BlueVelvet, do not use the refund of an order, which was used in the demonstration, or the notification and the search of products, which are in the book.
+
+## Steps
+
+### 1. Write what should be there without AI (6 min)
+
+Open only the **source** of the story: the interview from [exercise 4.9](module-04-greenfield.qmd), the notes of a meeting, or the scope of the project. Do not open the story or the code yet.
+
+Create `greenfield/audit.md` with:
+
+- three to five things that this feature must do, according to the source;
+- **one situation in which something fails**, such as a service that does not answer or the same request sent twice, and what should happen.
+
+If the source does not answer one of them, write the question and the person who can answer it. Commit the file before you use AI.
+
+### 2. Build the matrix and check it (9 min)
+
+Create `prompts/audit-feature.md`. Attach the source, the story, the code, and the tests. Do **not** attach your list. Ask for a table with these columns, and say that a cell must stay **empty** when there is nothing.
+
+| Source | Criterion | Code | Test |
+|---|---|---|---|
+| | | File and line | Name of the test |
+
+Ask also for a line for each criterion without a source and for each function that no criterion needs.
+
+Add the table to `greenfield/audit.md`. Open **two links**, choosing the ones that look most convenient, and correct what is wrong. Then compare the table with your list from step 1.
+
+### 3. Find out what the tests do not notice (9 min)
+
+Think of **two errors** that would harm someone who uses this feature. For example, a wrong total, a missing condition, or an action that happens twice.
+
+For each one, first write if you believe that a test will fail. Then put the error in the code, run the tests, and undo the change.
+
+| Error that I introduced | My prediction | Which test failed? |
+|---|---|---|
+| | | |
+
+If no test failed, write one that does. The expected value must come from the **source** or the criterion, and not from the code.
+
+### 4. Ask for a review that can be executed (6 min)
+
+In a new conversation, attach the criteria and the code, and ask for at most three problems. For each one, ask for **an input, the expected result, and the actual result**. Problems without an input go to a separate list, called *opinions*.
+
+Execute one of the inputs and write what happened. If the assistant found no problem, execute the failure that you described in step 1.
+
+### 5. Decide and record (7 min)
+
+At the end of `greenfield/audit.md`, write one decision for each part, the story, the code, and the tests: **accept**, **correct**, or **reject**, with the evidence. Then add these two lines:
+
+```text
+Rejected or removed:
+Not verified:
+```
+
+Correct only what fits in the time, and commit it separately. Record the rest as an issue or as a line in the file.
+
+At the end of `prompts/audit-feature.md`, note the date, the tool, the model if shown, and one limitation of the prompts.
+
+Then create `portfolio/07-greenfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, describe one problem that you would have missed if you had read the generated text before writing your list.
+
+## Before you finish
+
+- [ ] Your list was committed before any use of AI.
+- [ ] Two links of the matrix were opened and checked.
+- [ ] Two errors were introduced, tested, and undone.
+- [ ] One input suggested by the assistant, or your own failure, was executed.
+- [ ] Each part has a decision, and the file says what was not verified.
+
+You may find no serious problem. In that case, the evidence that could have shown one is the result of the exercise.
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential information to the assistant. Remove the names of people from the interview before you attach it.
+:::
+
+[Module 7](../modules/module-07/index.qmd) · [Brownfield exercise](module-07-brownfield.qmd) · [All exercises](index.qmd)
