@@ -1,0 +1,778 @@
+---
+pagetitle: "Module 6 · Lesson 6.1 · Modern AI Coding Assistants"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-6-1.pdf) · [Course website](../../index.html)
+:::
+
+## Modern AI<br>Coding Assistants {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-6-1/team-office.jpg){alt="Developers at their desks in a bright office"}
+:::
+
+Exploring how AI is changing the way software is built, from code completion to agents that perform complete tasks.
+
+## The Evolution of Development Tools
+
+Each generation of tools took over a larger part of the mechanical work.
+
+:::: {.steps}
+
+::: {.item}
+### Text Editors
+Manual authoring, no assistance
+:::
+
+::: {.item}
+### IDEs
+Syntax highlighting, navigation, and automated refactoring
+:::
+
+::: {.item}
+### Code Completion
+Keyword and method suggestions
+:::
+
+::: {.item}
+### AI Coding Assistants
+Generate, explain, refactor, and test
+:::
+::::
+
+## What Is an AI<br>Coding Assistant? {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-6-1/keyboard-suggestions.jpg){alt="Hands on a keyboard in front of code suggestions"}
+:::
+
+A tool that uses a language model and the context of the project to support development activities.
+
+:::: {.icons}
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Generate and Refactor
+Write new code, restructure existing logic
+:::
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Document and Explain
+Draft documentation, clarify complex code
+:::
+
+::: {.item}
+![](images/icons/bug.svg)
+
+### Test and Debug
+Suggest test cases, investigate defects
+:::
+::::
+
+## Why AI Coding Assistants Matter {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-1/celebrating-team.jpg){alt="Team celebrating around a table"}
+
+::::: {.item}
+
+### Potential Benefits
+
+:::: {.arrows}
+
+::: {.item}
+### Faster development of some tasks
+:::
+
+::: {.item}
+### Less repetitive boilerplate
+:::
+
+::: {.item}
+### Easier start in unfamiliar code
+:::
+
+::: {.item}
+### Better developer experience
+:::
+::::
+
+AI assistants are now a common part of development workflows. The benefit depends on the task and on the verification.
+
+:::::
+
+::::::
+
+## From Code Completion to AI Collaboration
+
+:::::: {.split}
+
+::::: {.item}
+
+### Traditional Tools
+
+:::: {.cards .two}
+
+::: {.card .outline}
+### Keyword completion
+:::
+
+::: {.card .outline}
+### Method name suggestions
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Modern AI Assistants
+
+:::: {.cards .two}
+
+::: {.card}
+### Generate entire functions
+:::
+
+::: {.card}
+### Explain and review code
+:::
+
+::: {.card .wide}
+### Create tests and refactor systems
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+The scope of assistance has expanded from single tokens to changes in many files. The effort of verification grows with it.
+:::
+
+## The Modern AI Coding Assistant Landscape {.compact}
+
+Five tools, each with its own way of combining AI and developers. Situation in **December 2026**.
+
+:::: {.cards .five}
+
+::: {.card}
+### GitHub Copilot
+GitHub
+:::
+
+::: {.card}
+### Grok Build
+SpaceXAI, formerly Cursor
+:::
+
+::: {.card}
+### Claude Code
+Anthropic
+:::
+
+::: {.card}
+### Codex
+OpenAI
+:::
+
+::: {.card}
+### Antigravity
+Google
+:::
+::::
+
+::: {.warn}
+This market changes quickly. In 2026, Cursor changed its name, and Google announced the end of Jules. **Learn the practices, not only the product.**
+:::
+
+Tools that generate complete applications, such as Stitch and Lovable, appear in Module 12.
+
+## [TOOL DEEP-DIVE]{.tag}<br>GitHub Copilot {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-1/monitor-completion.jpg){alt="Monitor with a code completion suggestion"}
+
+::::: {.item}
+
+**Focus:** assistance inside the editor and on GitHub.
+
+:::: {.cards}
+
+::: {.card .bar}
+### Inline suggestions
+Completion while you type
+:::
+
+::: {.card .bar}
+### Chat and agent mode
+Questions and changes in several files
+:::
+
+::: {.card .bar}
+### Work on GitHub
+Code review and a cloud agent that opens pull requests
+:::
+::::
+
+:::::
+
+::::::
+
+## [TOOL DEEP-DIVE]{.tag}<br>Grok Build, Formerly Cursor {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-1/monitor-chat-editor.jpg){alt="Monitor with an editor and a conversation panel"}
+
+::::: {.item}
+
+**Focus:** a development environment designed around AI.
+
+:::: {.cards}
+
+::: {.card .bar}
+### Search in the project
+The agent finds the files related to the task
+:::
+
+::: {.card .bar}
+### Changes in several files
+Requested in a conversation, reviewed as a diff
+:::
+
+::: {.card .bar}
+### Editor, terminal, and web
+The same agent in different places
+:::
+::::
+
+:::::
+
+::::::
+
+The name changed on November 30, 2026. Older materials still say "Cursor".
+
+## [TOOL DEEP-DIVE]{.tag}<br>Claude Code {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-1/monitor-terminal.jpg){alt="Monitor with a terminal and code"}
+
+::::: {.item}
+
+**Focus:** an agent that works on the repository, created for the terminal.
+
+:::: {.cards}
+
+::: {.card .bar}
+### Reads, edits, and runs
+Files, commands, and tests, with permissions
+:::
+
+::: {.card .bar}
+### Project instructions
+A `CLAUDE.md` file in the repository
+:::
+
+::: {.card .bar}
+### Several environments
+Terminal, editors, desktop, and web
+:::
+::::
+
+:::::
+
+::::::
+
+## [TOOL DEEP-DIVE]{.tag}<br>Codex {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-1/robot-puzzle.jpg){alt="Robotic arm fitting pieces of a puzzle made of code"}
+
+::::: {.item}
+
+**Focus:** software engineering tasks delegated to an agent.
+
+:::: {.cards}
+
+::: {.card .bar}
+### Features and corrections
+From a description of the task
+:::
+
+::: {.card .bar}
+### Local or remote
+On your computer or in the cloud
+:::
+
+::: {.card .bar}
+### Several environments
+Desktop application, editors, and terminal
+:::
+::::
+
+:::::
+
+::::::
+
+## [TOOL DEEP-DIVE]{.tag}<br>Google Antigravity {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-1/digital-figure.jpg){alt="Digital figure in front of a bright network"}
+
+::::: {.item}
+
+**Focus:** agents that plan and perform longer tasks.
+
+:::: {.cards}
+
+::: {.card .bar}
+### Plan before code
+The implementation plan can be reviewed first
+:::
+
+::: {.card .bar}
+### Evidence of the work
+Walkthroughs and screenshots for the reviewer
+:::
+
+::: {.card .bar}
+### Local or remote
+Application, terminal, editors, and remote agents
+:::
+::::
+
+:::::
+
+::::::
+
+Google recommends it to the users of **Jules**, which closes on December 31, 2026.
+
+## Comparing Coding Assistants {.dense}
+
+| Tool | Where it works | Consider it when |
+|---|---|---|
+| GitHub Copilot | Many editors, terminal, GitHub | The team already works with GitHub and wants to keep its editor |
+| Grok Build | Its own editor, terminal, web | The team accepts an editor designed around AI |
+| Claude Code | Terminal, editors, desktop, web | The work involves the repository and its commands |
+| Codex | Desktop, editors, terminal, cloud | Tasks can be described and delegated |
+| Antigravity | Application, terminal, editors, remote | Plans and evidence of longer tasks will be reviewed |
+
+The five tools are increasingly similar. Check the official documentation on the day of your decision.
+
+## Common Capabilities {.dense}
+
+:::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/code-slash.svg)
+
+### Generate
+Write functions, classes, and modules
+:::
+
+::: {.card}
+![](images/icons/chat-dots.svg)
+
+### Explain
+Clarify unfamiliar code in plain language
+:::
+
+::: {.card}
+![](images/icons/arrow-repeat.svg)
+
+### Refactor
+Improve the structure without changing the behavior
+:::
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Test
+Create unit and integration test cases
+:::
+
+::: {.card}
+![](images/icons/file-text.svg)
+
+### Document
+Draft comments and API documentation
+:::
+
+::: {.card}
+![](images/icons/bug.svg)
+
+### Debug
+Investigate and explain defects
+:::
+::::
+
+The differences are mainly in the workflow, the permissions, the models, and the price.
+
+## Human-AI<br>Collaborative<br>Development {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-1/human-hologram.jpg){alt="Developer working beside a holographic figure"}
+:::
+
+Good workflows do not replace the developer. Human knowledge guides the AI, and the AI accelerates part of the work.
+
+:::: {.steps}
+
+::: {.item}
+### Developer Intent
+What must change, and why
+:::
+
+::: {.item}
+### AI Generates
+A proposal with limited scope
+:::
+
+::: {.item}
+### Human Reviews
+Reading, running, and testing
+:::
+
+::: {.item}
+### Ship and Iterate
+The result guides the next request
+:::
+::::
+
+## AI Is Not the Developer {.compact}
+
+:::::: {.split}
+
+::::: {.item}
+
+### AI Can
+
+:::: {.cards}
+
+::: {.card}
+### Suggest and generate
+:::
+
+::: {.card}
+### Review and explain
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Humans Are Responsible For
+
+:::: {.cards}
+
+::: {.card .bar}
+### Architecture and design decisions
+:::
+
+::: {.card .bar}
+### Validation and testing
+:::
+
+::: {.card .bar}
+### Deployment and accountability
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+The professional responsibility for the code and for the behavior of the system remains human.
+:::
+
+## [GREENFIELD EXAMPLE]{.tag}<br>BlueVelvet Music Store: New Development {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-1/glowing-blueprint.jpg){alt="Blueprint with a holographic building on a desk"}
+
+::::: {.item}
+
+When a project begins, AI can draft entities, services, and tests in minutes.
+
+The time saved in the draft is needed for the **review**.
+
+:::::
+
+::::::
+
+:::: {.cards .three .numbered-cards}
+
+::: {.card}
+### Generate entities and data models
+:::
+
+::: {.card}
+### Draft controllers and services
+:::
+
+::: {.card}
+### Generate tests and documentation
+:::
+::::
+
+## [BROWNFIELD EXAMPLE]{.tag}<br>Sparkling Waters: Existing Code {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-1/old-new-servers.jpg){alt="Room with old and new servers"}
+
+::::: {.item}
+
+AI can read the two applications of the hostel and help to explain how they are connected.
+
+Each explanation must be **confirmed in the code**.
+
+:::::
+
+::::::
+
+:::: {.cards .three .numbered-cards}
+
+::: {.card}
+### Explain the existing architecture
+:::
+
+::: {.card}
+### Refactor small parts with protection
+:::
+
+::: {.card}
+### Generate the missing tests
+:::
+::::
+
+## Benefits of AI<br>Coding Assistants {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-1/dashboard-celebration.jpg){alt="Team celebrating in front of dashboards"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Faster first drafts
+Boilerplate generated in seconds
+:::
+
+::: {.card}
+### Easier onboarding
+Explanations of unfamiliar code on demand
+:::
+
+::: {.card}
+### Less repetitive work
+More attention to the difficult problems
+:::
+::::
+
+::: {.info}
+Measured results vary. One experiment found a task completed **56% faster**. Another found experienced developers **19% slower** in their own repositories.
+:::
+
+## Risks and Limitations {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card .bar}
+### Hallucinated code
+Plausible but incorrect
+:::
+
+::: {.card .bar}
+### Security vulnerabilities
+Unsafe patterns
+:::
+
+::: {.card .bar}
+### Poor architectural decisions
+Hard to undo later
+:::
+
+::: {.card .bar}
+### Overreliance
+Skills lose practice
+:::
+
+::: {.card .bar}
+### Reduced understanding
+Code that nobody can explain
+:::
+::::
+
+AI assistants write with the same confidence when the code is right and when it is subtly wrong, insecure, or incompatible with the architecture.
+
+::: {.warn}
+Generated code requires careful human review before it reaches production.
+:::
+
+## AI-generated code is code written by someone else. {.statement}
+
+The origin does not change the responsibility. Treat it like any external contribution.
+
+:::: {.cards .two}
+
+::: {.card}
+### Review It
+Read every line before accepting it
+:::
+
+::: {.card}
+### Test It
+Check the behavior with automated tests
+:::
+
+::: {.card}
+### Validate It
+Check the security and the requirement
+:::
+
+::: {.card}
+### Maintain It
+Own it as if you had written it
+:::
+::::
+
+## Choosing the Right Tool {.dense .tight}
+
+There is no universal winner. The best assistant fits the workflow of the team and the needs of the project.
+
+| Question | What to observe |
+|---|---|
+| **Workflow** | Do you work in an editor, in a terminal, or with delegated tasks? |
+| **Automation** | Does the tool suggest or execute? Which actions need your permission? |
+| **Technology** | Does it work well with your language, framework, and version? |
+| **Data** | Where does the code go, and does your organization allow it? |
+| **Cost** | How is the use charged, and what is free for students? |
+
+Try two tools with the **same task** from your project before you decide.
+
+## The Future<br>of Software<br>Development {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-6-1/cloud-holograms.jpg){alt="Holographic cloud over a control room"}
+:::
+
+The work is moving from writing every line to specifying, directing, and verifying.
+
+:::: {.steps}
+
+::: {.item}
+### Today
+AI suggests and performs limited tasks. Humans decide
+:::
+
+::: {.item}
+### Near Term
+More work with agents in reviews and tests
+:::
+
+::: {.item}
+### Emerging
+Agents in DevOps and in delivery pipelines
+:::
+::::
+
+These are tendencies, not guarantees.
+
+## Key Takeaways {.compact}
+
+:::: {.objectives}
+
+::: {.item}
+### AI is changing development
+From completion to delegated tasks
+:::
+
+::: {.item}
+### Different tools, different workflows
+Choose according to the needs of the team
+:::
+
+::: {.item}
+### AI assists the whole lifecycle
+Design, code, test, review, and delivery
+:::
+
+::: {.item}
+### Human oversight remains essential
+Accountability is never transferred to the AI
+:::
+
+::: {.item}
+### Review all generated code
+Like code from any other contributor
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-1/sticky-wall-meeting.jpg){alt="Team discussing in front of a wall with sticky notes"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Which tool interests you most?
+What would you test first?
+:::
+
+::: {.card .outline}
+### Which activity benefits most from AI?
+Testing? Refactoring? Documentation? Onboarding?
+:::
+
+::: {.card .outline}
+### Which risks concern you most?
+Security? Overreliance? Loss of quality?
+:::
+
+::: {.card .outline}
+### How will AI change engineering in ten years?
+What will the role of the developer be?
+:::
+::::

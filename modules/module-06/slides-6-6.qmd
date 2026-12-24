@@ -1,0 +1,908 @@
+---
+pagetitle: "Module 6 · Lesson 6.6 · Brownfield Example: Understanding and Improving Existing Code"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-6-6.pdf) · [Course website](../../index.html)
+:::
+
+## Brownfield<br>Refactoring with AI {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-6-6/women-monitors.jpg){alt="Developers at monitors in a bright room"}
+:::
+
+Understanding before changing, reducing technical debt, and improving existing code: a case study with the **Sparkling Waters Hostel**.
+
+## Introducing<br>Sparkling<br>Waters Hostel {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-6/green-terminal.jpg){alt="Old computer with a green screen on a hotel desk"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### The System
+- Registration and consultation of guests, built around 2020
+- Two Spring Boot applications
+- Pages in HTML, CSS, JavaScript, and Bootstrap
+- Authentication and two roles in the front end
+:::
+
+::: {.card .outline}
+### The Challenge
+The challenge is not creation. It is **evolution**.
+:::
+::::
+
+The system does **not** manage reservations, although the name suggests it.
+
+## Why Refactor Existing Systems? {.compact}
+
+The quality of the code tends to degrade. Each neglected problem makes the next change slower.
+
+:::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/link-45deg.svg)
+
+### Technical Debt
+Shortcuts that charge interest
+:::
+
+::: {.card}
+![](images/icons/exclamation-triangle.svg)
+
+### Missing Tests
+No protection for changes
+:::
+
+::: {.card}
+![](images/icons/box.svg)
+
+### Large Classes
+Too many responsibilities
+:::
+
+::: {.card}
+![](images/icons/diagram-3.svg)
+
+### Complex Dependencies
+Modules strongly connected
+:::
+::::
+
+Which of these exist in Sparkling Waters? The answer must come from the code.
+
+## Brownfield Development Workflow
+
+:::: {.process}
+
+::: {.item}
+### Existing Code
+Know what exists
+:::
+
+::: {.item}
+### Understanding
+Design, dependencies, and intentions
+:::
+
+::: {.item}
+### Analysis
+Problems and risks
+:::
+
+::: {.item}
+### Refactoring
+Clearer structure
+:::
+
+::: {.item}
+### Testing
+The same behavior
+:::
+::::
+
+AI can assist in every stage, without replacing the judgment of the developer.
+
+::: {.info}
+In this lesson, the tests appear **before** the refactoring. They are the reference for "the same behavior".
+:::
+
+## Step 1: Understanding<br>the Code {.photo-left .dense .tight}
+
+::: {.photo}
+![](images/lesson-6-6/glasses-monitor.jpg){alt="Developer with glasses in front of a monitor"}
+:::
+
+::: {.info}
+**Prompt:** "Act as a Software Maintainer. Explain the responsibilities of this controller."
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Main Responsibilities
+Five operations on guests
+:::
+
+::: {.card .outline}
+### Dependencies
+`CustomerRepository`
+:::
+
+::: {.card .outline}
+### Collaborators
+The front end, which calls it through HTTP
+:::
+
+::: {.card .outline}
+### Architectural Role
+The entry to the back end
+:::
+::::
+
+Controller: `CustomerServicesController`
+
+## Step 2: Identifying Code Smells {.dense .tight}
+
+::: {.info}
+**Prompt:** "Analyze these classes and identify code smells. Give the file and the lines."
+:::
+
+| Candidate | Evidence | Conclusion |
+|---|---|---|
+| Duplicated code | "Does the guest exist?" is written three times | Confirmed |
+| Dead code | `translateModelToCustomer()` is never called in the front end | Confirmed |
+| Forgotten debug code | `System.out.println(customerModel)` in the update | Confirmed |
+| Long methods | The longest in the controllers have about seven lines | Not found |
+| Large classes | The long ones are only getters and setters | Not found |
+
+AI accelerates the search. A list without lines describes the **average** system.
+
+## [EXAMPLE]{.tag}<br>The Same Check, Three Times {.dense}
+
+```{.java code-line-numbers="false"}
+Optional<Customer> existing = this.repository.findById(id);
+if(!existing.isPresent()){
+    throw new CustomerNotFoundException("Customer not found with id: " + id);
+}
+```
+
+:::::: {.split}
+
+::::: {.item}
+
+This block is in `updateCustomer` and in `deleteCustomer`. A variation of it is in `getCustomer`.
+
+:::::
+
+::::: {.item}
+
+**The cost:** a change in the rule or in the message must be made in three places.
+
+:::::
+
+::::::
+
+::: {.warn}
+It is a small problem. A small problem is the best place to **learn the process**.
+:::
+
+## Step 3: Generating Missing Tests {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+::: {.info}
+**Prompt:** "Write tests that record the current behavior of this controller. Do not change the code."
+:::
+
+The existing tests only check that each application starts. They would not notice a wrong refactoring.
+
+:::::
+
+::::: {.item}
+
+:::: {.steps}
+
+::: {.item}
+### Usual Operations
+List, read, create, update, and delete
+:::
+
+::: {.item}
+### Cases That Fail
+A guest that does not exist, in **each** operation
+:::
+
+::: {.item}
+### Execution on the Original Code
+All must pass before any change
+:::
+::::
+
+:::::
+
+::::::
+
+These are **characterization tests**. They record what the system does, right or wrong. Here, there are eight.
+
+## Step 4: Suggesting Refactorings {.dense}
+
+::: {.info}
+**Prompt:** "Suggest refactoring opportunities and explain the benefit and the cost of each one."
+:::
+
+:::: {.cards .two}
+
+::: {.card}
+### Extract Method
+The check written three times becomes one method. **Accepted**
+:::
+
+::: {.card}
+### Extract Service
+Business logic leaves the controller. There is almost none today. **Later**
+:::
+
+::: {.card}
+### Introduce Facade
+Simplifies a complex subsystem. There is none. **Rejected**
+:::
+
+::: {.card}
+### Improve Dependency Injection
+`CustomerService` creates its own `RestTemplate`. **Accepted**
+:::
+::::
+
+The assistant suggests. The decision depends on this system and on its next changes.
+
+## [EXAMPLE]{.tag}<br>Extract Method {.dense .tight}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Before
+
+```{.java code-line-numbers="false"}
+Optional<Customer> existing =
+  this.repository.findById(id);
+if(!existing.isPresent()){
+  throw new CustomerNotFoundException(
+    "Customer not found with id: " + id);
+}
+this.repository.deleteById(id);
+```
+
+:::::
+
+::::: {.item}
+
+### After
+
+```{.java code-line-numbers="false"}
+findCustomer(id);
+this.repository.deleteById(id);
+
+// used by the three operations
+private Customer findCustomer(Long id) {
+  return repository.findById(id)
+    .orElseThrow(() ->
+      new CustomerNotFoundException(
+        "Customer not found with id: " + id));
+}
+```
+
+:::::
+
+::::::
+
+The eight tests pass before and after the change. The controller has five lines less, and the rule is in **one place**.
+
+## [WHAT THE TESTS FOUND]{.tag}<br>A Simplification That Changes the Behavior {.dense}
+
+"`findCustomer` returns a value that nobody uses in `deleteCustomer`. The line can be removed."
+
+:::: {.cards .two}
+
+::: {.card .light}
+### With the line
+`DELETE /customers/999` returns **404**, guest not found
+:::
+
+::: {.card}
+### Without the line
+`DELETE /customers/999` returns **500**, internal error
+:::
+::::
+
+::: {.danger}
+7 of the 8 tests pass. Only the test that deletes a guest that does **not exist** finds the error.
+:::
+
+The suggestion is plausible, and the code becomes shorter. Without that test, the change would probably be accepted.
+
+## Step 5: Checking Cohesion {.dense}
+
+| Class | Responsibility | Divide it? |
+|---|---|---|
+| `CustomerServicesController` | Operations of the guest API | No |
+| `CustomerService` | Calls to the back end | No |
+| `CustomerController` | Pages of guests **and** institutional pages | Perhaps |
+
+When a class does one thing well, it is easier to read, to test, and to change.
+
+::: {.info}
+A common answer is "the controller handles authentication, validation, and persistence". In this system, it would be **invented**.
+:::
+
+## Step 6: Reducing<br>Duplication {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-6/twin-stones.jpg){alt="Two almost identical white stones side by side"}
+:::
+
+::: {.info}
+**Prompt:** "Identify duplicated logic and propose reusable abstractions."
+:::
+
+:::: {.icons}
+
+::: {.item}
+![](images/icons/share.svg)
+
+### Shared Code
+One source for the repeated logic
+:::
+
+::: {.item}
+![](images/icons/tools.svg)
+
+### Utility Classes
+Common helpers, in small number
+:::
+
+::: {.item}
+![](images/icons/shield-check.svg)
+
+### Common Validation
+Rules in a single place
+:::
+::::
+
+`Customer` and `CustomerModel` exist in **both** applications. Sharing them would connect the two versions. Not every duplication should be removed.
+
+## Step 7: Introducing Design Patterns {.dense}
+
+::: {.info}
+**Prompt:** "Identify opportunities to apply design patterns. For each one, say which problem it solves here."
+:::
+
+| Pattern | In Sparkling Waters |
+|---|---|
+| Repository | Already used |
+| Front Controller | Supplied by Spring MVC |
+| Facade | No subsystem to simplify |
+| Strategy | No behavior that varies |
+
+AI recognizes opportunities quickly, also where there is **no problem to solve**.
+
+## Example: When a Facade Helps {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Without a Facade
+
+:::: {.layers}
+
+::: {.item}
+### Controller
+:::
+
+::: {.item}
+### Services A, B, C, and D
+:::
+::::
+
+The controller depends on **four** services.
+
+:::::
+
+::::: {.item}
+
+### With a Facade
+
+:::: {.layers}
+
+::: {.item}
+### Controller
+:::
+
+::: {.item}
+### Facade
+:::
+
+::: {.item}
+### Services A, B, C, and D
+:::
+::::
+
+The controller depends on **one** class, which coordinates the four.
+
+:::::
+
+::::::
+
+In Sparkling Waters, the controller of the front end already depends on a single service. A facade would add a class and solve nothing.
+
+## Step 8: Improving<br>Testability {.photo-left .dense .tight}
+
+::: {.photo}
+![](images/lesson-6-6/window-laptop.jpg){alt="Developer at a laptop beside a window"}
+:::
+
+::: {.info}
+**Prompt:** "Refactor this class to improve unit testing."
+:::
+
+### Today, in `CustomerService`
+
+```{.java code-line-numbers="false"}
+private final RestTemplate
+  restTemplate = new RestTemplate();
+```
+
+:::: {.cards}
+
+::: {.card}
+### Dependency Injection
+Receive the `RestTemplate` in the constructor, and replace it in the tests
+:::
+
+::: {.card}
+### Reduced Coupling
+Test the class without starting the back end
+:::
+::::
+
+An interface for a single implementation is not necessary.
+
+## Step 9: Modernizing Legacy Code {.dense}
+
+::: {.info}
+**Prompt:** "Suggest modernization opportunities for this module."
+:::
+
+:::: {.cards .two}
+
+::: {.card}
+### Supported Version of Spring Boot
+Today it is 2.0, with Java 8
+:::
+
+::: {.card}
+### Validation of the Data
+A long name of a state returns error 500
+:::
+
+::: {.card}
+### Clearer Status Codes
+The redirect 307 repeats the registration
+:::
+
+::: {.card}
+### New HTTP Client
+`RestTemplate` will be removed from Spring in the future
+:::
+::::
+
+::: {.warn}
+Modernization often **changes the behavior**. Do it separately from the refactoring, in another commit and with other tests.
+:::
+
+## Step 10: Security-<br>Oriented Review {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-6/circuit-padlock.jpg){alt="Padlock on a circuit board"}
+:::
+
+::: {.info}
+**Prompt:** "Review both applications for security concerns. Give the evidence."
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Authorization
+The back end accepts any request
+:::
+
+::: {.card}
+### Validation
+No field of the form is checked
+:::
+
+::: {.card}
+### Error Handling
+Failures reach the user as error 500
+:::
+
+::: {.card}
+### Data Exposure
+The README publishes the passwords
+:::
+::::
+
+## Refactoring Safely
+
+:::: {.cycle}
+
+::: {.item}
+### Run the Tests
+All pass on the current code
+:::
+
+::: {.item}
+### Refactor
+One small change
+:::
+
+::: {.item}
+### Validate
+The same tests, without modifications
+:::
+
+::: {.item}
+### Record
+One commit, or return to the previous one
+:::
+::::
+
+::: {.success}
+A safe refactoring does not change the observable behavior, only the internal structure.
+:::
+
+## Reviewing AI<br>Suggestions {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-6/lamp-architect.jpg){alt="Person examining plans under a lamp"}
+:::
+
+Before accepting a refactoring:
+
+:::: {.cards}
+
+::: {.card}
+### Is the behavior preserved?
+The same inputs, the same results, and the same **errors**
+:::
+
+::: {.card}
+### Is it easier to maintain?
+For the next person, not only for you
+:::
+
+::: {.card}
+### Is the architecture respected?
+Conventions and boundaries
+:::
+
+::: {.card}
+### Is the complexity justified?
+No unnecessary abstraction
+:::
+::::
+
+## Sparkling Waters: End-to-End Workflow
+
+:::: {.process}
+
+::: {.item}
+![](images/icons/archive.svg)
+
+### Legacy Code
+:::
+
+::: {.item}
+![](images/icons/search.svg)
+
+### AI Analysis
+:::
+
+::: {.item}
+![](images/icons/lightbulb.svg)
+
+### Suggestions
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Developer Review
+:::
+
+::: {.item}
+![](images/icons/bug.svg)
+
+### Testing
+:::
+::::
+
+AI accelerates the process, and every decision needs a person.
+
+In this example: three smells confirmed, eight tests, one accepted extraction, and one rejected simplification.
+
+## Potential Benefits<br>of AI-Assisted<br>Refactoring {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-6/rocket-launch.jpg){alt="Rocket taking off at sunset"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Faster Comprehension
+Explanations of unfamiliar code
+:::
+
+::: {.card}
+### Less Technical Debt
+Problems found and treated in small steps
+:::
+
+::: {.card}
+### Easier Maintenance
+Clearer structure
+:::
+::::
+
+Measure in your own project before quoting numbers.
+
+## Risks of AI-Assisted Refactoring {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card .bar}
+### Changes in Behavior
+Subtle differences in the logic
+:::
+
+::: {.card .bar}
+### Wrong Assumptions
+The context was misunderstood
+:::
+
+::: {.card .bar}
+### Overengineering
+Unnecessary abstraction
+:::
+
+::: {.card .bar}
+### Architectural Violations
+Conventions of the project ignored
+:::
+
+::: {.card .bar}
+### New Defects
+Introduced while others are corrected
+:::
+::::
+
+::: {.danger}
+Testing remains essential. Shorter and more elegant code also needs validation.
+:::
+
+## Human Responsibilities
+
+:::::: {.split}
+
+::::: {.item}
+
+### AI Can
+
+:::: {.cards}
+
+::: {.card}
+### Analyze and explain code
+:::
+
+::: {.card}
+### Suggest refactorings
+:::
+
+::: {.card}
+### Draft tests
+:::
+
+::: {.card}
+### Identify patterns and smells
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Humans Must
+
+:::: {.cards}
+
+::: {.card .outline}
+### Own the design decisions
+:::
+
+::: {.card .outline}
+### Validate the correctness
+:::
+
+::: {.card .outline}
+### Run and interpret the tests
+:::
+
+::: {.card .outline}
+### Answer for the deployment and its consequences
+:::
+::::
+
+:::::
+
+::::::
+
+## Lessons Learned {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-6/pair-pointing.jpg){alt="Two developers pointing at a monitor"}
+:::
+
+:::: {.steps}
+
+::: {.item}
+### Comprehension
+Evidence in the lines, not in the name of the system
+:::
+
+::: {.item}
+### Tests
+Written before the change, including the cases that fail
+:::
+
+::: {.item}
+### Refactoring
+Small, reviewed, and with the same behavior
+:::
+
+::: {.item}
+### Modernization
+A separate change, with its own tests
+:::
+::::
+
+A code smell that was **not** found is also a result.
+
+## Greenfield vs. Brownfield Development {.dense}
+
+| Greenfield | Brownfield |
+|---|---|
+| Generate code | Understand code |
+| Create features | Improve features |
+| Implement the architecture | Respect the existing architecture |
+| Risk: accept plausible code | Risk: change the behavior without noticing |
+| Reference: the acceptance criteria | Reference: the current behavior |
+
+Both benefit from AI, in different ways. The **questions** and the **risks** are not the same.
+
+## Key Takeaways {.dense}
+
+:::: {.steps}
+
+::: {.item}
+### Much of the Work Is Brownfield
+Maintenance and evolution are common
+:::
+
+::: {.item}
+### Understand Before Changing
+Comprehension is the first step
+:::
+
+::: {.item}
+### AI Accelerates Refactoring
+It does not replace engineering judgment
+:::
+
+::: {.item}
+### Preserve the Behavior
+Including the behavior in case of error
+:::
+
+::: {.item}
+### Humans Validate
+Tests and review are not optional
+:::
+::::
+
+## Conclusion
+
+:::: {.cards .three}
+
+::: {.card}
+### Comprehension
+AI helps to understand unfamiliar code sooner
+:::
+
+::: {.card}
+### Improvement
+AI points to opportunities that are easy to miss
+:::
+
+::: {.card}
+### Discipline
+Developers combine the assistance with engineering rigor
+:::
+::::
+
+::: {.success}
+Refactoring improves the structure. AI makes it faster. **Tests and people make it safe.**
+:::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-6/workshop-smiles.jpg){alt="Team in a workshop with documents on the table"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Most Valuable Activity
+Which step would help your team most?
+:::
+
+::: {.card .outline}
+### Biggest Risk
+What concerns you when you change an old system?
+:::
+
+::: {.card .outline}
+### AI and Comprehension
+How do you check an explanation of unfamiliar code?
+:::
+
+::: {.card .outline}
+### First Priority
+Which problem of Sparkling Waters would you correct first?
+:::
+::::

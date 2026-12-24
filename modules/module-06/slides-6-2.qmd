@@ -1,0 +1,967 @@
+---
+pagetitle: "Module 6 · Lesson 6.2 · AI-Powered Code Generation"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-6-2.pdf) · [Course website](../../index.html)
+:::
+
+## AI-Powered<br>Code Generation {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-6-2/evening-office.jpg){alt="Developers in an office at the end of the day"}
+:::
+
+Programming in collaboration with AI, from the requirement to working software.
+
+## What Is AI-Powered<br>Code Generation? {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-6-2/code-overlay.jpg){alt="Developer in front of a monitor with code"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### From Prompt to Code
+Implementations created from descriptions in natural language and from the context of the project
+:::
+
+::: {.card}
+### Less Boilerplate
+Repetitive structure and configuration drafted by the tool
+:::
+
+::: {.card}
+### Support for the Engineer
+Assistance during the whole implementation
+:::
+::::
+
+## Completion, Chat, and Agent {.dense}
+
+:::: {.cards .three}
+
+::: {.card}
+### Completion
+You type, and the tool suggests the **next lines**.
+
+**You review:** a few lines, immediately
+:::
+
+::: {.card}
+### Chat
+You ask, and the tool answers or **proposes a change**.
+
+**You review:** the answer and the diff
+:::
+
+::: {.card}
+### Agent
+You describe a task, and the tool **reads, edits, and runs** what it needs.
+
+**You review:** the plan, all the changed files, and the tests
+:::
+::::
+
+::: {.info}
+The larger the autonomy, the clearer the task must be, and the more there is to review.
+:::
+
+Accepting a suggestion with one key is also a decision.
+
+## Why Code Generation Matters {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-2/cheering-developer.jpg){alt="Developer celebrating at a desk"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Faster Start
+Less time between the idea and the first running version
+:::
+
+::: {.item}
+### Less Repetition
+More attention to the problems that need people
+:::
+
+::: {.item}
+### Learning
+Examples and explanations during the work
+:::
+::::
+
+:::::
+
+::::::
+
+These are potential benefits. The time of the review is part of the calculation.
+
+## From Requirements to Code
+
+:::: {.layers}
+
+::: {.item}
+### Requirements
+What the software must do
+:::
+
+::: {.item}
+### Architecture
+Where the new code belongs
+:::
+
+::: {.item}
+### Prompt
+The task, the context, and the constraints
+:::
+
+::: {.item}
+### Generated Code
+A proposal to be reviewed
+:::
+::::
+
+AI participates in the implementation. What it receives from the previous steps defines what it can get right.
+
+## What Can<br>AI Generate? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-2/neon-documents.jpg){alt="Neon icons of code files"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Domain Classes
+Entities, interfaces, and value objects
+:::
+
+::: {.card}
+### Controllers and Services
+REST APIs and business logic
+:::
+
+::: {.card}
+### Repositories
+Persistence and queries
+:::
+
+::: {.card}
+### Tests and Documentation
+Unit tests, Javadoc, and README
+:::
+::::
+
+An assistant can draft **a complete feature**. The question is how much you can review at once.
+
+## Code Generation Prompt Example {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Example Prompt
+
+```
+Generate a Spring Boot entity
+for Product.
+
+Include:
+- JPA annotations
+- Validation rules:
+  the name is required,
+  the price is positive
+- Javadoc comments
+```
+
+:::::
+
+::::: {.item}
+
+### What You Get
+An annotated and documented entity, ready for **review**.
+
+::: {.info}
+Specific rules produce specific code. "Validation rules" alone lets the assistant invent them.
+:::
+
+:::::
+
+::::::
+
+## Generating Domain Classes
+
+AI can draft the domain model of **BlueVelvet Music Store**:
+
+:::: {.cards .three-two}
+
+::: {.card .outline}
+### Product
+:::
+
+::: {.card .outline}
+### Customer
+:::
+
+::: {.card .outline}
+### Order
+:::
+
+::: {.card .outline}
+### ShoppingCart
+:::
+
+::: {.card .outline}
+### Payment
+:::
+::::
+
+The names are easy. Review the **relationships** and the data: a payment belongs to an order, and the store does not keep card numbers.
+
+## Generating REST APIs {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Prompt
+
+```
+Generate a Spring Boot REST
+controller for product
+management.
+```
+
+**Goal:** create, read, update, and delete operations, with validation, error handling, and OpenAPI documentation.
+
+The prompt does not mention the goal. **Write it there.**
+
+:::::
+
+::::: {.item}
+
+:::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/diagram-3.svg)
+
+### CRUD Endpoints
+:::
+
+::: {.card}
+![](images/icons/shield-check.svg)
+
+### Validation
+:::
+
+::: {.card}
+![](images/icons/exclamation-triangle.svg)
+
+### Error Handling
+:::
+
+::: {.card}
+![](images/icons/file-text.svg)
+
+### Documentation
+:::
+::::
+
+:::::
+
+::::::
+
+## Generating Service Classes {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-2/lamp-monitors.jpg){alt="Hands on a keyboard in front of monitors"}
+
+::::: {.item}
+
+### Prompt
+
+```
+Generate a ProductService
+following Spring best
+practices.
+```
+
+- Skeleton of the business logic
+- Dependency injection
+- Input validation
+- Contract of the service
+
+:::::
+
+::::::
+
+"Best practices" is vague. The rules of the business must come from you.
+
+## Generating Repository Classes {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Prompt
+
+```
+Generate Spring Data
+repositories for the
+BlueVelvet domain model.
+```
+
+Covers `Product`, `Customer`, `Order`, `ShoppingCart`, and `Payment`.
+
+:::::
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .bar}
+### Repository Interfaces
+Extend `JpaRepository`, with the types of the entity and its key
+:::
+
+::: {.card .bar}
+### Custom Queries
+JPQL and queries derived from the method name
+:::
+
+::: {.card .bar}
+### Persistence Operations
+Save, find, and delete, supplied by the framework
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+Does every entity need its own repository? If the items belong to the cart, perhaps not.
+:::
+
+## Generating<br>User Interfaces {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-2/store-screens.jpg){alt="Laptop and phone with the pages of an online store"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### HTML Structure
+Semantic and accessible elements
+:::
+
+::: {.card .outline}
+### CSS Styling
+Responsive layouts, with or without Bootstrap
+:::
+
+::: {.card .outline}
+### JavaScript
+Interaction and dynamic behavior
+:::
+::::
+
+From the prompt to a page that can be tried in minutes. Use it to **talk to users**, and check accessibility and real data before production.
+
+## Generating Unit Tests {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card}
+### Test Cases
+The usual path of each service method
+:::
+
+::: {.card}
+### Edge Cases
+Null inputs, limits, and empty collections
+:::
+
+::: {.card}
+### Mocking
+Dependencies replaced with Mockito
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Prompt
+
+```
+Generate JUnit tests for
+ProductService.
+
+Include edge cases, validation
+scenarios, and Mockito mocks.
+```
+
+:::::
+
+::::::
+
+::: {.warn}
+Tests generated **from the code** may confirm its errors. Ask for tests **from the acceptance criteria**.
+:::
+
+## Generating<br>Documentation {.photo-left}
+
+::: {.photo}
+![](images/lesson-6-2/laptop-writing.jpg){alt="Developer writing at a laptop"}
+:::
+
+:::: {.icons}
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Javadoc
+Drafts of class and method documentation
+:::
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### README Sections
+Installation, overview, and examples of use
+:::
+
+::: {.item}
+![](images/icons/globe.svg)
+
+### API Documentation
+Descriptions and summaries in the OpenAPI format
+:::
+::::
+
+Lesson 6.4 is about this subject.
+
+## BlueVelvet: A Complete Feature
+
+**Feature: Product Catalog.** AI can draft each part of a vertical slice:
+
+:::: {.process}
+
+::: {.item}
+### Entity
+:::
+
+::: {.item}
+### Repository
+:::
+
+::: {.item}
+### Service
+:::
+
+::: {.item}
+### Controller
+:::
+
+::: {.item}
+### Tests and Docs
+:::
+::::
+
+A vertical slice crosses all the layers and delivers something that a user can try.
+
+## Generate Incrementally {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+::: {.warn}
+**Avoid:** "Generate the entire application." Large and vague requests produce results that are hard to review.
+:::
+
+::: {.success}
+**Prefer:** small tasks, with a clear scope and explicit constraints.
+:::
+
+Review and test **each step** before the next one. An error in the entity is copied to all the other layers.
+
+:::::
+
+::::: {.item}
+
+:::: {.steps}
+
+::: {.item}
+### Generate Entities
+:::
+
+::: {.item}
+### Generate Repositories
+:::
+
+::: {.item}
+### Generate Services
+:::
+
+::: {.item}
+### Generate Controllers
+:::
+
+::: {.item}
+### Generate Tests
+:::
+::::
+
+:::::
+
+::::::
+
+Tests appear last in the list, but they should accompany each step.
+
+## AI Works Best with Context {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Poor Prompt
+
+```
+Generate code.
+```
+
+Without context, the answer is generic and probably useless.
+
+:::::
+
+::::: {.item}
+
+### Better Prompt
+
+```
+Generate a Spring Boot service
+for product management using
+Java 25 and Spring Data JPA.
+
+Follow the layers of our
+architecture: controller,
+service, repository.
+Use ProductRepository, attached.
+```
+
+Technologies, architecture, and existing code guide the answer.
+
+:::::
+
+::::::
+
+## What the Assistant Sees {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Usually in the Context
+
+- The open file and the selected code
+- Files found by a search in the project
+- The instructions of the repository
+- The conversation and the results of commands
+
+:::::
+
+::::: {.item}
+
+### Often Missing
+
+- The requirement and the reason for the change
+- Decisions that nobody wrote
+- The version in use, if no file shows it
+- Another application that uses the code
+
+:::::
+
+::::::
+
+::: {.info}
+When a suggestion does not fit the project, ask first **what the assistant did not see**.
+:::
+
+Module 3 explains how to select the context.
+
+## Reviewing<br>Generated Code {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-2/reviewer-lamp.jpg){alt="Developer with glasses reviewing code under a lamp"}
+:::
+
+:::: {.cards}
+
+::: {.card .bar}
+### Correctness
+Does it do what the requirement says?
+:::
+
+::: {.card .bar}
+### Security
+Is it free of injection, exposed secrets, and unsafe code?
+:::
+
+::: {.card .bar}
+### Architecture
+Does it follow the decisions of the team?
+:::
+
+::: {.card .bar}
+### Maintainability
+Is it readable, testable, and easy to change?
+:::
+::::
+
+::: {.warn}
+Generated code is **not** ready for production by default.
+:::
+
+## Common Problems in AI-Generated Code {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-2/error-screen.jpg){alt="Broken monitor with system error messages"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card}
+### Defects
+Logic errors that survive a quick reading
+:::
+
+::: {.card}
+### Security Flaws
+SQL injection, exposed credentials, unsafe defaults
+:::
+
+::: {.card}
+### Nonexistent or Old APIs
+Invented packages and removed methods
+:::
+
+::: {.card}
+### Wrong Assumptions
+Inferences that do not match your system
+:::
+::::
+
+:::::
+
+::::::
+
+In 576,000 generated samples, the average rate of **packages that do not exist** was at least 5% in commercial models and 21% in open ones.
+
+## Human Responsibilities Remain
+
+:::::: {.split}
+
+::::: {.item}
+
+### AI Can
+
+:::: {.cards .two}
+
+::: {.card}
+### Generate
+:::
+
+::: {.card}
+### Explain
+:::
+
+::: {.card}
+### Suggest
+:::
+
+::: {.card}
+### Accelerate
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Humans Own
+
+:::: {.cards .two}
+
+::: {.card .outline}
+### Architecture
+:::
+
+::: {.card .outline}
+### Testing
+:::
+
+::: {.card .outline}
+### Validation
+:::
+
+::: {.card .outline}
+### Deployment
+:::
+::::
+
+:::::
+
+::::::
+
+## AI-Generated<br>Code Is Still Code {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-6-2/whiteboard-talk.jpg){alt="Developer explaining at a whiteboard"}
+:::
+
+> Treat each line as if it came from a colleague who writes well and does not know your project.
+
+:::: {.steps}
+
+::: {.item}
+### Read It
+:::
+
+::: {.item}
+### Understand It
+:::
+
+::: {.item}
+### Test It
+:::
+
+::: {.item}
+### Maintain It
+:::
+::::
+
+If you cannot explain it, do not accept it.
+
+## Potential Benefits of AI-Powered Code Generation
+
+:::: {.cards .three}
+
+::: {.card}
+### Productivity
+Less effort in tasks that are well defined and easy to verify
+:::
+
+::: {.card}
+### Faster Prototyping
+Ideas tried before the full investment
+:::
+
+::: {.card}
+### Learning
+Explanations of patterns while the code is generated
+:::
+::::
+
+The productivity of a team is the software that works, not the number of generated lines.
+
+## Risks of AI-Powered Code Generation {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-2/broken-padlock.jpg){alt="Broken padlock in front of servers with red light"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .bar}
+### Overreliance
+Engineers stop examining the logic
+:::
+
+::: {.card .bar}
+### Security Vulnerabilities
+Introduced silently in production
+:::
+
+::: {.card .bar}
+### Technical Debt
+Code that was never understood
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+In a study with 47 participants, those who used an assistant wrote **less secure** code and were **more confident** in its security.
+:::
+
+## Best Practices {.dense}
+
+:::: {.steps}
+
+::: {.item}
+### Generate Incrementally
+Small tasks with results that can be reviewed
+:::
+
+::: {.item}
+### Always Provide Context
+Technologies, versions, architecture, and constraints
+:::
+
+::: {.item}
+### Review Every Result
+With the same rigor applied to the code of a colleague
+:::
+
+::: {.item}
+### Test Thoroughly
+Unit, integration, and edge cases before the merge
+:::
+
+::: {.item}
+### Align with the Architecture
+Compare the generated structure with the conventions of the team
+:::
+::::
+
+## Code Generation Workflow
+
+:::: {.process}
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Requirement
+:::
+
+::: {.item}
+![](images/icons/keyboard.svg)
+
+### Prompt
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Generated Code
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Review
+:::
+
+::: {.item}
+![](images/icons/bug.svg)
+
+### Testing
+:::
+::::
+
+Each stage is a checkpoint. AI accelerates part of the path, and people approve the result before it is delivered.
+
+If the review finds an error, return to the **prompt** or to the **requirement**, not only to the code.
+
+## Key Takeaways {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-2/standing-desk.jpg){alt="Developer standing at a desk with two monitors"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### AI can draft every layer
+Entities, APIs, tests, and documentation
+:::
+
+::: {.card}
+### The context defines the quality
+Including what the assistant did not see
+:::
+
+::: {.card}
+### Small steps are easier to control
+And errors are found earlier
+:::
+
+::: {.card}
+### The review is not optional
+Every accepted line is read, tested, and owned
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-2/meeting-table.jpg){alt="Team in a discussion around a white table"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### First Artifact
+What would you generate first with AI?
+:::
+
+::: {.card .outline}
+### Highest Review Effort
+Which generated artifacts need the most careful review?
+:::
+
+::: {.card .outline}
+### Risks
+What concerns you most about generated code?
+:::
+
+::: {.card .outline}
+### Safe Adoption
+Which rules would you propose to your team?
+:::
+::::

@@ -1,0 +1,85 @@
+---
+title: "6.1 AI Coding Assistants and Development Environments"
+subtitle: "Chapter 6 · AI Coding Assistants and AI-Powered Development Environments"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 6](../modules/module-06/index.qmd).
+
+Development tools have always taken over part of the mechanical work. Text editors stored the code. Development environments colored it, found references, and renamed methods without errors. Code completion suggested the next name. An **AI coding assistant** goes further: it uses a language model, together with material from the project, to write, explain, change, and test code.
+
+The difference is not only one of degree. When an environment renames a method, it applies a rule and the result is predictable. When an assistant rewrites the same method, it produces a plausible answer. The first needs trust in the tool. The second needs verification of each result.
+
+## How Much Does the Tool Do Alone?
+
+Products change quickly, and their lists of functions are increasingly similar. A more durable way to compare them is to ask how much they do before a person looks. @tbl-autonomy shows three modes. Most tools offer all of them.
+
+| Mode | What you give | What the tool does | What you review |
+|:---|:---|:---|:---|
+| Completion | The code around the cursor | Suggests the next lines | A few lines, immediately |
+| Chat | A question or a request | Answers, or proposes a change | The answer and the diff |
+| Agent | A task | Searches, edits several files, and runs commands | The plan, all the changes, and the tests |
+
+: Three modes of assistance {#tbl-autonomy tbl-colwidths="[15,25,32,28]"}
+
+Going down the table, the request becomes shorter in relation to the result, and the review becomes longer. This is the main trade-off of the chapter. An agent that changes twelve files in three minutes has not finished the task in three minutes. It has finished the part that did not depend on you.
+
+The choice of the mode is a decision about the task. A line inside a loop does not need an agent. Adding a field that crosses the database, the service, and the form is tiring to do through completion. Unit III returns to agents and to the ways of controlling them.
+
+## Five Tools in December 2026
+
+The following descriptions were checked in **December 2026**. Treat them as a photograph, not as a map.
+
+- **GitHub Copilot** works inside many editors, in the terminal, and on GitHub itself. It offers inline suggestions, chat, an agent mode, code review, and an agent in the cloud that opens pull requests ([GitHub](https://docs.github.com/en/copilot)).
+- **Grok Build** is the new name of **Cursor**, an editor designed around AI. The change was announced on November 30, 2026, after the purchase of the company by SpaceX. The editor continues to exist, with versions for the terminal and for the web ([Grok, 2026](https://grok.com/news/cursor-is-now-grok-build)).
+- **Claude Code**, by Anthropic, began in the terminal and also works in editors, on the desktop, and on the web. It reads and edits the repository and runs commands according to the permissions it receives ([Anthropic](https://code.claude.com/docs/en/platforms)).
+- **Codex**, by OpenAI, receives software engineering tasks and performs them locally or in the cloud. It is available on the desktop, in editors, and in the terminal ([OpenAI](https://learn.chatgpt.com/docs/quickstart)).
+- **Antigravity**, by Google, is centered on agents. It produces plans, walkthroughs, and screenshots that help a person to review the work ([Google](https://antigravity.google/docs/migration/jules/)).
+
+An earlier version of this list included **Jules**, an agent by Google that received a task and returned a pull request. Google announced that it will close on December 31, 2026, and directs its users to Antigravity ([Google, 2026](https://jules.google/docs/changelog/2026-10-29/)).
+
+In one year, one of the five tools changed its name and owner, and another disappeared. If you learn only where the buttons are, you will have to learn again. If you learn to describe a task, select the context, and verify a result, you will change tools in an afternoon.
+
+## Choosing a Tool
+
+There is no universal winner, and rankings become old in weeks. Five questions remain useful:
+
+1. **Workflow.** Do you prefer to stay in your editor, work in the terminal, or delegate tasks and review them later?
+2. **Permissions.** Which actions does the tool perform without asking? Can it run commands, access the network, or change files outside the project?
+3. **Technology.** Does it work well with the language and the version of your project? A tool that is excellent with recent Java may insist on it in a Java 8 system.
+4. **Data.** Which files leave your computer, where do they go, and does your organization or your client allow it?
+5. **Cost.** Is the use charged by month, by request, or by consumption? What happens when the limit is reached?
+
+The fourth question can eliminate a tool before all the others.
+
+A demonstration by the manufacturer shows a task chosen by the manufacturer. Choose **one real task of your project**, small and already understood. Give the same request to two tools, with the same context. Compare the results, and also the time you needed to accept or reject each one.
+
+## Do They Make Us Faster?
+
+The honest answer is that it depends, and that it is difficult to measure. Section 1.3 presented two experiments with opposite results: in one, a specific task was completed 55.8% faster ([Peng et al., 2023](https://arxiv.org/abs/2302.06590)). In the other, experienced developers took 19% longer in repositories that they knew well ([Becker et al., 2025](https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf)).
+
+The group responsible for the second study repeated it with newer tools. The new estimates pointed to a gain, 18% for the developers who returned and 4% for new participants, but both intervals included zero. The authors themselves consider the data unreliable, for an interesting reason: many developers no longer accepted working without AI, or avoided sending the tasks that they did not want to do without it ([METR, 2026](https://metr.org/blog/2026-02-24-uplift-update/)).
+
+Two conclusions are safe. The tools have probably improved, and nobody can promise you a percentage. Measure in your own work, and include the review in the calculation.
+
+## The Code Is Yours
+
+A useful rule is to treat generated code as **code written by someone else**. Imagine a pull request from a colleague who writes well, answers quickly, and has never talked to your client. You would read each line, run the tests, and ask about what seems strange. You would not reject it because of its author, and you would not accept it for the same reason.
+
+The comparison has a limit. The colleague can be asked later why a decision was made, and remembers. The assistant will produce a reason at the moment of the question. For this reason, the person who accepts the code must be able to explain it.
+
+When a defect reaches the users, "the assistant wrote it" explains the origin and does not change the responsibility.
+
+::: {.callout-important title="Key takeaways"}
+- **Compare tools by what they do before a person looks,** not by the list of functions.
+- **More autonomy means a clearer task and a longer review.** Choose the mode for each task.
+- **Products change names and disappear.** Describing, selecting, and verifying remain.
+- **Test with a real task of your project,** and count the time of the review.
+- **Generated code is code written by someone else,** and the person who accepts it answers for it.
+:::
+
+## Reflection: Choosing an Assistant
+
+1. Think of three tasks you did this week. Which mode would you use for each one? Why?
+2. Your internship does not allow code to leave the company. Which of the five questions eliminates which tools? What would you still be able to use?
+3. Two tools solve the same task. One needed two minutes and changed nine files. The other needed ten and changed two. What would you want to know before choosing?
+4. Which tool described in this section has changed since December 2026? How did you find out?

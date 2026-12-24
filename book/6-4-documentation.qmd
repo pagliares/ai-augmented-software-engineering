@@ -1,0 +1,122 @@
+---
+title: "6.4 Documentation Generation and Maintenance"
+subtitle: "Chapter 6 · AI Coding Assistants and AI-Powered Development Environments"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 6](../modules/module-06/index.qmd).
+
+Few developers like to write documentation, and almost all complain when it is missing. An assistant that writes a README in twenty seconds seems to be the end of the problem.
+
+It solves half of it. Documentation has two difficulties: writing the text, and keeping it **true**. AI reduces the first almost to zero. The second may even get worse, since there is now more text to keep true.
+
+## Who Will Read It, and to Do What?
+
+"Generate the documentation of this project" is a request without a reader. A new developer wants to run the system this afternoon. A maintainer wants to know why the strange decision was made. A user of the API wants to know which error means what.
+
+Before generating, complete the sentence: *after reading this, a ... will be able to ...*. For example, "a student with Java 8 installed will be able to run both applications and sign in". The sentence defines the content and also gives the test: find such a person and observe.
+
+@tbl-doc-types relates common documents to their readers and to what a model can find in the code.
+
+| Document | Main reader | In the code? | Not in the code |
+|:---|:---|:---|:---|
+| README | Someone who has just arrived | Versions, commands, structure | Purpose, current state |
+| Javadoc | Someone who will call the class | Parameters, exceptions | Units, intentions, limits |
+| API documentation | Someone who will integrate | Routes, data | Meaning of the errors, promises of stability |
+| Architecture | Someone who will change the system | Parts and connections | Reasons |
+| ADR | Someone who will question a decision | Almost nothing | Almost everything |
+
+: Documents, readers, and sources {#tbl-doc-types tbl-colwidths="[17,27,26,30]"}
+
+The last column is the part of the human author. The lower the line, the larger this part. An assistant asked to write the ADR of an old decision will produce an excellent text, with context, alternatives, and consequences. If the reasons were not supplied, they were **invented**, and they will be convincing.
+
+## Comments That Say Something
+
+Generated comments tend to repeat the code in a longer form:
+
+```java
+/**
+ * Gets the customer by id.
+ * @param id the id
+ * @return the customer
+ */
+public Customer getCustomer(Long id)
+```
+
+There is nothing wrong with it, and nothing useful. The reader wants to know what the name does not say: what happens if the guest does not exist? A better request is:
+
+```text
+Write Javadoc for the public methods of this class.
+Do not repeat what the names and types already say.
+Document exceptions, limits, side effects, and special values.
+Where the code does not show the reason, write TODO with a question.
+Leave a method without Javadoc if there is nothing to add.
+```
+
+The last line is important. Without permission to write nothing, the assistant will always write something.
+
+Is what it writes true? In a study of comments generated for Java, even the best of three models included demonstrably inaccurate statements in about **one fifth** of its comments ([Kang et al., 2024](https://arxiv.org/abs/2406.14836)). The authors also proposed an interesting verification: use the comment to generate tests, and run them. If the comment says that the method throws an exception for a negative number, there is a test to write.
+
+The idea applies outside research. A document makes promises. **Choose some of them and test them.**
+
+## The README of Sparkling Waters
+
+The README of **Sparkling Waters Hostel** is a good exercise, because it is a real one: short, written with good intentions, and older than the last changes. We compared its statements with the code and with the running system.
+
+| Question of a new developer | What the README says | What the code and the execution show |
+|:---|:---|:---|
+| What are the roles? | "There are two admin roles" | One administrator, and one user who can only read |
+| Which version of Java? | Nothing | Java 8. On Java 21, the back end does not start |
+| What do I have to run? | "A web application" | Two applications, on ports 8100 and 8080 |
+| Where are the guests stored? | Nothing | In memory. They disappear when the back end stops |
+
+: The README compared with the system {#tbl-readme-check tbl-colwidths="[27,31,42]"}
+
+Notice what would happen with a careless request. If the assistant receives only the old README and the order to "improve it", the result will be longer, well formatted, and equally wrong about the roles. If it receives the build files, it finds the version of Java. That the system **does not start** on Java 21 was discovered by running it.
+
+The README also publishes the two passwords. An assistant may keep them, because they were there. Deciding whether they should be there is part of the review.
+
+## Documentation Ages
+
+A study of the history of software projects found that changes that left the comments inconsistent with the code were about **1.5 times more likely** to introduce a defect than consistent changes ([Radmanesh et al., 2024](https://arxiv.org/abs/2409.10781)). The study does not prove that the comment caused the defect. It does show that the inconsistency is a bad signal.
+
+AI offers real help here, perhaps the best of the section. Comparing two texts and pointing to differences is a task that people do badly and with little patience:
+
+```text
+Compare the attached README with the build files, the
+configuration, and the controllers.
+List each statement that is no longer true, with the evidence.
+List what a new developer needs and is missing.
+Suggest the smallest correction for each item.
+Do not rewrite the sections that are correct.
+```
+
+"Do not rewrite" protects the text that people have already reviewed. Without this limit, a correction of two lines returns as a new document, and everything has to be reviewed again.
+
+When the document and the code disagree, resist the automatic conclusion that the document is old. Sometimes it describes correctly what the system **should** do, and the code has a defect. The disagreement is a question for the team.
+
+## Making It Part of the Work
+
+Some practices keep the documentation close to the truth:
+
+- **Keep it in the repository,** next to the code, and change both in the same pull request.
+- **Include it in the definition of done.** A new variable of configuration without documentation is an unfinished task.
+- **Generate from the source what can be generated,** such as the list of routes of the API, and write by hand the reasons.
+- **Execute the instructions** from time to time, on a clean machine.
+- **Delete.** A document that nobody maintains is worse than none, because it is trusted.
+
+Someone could ask whether documents are still necessary when an assistant can explain the repository at any time. The conversation is excellent for exploring. However, it gives a different answer to each person, disappears when the window closes, and cannot be reviewed by the team. And it cannot recover what was never written, which is precisely the reason for the decisions.
+
+::: {.callout-important title="Key takeaways"}
+- **Define the reader and what they will be able to do.** This is also the test of the document.
+- **Assistants find the "what" in the code.** The "why" must come from people, or it will be invented.
+- **A document makes promises.** Choose some and test them.
+- **Use AI to compare documents and code,** with evidence and with the smallest correction.
+- **Short and true is better than long and unreviewed.**
+:::
+
+## Reflection: Writing What Will Be Trusted
+
+1. Follow the README of a project of yours on another computer, doing only what is written. Where did you stop?
+2. Which decision of your project would a new member question first? Is the reason written anywhere?
+3. An assistant generated 40 pages of documentation for a system. What would you do with them on the first day?
+4. The document says that the discount is 10%, and the code applies 12%. What do you do before changing one of them?

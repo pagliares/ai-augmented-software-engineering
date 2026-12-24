@@ -1,0 +1,97 @@
+---
+title: "6.2 Context-Aware Code Generation and Completion"
+subtitle: "Chapter 6 · AI Coding Assistants and AI-Powered Development Environments"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 6](../modules/module-06/index.qmd).
+
+Asking for code is easy. "Generate a service for products" returns a complete class in seconds, with annotations and comments. The question is whether it is a class **for your project** or a class for the average project.
+
+The difference depends mostly on what the assistant can see. This section applies the ideas of Chapter 3 to the moment of writing code.
+
+## What the Assistant Sees
+
+During completion, the context is normally the open file, the code near the cursor, and perhaps other open files. In chat, the selected code and the attached files are added. An agent can search the repository, open files, and read the results of commands.
+
+In all cases, some important things remain outside:
+
+- the requirement, if nobody attached it;
+- the decision made in a meeting and never written;
+- the other application that calls this one;
+- the reason why the strange line exists.
+
+When a suggestion does not fit, the natural reaction is to correct the code or repeat the request in other words. Ask first **what the assistant did not see**. If it created a second class to access the database, perhaps the first one was never in the context.
+
+This also explains a common surprise. Completion works better in a project with clear names and consistent structure, because the surrounding code is the best example. A confusing project receives confusing suggestions.
+
+## From a Generic Request to a Specific One
+
+Compare two requests for **BlueVelvet Music Store**. The first is "Generate a Spring Boot entity for Product, with validation rules". The second is:
+
+```text
+Generate the JPA entity Product for the catalog module.
+Context: Java 25, Spring Boot 4, PostgreSQL. The class Artist,
+attached, shows our conventions.
+Rules, from the approved story:
+- the name is required, with at most 120 characters;
+- the price is required and greater than zero, in reais;
+- the stock starts at zero and is not informed by the user.
+Do not create other classes. If a rule is missing, ask.
+```
+
+The first request contains the words "validation rules" and no rule. The assistant will invent them, and they will look reasonable: a name with at most 100 characters, a description with 500. Nobody decided these numbers. They enter the database, and one day a record with a long title cannot be registered.
+
+The second has four parts that appear in almost every good request for code: the **task**, the **context**, with versions and an example to follow, the **rules**, and the **limits** of the change. The last sentence gives the assistant an alternative to inventing.
+
+## Small Steps
+
+An assistant can generate a complete feature at once: entity, repository, service, controller, and tests. It is impressive, and it is a poor way to work. An error in the entity, such as storing the price as `double`, is copied to all the other files. In the end, there are 600 lines to review and one wrong decision at the base of them.
+
+Prefer one step at a time, with a review and a commit after each one. The order is flexible. In a layered architecture, it is common to go from the entity to the controller. What matters is that each result be small enough to be **really** read.
+
+The steps also improve the next requests. The reviewed entity becomes context for the repository, and the reviewed repository becomes context for the service.
+
+Tests should accompany the steps, and not be a last item. Their source matters too. If you attach the service and ask for tests, the assistant describes what the code does, including its errors. Ask for tests **from the acceptance criteria**, before showing the code or in another conversation. If they fail, you have learned something. Chapter 8 returns to this subject.
+
+## What to Look For in the Review
+
+Generated code compiles, follows conventions, and has good names. These qualities used to indicate care. Now they indicate very little, and the review must look elsewhere.
+
+**Correctness.** Go through the acceptance criteria one by one, and find the line that satisfies each. A criterion without a line is a missing function. A line without a criterion is an invention.
+
+**Dependencies.** Check whether each new library exists, is maintained, and is necessary. A study generated 576,000 samples of code with 16 models. On average, at least 5.2% of the packages recommended by commercial models, and 21.7% of those recommended by open models, **did not exist** ([Spracklen et al., 2025](https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen)). The risk is greater than an error of compilation: an attacker can publish a malicious package with an invented name and wait.
+
+**Versions.** The model learned from code of many years. It can suggest a method that was removed or a style that the framework abandoned. The documentation of the version you use decides.
+
+**Security.** In an experiment with 47 participants, those who had an assistant wrote less secure code in most of the tasks and were **more confident** that it was secure ([Perry et al., 2023](https://arxiv.org/abs/2211.03622)). The model was from an older generation, and current ones make fewer elementary errors. The lesson about confidence remains.
+
+**Architecture.** Does the new code respect the layers, use the existing components, and follow the decisions recorded in the ADRs?
+
+## Completion Is Also a Decision
+
+Little attention is given to completion, perhaps because it is discreet. The suggestion appears in gray, one key accepts it, and the work continues. In an afternoon, we may accept a hundred suggestions without remembering any.
+
+Three habits help. **Read before accepting**, even if it is one line. **Accept in parts**, when the tool allows it, if only the beginning is good. And **turn it off** when it interferes with reasoning, or when the objective is to learn. A student who accepts the solution of an exercise before thinking about it finishes the exercise and loses the reason for doing it.
+
+## When Not to Generate
+
+Generation is worth it when the task is well defined and the result is **easy to verify**: the conversion between two formats, a form similar to five others, a test with many combinations.
+
+It is less advantageous when explaining takes longer than doing, when nobody in the team could review the result, or when the code expresses the most important rule of the business. In the last case, writing it is a way of discovering whether we understood it.
+
+The number of generated lines measures none of this. Every accepted line will be read, tested, and maintained by someone. The best result of a session may be the discovery that no new code was necessary.
+
+::: {.callout-important title="Key takeaways"}
+- **If the code does not fit, ask what the assistant did not see** before rewriting the request.
+- **Give rules, not the word "rules".** What is missing will be invented.
+- **Generate in steps small enough to be read,** with a commit after each one.
+- **Good appearance is no longer evidence of care.** Check criteria, dependencies, versions, security, and architecture.
+- **Accepting a completion is a decision,** even with a single key.
+:::
+
+## Reflection: Generating with Control
+
+1. Take a request for code that you made recently. Which rules did the assistant have to invent?
+2. Ask an assistant for an entity `Customer` without giving any rule. List the decisions it made for you. Which ones would your client have to approve?
+3. A colleague says: "The code compiles, the tests pass, and the assistant wrote both". What would you check?
+4. In which part of your project would you prefer to write the code yourself? Why?

@@ -1,0 +1,112 @@
+---
+title: "6.3 Code Comprehension, Debugging, and Refactoring"
+subtitle: "Chapter 6 · AI Coding Assistants and AI-Powered Development Environments"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 6](../modules/module-06/index.qmd).
+
+A good part of the work with software happens before writing any line: reading, understanding, and finding out why something does not work. This section deals with three activities that depend on one another. We cannot correct what we do not understand, and we should not restructure what we cannot check.
+
+## Comprehension: An Explanation Is a Hypothesis
+
+Assistants explain code well. The text is fluent, adapted to the level we ask for, and available at any time. The danger is in this fluency. A wrong explanation has the same tone as a right one.
+
+Treat each explanation as a **hypothesis** about the code, and ask for it in a form that can be checked:
+
+```text
+Explain what the attached class does, step by step.
+For each statement, give the file and the line.
+Separate what the code shows from what you infer.
+At the end, list what you could not determine.
+```
+
+Then check in three ways, from the cheapest to the most expensive. Open the cited lines. Run the code with an input for which the explanation makes a prediction. Finally, explain the code to someone in your own words, without looking at the answer. The third one tests something different: whether **you** understood, and not whether the assistant did.
+
+Useful questions go beyond "what does it do". Ask who calls this method, what happens if the argument is null, which line would have to change to accept a new type of customer. The answers are short and easy to confirm.
+
+## Debugging: Evidence Before Correction
+
+The most common request in debugging is also one of the worst: a copied error message followed by "fix this". The assistant will propose a change, because this is what was requested. If the evidence is insufficient, the change will treat a likely cause, or hide the symptom with a `try` and an empty `catch`.
+
+A better process is older than AI:
+
+1. **Reproduce** the problem with the smallest possible input.
+2. **Collect the evidence**: the complete message, the logs, the version, what changed recently.
+3. **Formulate hypotheses**, more than one, each with an experiment that can reject it.
+4. **Test one at a time.**
+5. **Correct the cause**, and add a test that failed before and passes now.
+
+The assistant is especially useful in the third step, in which people tend to fall in love with the first idea. Ask: "Give four possible causes, from the most to the least probable. For each one, say what I would observe if it were true, and how to check it without changing the code".
+
+### A Real Case
+
+In **Sparkling Waters Hostel**, the receptionist registers a guest from Minas Gerais, and it works. The next guest is from Rio Grande do Sul, and the page returns **error 500**. We reproduced the problem in the original system. The log of the front end says:
+
+```text
+HttpServerErrorException: 500 null
+```
+
+With this line alone, an assistant can suggest an unavailable server, a wrong address, an incompatible format, or a problem with the accents. All of them are plausible, and none is right. "Rio Grande do Sul" does not even have accents.
+
+The system has two applications, and the front end only reports that the other one failed. The log of the **back end** says:
+
+```text
+Value too long for column "STATE VARCHAR(12)":
+"'Rio Grande do Sul' (17)"
+```
+
+The column accepts 12 characters. "Minas Gerais" has exactly 12. The initial data uses abbreviations of American states, such as `AL` and `CO`, and for them the limit was more than enough.
+
+The cause is now clear, and the correction is still not. We could enlarge the column, limit the field on the form, show a useful message, or replace the text with a list of states. The first is a change of one line. The last changes the data that already exists. An assistant can describe the four options. Choosing requires knowing who uses the hostel's data and for what.
+
+The case contains the main lesson of debugging with AI: the quality of the diagnosis depends on **which logs we supplied**. The same assistant, with the second log, finds the cause immediately.
+
+## Refactoring: The Same Behavior, a Better Structure
+
+**Refactoring** means improving the internal structure of the code without changing its external behavior. The second half of the sentence is what makes it safe, and what is most often forgotten. A new function is not refactoring. Correcting a defect is not refactoring either, because someone will observe a difference.
+
+The distinction has a practical consequence: separate the commits. If a commit called "refactoring" also corrects an error and updates a library, nobody can say which of the three caused the problem of the following day.
+
+The usual starting points are the **code smells**: long methods, classes with too many responsibilities, duplicated logic, excessive coupling, and code that is never used. A smell is a signal to investigate. A long method that nobody has changed in five years may not deserve any attention.
+
+Assistants find smells easily, and they find them even where they do not exist. Ask for the lines, and for the **consequence**: "What becomes difficult because of this?". If the answer is generic, the problem may be too.
+
+### Does the Assistant Preserve the Behavior?
+
+Not always. A study applied six models to small programs and compared the execution of the original and the refactored versions with a large number of automatically generated inputs. Depending on the model, between **19% and 35%** of the refactorings were not equivalent to the original. Of these, about **21% passed the existing tests** ([Dristi and Dwyer, 2026](https://arxiv.org/abs/2602.15761)).
+
+Another study, with 180 real refactorings in Java projects, shows the influence of the request. Asked generically, ChatGPT identified 15.6% of the refactoring opportunities. When the prompt explained the expected type of refactoring and limited the place to look at, the proportion rose to 86.7%. Some of the proposed solutions, 13 in 176, changed the behavior or had syntax errors ([Liu et al., 2024](https://arxiv.org/abs/2411.04444)).
+
+The models in these studies will be replaced, and the numbers will change. The practices that they recommend are more stable:
+
+- **Ask for one named refactoring,** in one place: "extract the check that appears in these three methods".
+- **Have tests before you begin,** and run them after each step. Include the cases of error, which are where the differences hide.
+- **Read the diff,** looking for what disappeared: a condition, a message, an order of operations.
+- **Prefer the automatic refactorings of the development environment** when they exist. Renaming a method is a solved problem, with a tool that does not guess.
+
+The last item deserves emphasis. The assistant can decide **what** to do, and the environment can do it with a rule. Combining the two is safer than asking a language model to rewrite 400 lines in order to change a name.
+
+## Beyond Readability
+
+Three requests are often called refactoring and need special care.
+
+**Performance.** The assistant can point to repeated queries or inefficient loops. It sees the code, and not the execution. Measure before, change, and measure again. An optimization without a measurement is an opinion.
+
+**Security.** Adding an authorization check changes the behavior, on purpose. Treat it as a new requirement, with its own tests.
+
+**Architecture.** A change can be excellent in one file and violate a decision of the system, as when a controller begins to access the database directly "to simplify". The assistant cannot respect a decision that it did not receive.
+
+::: {.callout-important title="Key takeaways"}
+- **An explanation is a hypothesis.** Ask for lines, and test a prediction.
+- **In debugging, supply the logs of all the parts involved.** The first error message is often only the messenger.
+- **Ask for causes before corrections,** and reject hypotheses with experiments.
+- **Refactoring preserves the behavior.** Tests before, small steps, separate commits.
+- **Use the automatic refactorings of the environment** when a rule is enough.
+:::
+
+## Reflection: Understanding and Changing
+
+1. Ask an assistant to explain a class you wrote. What did it get right, what did it get wrong, and what did it infer without saying so?
+2. In the case of "Rio Grande do Sul", which correction would you choose? What would you need to ask the hostel?
+3. Think of the last defect that took you hours. Which piece of evidence solved it? How long did it take you to look for it?
+4. A pull request called "refactoring" has 40 changed files, and all the tests pass. Would you approve it? What would you request?

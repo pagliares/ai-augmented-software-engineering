@@ -1,0 +1,1058 @@
+---
+pagetitle: "Module 6 · Lesson 6.3 · Code Comprehension, Debugging, and Refactoring"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-6-3.pdf) · [Course website](../../index.html)
+:::
+
+## Comprehension,<br>Debugging, and<br>Refactoring {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-6-3/night-team.jpg){alt="Team around monitors at night"}
+:::
+
+Understanding the code, finding defects, and improving the structure with AI, with human control in every step.
+
+## Understanding Comes First {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Prompt
+
+```
+Explain what this class does,
+step by step.
+For each statement, give the
+file and the line.
+Separate what the code shows
+from what you infer.
+List what you could not
+determine.
+```
+
+:::::
+
+::::: {.item}
+
+### Then Check
+
+:::: {.arrows}
+
+::: {.item}
+### Open the lines
+Do they exist, and do they say that?
+:::
+
+::: {.item}
+### Run the code
+Does it behave as explained?
+:::
+
+::: {.item}
+### Explain it yourself
+In your own words, without the assistant
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+An explanation is a hypothesis about the code. You need it before debugging and before refactoring.
+:::
+
+## Debugging with AI {.dense}
+
+:::: {.steps}
+
+::: {.item}
+### Reproduce
+Find the smallest input that causes the problem
+:::
+
+::: {.item}
+### Collect evidence
+The complete message, the logs of **every** application, the version
+:::
+
+::: {.item}
+### Ask for hypotheses
+Several causes, and how to confirm or reject each one
+:::
+
+::: {.item}
+### Test one hypothesis at a time
+An experiment decides, not the confidence of the answer
+:::
+
+::: {.item}
+### Correct the cause and add a test
+The test fails before the correction and passes after it
+:::
+::::
+
+::: {.warn}
+"Fix this error" invites the assistant to hide the symptom. Ask for the **cause** first.
+:::
+
+## [SPARKLING WATERS HOSTEL]{.tag}<br>Debugging: One Field, Two Applications {.dense .tight}
+
+The registration of a guest works for "Minas Gerais" and returns error 500 for **"Rio Grande do Sul"**.
+
+:::: {.cards .two}
+
+::: {.card}
+### Log of the front end
+`HttpServerErrorException: 500 null`
+
+It only says that the back end failed.
+:::
+
+::: {.card}
+### Log of the back end
+`Value too long for column "STATE VARCHAR(12)": "'Rio Grande do Sul' (17)"`
+
+Here is the cause.
+:::
+::::
+
+:::: {.arrows}
+
+::: {.item}
+### With the first log only
+The assistant can suggest many causes, all plausible
+:::
+
+::: {.item}
+### With both logs
+The cause is in one line of `schema.sql`
+:::
+::::
+
+::: {.info}
+What is the correction? A larger column, a message on the form, or a list of states? This is a **decision**, not a detail.
+:::
+
+## Why Refactoring<br>Matters {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-3/tangled-cables.jpg){alt="Tangled cables in a rack of servers"}
+:::
+
+Software changes continuously. Without deliberate care, the code degrades.
+
+:::: {.cards}
+
+::: {.card}
+### Hard to Understand
+The logic becomes obscure with time
+:::
+
+::: {.card}
+### Hard to Maintain
+Small changes have unexpected effects
+:::
+
+::: {.card}
+### Hard to Extend
+New features become expensive
+:::
+
+::: {.card}
+### Hard to Test
+Coupled parts cannot be tested separately
+:::
+::::
+
+## What Is Refactoring?
+
+:::::: {.split}
+
+::::: {.item}
+
+> Improving the internal structure of the code **without changing its external behavior**.
+
+Refactoring is disciplined and intentional. It is not rewriting, and it does not add features.
+
+:::::
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .bar}
+### Better Readability
+The code communicates its intent
+:::
+
+::: {.card .bar}
+### Better Maintainability
+Changes are safer and more localized
+:::
+
+::: {.card .bar}
+### Less Complexity
+Simpler structure, fewer surprises
+:::
+::::
+
+:::::
+
+::::::
+
+## Refactoring vs. New Development {.dense}
+
+| New Development | Refactoring |
+|---|---|
+| Adds functionality | Improves the implementation |
+| New operations, features, and modules | Clearer structure and better design |
+| Changes what the system does | Preserves the existing behavior |
+| New tests describe the new behavior | The existing tests must continue to pass |
+
+::: {.info}
+Refactoring is about **how** the code works, not about **what** it does. Do not mix the two in the same commit.
+:::
+
+## Common Refactoring<br>Motivations {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-3/messy-workshop.jpg){alt="Workshop with tools and parts in disorder"}
+:::
+
+Code smells are symptoms that may indicate deeper structural problems.
+
+:::: {.icons}
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Long Methods
+Too many steps, hard to read and test
+:::
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Duplicated Code
+One change requires several corrections
+:::
+
+::: {.item}
+![](images/icons/link-45deg.svg)
+
+### Excessive Coupling
+Changes spread to other components
+:::
+
+::: {.item}
+![](images/icons/box.svg)
+
+### Large Classes
+Too many responsibilities in one place
+:::
+::::
+
+## Common Code Smells {.dense}
+
+:::: {.cards .three}
+
+::: {.card}
+### Long Method
+Many steps in one function
+:::
+
+::: {.card}
+### Large Class
+Too many responsibilities
+:::
+
+::: {.card}
+### Duplicated Code
+Repeated blocks of logic
+:::
+
+::: {.card}
+### Feature Envy
+A method that uses another class more than its own
+:::
+
+::: {.card}
+### God Object
+A single class that controls everything
+:::
+
+::: {.card}
+### Dead Code
+Unreachable or unused logic
+:::
+::::
+
+A code smell is a **signal**, not a defect. Sometimes the best decision is to leave it.
+
+::: {.info}
+AI can examine many files and point to candidates. Ask for the file, the line, and the **consequence** of each one.
+:::
+
+## AI as a Refactoring<br>Assistant {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-3/two-monitors.jpg){alt="Developer in front of two monitors with code"}
+:::
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Detect
+Point to smells and candidates for improvement
+:::
+
+::: {.card}
+### Suggest
+Recommend changes and explain the reason
+:::
+
+::: {.card}
+### Generate
+Produce a version ready for review
+:::
+
+::: {.card}
+### Compare
+Evaluate alternatives, including no change
+:::
+::::
+
+## Refactoring Prompt Example {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### The Prompt
+
+```
+Review this class and identify
+maintainability issues and
+refactoring opportunities.
+```
+
+### A Better Ending
+
+```
+For each issue, give the lines
+and the consequence.
+Do not change the code yet.
+```
+
+:::::
+
+::::: {.item}
+
+### Typical Answer
+
+:::: {.arrows}
+
+::: {.item}
+### Long methods with several responsibilities
+:::
+
+::: {.item}
+### Duplicated logic in several places
+:::
+
+::: {.item}
+### Missing abstractions for repeated patterns
+:::
+
+::: {.item}
+### Too many responsibilities in one class
+:::
+::::
+
+This list fits almost any class. **The lines show whether it fits yours.**
+
+:::::
+
+::::::
+
+## Example: Long Method {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### The Problem
+
+`processOrder()`, with 300 lines: validation, payment, inventory, notification, and logs.
+
+::: {.warn}
+One method does the work of five.
+:::
+
+This is an invented example, common in real systems.
+
+:::::
+
+::::: {.item}
+
+### A Possible Decomposition
+
+:::: {.steps}
+
+::: {.item}
+### Extract Methods
+Smaller parts with names that explain them
+:::
+
+::: {.item}
+### Move Responsibilities
+Dedicated classes, when they have a reason to exist
+:::
+
+::: {.item}
+### Check the Order of the Steps
+Changing it changes the behavior
+:::
+::::
+
+:::::
+
+::::::
+
+## Example: Large Class {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-3/crowded-office.jpg){alt="Crowded office with many people and papers"}
+
+::::: {.item}
+
+### `OrderManager` Does Too Much
+
+A single class handles subjects that change for different reasons. This violates the **Single Responsibility Principle**.
+
+:::::
+
+::::::
+
+:::: {.cards .four}
+
+::: {.card}
+### Payments
+:::
+
+::: {.card}
+### Shipping
+:::
+
+::: {.card}
+### Notifications
+:::
+
+::: {.card}
+### Inventory
+:::
+::::
+
+## Improving Cohesion {.dense}
+
+`OrderManager` is divided into services with a single purpose.
+
+:::: {.icons .two}
+
+::: {.item}
+![](images/icons/credit-card.svg)
+
+### `PaymentService`
+Processing and validation of payments
+:::
+
+::: {.item}
+![](images/icons/box.svg)
+
+### `ShippingService`
+Labels and integration with carriers
+:::
+
+::: {.item}
+![](images/icons/archive.svg)
+
+### `InventoryService`
+Stock levels and reservations
+:::
+
+::: {.item}
+![](images/icons/bell.svg)
+
+### `NotificationService`
+Messages to the customer
+:::
+::::
+
+::: {.success}
+Smaller and cohesive components are easier to test and to change separately.
+:::
+
+Someone must still **coordinate** the four, and decide what happens when one of them fails.
+
+## Refactoring Toward Design Patterns {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+Refactoring can introduce a known structure when there is a problem for it to solve.
+
+AI can recognize an opportunity and suggest a pattern. It also suggests patterns when they are **not necessary**.
+
+::: {.info}
+Ask for the simplest solution too, and compare both.
+:::
+
+:::::
+
+::::: {.item}
+
+:::: {.cards .two}
+
+::: {.card .outline}
+### Strategy
+Interchangeable behaviors
+:::
+
+::: {.card .outline}
+### Factory Method
+Creation decided by subclasses
+:::
+
+::: {.card .outline}
+### Repository
+Access to data behind an interface
+:::
+
+::: {.card .outline}
+### Facade
+A simple entry to a subsystem
+:::
+::::
+
+:::::
+
+::::::
+
+## BlueVelvet:<br>AI Refactoring<br>in Practice {.photo-left .dense .tight}
+
+::: {.photo}
+![](images/lesson-6-3/laptop-review.jpg){alt="Developer reviewing code on a laptop"}
+:::
+
+::: {.note}
+**Prompt:** "Review the implementation of `ProductService` and suggest refactoring opportunities."
+:::
+
+### Possible Suggestions
+
+:::: {.cards}
+
+::: {.card}
+### Simplify conditions that are too complex
+:::
+
+::: {.card}
+### Extract repeated queries to helper methods
+:::
+
+::: {.card}
+### Choose names that express the business
+:::
+
+::: {.card}
+### Reduce the duplication between methods
+:::
+::::
+
+Accept each suggestion **separately**, with the tests executed after each one.
+
+## Improving Readability {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-3/open-book.jpg){alt="Open book on a wooden table"}
+
+::::: {.item}
+
+Readable code communicates its intent and reduces the need for comments that repeat **what** it does.
+
+:::::
+
+::::::
+
+:::: {.cards .three}
+
+::: {.card .bar}
+### Naming
+Variables, methods, and classes that reveal their purpose
+:::
+
+::: {.card .bar}
+### Structure
+Logical groups and a consistent organization
+:::
+
+::: {.card .bar}
+### Comments
+Explain **why**, when the code cannot
+:::
+::::
+
+## Improving Testability {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### The Prompt
+
+```
+Refactor this class to improve
+testability without changing
+its external behavior.
+```
+
+::: {.success}
+Code that is easy to test is usually well designed. Testability is a signal of quality.
+:::
+
+:::::
+
+::::: {.item}
+
+### Common Improvements
+
+:::: {.steps}
+
+::: {.item}
+### Dependency Injection
+Receive the dependencies instead of creating them
+:::
+
+::: {.item}
+### Reduced Coupling
+Units that can be tested separately
+:::
+
+::: {.item}
+### Interfaces
+When there is more than one implementation, not only "for the test"
+:::
+::::
+
+:::::
+
+::::::
+
+## Security-Oriented<br>Refactoring {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-3/security-lock.jpg){alt="Electronic lock with a blue light"}
+:::
+
+AI can take part in security reviews and suggest protections.
+
+:::: {.cards}
+
+::: {.card}
+### Input Validation
+Check the data that comes from outside
+:::
+
+::: {.card}
+### Authorization
+Apply the rules in every entry to the system
+:::
+
+::: {.card}
+### Error Handling
+Do not reveal internal details in the messages
+:::
+
+::: {.card}
+### Data Exposure
+Protect sensitive fields in storage and in transit
+:::
+::::
+
+A security correction usually **changes the behavior**. Treat it as a change, with new tests.
+
+## Performance-Oriented Refactoring {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-3/engine-parts.jpg){alt="Engine with exposed parts"}
+
+::::: {.item}
+
+::: {.note}
+**Prompt:** "Identify possible performance bottlenecks and suggest improvements."
+:::
+
+:::: {.arrows}
+
+::: {.item}
+### Repeated queries (the N+1 problem)
+:::
+
+::: {.item}
+### Inefficient loops and repeated calculations
+:::
+
+::: {.item}
+### Excessive use of memory
+:::
+
+::: {.item}
+### Expensive calls without a cache
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+Measure before and after. The assistant sees the code, not the execution.
+:::
+
+## Brownfield Example:<br>Sparkling Waters<br>Hostel {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-3/building-scaffold.jpg){alt="Old building with scaffolding and a crane"}
+:::
+
+Improving an existing system without a complete rewrite. Lesson 6.6 shows each step.
+
+:::: {.steps}
+
+::: {.item}
+### Understand the Controllers
+Responsibilities and dependencies
+:::
+
+::: {.item}
+### Protect the Behavior
+Tests that record what the system does today
+:::
+
+::: {.item}
+### Reduce Technical Debt
+First, the duplication that has a cost
+:::
+
+::: {.item}
+### Modernize Incrementally
+The system works after each step
+:::
+::::
+
+## Architecture-Aware Refactoring {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Requirements
+Preserve the functional behavior
+:::
+
+::: {.card}
+### Architecture
+Respect the boundaries and the layers
+:::
+
+::: {.card}
+### Design Patterns
+Extend what exists before replacing it
+:::
+
+::: {.card}
+### Quality Attributes
+Keep performance, security, and testability
+:::
+::::
+
+The suggestions must be evaluated in the context of the **whole system**, not only of the local code.
+
+::: {.warn}
+A refactoring that looks clean in one file can violate a boundary of the architecture.
+:::
+
+## Reviewing Refactoring Suggestions
+
+Not every suggestion should be accepted. The engineer applies judgment.
+
+:::: {.objectives}
+
+::: {.item}
+### Correctness
+Does it preserve the observable behavior?
+:::
+
+::: {.item}
+### Complexity
+Does it simplify, or add layers?
+:::
+
+::: {.item}
+### Maintainability
+Will the next developer understand it?
+:::
+
+::: {.item}
+### Risk
+What could break? Do the tests cover it?
+:::
+
+::: {.item}
+### Architectural Fit
+Does it follow the decisions of the project?
+:::
+::::
+
+## Human<br>Responsibilities {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-3/blueprint-desk.jpg){alt="Architect drawing on a plan at a desk"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### AI Can
+- Analyze the structure of many files
+- Suggest and generate improvements
+- Explain the trade-offs between alternatives
+:::
+
+::: {.card .outline}
+### Humans Must
+- Make the final decision on each change
+- Check the behavior with tests
+- Answer for the quality in production
+:::
+::::
+
+::: {.note}
+AI accelerates the work. Engineers remain accountable for the results.
+:::
+
+## Refactoring Workflow
+
+:::: {.process}
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Existing Code
+:::
+
+::: {.item}
+![](images/icons/search.svg)
+
+### AI Analysis
+:::
+
+::: {.item}
+![](images/icons/lightbulb.svg)
+
+### Suggestions
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Developer Review
+:::
+
+::: {.item}
+![](images/icons/bug.svg)
+
+### Testing
+:::
+::::
+
+The tests must exist **before** the first suggestion is applied. They are executed again after each change.
+
+Human review and testing are not optional.
+
+## Potential Benefits<br>of AI-Assisted<br>Refactoring {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-3/bright-office.jpg){alt="Developers working in a bright office"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Faster Analysis
+Many files examined in little time
+:::
+
+::: {.card}
+### Less Technical Debt
+Small improvements become cheaper
+:::
+
+::: {.card}
+### Better Readability
+Names and structure reviewed more often
+:::
+
+::: {.card}
+### Gradual Modernization
+Mechanical changes with less effort
+:::
+::::
+
+These gains exist only if the behavior is preserved.
+
+## Risks of AI-Assisted Refactoring {.dense}
+
+:::: {.cards .three}
+
+::: {.card .bar}
+### Changes in Behavior
+Subtle differences in the logic
+:::
+
+::: {.card .bar}
+### Overengineering
+Abstractions that nobody needs
+:::
+
+::: {.card .bar}
+### Architectural Violations
+Boundaries of the system ignored
+:::
+::::
+
+A 2026 study compared the execution of the original and refactored versions of small programs. Between **19% and 35%** of the refactorings, depending on the model, were **not equivalent**.
+
+::: {.danger}
+About **21%** of those errors passed the existing tests. Tests are necessary, and they are not always sufficient.
+:::
+
+## Best Practices
+
+:::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/diagram-2.svg)
+
+### Refactor Incrementally
+Small changes are safer and easier to review
+:::
+
+::: {.card}
+![](images/icons/search.svg)
+
+### Review Each Suggestion
+Question the change, even when it looks better
+:::
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Run Automated Tests
+Before the first change and after each one
+:::
+
+::: {.card}
+![](images/icons/layers.svg)
+
+### Align with the Architecture
+Keep the decisions of the project
+:::
+::::
+
+## Key Takeaways {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Understand First
+Explanations need evidence in the code
+:::
+
+::: {.card}
+### Debug by Hypotheses
+All the logs, one experiment at a time
+:::
+
+::: {.card}
+### Smells Are Signals
+Candidates to examine, not defects
+:::
+
+::: {.card}
+### The Behavior Must Be Preserved
+Without tests, refactoring is guesswork
+:::
+
+::: {.card}
+### Humans Stay Accountable
+Review, validate, and own each change
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-6-3/round-table-team.jpg){alt="Team talking at a round table"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Which code smell do you find most often?
+:::
+
+::: {.card .outline}
+### Which defect took you the longest to find? Which evidence was missing?
+:::
+
+::: {.card .outline}
+### Which refactorings seem suitable for AI assistance?
+:::
+
+::: {.card .outline}
+### How can a team use AI safely in the maintenance of its software?
+:::
+::::

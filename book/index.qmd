@@ -24,7 +24,7 @@ The contents show the status of each chapter:
 | 3 | Prompt and Context Engineering for Software Engineers | [In progress]{.status .status-draft} |
 | 4 | AI-Assisted Requirements Engineering | [In progress]{.status .status-draft} |
 | 5 | AI-Assisted Software Architecture and Design | [In progress]{.status .status-draft} |
-| 6 | AI Coding Assistants and AI-Powered Development Environments | [Coming soon]{.status .status-soon} |
+| 6 | AI Coding Assistants and AI-Powered Development Environments | [In progress]{.status .status-draft} |
 | 7 | Verification and Evaluation of AI-Generated Software Artifacts | [Coming soon]{.status .status-soon} |
 | 8 | AI-Assisted Testing and Quality Assurance | [Coming soon]{.status .status-soon} |
 | 9 | Human–AI Collaboration and Developer Control | [Coming soon]{.status .status-soon} |
@@ -78,3 +78,12 @@ The contents show the status of each chapter:
 - [5.4 Architecture Evaluation, Decision Records, and Human Review](5-4-architecture-evaluation.qmd)
 - [5.5 Greenfield Example: Designing a New Software Architecture](5-5-greenfield-architecture.qmd)
 - [5.6 Brownfield Example: Architecture Recovery and Design Improvement](5-6-brownfield-architecture.qmd)
+
+### Chapter 6 sections
+
+- [6.1 AI Coding Assistants and Development Environments](6-1-coding-assistants.qmd)
+- [6.2 Context-Aware Code Generation and Completion](6-2-code-generation.qmd)
+- [6.3 Code Comprehension, Debugging, and Refactoring](6-3-comprehension-debugging-refactoring.qmd)
+- [6.4 Documentation Generation and Maintenance](6-4-documentation.qmd)
+- [6.5 Greenfield Example: Implementing a New Feature with AI Assistance](6-5-greenfield-implementation.qmd)
+- [6.6 Brownfield Example: Understanding and Improving Existing Code](6-6-brownfield-improvement.qmd)

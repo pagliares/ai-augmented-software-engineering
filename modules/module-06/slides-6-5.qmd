@@ -1,0 +1,920 @@
+---
+pagetitle: "Module 6 · Lesson 6.5 · Greenfield Example: Implementing a New Feature with AI Assistance"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-6-5.pdf) · [Course website](../../index.html)
+:::
+
+## Greenfield Example:<br>Generating New<br>Features with AI {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-5/blue-screens-team.jpg){alt="Team around screens with blue diagrams"}
+:::
+
+Developing a feature of **BlueVelvet Music Store** with AI, from the requirement to working software.
+
+:::: {.cards}
+
+::: {.card}
+### Requirements
+User stories guide the work
+:::
+
+::: {.card}
+### AI Generation
+Drafts of code, tests, and documentation
+:::
+
+::: {.card}
+### Human Oversight
+Review, validation, and integration
+:::
+::::
+
+## Introducing<br>the Feature {.photo-right .dense .tight}
+
+::: {.photo}
+![](images/lesson-6-5/record-aisle.jpg){alt="Narrow aisle of a store with vinyl records and guitars"}
+:::
+
+BlueVelvet needs a **Product Catalog**.
+
+:::: {.cards}
+
+::: {.card .bar}
+### Register Products
+Add new items to the catalog
+:::
+
+::: {.card .bar}
+### Update Products
+Change prices and descriptions
+:::
+
+::: {.card .bar}
+### Search Products
+Find and browse the items
+:::
+
+::: {.card .bar}
+### Remove Products
+Take discontinued items off the site
+:::
+::::
+
+::: {.info}
+Limited scope, testable results, and well-known technologies.
+:::
+
+## From Requirement to Feature
+
+AI can assist in **every stage**, not only in the code.
+
+:::: {.process}
+
+::: {.item}
+![](images/icons/people.svg)
+
+### User Story
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Architecture
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Code Generation
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Testing
+:::
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Documentation
+:::
+::::
+
+This lesson follows one story, from the requirement to the review, in six steps.
+
+## [USER STORY]{.tag}<br>Starting with a User Story {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-5/story-note.jpg){alt="Developer beside a sticky note with a user story"}
+
+::::: {.item}
+
+> As an **administrator**, I want to register products, so that customers can browse and purchase them.
+
+### Acceptance Criteria
+
+- The name and the price are required.
+- The price is greater than zero.
+- The stock is **not** informed here: it starts at zero.
+
+:::::
+
+::::::
+
+The criteria guide the generation **and** the review. Without them, the assistant decides.
+
+## [STEP 1 OF 6]{.tag}<br>Generate the Domain Model {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+:::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/database.svg)
+
+### JPA Annotations
+`@Entity`, `@Id`
+:::
+
+::: {.card}
+![](images/icons/shield-check.svg)
+
+### Validation Rules
+`@NotBlank`, `@Positive`
+:::
+
+::: {.card .wide}
+![](images/icons/file-text.svg)
+
+### Documentation
+Javadoc for what the names do not say
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Example Prompt
+
+```
+Generate a Spring Boot Product
+entity with JPA annotations,
+Bean Validation constraints,
+and Javadoc comments.
+Follow the attached criteria.
+```
+
+:::::
+
+::::::
+
+::: {.info}
+Review the types. For money, use `BigDecimal`. With `double`, 0.1 + 0.2 is not exactly 0.3.
+:::
+
+## [STEP 2 OF 6]{.tag}<br>Generate the Repository {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Example Prompt
+
+```
+Generate a Spring Data JPA
+repository for the Product
+entity, including custom query
+methods for name and category
+search.
+```
+
+Repetitive persistence code is a good use of AI: small, known, and easy to verify.
+
+:::::
+
+::::: {.item}
+
+:::: {.steps}
+
+::: {.item}
+### Repository Interface
+Extends `JpaRepository`
+:::
+
+::: {.item}
+### Query Methods
+Derived from the name, or with `@Query`
+:::
+
+::: {.item}
+### Separation
+Access to data apart from the business rules
+:::
+::::
+
+:::::
+
+::::::
+
+`category` is in the prompt and is not in the entity. An assistant may add it **without asking**.
+
+## [STEP 3 OF 6]{.tag}<br>Generate the<br>Service Layer {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-6-5/blue-curved-monitor.jpg){alt="Developer in front of a curved monitor"}
+:::
+
+:::: {.steps}
+
+::: {.item}
+### Business Logic
+The operations of the feature
+:::
+
+::: {.item}
+### Business Rules
+What the annotations cannot express, such as a repeated product
+:::
+
+::: {.item}
+### Dependency Injection
+`@Service`, with the repository received in the constructor
+:::
+::::
+
+A generated service often only forwards calls. Ask which **rule** it contains.
+
+## [STEP 4 OF 6]{.tag}<br>Generate the REST Controller {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Example Prompt
+
+```
+Generate a @RestController for
+product management, following
+REST conventions and Spring
+Boot best practices.
+```
+
+AI can draft the routes, the status codes, and the error handling.
+
+:::::
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .bar}
+### `POST /products`
+Register a new product
+:::
+
+::: {.card .bar}
+### `GET /products`
+List and search the catalog
+:::
+
+::: {.card .bar}
+### `PUT /products/{id}`
+Update a product
+:::
+
+::: {.card .bar}
+### `DELETE /products/{id}`
+Remove from the catalog
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+What happens to old orders if the product is deleted? Perhaps "remove" means **deactivate**. Ask the store.
+:::
+
+## [STEP 5 OF 6]{.tag}<br>Generate Unit Tests {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-5/green-tests.jpg){alt="Monitor with a list of tests that passed"}
+
+::::: {.item}
+
+### Example Prompt
+
+```
+Generate JUnit tests for the
+ProductService from the
+attached criteria: success,
+validation, and exceptions.
+```
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Success
+:::
+
+::: {.card .bar}
+### Validation
+:::
+
+::: {.card .bar}
+### Edge Cases
+:::
+
+::: {.card .bar}
+### Exceptions
+:::
+::::
+
+:::::
+
+::::::
+
+Testing accompanies the implementation. The rules checked by the web layer need a test **through HTTP**.
+
+## [STEP 6 OF 6]{.tag}<br>Generate API Documentation {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+:::: {.icons}
+
+::: {.item}
+![](images/icons/link-45deg.svg)
+
+### Endpoints
+Routes and HTTP methods
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Parameters and Responses
+Data and status codes
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Examples of Use
+Requests that can be executed
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Example Prompt
+
+```
+Generate OpenAPI documentation
+for ProductController,
+including descriptions,
+parameters, and response codes.
+```
+
+:::::
+
+::::::
+
+Documentation generated with the code starts out correct. It remains correct only if it is updated with the code.
+
+## AI-Assisted Development Workflow
+
+Generation is only **one step** in a disciplined process.
+
+:::: {.cycle}
+
+::: {.item}
+### Requirement
+What must be true at the end
+:::
+
+::: {.item}
+### Prompt
+Task, context, and constraints
+:::
+
+::: {.item}
+### Generated Artifact
+A proposal
+:::
+
+::: {.item}
+### Developer Review
+Accept, correct, or return to the requirement
+:::
+::::
+
+## Generate Incrementally {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Avoid
+
+::: {.danger}
+"Generate the entire application."
+:::
+
+The result is large, hard to test, and hard to review.
+
+:::::
+
+::::: {.item}
+
+### Prefer
+
+:::: {.steps}
+
+::: {.item}
+### Entity
+:::
+
+::: {.item}
+### Repository
+:::
+
+::: {.item}
+### Service
+:::
+
+::: {.item}
+### Controller
+:::
+
+::: {.item}
+### Complete tests and documentation
+:::
+::::
+
+:::::
+
+::::::
+
+Create a commit after each reviewed step. If the next one goes wrong, you can return.
+
+## AI-Assisted Feature Expansion {.dense}
+
+After the catalog is solid, the same process serves the next features.
+
+:::: {.thumbs}
+
+::: {.item}
+![](images/lesson-6-5/shopping-cart.jpg){alt="Small shopping cart on a table"}
+
+### Shopping Cart
+Add, remove, and keep the items
+:::
+
+::: {.item}
+![](images/lesson-6-5/card-terminal.jpg){alt="Card terminal with a receipt"}
+
+### Checkout
+Payment and confirmation
+:::
+
+::: {.item}
+![](images/lesson-6-5/phone-map.jpg){alt="Phone with a map"}
+
+### Order Tracking
+Current status and history
+:::
+
+::: {.item}
+![](images/lesson-6-5/phone-stars.jpg){alt="Phone with a five-star rating"}
+
+### Customer Reviews
+Ratings, comments, and moderation
+:::
+::::
+
+The risk is not the same. An error in a review is an inconvenience. An error in the payment is a loss.
+
+## Reviewing Generated Code {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-6-5/review-screen.jpg){alt="Two developers reviewing code on a large screen"}
+
+::::: {.item}
+
+Generated code is a **starting point**, not a finished product.
+
+Each artifact requires engineering judgment.
+
+:::::
+
+::::::
+
+:::: {.cards .four}
+
+::: {.card .bar}
+### Correctness
+Does it satisfy the criteria?
+:::
+
+::: {.card .bar}
+### Style
+Does it follow the conventions?
+:::
+
+::: {.card .bar}
+### Security
+Are data and access checked?
+:::
+
+::: {.card .bar}
+### Evolution
+Is it easy to read and test?
+:::
+::::
+
+## [REVIEW IN ACTION]{.tag}<br>The Controller That Accepts Too Much {.dense .tight}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Generated
+
+```{.java code-line-numbers="false"}
+@PostMapping("/products")
+Product register(
+    @RequestBody Product product) {
+  return repository.save(product);
+}
+```
+
+- A negative price returns **error 500**.
+- A request with `"stock": 999` is accepted.
+- A request with `"id": 1` **replaces product 1**.
+
+:::::
+
+::::: {.item}
+
+### After the Review
+
+```{.java code-line-numbers="false"}
+record NewProduct(
+  @NotBlank String name,
+  @NotNull @Positive BigDecimal price) {}
+
+@PostMapping("/products")
+Product register(
+    @Valid @RequestBody NewProduct data) {
+  return service.register(data);
+}
+```
+
+:::::
+
+::::::
+
+::: {.info}
+Both versions register a correct product. The difference appears with the requests that **nobody expects**. Tested with Spring Boot 4.
+:::
+
+## Architecture Alignment {.dense}
+
+Generated artifacts must respect the layers of the architecture.
+
+:::: {.layers}
+
+::: {.item}
+### Controllers
+REST API, HTTP, and validation of the format
+:::
+
+::: {.item}
+### Services
+Business logic, transactions, and coordination
+:::
+
+::: {.item}
+### Repositories
+Access to data and queries
+:::
+::::
+
+::: {.warn}
+Code that skips a layer, such as a repository called by a controller, is common in generated answers. The controller of the previous slide did it.
+:::
+
+## Review Checklist {.photo-left}
+
+::: {.photo}
+![](images/lesson-6-5/tablet-checklist.jpg){alt="Person with a tablet and printed code"}
+:::
+
+Ask these questions **before** accepting a generated artifact.
+
+:::: {.steps}
+
+::: {.item}
+### Does it satisfy the requirement?
+:::
+
+::: {.item}
+### Does it follow the architecture?
+:::
+
+::: {.item}
+### Is it free of known vulnerabilities?
+:::
+
+::: {.item}
+### Is it tested and easy to maintain?
+:::
+
+::: {.item}
+### Can I explain it?
+:::
+::::
+
+## Potential Benefits of AI-Assisted Development {.dense}
+
+:::: {.cards .three}
+
+::: {.card}
+### Speed
+Faster drafts in all the layers
+:::
+
+::: {.card}
+### Less Boilerplate
+Less repetitive and mechanical code
+:::
+
+::: {.card}
+### More Time for Design
+If the time saved is used in this way
+:::
+
+::: {.card}
+### Faster Prototyping
+Ideas tried before the investment
+:::
+
+::: {.card}
+### Consistent Structure
+When the assistant receives an example to follow
+:::
+
+::: {.card}
+### Change of Focus
+From typing to specifying and reviewing
+:::
+::::
+
+## Risks of AI-Assisted Development {.dense}
+
+::: {.danger}
+**Verification remains essential.** Generated code is not ready for production by default.
+:::
+
+:::: {.cards .three-two}
+
+::: {.card .bar}
+### Incorrect Implementation
+Logic errors that look plausible
+:::
+
+::: {.card .bar}
+### Security Gaps
+Missing authorization, injection
+:::
+
+::: {.card .bar}
+### Architectural Violations
+Skipped layers, strong coupling
+:::
+
+::: {.card .bar}
+### Missing Edge Cases
+Incomplete treatment of errors
+:::
+
+::: {.card .bar}
+### Overreliance
+Results accepted without examination
+:::
+::::
+
+## Human Responsibilities
+
+AI is a capable **assistant**. The engineer owns the result.
+
+:::::: {.split}
+
+::::: {.item}
+
+### AI Can Generate
+
+:::: {.arrows}
+
+::: {.item}
+### Code
+:::
+
+::: {.item}
+### Tests
+:::
+
+::: {.item}
+### Documentation
+:::
+
+::: {.item}
+### Explanations
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Humans Are Responsible For
+
+:::: {.arrows}
+
+::: {.item}
+### Design decisions
+:::
+
+::: {.item}
+### Testing strategy
+:::
+
+::: {.item}
+### Validation and quality
+:::
+
+::: {.item}
+### Deployment in production
+:::
+::::
+
+:::::
+
+::::::
+
+## End-to-End Workflow
+
+:::: {.process .four}
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Code Generation
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Developer Review
+:::
+
+::: {.item}
+![](images/icons/bug.svg)
+
+### Testing
+:::
+::::
+
+AI does **not** replace the discipline of engineering. Every stage still requires a person who understands the feature.
+
+AI can shorten the time. It does not reduce the responsibility.
+
+## Lessons from BlueVelvet Music Store {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Code Generation
+All the layers can be drafted. The rules come from the criteria
+:::
+
+::: {.card}
+### Test Generation
+A good start, when based on the requirement
+:::
+
+::: {.card}
+### Documentation
+Correct while it is updated with the code
+:::
+
+::: {.card}
+### Incremental Work
+Each feature reviewed before the next one
+:::
+
+::: {.card}
+### Collaboration
+Better results after some rounds of request and review
+:::
+::::
+
+## Key Takeaways {.dense}
+
+:::: {.cards .two .numbered-cards}
+
+::: {.card}
+### AI Accelerates the Draft
+The complete task also includes the review
+:::
+
+::: {.card}
+### Generate Incrementally
+Small requests, reviewed results
+:::
+
+::: {.card}
+### Architecture First
+The layers guide each generated artifact
+:::
+
+::: {.card}
+### Review Everything
+With the rigor applied to handwritten code
+:::
+::::
+
+::: {.success}
+Test the requests that nobody expects. That is where the plausible code fails.
+:::
+
+## Conclusion
+
+:::: {.steps}
+
+::: {.item}
+### Requirements Guide the Features
+:::
+
+::: {.item}
+### Architecture Guides the Implementation
+:::
+
+::: {.item}
+### AI Accelerates the Delivery
+:::
+
+::: {.item}
+### Tests Provide Evidence of Quality
+:::
+
+::: {.item}
+### Engineers Remain Accountable
+:::
+::::
