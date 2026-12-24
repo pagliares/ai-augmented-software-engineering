@@ -1,0 +1,127 @@
+---
+title: "4.6 Brownfield Example: Recovering and Validating Existing Requirements"
+subtitle: "Chapter 4 · AI-Assisted Requirements Engineering"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 4](../modules/module-04/index.qmd).
+
+In a new system, requirements come before the code. In an existing one, the code may be the only document that remains. **Requirements recovery** reconstructs, from the system and its surroundings, what it does and which needs it was meant to satisfy.
+
+Section 3.6 introduced the idea with **Sparkling Waters Hostel** and one rule: ask for evidence. This section applies it to the whole path, from the code to the validation.
+
+## Sources of Evidence
+
+The code is one source among several. @tbl-sources lists what each one offers in the case of the hostel.
+
+| Source | What it shows | Example in Sparkling Waters |
+|:---|:---|:---|
+| Source code | Behavior and rules | Who may register a guest |
+| Screens | Tasks of the users | List, form, and search box |
+| Database | Data and restrictions | The `GUEST` table |
+| Documentation | Intentions, perhaps outdated | The two roles in the README |
+| Running system | What actually happens | The answer to a forbidden action |
+| People | Reasons and needs | Why guests cannot be deleted |
+
+: Sources for requirements recovery {#tbl-sources tbl-colwidths="[20,34,46]"}
+
+When two sources disagree, you have found something interesting, and not an obstacle.
+
+## Recovering Functions and Stories
+
+Suppose we attach the classes that control the guest pages and ask for user stories. A plausible answer is:
+
+> As a receptionist, I want to register a guest, so that reservations can be managed.
+
+It reads well, and it has two errors. The first is the reservations, which the system does not have. The second is the **role**. The method that registers a guest in `CustomerController` is preceded by this line:
+
+```java
+@PreAuthorize("hasRole('ROLE_ADMIN')")
+```
+
+Only administrators can register guests. According to the README, the receptionist can see the list of guests and cannot create a new one. The story describes what receptionists do in most hostels, and not what they do in this system.
+
+What the code supports is shorter: *as an administrator, I want to register a guest*. The benefit does not appear in the code, and we should leave it as a question for the staff, instead of accepting a well-written guess.
+
+Studies confirm that the task is feasible and incomplete. With C++ code of up to 200 lines, five models recovered user stories with an average F1 score, a measure that combines correctness and coverage, of about 0.8 ([Ouf et al., 2025](https://arxiv.org/abs/2509.19587)). With nine complete Java projects, the results were weaker: depending on the model and the level of detail, between about a quarter and two thirds of the use cases were **omitted** ([Xiao et al., 2025](https://arxiv.org/abs/2512.13360)). Small and well-chosen parts give better results, and the absence of a function in the answer does not mean that it is absent from the system.
+
+## Recovering Business Rules
+
+Rules are often scattered through the code. Ask for candidates, with their evidence, and check each one:
+
+| Candidate rule | Evidence | Conclusion |
+|:---|:---|:---|
+| Only users who signed in may see guests | Security configuration of the front end | Confirmed in the front end; the back-end service answers anyone who can reach it |
+| Only administrators may register or change guests | `@PreAuthorize` in the front-end controller | Confirmed in the front end |
+| Duplicate guests are not allowed | None | Not confirmed: neither the code nor the table prevents them |
+| The name of the guest is mandatory | None | Not confirmed: the form and the table accept an empty name |
+
+: Candidate rules and what the code shows {#tbl-rules tbl-colwidths="[32,30,38]"}
+
+The last two are rules that a hostel would probably want. An assistant may include them for this reason. The system does not implement them, and this difference is precisely what the recovery should reveal. They may be defects, forgotten needs, or decisions. The code does not say which.
+
+The first line shows another point. The same rule can be true in one part of the system and false in another. A requirement recovered from a single application describes only that application.
+
+## A Requirement or an Accident?
+
+The page with the list of guests has a search box. Is searching for guests a requirement?
+
+No line in the project implements a search. The page uses DataTables, a library that turns a table into an interactive one, and the library **includes a search box by default**. Perhaps the developer chose it for this function. Perhaps the box simply came with the rest.
+
+For the users, the origin may not matter. If the receptionists search every day, removing the box in a modernization would cause a problem. The code cannot answer, and one minute of observation at the reception desk can.
+
+Recovered behavior therefore belongs to one of three groups: **intended**, **accidental but used**, and **accidental and unnecessary**. Only people can classify it.
+
+## Recovering Qualities
+
+Quality requirements are the most difficult to recover. The code shows mechanisms: passwords are stored with a hash function, and there are two roles. It rarely shows the expected level. Nothing in Sparkling Waters says how many guests the list should support or how long an interruption the hostel tolerates.
+
+Mechanisms can also be absent. As Section 3.6 noted, the back-end service has no authentication, and the front end disables the protection against request forgery. It would be a mistake to record "no authentication is required" as a recovered requirement. What the system does is evidence of the past, not a justification for the future.
+
+## Recording and Validating
+
+A recovered requirement needs more fields than a new one:
+
+```text
+RR-03  Only administrators can register guests.
+Evidence: CustomerController (front end), method addCustomer
+Confidence: high for the front end
+Contradiction: the back-end service has no such restriction
+Open question: should receptionists register guests on busy days?
+Status: recovered, not validated
+```
+
+The status is the most important field. *Recovered* means that the system behaves in this way. *Validated* means that someone with authority confirmed that it should.
+
+Take the open questions to receptionists, administrators, managers, and whoever is responsible for the system. Start with the contradictions, since the people involved can usually explain them quickly. Three answers are possible: the behavior is correct and becomes a requirement, the behavior is wrong and becomes a defect, or the behavior is no longer needed and can be removed.
+
+A final question looks forward: which needs of the stakeholders does the system not represent? Reservations may appear here, in their proper place, as a **new need** and not as a recovered function.
+
+## Greenfield and Brownfield Compared
+
+| Aspect | Greenfield | Brownfield |
+|:---|:---|:---|
+| Starting point | A need without a system | A system whose needs were forgotten |
+| Main activity | Discover | Recover, then discover what is missing |
+| Typical error of AI | A requirement that nobody requested | A function that does not exist |
+| First check | Is there a source in the notes? | Is there evidence in the system? |
+| Final check | Stakeholders | Stakeholders |
+
+: Requirements in the two contexts {#tbl-requirements-contexts tbl-colwidths="[24,38,38]"}
+
+The last row is the same in both columns, and it summarizes the chapter. AI accelerates the drafting, the review, and the search for evidence. The authority over what the system should do remains with people.
+
+::: {.callout-important title="Key takeaways"}
+- **Check the role, not only the action.** Generated stories tend to describe the typical system.
+- **Look for what the code does not do.** Rules that seem obvious may not be implemented.
+- **Behavior can be accidental.** Ask whether people depend on it.
+- **Recovered is not validated.** Record the evidence, the confidence, and the open questions.
+:::
+
+## Reflection: Recovering Intent
+
+1. Which information about a system is hardest to recover from its code? Where else would you look for it?
+2. The form of Sparkling Waters accepts a guest without a name. How would you find out whether this is a defect?
+3. Find a function in a system you know that may be accidental but used. What would happen if it disappeared?
+4. How would you organize a 30-minute meeting to validate ten recovered requirements?
+
+The requirements are now approved, or at least their doubts are known. The next chapter uses them to discuss software architecture and design.

@@ -1,0 +1,592 @@
+---
+pagetitle: "Module 4 · Lesson 4.6 · Brownfield Example: AI-Assisted Requirements Recovery"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-4-6.pdf) · [Course website](../../index.html)
+:::
+
+## Brownfield Example:<br>AI-Assisted<br>Requirements<br>Recovery {.photo-right}
+
+::: {.photo}
+![](images/lesson-4-6/recovery-team.jpg){alt="Illustration of a team at screens under cloud diagrams"}
+:::
+
+Recovering business knowledge from existing software: understanding before changing, with AI support. A walkthrough using the Sparkling Waters Hostel case study.
+
+## [THE CASE STUDY]{.tag}<br>Introducing Sparkling Waters Hostel {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-4-6/old-computer.jpg){alt="Old computer on a worn wooden desk"}
+:::
+
+:::: {.cards .two}
+::: {.card}
+### Built around 2020
+An existing guest management system. It does not manage reservations.
+:::
+
+::: {.card}
+### Backend
+Spring Boot service that stores the guest data.
+:::
+
+::: {.card .wide}
+### Frontend
+Spring Boot web application with HTML, CSS, JavaScript, and Bootstrap.
+:::
+::::
+
+> The challenge is no longer elicitation. The challenge is **recovery**.
+
+## [DEFINITION]{.tag}<br>What Is Requirements Recovery? {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-6/book-restoration.jpg){alt="Hands restoring an old leather book"}
+
+:::::: {.item}
+The process of reconstructing knowledge from a system that already exists.
+
+- Understanding existing functionality
+- Inferring hidden business rules
+- Recovering stakeholder needs
+- Reconstructing system knowledge
+- Creating documentation where none exists
+::::::
+:::::::
+
+## Why Requirements Recovery Matters
+
+Many existing systems carry the same burdens:
+
+:::: {.cards .three-two}
+::: {.card .bar}
+### Outdated Documents
+:::
+
+::: {.card .bar}
+### Missing Documents
+:::
+
+::: {.card .bar}
+### Forgotten Rules
+:::
+
+::: {.card .bar}
+### Original Developers Gone
+:::
+
+::: {.card .bar}
+### Years of Changes
+:::
+::::
+
+::: {.warn}
+Understanding becomes a critical activity before any line of code is touched.
+:::
+
+## Sources of Requirements Knowledge
+
+::::: {.split}
+::: {.item}
+Requirements may be recovered from many places at once.
+
+**AI can help to analyze these sources.** It cannot replace the conversation with the people who use the system.
+:::
+
+::: {.hub}
+[Require-<br>ments]{.core} [Source<br>code]{.node} [User<br>interfaces]{.node} [Database<br>schemas]{.node} [Documen-<br>tation]{.node} [People]{.node} [System<br>behavior]{.node}
+:::
+:::::
+
+## Requirements Recovery Workflow
+
+:::: {.process}
+::: {.item}
+### Existing System
+Current setup and artifacts
+:::
+
+::: {.item}
+### System Analysis
+Inspect behavior and structure
+:::
+
+::: {.item}
+### Requirements Recovery
+Extract candidate requirements
+:::
+
+::: {.item}
+### Requirement Review
+Check the evidence and refine
+:::
+
+::: {.item}
+### Validation
+Confirm with stakeholders
+:::
+::::
+
+Each stage refines the last, moving from the raw system to validated requirements.
+
+## [STEP 1]{.tag}<br>Understanding the System
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Act as a Software Maintainer. Explain the purpose of this application and identify its primary business functions."*
+:::
+
+::: {.card}
+### Goal
+- Obtain a high-level understanding
+- Accelerate onboarding
+:::
+::::
+
+## [STEP 2]{.tag}<br>Analyzing User Interfaces {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-6/old-terminal.jpg){alt="Old monitor showing a table of records"}
+
+:::::: {.item}
+> "Analyze this guest management screen. Infer possible user goals and business processes."
+
+### Supported by the screens
+
+- List and search guests
+- Register guests
+- Update guest information
+
+::: {.info}
+No screen manages reservations or deletes a guest.
+:::
+::::::
+:::::::
+
+## [STEP 3]{.tag}<br>Recovering Functional Requirements
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Analyze the following source code and infer possible functional requirements. Cite the code that supports each one."*
+:::
+
+::: {.card}
+### Supported by the Code
+- Guest registration
+- Guest updates
+- Authentication
+- Role-based access
+:::
+::::
+
+::: {.warn}
+**Not** in the code: reservation management and a screen to manage users. An assistant may list both.
+:::
+
+## [STEP 4]{.tag}<br>Recovering User Stories {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-6/reception-keys.jpg){alt="Reception desk with keys on the wall"}
+
+:::::: {.item}
+"Generate user stories based on the following controller and service classes."
+
+### Plausible, but wrong
+
+As a **receptionist**, I want to register a guest, so that reservations can be managed.
+
+### What the code supports
+
+As an **administrator**, I want to register a guest.
+::::::
+:::::::
+
+::: {.danger}
+Only administrators can register guests. The benefit is not in the code: ask the staff.
+:::
+
+## [STEP 5]{.tag}<br>Recovering Business Rules {.compact}
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Identify possible business rules implemented by this code."*
+:::
+
+::: {.card}
+### Findings to Check
+- Only authenticated users may see guest records: **confirmed in the front end**
+- Certain operations require administrative privileges: **confirmed in the front end**
+- Duplicate guests are restricted: **not confirmed, nothing prevents them**
+:::
+::::
+
+::: {.danger}
+Business rules are often hidden deep in the code. Some exist only in the answer of the assistant.
+:::
+
+## [STEP 6]{.tag}<br>Recovering Non-Functional Requirements
+
+:::: {.icons .two}
+::: {.item}
+![](images/icons/shield-lock.svg)
+
+### Security
+Authentication, authorization, data protection.
+:::
+
+::: {.item}
+![](images/icons/clock-history.svg)
+
+### Availability
+System uptime expectations.
+:::
+
+::: {.item}
+![](images/icons/wrench.svg)
+
+### Maintainability
+Ease of future change.
+:::
+
+::: {.item}
+![](images/icons/speedometer2.svg)
+
+### Performance
+Response time and load handling.
+:::
+::::
+
+These requirements are frequently undocumented, yet essential. Code shows mechanisms, but rarely the expected level.
+
+## [STEP 7]{.tag}<br>Reviewing Recovered Requirements
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-6/magnifier-document.jpg){alt="Magnifying glass over a document"}
+
+:::::: {.item}
+> "Review the recovered requirements. Identify ambiguities, assumptions, and risks."
+
+Recovery is not the same as validation. Recovered requirements may still be **incorrect**.
+::::::
+:::::::
+
+## [STEP 8]{.tag}<br>Identifying Missing Requirements
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Which stakeholder needs may not be represented by the current implementation?"*
+:::
+
+::: {.card}
+### Useful For
+- Gap analysis
+- Modernization initiatives
+- Future enhancements
+:::
+::::
+
+## [STEP 9]{.tag}<br>Validating with Stakeholders
+
+:::: {.cards .two}
+::: {.card}
+### Receptionists
+:::
+
+::: {.card}
+### Administrators
+:::
+
+::: {.card}
+### Managers
+:::
+
+::: {.card}
+### System Owners
+:::
+::::
+
+::: {.note}
+Stakeholders remain the source of truth.
+:::
+
+## Example Recovery Workflow
+
+:::: {.process}
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Source Code
+:::
+
+::: {.item}
+![](images/icons/layers.svg)
+
+### Recovered Features
+:::
+
+::: {.item}
+![](images/icons/person.svg)
+
+### Recovered User Stories
+:::
+
+::: {.item}
+![](images/icons/journal-text.svg)
+
+### Recovered Business Rules
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Stakeholder Validation
+:::
+::::
+
+Knowledge flows from raw code to validated, human-confirmed requirements.
+
+## AI as a Recovery Assistant
+
+:::: {.arrows}
+::: {.item}
+### Analyze source code
+:::
+
+::: {.item}
+### Summarize functionality
+:::
+
+::: {.item}
+### Generate documentation
+:::
+
+::: {.item}
+### Infer requirements
+:::
+
+::: {.item}
+### Identify business rules
+:::
+::::
+
+**AI accelerates understanding.** People check it against the system.
+
+## [THE UPSIDE]{.tag}<br>Potential Benefits of AI-Assisted Recovery
+
+:::: {.cards .three-two .with-icons}
+::: {.card}
+![](images/icons/rocket-takeoff.svg)
+
+### Faster Onboarding
+:::
+
+::: {.card}
+![](images/icons/lightbulb.svg)
+
+### Better Understanding
+:::
+
+::: {.card}
+![](images/icons/file-text.svg)
+
+### Improved Documentation
+:::
+
+::: {.card}
+![](images/icons/clock-history.svg)
+
+### Reduced Effort
+:::
+
+::: {.card}
+![](images/icons/gear.svg)
+
+### Faster Modernization
+:::
+::::
+
+## Risks of AI-Assisted Recovery {.compact}
+
+:::: {.arrows}
+::: {.item}
+### Incorrect assumptions
+:::
+
+::: {.item}
+### Hallucinated requirements
+:::
+
+::: {.item}
+### Misinterpreted business logic
+:::
+
+::: {.item}
+### Missing stakeholder context
+:::
+
+::: {.item}
+### Incomplete recovery
+:::
+::::
+
+::: {.danger}
+Validation remains essential.
+:::
+
+## Greenfield vs. Brownfield {.compact}
+
+Two fundamentally different mindsets for requirements engineering.
+
+| Greenfield | Brownfield |
+|---|---|
+| Discover needs | Recover needs |
+| Interview stakeholders | Analyze existing systems, then interview |
+| Create requirements | Reconstruct requirements |
+| Define business rules | Recover business rules |
+| Build understanding | Recover understanding |
+
+## Human Responsibilities
+
+:::: {.cards .two}
+::: {.card .light}
+### AI Can
+- Analyze
+- Summarize
+- Infer
+- Document
+:::
+
+::: {.card}
+### Humans Remain Responsible For
+- Validation
+- Stakeholder alignment
+- Business decisions
+- Requirement approval
+:::
+::::
+
+## Lessons Learned
+
+The Sparkling Waters Hostel case demonstrates:
+
+:::: {.cards .three-two .numbered-cards}
+::: {.card}
+### Requirements Recovery
+:::
+
+::: {.card}
+### Business Rule Discovery
+:::
+
+::: {.card}
+### Documentation Recovery
+:::
+
+::: {.card}
+### Stakeholder Validation
+:::
+
+::: {.card}
+### AI-Assisted Maintenance
+:::
+::::
+
+## Key Takeaways
+
+:::: {.steps}
+::: {.item}
+### Much professional software work is brownfield
+:::
+
+::: {.item}
+### Existing systems hold undocumented knowledge
+:::
+
+::: {.item}
+### AI can accelerate requirements recovery
+:::
+
+::: {.item}
+### Recovered requirements must be validated
+:::
+
+::: {.item}
+### Understanding comes before change
+:::
+::::
+
+## Conclusion {.photo-left}
+
+::: {.photo}
+![](images/lesson-4-6/forked-road.jpg){alt="Road that divides into two paths"}
+:::
+
+:::: {.cards .two}
+::: {.card}
+### Greenfield
+Focus on **discovering** requirements.
+:::
+
+::: {.card}
+### Brownfield
+Focus on **recovering** requirements.
+:::
+::::
+
+::: {.info}
+AI supports both, but different prompting strategies are required, and human validation remains essential.
+:::
+
+## Open Floor<br>Discussion {.photo-right}
+
+::: {.photo}
+![](images/lesson-4-6/golden-meeting-room.jpg){alt="Meeting room in golden light"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+Which **recovery activity** seems most difficult?
+:::
+
+::: {.card .outline}
+What information is **hardest to recover** from source code?
+:::
+
+::: {.card .outline}
+How would you **validate** recovered requirements?
+:::
+
+::: {.card .outline}
+What **risks** concern you most when using AI for recovery?
+:::
+::::

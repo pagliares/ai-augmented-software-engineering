@@ -1,0 +1,543 @@
+---
+pagetitle: "Module 4 · Lesson 4.5 · Greenfield Example: AI-Assisted Requirements Engineering"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-4-5.pdf) · [Course website](../../index.html)
+:::
+
+## Greenfield Example:<br>AI-Assisted<br>Requirements<br>Engineering {.photo-right}
+
+::: {.photo}
+![](images/lesson-4-5/isometric-team.jpg){alt="Illustration of people and robots working together"}
+:::
+
+Applying AI to a brand-new software project: an end-to-end requirements workflow using the **BlueVelvet Music Store** as our case study.
+
+[ELICITATION]{.tag} [ANALYSIS]{.tag} [VALIDATION]{.tag}
+
+## Introducing BlueVelvet Music Store {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-5/guitar-shop.jpg){alt="Warm music store with guitars and vinyl records"}
+
+:::::: {.item}
+An online store for guitars, vinyl, CDs, and accessories, built entirely from scratch.
+
+- Greenfield software project
+- No existing requirements
+- No existing architecture
+- No existing implementation
+
+::: {.note}
+Everything begins with understanding stakeholder needs.
+:::
+::::::
+:::::::
+
+## The Requirements Engineering Workflow
+
+:::: {.process .four}
+::: {.item}
+### Business Idea
+Define vision and identify stakeholders
+:::
+
+::: {.item}
+### Requirements Elicitation
+Gather needs through interviews and workshops
+:::
+
+::: {.item}
+### Analysis & Refinement
+Prioritize, resolve conflicts, and refine details
+:::
+
+::: {.item}
+### Validation
+Review and approve final requirements with stakeholders
+:::
+::::
+
+AI can support each stage, from the first business idea to a set of approved, testable requirements.
+
+## [STEP 1]{.tag}<br>Understanding the Business
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Act as a Business Analyst. Describe the goals of an online music store that sells guitars, vinyl records, CDs, and accessories."*
+:::
+
+::: {.card}
+### Potential Output
+- Increase sales
+- Improve customer experience
+- Expand online presence
+- Simplify purchasing
+:::
+::::
+
+## [STEP 2]{.tag}<br>Identifying Stakeholders
+
+> "Identify stakeholders for BlueVelvet Music Store."
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/person.svg)
+
+### Customers
+:::
+
+::: {.item}
+![](images/icons/person-badge.svg)
+
+### Administrators
+:::
+
+::: {.item}
+![](images/icons/box.svg)
+
+### Inventory Managers
+:::
+
+::: {.item}
+![](images/icons/credit-card.svg)
+
+### Payment Providers
+:::
+
+::: {.item}
+![](images/icons/globe.svg)
+
+### Shipping Providers
+:::
+::::
+
+Stakeholders drive requirements.
+
+## [STEP 3]{.tag}<br>Discovering Functional Requirements {.compact}
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Generate functional requirements for BlueVelvet Music Store."*
+:::
+
+::: {.card}
+### Potential Output
+- Product browsing
+- Product search
+- Shopping cart
+- Checkout
+- Order tracking
+:::
+::::
+
+::: {.success}
+AI accelerates the first list. Stakeholders decide what stays on it.
+:::
+
+## [STEP 4]{.tag}<br>Discovering Non-Functional Requirements {.compact}
+
+> "Generate non-functional requirements for an e-commerce application."
+
+:::: {.cards .three-two .with-icons .row-icons}
+::: {.card}
+![](images/icons/shield-check.svg)
+
+### Security
+:::
+
+::: {.card}
+![](images/icons/speedometer2.svg)
+
+### Performance
+:::
+
+::: {.card}
+![](images/icons/clock-history.svg)
+
+### Availability
+:::
+
+::: {.card}
+![](images/icons/graph-up-arrow.svg)
+
+### Scalability
+:::
+
+::: {.card}
+![](images/icons/person-check.svg)
+
+### Usability
+:::
+::::
+
+::: {.warn}
+Non-functional requirements are often overlooked.
+:::
+
+## [STEP 5]{.tag}<br>Creating User Stories
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-5/sofa-shopping.jpg){alt="Person shopping online on a sofa at night"}
+
+:::::: {.item}
+"Generate Agile user stories for BlueVelvet Music Store."
+
+> **As a** customer,
+>
+> **I want to** search for products,
+>
+> **So that** I can quickly find items I wish to purchase.
+::::::
+:::::::
+
+## [STEP 6]{.tag}<br>Generating Acceptance Criteria
+
+> "Generate acceptance criteria for the following user story."
+
+:::: {.arrows .three}
+::: {.item}
+### Search accepts keywords
+:::
+
+::: {.item}
+### Matching products are displayed
+:::
+
+::: {.item}
+### Empty results are handled with a clear message
+:::
+::::
+
+::: {.success}
+Acceptance criteria make requirements testable.
+:::
+
+## [STEP 7]{.tag}<br>Reviewing<br>Requirements {.photo-right}
+
+::: {.photo}
+![](images/lesson-4-5/magnifier-print.jpg){alt="Magnifying glass over a printed page"}
+:::
+
+> "Review these requirements. Identify ambiguities, inconsistencies, and missing information."
+
+::: {.headline}
+AI as a requirements reviewer.
+:::
+
+## Identifying Ambiguity
+
+:::: {.cards .two}
+::: {.card .light}
+### Requirement
+*"The system shall provide fast search."*
+:::
+
+::: {.card}
+### AI Review
+- What is considered "fast"?
+- Under which conditions?
+- For how many users?
+:::
+::::
+
+::: {.note}
+Refinement improves quality.
+:::
+
+## [STEP 8]{.tag}<br>Identifying Missing Requirements
+
+> "Review the requirements and identify possible missing features."
+
+:::: {.cards .two .numbered-cards}
+::: {.card}
+### Wishlist
+:::
+
+::: {.card}
+### Customer Reviews
+:::
+
+::: {.card}
+### Recommendations
+:::
+
+::: {.card}
+### Order History
+:::
+::::
+
+AI can suggest possible gaps. Common in other stores does not mean needed in this one.
+
+## [STEP 9]{.tag}<br>Prioritizing Requirements {.compact}
+
+> "Classify the requirements using Must Have, Should Have, Could Have, and Won't Have This Time."
+
+::: {.ladder}
+1. Must Have
+2. Should Have
+3. Could Have
+4. Won't Have This Time
+:::
+
+::: {.info}
+Useful for release planning and MVP definition. Stakeholders approve the result.
+:::
+
+## [STEP 10]{.tag}<br>Validating Requirements {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-5/store-owner.jpg){alt="Store owner reading notes among guitars"}
+
+:::::: {.item}
+> "Review these requirements from the perspective of an online music store owner. Identify concerns and missing business needs."
+
+Different perspectives reveal different issues.
+
+::: {.warn}
+A simulated owner helps you to prepare the questions. Only the real one can validate the requirements.
+:::
+::::::
+:::::::
+
+## AI-Assisted Requirements Workshop
+
+AI can support the people in the room.
+
+:::: {.arrows}
+::: {.item}
+### Brainstorming
+:::
+
+::: {.item}
+### Question generation
+:::
+
+::: {.item}
+### Scenario exploration
+:::
+
+::: {.item}
+### Stakeholder analysis
+:::
+
+::: {.item}
+### Requirement documentation
+:::
+::::
+
+## Example End-to-End Workflow
+
+:::: {.cards .three .numbered-cards}
+::: {.card}
+### Stakeholders
+:::
+
+::: {.card}
+### AI-Assisted Elicitation
+:::
+
+::: {.card}
+### User Stories
+:::
+
+::: {.card}
+### Acceptance Criteria
+:::
+
+::: {.card}
+### AI Review
+:::
+
+::: {.card}
+### Stakeholder Validation
+:::
+::::
+
+From people to approved, validated requirements.
+
+## Potential Benefits in Greenfield Projects
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-5/smiling-developer.jpg){alt="Smiling developer in front of two screens"}
+
+:::::: {.item}
+- Faster requirement discovery
+- Better brainstorming support
+- Improved documentation
+- Increased productivity
+- More alternative solutions
+::::::
+:::::::
+
+## Risks to Watch For {.compact}
+
+:::: {.cards .three-two}
+::: {.card .bar}
+### Invented requirements
+Features that no one actually asked for
+:::
+
+::: {.card .bar}
+### Unrealistic features
+Suggestions that ignore real constraints
+:::
+
+::: {.card .bar}
+### Hidden assumptions
+Unstated context built into outputs
+:::
+
+::: {.card .bar}
+### Incomplete perspectives
+Missing stakeholder viewpoints
+:::
+
+::: {.card .bar}
+### False completeness
+It looks done, but it isn't
+:::
+::::
+
+::: {.danger}
+Validation remains essential.
+:::
+
+## Human Responsibilities
+
+:::: {.cards .two}
+::: {.card .light}
+### AI Can
+- Suggest
+- Analyze
+- Organize
+- Review
+:::
+
+::: {.card}
+### Humans Remain Responsible For
+- Business decisions
+- Stakeholder alignment
+- Prioritization
+- Approval
+:::
+::::
+
+## Lessons Learned
+
+BlueVelvet demonstrates AI support across the entire process.
+
+:::: {.cards .two .with-icons .row-icons}
+::: {.card}
+![](images/icons/lightbulb.svg)
+
+### AI-assisted elicitation
+:::
+
+::: {.card}
+![](images/icons/file-text.svg)
+
+### AI-assisted documentation
+:::
+
+::: {.card}
+![](images/icons/search.svg)
+
+### AI-assisted review
+:::
+
+::: {.card}
+![](images/icons/shield-check.svg)
+
+### AI-assisted validation
+:::
+::::
+
+## Key Takeaways {.compact}
+
+:::: {.steps}
+::: {.item}
+### Support every activity
+AI can assist across all requirements engineering stages
+:::
+
+::: {.item}
+### Central artifacts endure
+User stories and acceptance criteria stay core
+:::
+
+::: {.item}
+### Productivity & exploration
+AI broadens the solution space
+:::
+
+::: {.item}
+### Stakeholders = truth
+People remain the source of truth
+:::
+
+::: {.item}
+### Human validation
+Always essential, never optional
+:::
+::::
+
+## Conclusion {.photo-left}
+
+::: {.photo}
+![](images/lesson-4-5/city-towers.jpg){alt="Glass towers at sunrise"}
+:::
+
+Requirements engineering begins with stakeholder needs. AI accelerates discovery, documentation, review, and refinement, and quality improves through iteration and validation.
+
+::: {.headline}
+A powerful assistant, not a replacement.
+:::
+
+## Open Floor Discussion
+
+:::: {.cards .two}
+::: {.card .outline}
+Which activity **benefited most** from AI?
+:::
+
+::: {.card .outline}
+What **risks** did AI introduce during the process?
+:::
+
+::: {.card .outline}
+Which BlueVelvet requirements would you **prioritize first**?
+:::
+
+::: {.card .outline}
+How would you **validate** AI-generated requirements with stakeholders?
+:::
+::::

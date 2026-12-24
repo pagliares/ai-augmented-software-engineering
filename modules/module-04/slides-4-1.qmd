@@ -1,0 +1,488 @@
+---
+pagetitle: "Module 4 · Lesson 4.1 · Requirements Elicitation with AI"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-4-1.pdf) · [Course website](../../index.html)
+:::
+
+## Requirements<br>Elicitation with AI {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-4-1/control-room.jpg){alt="Illustration of developers working at many screens"}
+:::
+
+Discovering stakeholder needs with intelligent assistance: AI accelerates discovery, and human stakeholders remain essential.
+
+[AI-ASSISTED]{.tag} [HUMAN-CENTERED]{.tag}
+
+## [THE FOUNDATION]{.tag}<br>What Is Requirements Elicitation?
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-1/sticky-notes-team.jpg){alt="Team around a table covered with sticky notes"}
+
+:::::: {.item}
+- Discovering stakeholder needs
+- Understanding business objectives
+- Identifying system expectations
+- Capturing functional and non-functional requirements
+::::::
+:::::::
+
+## [THE STAKES]{.tag}<br>Why Requirements Matter
+
+:::: {.cards .two}
+::: {.card .light}
+### Poor requirements lead to
+- Rework
+- Delays
+- Cost overruns
+- Customer dissatisfaction
+- Project failure
+:::
+
+::: {.card}
+### Getting them right
+Understanding the requirements early is one of the most valuable activities in software engineering.
+
+Clear, validated requirements help the team to avoid rework.
+:::
+::::
+
+## Traditional Requirements Elicitation
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/chat-dots.svg)
+
+### Interviews
+Direct dialogue with stakeholders
+:::
+
+::: {.item}
+![](images/icons/people.svg)
+
+### Workshops
+Collaborative group sessions
+:::
+
+::: {.item}
+![](images/icons/question-circle.svg)
+
+### Questionnaires
+Structured feedback at scale
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Observation
+Watching users in context
+:::
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Document Analysis
+Mining existing artifacts
+:::
+::::
+
+## [A NEW CAPABILITY]{.tag}<br>How AI Changes Elicitation
+
+:::: {.cards .three-two}
+::: {.card}
+### Generate ideas
+Surface possibilities quickly
+:::
+
+::: {.card}
+### Suggest questions
+Probe deeper into needs
+:::
+
+::: {.card}
+### Identify stakeholders
+List who may be involved
+:::
+
+::: {.card}
+### Explore alternatives
+Consider options early
+:::
+
+::: {.card}
+### Accelerate documentation
+Draft faster
+:::
+::::
+
+::: {.info}
+AI complements traditional techniques. It does not replace them.
+:::
+
+## [THE ASSISTANT ROLE]{.tag}<br>AI as a Requirements Engineering Assistant
+
+::::: {.split}
+::: {.item}
+AI extends the reach of the engineer during discovery, while accountability stays human.
+
+**The engineer remains responsible for every decision.**
+:::
+
+::: {.fan}
+[AI Assistant]{.core} [Brainstorming]{.node} [Requirement Discovery]{.node} [Stakeholder Analysis]{.node} [Scenario Exploration]{.node} [Documentation]{.node}
+:::
+:::::
+
+## [PROMPT IN PRACTICE]{.tag}<br>Identifying Stakeholders with AI
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Act as a Requirements Engineer. Identify stakeholders for an online music store."*
+:::
+
+::: {.card}
+### Potential Output
+- Customers
+- Administrators
+- Inventory Managers
+- Payment Providers
+- Shipping Services
+:::
+::::
+
+## [PROMPT IN PRACTICE]{.tag}<br>Discovering Functional Requirements
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Generate functional requirements for an online music store."*
+:::
+
+::: {.card}
+### Potential Output
+- Browse products
+- Search catalog
+- Manage shopping cart
+- Process payments
+- Track orders
+:::
+::::
+
+## [PROMPT IN PRACTICE]{.tag}<br>Non-Functional Requirements
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-1/data-center.jpg){alt="Corridor of a data center"}
+
+:::::: {.item}
+> "Identify non-functional requirements for an e-commerce application."
+
+- Security
+- Performance
+- Scalability
+- Availability
+- Usability
+::::::
+:::::::
+
+## [PROMPT IN PRACTICE]{.tag}<br>Exploring Business Goals
+
+:::: {.cards .two}
+::: {.card}
+### Increase Sales
+:::
+
+::: {.card}
+### Improve Experience
+:::
+
+::: {.card}
+### Reduce Costs
+:::
+
+::: {.card}
+### Expand Reach
+:::
+::::
+
+::: {.note}
+Business goals often drive the requirements that follow.
+:::
+
+## Using AI for Brainstorming
+
+:::: {.arrows}
+::: {.item}
+### Features
+:::
+
+::: {.item}
+### User needs
+:::
+
+::: {.item}
+### Risks
+:::
+
+::: {.item}
+### Constraints
+:::
+
+::: {.item}
+### Opportunities
+:::
+::::
+
+Especially useful during early project stages.
+
+## [CASE STUDY]{.tag}<br>BlueVelvet Music Store {.compact}
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Act as a Business Analyst. Propose features for an online music store selling guitars, CDs, and vinyl records."*
+:::
+
+::: {.card}
+### Proposed Features
+- Product catalog
+- Shopping cart
+- Customer reviews
+- Wishlist
+- Order tracking
+:::
+::::
+
+::: {.note}
+These are proposals. Each one becomes a requirement only when a stakeholder confirms the need.
+:::
+
+## The Danger of<br>Blind Acceptance {.photo-left}
+
+::: {.photo}
+![](images/lesson-4-1/caution-door.jpg){alt="Dark doorway closed with caution tape"}
+:::
+
+Left unchecked, AI may quietly undermine your requirements.
+
+- Invent requirements
+- Assume business rules
+- Miss stakeholder needs
+- Generate unrealistic features
+- Introduce inconsistencies
+
+::: {.danger}
+Verification remains essential.
+:::
+
+## [THE SOURCE OF TRUTH]{.tag}<br>Stakeholders Stay Central
+
+:::: {.cards .two}
+::: {.card .light}
+### AI Cannot
+- Approve requirements
+- Define business priorities
+- Represent stakeholder interests
+- Replace domain experts
+:::
+
+::: {.card}
+### Why
+No matter how capable the assistant, certain responsibilities belong only to people.
+:::
+::::
+
+Requirements must always be validated with stakeholders.
+
+## Human-in-the-Loop Engineering
+
+:::: {.process}
+::: {.item}
+### Stakeholders
+Provide goals and context
+:::
+
+::: {.item}
+### Requirements Engineer
+Drafts initial requirements
+:::
+
+::: {.item}
+### AI Assistance
+Suggests refinements and checks
+:::
+
+::: {.item}
+### Review & Validation
+Engineer and stakeholders examine the result
+:::
+
+::: {.item}
+### Approved Requirements
+Finalized, with a person accountable
+:::
+::::
+
+AI supports the process, but humans remain accountable for the outcome.
+
+## Potential Benefits of AI-Assisted Elicitation
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/lightning-charge.svg)
+
+### Faster Ideas
+Rapid idea generation
+:::
+
+::: {.item}
+![](images/icons/graph-up-arrow.svg)
+
+### Productivity
+Less time on first drafts
+:::
+
+::: {.item}
+![](images/icons/search.svg)
+
+### Coverage
+More points to investigate
+:::
+
+::: {.item}
+![](images/icons/lightbulb.svg)
+
+### Brainstorming
+Richer exploration
+:::
+
+::: {.item}
+![](images/icons/file-earmark-text.svg)
+
+### Less Effort
+Reduced documentation load
+:::
+::::
+
+## [PROCEED WITH CARE]{.tag}<br>Risks to Watch
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-1/red-alarm.jpg){alt="Red warning light on a control panel"}
+
+:::::: {.item}
+- Hallucinated requirements
+- Hidden assumptions
+- Missing stakeholder concerns
+- Overreliance on outputs
+- False sense of completeness
+::::::
+:::::::
+
+## [THE PLAYBOOK]{.tag}<br>Best Practices
+
+:::: {.cards .three-two .numbered-cards}
+::: {.card}
+### Brainstorm with AI
+Use it as a partner, not an oracle
+:::
+
+::: {.card}
+### Validate with stakeholders
+Confirm every requirement
+:::
+
+::: {.card}
+### Document assumptions
+Make the implicit explicit
+:::
+
+::: {.card}
+### Review critically
+Question generated outputs
+:::
+
+::: {.card}
+### Combine techniques
+Blend AI with traditional methods
+:::
+::::
+
+## [IN SUMMARY]{.tag}<br>Key Takeaways
+
+:::: {.cards .three-two .numbered-cards}
+::: {.card}
+### Discovery first
+Elicitation uncovers stakeholder needs
+:::
+
+::: {.card}
+### AI supports
+It aids discovery and exploration
+:::
+
+::: {.card}
+### Assistant, not replacement
+A powerful tool, kept in its place
+:::
+
+::: {.card}
+### Stakeholders rule
+They remain the source of truth
+:::
+
+::: {.card}
+### Validate always
+Verification is non-negotiable
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right}
+
+::: {.photo}
+![](images/lesson-4-1/round-table-sunset.jpg){alt="Round meeting table beside large windows"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+Which elicitation activities **benefit most** from AI?
+:::
+
+::: {.card .outline}
+Which should remain primarily **human-driven**?
+:::
+
+::: {.card .outline}
+What **risks** do you see in AI-assisted elicitation?
+:::
+
+::: {.card .outline}
+How would you use AI in BlueVelvet's **early stages**?
+:::
+::::

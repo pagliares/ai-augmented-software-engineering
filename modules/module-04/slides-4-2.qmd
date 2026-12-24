@@ -1,0 +1,564 @@
+---
+pagetitle: "Module 4 · Lesson 4.2 · User Stories and Acceptance Criteria"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-4-2.pdf) · [Course website](../../index.html)
+:::
+
+## User Stories and<br>Acceptance Criteria {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-4-2/requirements-desk.jpg){alt="Illustration of an analyst at a large screen, with a team on both sides"}
+:::
+
+Transforming requirements into actionable, development-ready artifacts, and using AI to generate and improve them.
+
+[STAKEHOLDER NEEDS]{.tag} [AI-ASSISTED]{.tag} [AGILE READY]{.tag}
+
+## [THE FOUNDATION]{.tag}<br>From Requirements to Development Work
+
+Requirements elicitation uncovers the people, the pain points, and the goals worth pursuing.
+
+:::: {.cards .two}
+::: {.card}
+### Stakeholders
+:::
+
+::: {.card}
+### Needs
+:::
+
+::: {.card}
+### Goals
+:::
+
+::: {.card}
+### Problems
+:::
+::::
+
+User stories then express those discoveries as requirements that a team can discuss and build.
+
+## [DEFINITION]{.tag}<br>What Is a User Story?
+
+A short description of a desired capability, told from the user's point of view. It focuses on value, not on implementation.
+
+> **As a** role, **I want** a goal, **so that** I get a benefit.
+
+## Why User Stories?
+
+:::: {.arrows}
+::: {.item}
+### Encourage stakeholder thinking
+:::
+
+::: {.item}
+### Focus on business value
+:::
+
+::: {.item}
+### Facilitate communication
+:::
+
+::: {.item}
+### Support Agile development
+:::
+
+::: {.item}
+### Are easy to understand
+:::
+::::
+
+## [ANATOMY]{.tag}<br>The Three Building Blocks
+
+> *As a customer, I want to search for products, so that I can quickly find items I wish to purchase.*
+
+:::: {.cards .three}
+::: {.card}
+### Role
+Who needs it
+:::
+
+::: {.card}
+### Goal
+What they want
+:::
+
+::: {.card}
+### Benefit
+Why it matters
+:::
+::::
+
+## [BLUEVELVET MUSIC STORE]{.tag}<br>A First Example
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-2/record-store.jpg){alt="Person looking through vinyl records in a store"}
+
+:::::: {.item}
+> As a customer, I want to browse music products, so that I can discover items I may want to purchase.
+
+Simple, understandable, and centered on user value.
+::::::
+:::::::
+
+## [BLUEVELVET MUSIC STORE]{.tag}<br>More User Stories
+
+:::: {.cards .two}
+::: {.card .bar}
+### Customer
+As a customer, I want to add products to my cart, so that I can purchase multiple items at once.
+:::
+
+::: {.card .bar}
+### Administrator
+As an administrator, I want to manage product information, so that customers see correct descriptions and prices.
+:::
+::::
+
+## [QUALITY CHECK]{.tag}<br>What Makes a Good User Story?
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/stars.svg)
+
+### Clear
+:::
+
+::: {.item}
+![](images/icons/scissors.svg)
+
+### Concise
+:::
+
+::: {.item}
+![](images/icons/gem.svg)
+
+### Valuable
+:::
+
+::: {.item}
+![](images/icons/lightbulb.svg)
+
+### Understandable
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Testable
+:::
+::::
+
+## Common Pitfalls
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-2/tangled-thread.jpg){alt="Tangled ball of red thread beside a notebook and a pen"}
+
+:::::: {.item}
+- Too technical
+- Too vague
+- Too large
+- Missing business value
+- Missing stakeholder perspective
+::::::
+:::::::
+
+## User Stories vs. Technical Tasks
+
+:::: {.cards .two}
+::: {.card .light}
+### User Story
+As a customer, I want to track my order, so that I know when it will arrive.
+:::
+
+::: {.card}
+### Technical Task
+Implement REST endpoint for order tracking.
+:::
+::::
+
+::: {.note}
+User stories express needs, not solutions.
+:::
+
+## [ACCEPTING A STORY]{.tag}<br>What Are Acceptance Criteria?
+
+Conditions that a story must satisfy to be accepted.
+
+:::: {.cards .two}
+::: {.card}
+### Expected behavior
+:::
+
+::: {.card}
+### Conditions for success
+:::
+
+::: {.card}
+### Scope boundaries
+:::
+
+::: {.card}
+### Validation rules
+:::
+::::
+
+::: {.note}
+They belong to **one** story. The team's *definition of done* applies to **every** story.
+:::
+
+## Why They Matter
+
+:::: {.arrows}
+::: {.item}
+### Reduce ambiguity
+:::
+
+::: {.item}
+### Improve communication
+:::
+
+::: {.item}
+### Guide implementation
+:::
+
+::: {.item}
+### Support testing
+:::
+
+::: {.item}
+### Clarify expectations
+:::
+::::
+
+## [IN PRACTICE]{.tag}<br>Example Acceptance Criteria
+
+:::: {.cards .two}
+::: {.card .light}
+### User Story
+As a customer, I want to search for products, so that I can find desired items quickly.
+:::
+
+::: {.card}
+### Acceptance Criteria
+- Search accepts keywords
+- Matching products are displayed
+- A "no results" message appears when no product matches
+:::
+::::
+
+## [HOW WELL?]{.tag}<br>Quality Requirements
+
+A story describes **what** the user wants. A quality requirement describes **how well** the system must do it.
+
+:::: {.cards .two}
+::: {.card .light}
+### Vague
+The search must be fast and easy to use.
+:::
+
+::: {.card}
+### Verifiable
+With 200 simultaneous users, 95% of the searches show results within 1 second.
+:::
+::::
+
+::: {.warn}
+The numbers above are only an example. Real limits come from stakeholders and from measurements, not from the assistant.
+:::
+
+## Acceptance Criteria as Tests
+
+:::: {.process .three}
+::: {.item}
+![](images/icons/gear.svg)
+
+### Functional Tests
+Does the behavior match the criteria?
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### User Acceptance
+Do users accept the result?
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Validation
+Does it meet the original need?
+:::
+::::
+
+Acceptance criteria connect requirements directly to testing, turning expectations into verifiable outcomes.
+
+## [AI-ASSISTED]{.tag}<br>AI-Assisted User Story Generation
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Act as a Requirements Engineer. Generate user stories for an online music store."*
+:::
+
+::: {.card}
+### Potential Output
+- Customer stories
+- Administrator stories
+- Inventory management stories
+:::
+::::
+
+## Generating Acceptance Criteria
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-2/night-laptop.jpg){alt="Person working at night on a laptop with glowing diagrams"}
+
+:::::: {.item}
+> "Generate acceptance criteria for the following user story."
+
+### AI can help to
+
+- Identify expected behaviors
+- Explore edge cases
+- Improve completeness
+::::::
+:::::::
+
+## [TRUST, BUT VERIFY]{.tag}<br>Reviewing AI-Generated Stories
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/stars.svg)
+
+### Clarity
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Correctness
+:::
+
+::: {.item}
+![](images/icons/puzzle.svg)
+
+### Completeness
+:::
+
+::: {.item}
+![](images/icons/gem.svg)
+
+### Stakeholder Value
+:::
+
+::: {.item}
+![](images/icons/sliders.svg)
+
+### Consistency
+:::
+::::
+
+::: {.warn}
+Human validation remains essential.
+:::
+
+## BlueVelvet Example Workflow
+
+:::: {.process}
+::: {.item}
+![](images/icons/people.svg)
+
+### Stakeholder Need
+:::
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### User Story
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Acceptance Criteria
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Implementation
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Testing
+:::
+::::
+
+User stories connect business needs to development activities, each step building on the last.
+
+## [BROWNFIELD]{.tag}<br>Sparkling Waters Hostel {.compact}
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Analyze the guest management module and infer possible user stories. Cite the code that supports each one."*
+:::
+
+::: {.card}
+### Supported by the Code
+- Register guests
+- Update guest information
+- List and search guests
+:::
+::::
+
+::: {.warn}
+The system does **not** manage reservations. An assistant may infer them from the word "hostel".
+:::
+
+Useful for requirements recovery from existing systems.
+
+## AI as a Requirements Assistant {.compact}
+
+:::: {.arrows}
+::: {.item}
+### Generate stories
+:::
+
+::: {.item}
+### Improve wording
+:::
+
+::: {.item}
+### Suggest acceptance criteria
+:::
+
+::: {.item}
+### Identify possible missing requirements
+:::
+
+::: {.item}
+### Accelerate documentation
+:::
+::::
+
+::: {.danger}
+AI assists, but it does not approve requirements.
+:::
+
+## [GUIDANCE]{.tag}<br>Best Practices
+
+:::: {.ruled}
+::: {.item}
+[01]{.number}
+
+### Focus on stakeholder value
+:::
+
+::: {.item}
+[02]{.number}
+
+### Keep stories concise
+:::
+
+::: {.item}
+[03]{.number}
+
+### Write measurable acceptance criteria
+:::
+
+::: {.item}
+[04]{.number}
+
+### Review AI-generated artifacts
+:::
+
+::: {.item}
+[05]{.number}
+
+### Validate with stakeholders
+:::
+::::
+
+## Key Takeaways {.photo-right}
+
+::: {.photo}
+![](images/lesson-4-2/sunrise-field.jpg){alt="Sunrise over a wide field"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Stories describe needs
+User stories capture stakeholder needs.
+:::
+
+::: {.card}
+### Criteria define success
+Acceptance criteria set success conditions.
+:::
+
+::: {.card}
+### Together they're actionable
+Combined, they form buildable requirements.
+:::
+
+::: {.card}
+### AI accelerates
+AI speeds creation. Humans still validate.
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right}
+
+::: {.photo}
+![](images/lesson-4-2/evening-boardroom.jpg){alt="Meeting room in the evening with a city view"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+What makes a user story **effective**?
+:::
+
+::: {.card .outline}
+Why are **acceptance criteria** important?
+:::
+
+::: {.card .outline}
+How might AI improve requirements **documentation**?
+:::
+
+::: {.card .outline}
+What **risks** exist when using AI to generate user stories?
+:::
+::::

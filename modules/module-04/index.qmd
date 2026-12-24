@@ -11,6 +11,7 @@ The module emphasizes that AI-generated requirements are proposals rather than a
 
 Greenfield and brownfield contexts will be examined separately. In greenfield development, AI may help transform an initial problem or product idea into progressively refined requirements. In brownfield development, AI may assist with recovering requirements from source code, tests, documentation, interfaces, issue trackers, and observed system behavior.
 
+**In the book:** [4.1 AI-Supported Requirements Elicitation and Discovery](../../book/4-1-requirements-elicitation.qmd) · [4.2 User Stories, Acceptance Criteria, and Quality Requirements](../../book/4-2-user-stories.qmd) · [4.3 Requirements Analysis: Ambiguity, Conflicts, Gaps, and Prioritization](../../book/4-3-requirements-analysis.qmd) · [4.4 Requirements Validation, Traceability, and Human Approval](../../book/4-4-requirements-validation.qmd) · [4.5 Greenfield Example: Developing Requirements for a New System](../../book/4-5-greenfield-requirements.qmd) · [4.6 Brownfield Example: Recovering and Validating Existing Requirements](../../book/4-6-brownfield-requirements.qmd)
 
 ## Video lessons
 
@@ -33,7 +34,13 @@ Durations are recording estimates.
 
 ## Materials
 
-Slides and videos will be linked here as they are published.
+- **Lesson 4.1:** [slides](slides-4-1.qmd) · [PDF](slides-4-1.pdf){download="ai-augmented-se-lesson-4-1-slides.pdf"}
+- **Lesson 4.2:** [slides](slides-4-2.qmd) · [PDF](slides-4-2.pdf){download="ai-augmented-se-lesson-4-2-slides.pdf"}
+- **Lesson 4.3:** [slides](slides-4-3.qmd) · [PDF](slides-4-3.pdf){download="ai-augmented-se-lesson-4-3-slides.pdf"}
+- **Lesson 4.4:** [slides](slides-4-4.qmd) · [PDF](slides-4-4.pdf){download="ai-augmented-se-lesson-4-4-slides.pdf"}
+- **Lesson 4.5:** [slides](slides-4-5.qmd) · [PDF](slides-4-5.pdf){download="ai-augmented-se-lesson-4-5-slides.pdf"}
+- **Lesson 4.6:** [slides](slides-4-6.qmd) · [PDF](slides-4-6.pdf){download="ai-augmented-se-lesson-4-6-slides.pdf"}
+- **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones
 
