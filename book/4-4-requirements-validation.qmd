@@ -1,0 +1,107 @@
+---
+title: "4.4 Requirements Validation, Traceability, and Human Approval"
+subtitle: "Chapter 4 · AI-Assisted Requirements Engineering"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 4](../modules/module-04/index.qmd).
+
+A requirement can be clear, complete, consistent, feasible, and wrong. It may describe with precision something that nobody needs. **Validation** asks whether the requirements represent the real needs of the stakeholders.
+
+@tbl-analysis-validation separates it from the analysis of the previous section.
+
+| | Analysis | Validation |
+|:---|:---|:---|
+| Question | Are the requirements well written? | Are they the right requirements? |
+| Looks for | Ambiguity, gaps, conflicts | Mistaken needs, lost purpose, wrong priorities |
+| Evidence | The text itself | Stakeholders, their work, and their goals |
+| Role of AI | Can find many problems | Can prepare the conversation |
+
+: Analysis and validation {#tbl-analysis-validation tbl-colwidths="[18,38,44]"}
+
+The third row explains the fourth. An assistant has access to the text. It has no access to the reality that the text should represent.
+
+## Asking the Right People
+
+Five questions guide the validation of a requirement:
+
+- Does it solve a real problem?
+- Does it provide value to the business or to its users?
+- Does it reflect what the stakeholders expect?
+- Is something important missing?
+- Is it still relevant?
+
+They should be answered by those who will use, pay for, operate, and maintain the system: customers, end users, product owners, analysts, and developers. Each group notices different problems.
+
+The techniques are well known. In a **stakeholder review**, those involved read and comment. In a **walkthrough**, the author presents the requirements step by step. In a **workshop**, the groups discuss together. A **peer review** relies on another engineer, and a **checklist** makes the evaluation uniform.
+
+Reading is not always enough. Many people approve a text that they would reject if they saw the result. A drawing of the screen, a prototype, or a concrete scenario often reveals more than ten pages. AI makes these materials cheaper to produce, and this may be its best contribution to validation:
+
+```text
+From the attached user story and criteria, write three short scenarios
+with names, products, and values, for me to read to the store manager.
+Include one in which something goes wrong.
+Mark every detail that you invented and that is not in the story.
+```
+
+The manager will say "no, that is not how it works", and you will have learned something.
+
+## Simulated Stakeholders
+
+You can ask an assistant to review requirements "from the perspective of the owner of a music store". The answer may raise useful questions and help you to prepare for a meeting.
+
+It is a rehearsal. The simulated owner has no store, no employees, and no losses. It will say what store owners usually say in texts. To record this answer as "validated by the owner" would be false. The same is true for simulated customers, however many you generate.
+
+## Validating Value and Qualities
+
+Requirements also accumulate without a purpose. Ask how each one supports an objective of the business. If the only answer is that other stores have the same function, the requirement deserves a discussion.
+
+Validate the quality requirements as well. "Within 2 seconds" needs the same confirmation as a function, and it can be expensive to satisfy. The stakeholders should know that the number has a cost.
+
+## Traceability
+
+**Traceability** is the ability to follow a requirement in two directions, as @fig-traceability shows: backward to its source, and forward to its criteria, code, and tests.
+
+![Following a requirement forward and backward](figures/traceability.svg){#fig-traceability width="95%" fig-alt="Four boxes from left to right: source, requirement, criterion, and test. Arrows go forward, asking whether every need is built and tested, and backward, asking who requested each item."}
+
+The backward direction answers "who asked for this?". The forward direction answers "is every need implemented and tested?" and "what is affected if this need changes?".
+
+Traceability has always been useful, and laborious to maintain. AI changes the balance on both sides. It makes traceability **more necessary**, because an invented requirement looks exactly like a real one, and only its missing source reveals it. It also makes traceability **less laborious**, because an assistant can propose links between documents and point to items without a link.
+
+A simple form is enough for small projects. Give each item an identifier, such as `US-12` for a story and `AC-1` for a criterion, and mention it in the code review, in the tests, and in the commit messages:
+
+```text
+US-12  As a customer, I want to search for products by artist...
+Source: interview with the store manager, 12 March, item 7
+AC-1   If no product matches, a message says so.
+Approved by: store manager, 20 March, version 3
+```
+
+Links proposed by an assistant need verification, like any other output. Open the source and check whether it says what the requirement says. A citation to a real document can still support nothing.
+
+## Human Approval
+
+Approval is the moment at which someone with authority says that the requirement may guide the work. It needs three elements: **who** approved, **what version**, and **when**. If the text changes after the approval, including through a "small improvement" made by an assistant, the approval no longer applies to it.
+
+Approval should not become a formality. Someone who receives sixty generated stories on a Friday afternoon will probably approve them without reading. If the assistant increases the volume, the team must protect the attention of those who decide: small groups of requirements, the doubtful points first, and a clear indication of what came from the assistant.
+
+An AI system cannot approve requirements. It can recommend, but it does not answer for the consequences.
+
+## Is Early Correction Always Cheaper?
+
+You will often read that a defect in the requirements costs up to a hundred times more to correct later. The evidence is less uniform than the phrase. A study of 171 software projects, carried out between 2006 and 2014, found no consistent evidence that issues take longer to resolve the later they are addressed ([Menzies et al., 2016](https://arxiv.org/abs/1609.04886)).
+
+This does not make validation unnecessary. Building the wrong product remains a waste, regardless of the effort needed to correct each issue. It does show that we should be careful with famous numbers, even when they support what we want to recommend. An assistant will repeat such numbers with confidence, because they appear in many texts.
+
+::: {.callout-important title="Key takeaways"}
+- **Validation depends on people and facts outside the text.** AI helps to prepare it.
+- **Show scenarios and prototypes.** People recognize errors more easily in concrete examples.
+- **A simulated stakeholder is a rehearsal,** never a validation.
+- **Trace every requirement to a source and to a test,** and record who approved which version.
+:::
+
+## Reflection: Approving Requirements
+
+1. What would convince you that a requirement of your project is truly validated?
+2. An assistant playing a customer approves your stories. What have you learned, and what have you not learned?
+3. Choose one requirement of your project and follow it back to its source. What did you find?
+4. A stakeholder approves fifty stories in five minutes. What would you do?

@@ -22,7 +22,7 @@ The contents show the status of each chapter:
 | 1 | Introduction | [In progress]{.status .status-draft} |
 | 2 | Foundations of Generative AI and Large Language Models | [In progress]{.status .status-draft} |
 | 3 | Prompt and Context Engineering for Software Engineers | [In progress]{.status .status-draft} |
-| 4 | AI-Assisted Requirements Engineering | [Coming soon]{.status .status-soon} |
+| 4 | AI-Assisted Requirements Engineering | [In progress]{.status .status-draft} |
 | 5 | AI-Assisted Software Architecture and Design | [Coming soon]{.status .status-soon} |
 | 6 | AI Coding Assistants and AI-Powered Development Environments | [Coming soon]{.status .status-soon} |
 | 7 | Verification and Evaluation of AI-Generated Software Artifacts | [Coming soon]{.status .status-soon} |
@@ -60,3 +60,12 @@ The contents show the status of each chapter:
 - [3.4 Prompt Patterns, Task Decomposition, and Iterative Refinement](3-4-prompt-patterns.qmd)
 - [3.5 Greenfield Example: Prompting for New Development](3-5-greenfield-prompting.qmd)
 - [3.6 Brownfield Example: Prompting with Existing Code and Documentation](3-6-brownfield-prompting.qmd)
+
+### Chapter 4 sections
+
+- [4.1 AI-Supported Requirements Elicitation and Discovery](4-1-requirements-elicitation.qmd)
+- [4.2 User Stories, Acceptance Criteria, and Quality Requirements](4-2-user-stories.qmd)
+- [4.3 Requirements Analysis: Ambiguity, Conflicts, Gaps, and Prioritization](4-3-requirements-analysis.qmd)
+- [4.4 Requirements Validation, Traceability, and Human Approval](4-4-requirements-validation.qmd)
+- [4.5 Greenfield Example: Developing Requirements for a New System](4-5-greenfield-requirements.qmd)
+- [4.6 Brownfield Example: Recovering and Validating Existing Requirements](4-6-brownfield-requirements.qmd)

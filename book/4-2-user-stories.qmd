@@ -1,0 +1,118 @@
+---
+title: "4.2 User Stories, Acceptance Criteria, and Quality Requirements"
+subtitle: "Chapter 4 · AI-Assisted Requirements Engineering"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 4](../modules/module-04/index.qmd).
+
+Elicitation produces notes, recordings, and lists. Before a team can build something, this material must be written in a form that people can discuss, estimate, and verify. This section covers three forms that complement one another: user stories, acceptance criteria, and quality requirements.
+
+## User Stories
+
+A **user story** is a short description of a desired capability from the point of view of the person who needs it. A common template is:
+
+> **As a** role, **I want** a goal, **so that** I get a benefit.
+
+For BlueVelvet:
+
+> As a customer, I want to search for products, so that I can quickly find items I wish to purchase.
+
+Each part answers a question: who needs it, what they want, and why it matters. The third part is often omitted or filled with a repetition, such as "so that I can search". It is the most useful one, because it allows the team to propose a better solution for the same benefit.
+
+A story is not a complete specification. It is the reminder of a conversation that must happen. A **technical task**, such as "implement a REST endpoint for order tracking", is something else: it describes how the team will satisfy the need.
+
+### What Makes a Good Story
+
+The INVEST checklist, created by Bill Wake in 2003, summarizes six qualities ([Agile Alliance](https://agilealliance.org/glossary/invest)). A story should be:
+
+- **Independent** of the others, as far as possible;
+- **Negotiable**, and not a contract with every detail closed;
+- **Valuable** to someone outside the development team;
+- **Estimable**, with enough information to size it;
+- **Small** enough to fit in an iteration;
+- **Testable**, so that the team can know when it is satisfied.
+
+Typical problems are the opposite of these qualities: stories that are too technical, too vague, too large, or without a clear benefit.
+
+## Acceptance Criteria
+
+**Acceptance criteria** are the conditions that a story must satisfy to be accepted. For the search story, they could be:
+
+- the search accepts words from the title and from the name of the artist;
+- the products that match are displayed;
+- if no product matches, a message says so.
+
+The criteria draw the boundary of the story. They say what is included, and their absence reveals what was not decided. The first criterion, for example, does not mention the name of the record company. Is it out of scope, or did we forget it?
+
+Do not confuse them with the **definition of done**, which applies to every story: code reviewed, tests passing, documentation updated. Acceptance criteria belong to one story.
+
+A more structured style uses *Given, When, Then*:
+
+```text
+Given that no product has "Zappa" in the title or artist,
+when the customer searches for "Zappa",
+then the page shows the message "No products found".
+```
+
+This format makes the initial situation explicit, and it is close to a test. Module 8 returns to this connection.
+
+## Quality Requirements
+
+Stories say what the user wants to do. **Quality requirements**, also called non-functional requirements, say how well the system must do it. The international standard ISO/IEC 25010 organizes the qualities of a software product in nine characteristics in its 2023 edition: functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility, and safety. If you know the 2011 edition, note that *usability* became *interaction capability* and *portability* became *flexibility*, while *safety* was added ([arc42](https://quality.arc42.org/articles/iso-25010-update-2023)).
+
+The names are the easy part. The difficulty is to make each quality verifiable, as @tbl-quality shows.
+
+| Vague | Verifiable |
+|:---|:---|
+| The search must be fast. | With 200 simultaneous users, 95% of the searches show results within 1 second. |
+| The system must be secure. | After five failed attempts, the account is blocked for 15 minutes. |
+| The site must be easy to use. | In a test with ten customers, at least eight complete a purchase without help. |
+
+: From vague qualities to verifiable requirements {#tbl-quality tbl-colwidths="[34,66]"}
+
+An assistant performs this transformation easily, and here lies a trap. It will supply a number even when nobody has decided one. The numbers in the table were invented for this book. In your project, ask where each number comes from: a contract, a measurement, a law, or a choice made by someone with authority. A precise requirement with an invented number is **more dangerous** than a vague one, because it no longer looks unfinished.
+
+## Generating Stories with AI
+
+A study compared stories produced by ten LLMs with stories written by experts and by students, based on customer interviews. The stories generated by the models were similar to the human ones in coverage and style. They were less diverse and creative, and they satisfied acceptance quality criteria less often ([Quattrocchi et al., 2025](https://arxiv.org/abs/2507.15157)).
+
+This matches a common experience. The result is well written and complete in appearance, and tends toward the expected. The unusual need, which may be the reason for the project, is the one that requires attention.
+
+A request that takes these limits into account supplies the material and demands evidence:
+
+```text
+Using only the interview notes attached, write user stories for
+customers and for the store manager, with acceptance criteria.
+After each story and each criterion, quote the sentence in the notes
+that supports it.
+If a criterion needs a number or rule that the notes do not contain,
+write "TO DECIDE" and the question we should ask.
+```
+
+The expression "TO DECIDE" is worth adopting. It gives the model an honest alternative to inventing, and it gives you a list of questions for the next conversation.
+
+## Reviewing Generated Stories
+
+Read each story with five questions:
+
+- **Clarity:** would two people understand the same thing?
+- **Correctness:** is this what the stakeholder said?
+- **Completeness:** what happens when something goes wrong?
+- **Value:** who would complain if this story were removed?
+- **Consistency:** does it contradict another story?
+
+The same study found that LLMs can assess the semantic quality of stories reliably when they receive clear evaluation criteria. An assistant can therefore take part in the review of form. Correctness and value depend on facts outside the text, and remain with people.
+
+::: {.callout-important title="Key takeaways"}
+- **A story expresses a need and its benefit.** The technical solution comes later.
+- **Acceptance criteria define when one story is accepted,** and prepare its tests.
+- **Quality requirements must be verifiable,** and every number needs an origin.
+- **Offer the model an alternative to inventing,** such as "TO DECIDE".
+:::
+
+## Reflection: Writing What Is Needed
+
+1. Take a feature of an application you use. Write its story, including a benefit that is not a repetition of the goal.
+2. Write three acceptance criteria for "add a product to the cart". What did you have to decide on your own?
+3. An assistant writes "the page must load in 2 seconds". What would you need to know before accepting it?
+4. Which quality characteristic is most important in your project? How would you verify it?

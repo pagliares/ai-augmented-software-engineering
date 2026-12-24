@@ -1,0 +1,100 @@
+---
+title: "4.3 Requirements Analysis: Ambiguity, Conflicts, Gaps, and Prioritization"
+subtitle: "Chapter 4 · AI-Assisted Requirements Engineering"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 4](../modules/module-04/index.qmd).
+
+The first version of a set of requirements usually contains problems. Some sentences can be understood in two ways, some contradict each other, and something important is missing. **Requirements analysis** looks for these problems. **Refinement** corrects them.
+
+The two activities are part of a cycle. Each clarification raises new questions, and stakeholders change their minds when they see their own ideas written down. This is a sign that the process works.
+
+Analysis has four main goals: **clarity**, **completeness**, **consistency**, and **feasibility**. We examine each one, and then discuss how to choose what to build first.
+
+## Ambiguity
+
+Consider the requirement "The system shall load quickly". How quickly? Under what conditions? For which users? A developer will answer these questions while coding, probably without noticing. A tester will answer them differently.
+
+A refined version could be: "With up to 200 simultaneous users, the homepage shall be displayed within 2 seconds for 95% of requests". Now it can be tested, provided that someone confirmed the numbers.
+
+The dangerous ambiguities are the quiet ones. "Customers can cancel an order" seems clear. Until when? Before payment, before shipping, or after delivery? Do they receive the money back? Words such as *quickly* attract attention. Words such as *cancel* do not.
+
+A useful request makes the interpretations visible:
+
+```text
+For each requirement below, write two different interpretations
+that a reasonable developer could have. If you find only one,
+say so. Do not choose between them and do not rewrite the requirement.
+```
+
+If the two interpretations would lead to different code, you have found a question for the stakeholder.
+
+## Gaps
+
+An assistant can compare a set of requirements with typical situations. Which user roles have no story? What happens if the payment fails? Who corrects a wrong price? These suggestions are often helpful, because people tend to describe the case in which everything goes well.
+
+There are two kinds of gap, however:
+
+- **Gaps visible in the text:** a cart that can be filled but never emptied. AI can find many of these.
+- **Gaps invisible in the text:** a legal obligation, a seasonal routine, a group of users that nobody mentioned. Finding them depends on people who know the context.
+
+A clean answer to "what is missing?" covers only the first kind.
+
+## Conflicts
+
+"Only administrators may delete products" and "Inventory managers may delete products" are in direct conflict. An assistant that receives both sentences will probably notice it. With hundreds of requirements in several documents, the task is more difficult, for people and for models. It helps to divide the set by subject, such as everything about products, and to ask for the identifiers of the sentences in conflict.
+
+The assistant can detect the conflict. It should not solve it. Behind the two sentences there may be two managers with different views of the business, and choosing the most reasonable sentence hides a decision that belongs to them.
+
+## Feasibility
+
+A clear requirement can still be impossible or a bad idea. Ask whether it is technically feasible, economically justified, compatible with the deadline and the law, and aligned with the goals of the organization. The assistant can list factors to consider. It does not know your budget, the skills of your team, or the state of your infrastructure, unless you tell it.
+
+## How Good Are AI Reviews?
+
+Two recent studies recommend moderation.
+
+The first compared ten models with an evaluation made by experts, using established criteria for the quality of requirements. In repeated runs of one of the strongest models on one set of requirements, about half of the alerts were correct, and about two thirds of the problems identified by the experts were missed. The authors conclude that these models are not yet trustworthy as autonomous evaluators ([Shefa et al., 2026](https://arxiv.org/abs/2609.03230)).
+
+The second gave requirements to 34 undergraduate students, who looked for quality problems with and without ChatGPT. With the assistant, their detection was on average slightly **less** accurate, and they did not finish significantly faster ([Broccia et al., 2026](https://arxiv.org/abs/2608.21298)). The group was small and the effect uncertain, but the result contradicts the idea that adding an assistant always improves a review.
+
+A simple practice follows from these results: **review first, then ask**. Read the requirements and write down the problems you find. Only then request the review of the assistant and compare the two lists. In the opposite order, the list of the assistant directs your attention, and what it missed you will probably miss as well.
+
+## Decomposing Large Stories
+
+"As a customer, I want to buy products, so that I can receive them at home" is a legitimate story, and too large to build at once. It can be divided into browsing products, adding them to the cart, selecting the shipping method, paying, and tracking the order.
+
+Smaller stories are easier to estimate, build, and test. When you ask an assistant to divide a story, check whether each part still has value to someone. A division into "create the table", "create the service", and "create the page" produces technical tasks. None of them can be shown to a customer.
+
+Acceptance criteria are refined in the same way. "Payment should work correctly" becomes: a valid card is accepted, an invalid card is rejected with a message, and a confirmation is displayed.
+
+## Prioritization
+
+Not all requirements have the same importance, and the time is limited. The **MoSCoW** method, introduced in Section 3.5, uses four categories, shown in @tbl-moscow.
+
+| Category | Meaning | BlueVelvet example |
+|:---|:---|:---|
+| Must have | Without it, the release makes no sense | Complete a purchase |
+| Should have | Important, but the release can work without it | Filter the search results by price |
+| Could have | Desirable, if there is time | Wishlist |
+| Won't have this time | Agreed to be out of this release | Recommendations |
+
+: MoSCoW categories, with examples that a stakeholder would need to confirm {#tbl-moscow tbl-colwidths="[24,42,34]"}
+
+The last category is as valuable as the first. It records that an item was considered and postponed, which prevents the discussion from restarting every week.
+
+When asked for a classification, an assistant tends to give a reasonable justification for each item. Another classification could be justified equally well. Use it to prepare the meeting: ask for arguments **for and against** placing each item among the *must haves*, and let the stakeholders decide. If almost everything is a *must*, no prioritization has happened yet.
+
+::: {.callout-important title="Key takeaways"}
+- **Look for quiet ambiguities.** Ask for two interpretations of the same sentence.
+- **AI finds gaps that are visible in the text.** Needs that nobody mentioned require people.
+- **Detecting a conflict is not the same as solving it.** The decision belongs to stakeholders.
+- **Review first, then ask the assistant,** and compare the two lists.
+:::
+
+## Reflection: Improving Requirements
+
+1. Which quality problem is most common in requirements or assignments you have received?
+2. Find two reasonable interpretations of "users can edit their comments". Which question would resolve the doubt?
+3. An assistant reviews your requirements and finds no problems. What do you conclude?
+4. Choose one feature of your project for the *won't have this time* category. How would you explain it to a stakeholder?

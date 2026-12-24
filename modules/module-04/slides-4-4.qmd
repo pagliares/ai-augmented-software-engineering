@@ -1,0 +1,593 @@
+---
+pagetitle: "Module 4 · Lesson 4.4 · Requirements Validation and Review"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-4-4.pdf) · [Course website](../../index.html)
+:::
+
+## Requirements<br>Validation<br>and Review {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-4-4/cloud-operations.jpg){alt="Illustration of analysts at screens connected to the cloud"}
+:::
+
+Verifying requirements before implementation, capturing stakeholder needs correctly, and using AI to reduce errors later in the project.
+
+## [THE HIDDEN RISK]{.tag}<br>Why Validation Matters
+
+Even carefully written requirements can carry hidden flaws.
+
+:::: {.cards .three-two}
+::: {.card .bar}
+### Incorrect
+:::
+
+::: {.card .bar}
+### Incomplete
+:::
+
+::: {.card .bar}
+### Misunderstood
+:::
+
+::: {.card .bar}
+### Unrealistic
+:::
+
+::: {.card .bar}
+### Misaligned
+:::
+::::
+
+::: {.info}
+Validation surfaces these problems early, before they reach the design and the code.
+:::
+
+## Analysis vs. Validation
+
+:::: {.cards .two}
+::: {.card .light}
+### Analysis
+- Quality
+- Clarity
+- Consistency
+- Completeness
+:::
+
+::: {.card}
+### Validation
+- Correctness
+- Stakeholder intent
+- Business value
+- Project goals
+:::
+::::
+
+Both activities are essential. They answer different questions.
+
+## What Is<br>Requirements<br>Validation? {.photo-left}
+
+::: {.photo}
+![](images/lesson-4-4/lighthouse.jpg){alt="Lighthouse shining at dusk"}
+:::
+
+> Are we building the **right** system? Not just: are we building the system right?
+
+Validation keeps the focus firmly on real stakeholder needs.
+
+## [THE CORE INQUIRY]{.tag}<br>Common Validation Questions
+
+:::: {.ruled}
+::: {.item}
+[01]{.number}
+
+### Does it solve a real problem?
+:::
+
+::: {.item}
+[02]{.number}
+
+### Does it provide business value?
+:::
+
+::: {.item}
+[03]{.number}
+
+### Does it reflect stakeholder expectations?
+:::
+
+::: {.item}
+[04]{.number}
+
+### Is anything important missing?
+:::
+
+::: {.item}
+[05]{.number}
+
+### Is the requirement still relevant?
+:::
+::::
+
+## Who Participates?
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-4/glass-meeting-room.jpg){alt="Meeting room with glass walls and a city view"}
+
+:::::: {.item}
+Validation is a collaborative activity across roles.
+
+- Customers
+- End users
+- Product owners
+- Business analysts
+- Requirements engineers
+- Development representatives
+::::::
+:::::::
+
+## Review Techniques
+
+Established techniques. AI can help to prepare them.
+
+:::: {.icons .three}
+::: {.item}
+![](images/icons/people.svg)
+
+### Stakeholder Reviews
+:::
+
+::: {.item}
+![](images/icons/signpost-split.svg)
+
+### Walkthroughs
+:::
+
+::: {.item}
+![](images/icons/chat-square-text.svg)
+
+### Workshops
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Peer Reviews
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Checklists
+:::
+::::
+
+## Reviewing User Stories
+
+:::: {.cards .two}
+::: {.card .light}
+### Example
+*"As a customer, I want to search products, so that I can quickly find items."*
+:::
+
+::: {.card}
+### Validation Questions
+- Is search actually needed?
+- Which search capabilities are required?
+- Does the story provide value?
+:::
+::::
+
+## Reviewing<br>Acceptance Criteria {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-4-4/calipers.jpg){alt="Precision measuring instruments"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Clear
+:::
+
+::: {.card}
+### Testable
+:::
+
+::: {.card}
+### Complete
+:::
+
+::: {.card}
+### Measurable
+:::
+::::
+
+::: {.warn}
+Poor criteria create implementation risks downstream.
+:::
+
+## Validation Checklist
+
+A consistent set of questions for every requirement.
+
+:::: {.arrows}
+::: {.item}
+### Understandable?
+:::
+
+::: {.item}
+### Complete?
+:::
+
+::: {.item}
+### Feasible?
+:::
+
+::: {.item}
+### Testable?
+:::
+
+::: {.item}
+### Valuable?
+:::
+::::
+
+Checklists improve review consistency.
+
+## AI-Assisted Reviews
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-4/dark-code-desk.jpg){alt="Developer at two screens in a dark room"}
+
+:::::: {.item}
+> "Act as a Requirements Reviewer. Review the following requirements."
+
+### Identify
+
+- Missing information
+- Ambiguities
+- Risks
+- Validation concerns
+
+AI can accelerate reviews.
+::::::
+:::::::
+
+## [BLUEVELVET EXAMPLE]{.tag}<br>Surfacing Hidden Assumptions
+
+:::: {.cards .two}
+::: {.card .light}
+### Requirement
+*"Customers shall be able to search products."*
+:::
+
+::: {.card}
+### AI Review
+- Which search fields are supported?
+- Are filters required?
+- Should search tolerate spelling errors?
+- What is the expected response time?
+:::
+::::
+
+## Validating Business Value
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-4/compass-notebook.jpg){alt="Compass on an open notebook"}
+
+:::::: {.item}
+> "Explain how each requirement supports business objectives."
+
+### Useful for
+
+- Prioritization
+- Scope management
+- Stakeholder communication
+::::::
+:::::::
+
+## Identifying Missing<br>Stakeholders {.photo-right}
+
+::: {.photo}
+![](images/lesson-4-4/empty-chairs.jpg){alt="Round table with empty chairs"}
+:::
+
+> "Analyze the following requirements. Which stakeholder groups may be missing?"
+
+AI can suggest overlooked perspectives. Then talk to the people.
+
+## Detecting Conflicts
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-4/rope-knot.jpg){alt="Tight knot in a thick rope"}
+
+:::::: {.item}
+> "Review these requirements and identify conflicts or inconsistencies."
+
+### Especially useful for
+
+- Large requirement sets
+- Multi-stakeholder projects
+- Complex systems
+::::::
+:::::::
+
+## Non-Functional Requirements
+
+Validation must also cover the qualities that are easy to overlook.
+
+:::: {.cards .three-two .with-icons}
+::: {.card}
+![](images/icons/speedometer2.svg)
+
+### Performance
+:::
+
+::: {.card}
+![](images/icons/shield-check.svg)
+
+### Security
+:::
+
+::: {.card}
+![](images/icons/clock-history.svg)
+
+### Availability
+:::
+
+::: {.card}
+![](images/icons/graph-up-arrow.svg)
+
+### Scalability
+:::
+
+::: {.card}
+![](images/icons/person-check.svg)
+
+### Usability
+:::
+::::
+
+## [FROM SOURCE TO TEST]{.tag}<br>Traceability
+
+Every requirement should lead back to its source and forward to its test.
+
+:::: {.process .four}
+::: {.item}
+### Source
+Interview with the store manager, item 7
+:::
+
+::: {.item}
+### Requirement
+US-12: search products by artist
+:::
+
+::: {.item}
+### Criteria
+AC-1: a "no results" message is displayed
+:::
+
+::: {.item}
+### Test
+`searchWithoutMatches`
+:::
+::::
+
+::: {.warn}
+An assistant can propose these links and find missing ones. Open the source to confirm that it says what the requirement says.
+:::
+
+## [BROWNFIELD EXAMPLE · SPARKLING WATERS HOSTEL]{.tag}<br>Requirements Recovery
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-4/reception.jpg){alt="Bright reception area of a small hostel"}
+
+:::::: {.item}
+> "Review the recovered requirements for the guest management module."
+
+### Identify
+
+- Missing business rules
+- Potential inconsistencies
+- Validation concerns
+::::::
+:::::::
+
+## Human Responsibilities
+
+:::: {.cards .two}
+::: {.card .light}
+### AI Can
+- Review requirements
+- Suggest improvements
+- Identify risks
+- Highlight gaps
+:::
+
+::: {.card}
+### Humans Remain Responsible For
+- Stakeholder alignment
+- Business decisions
+- Requirement approval
+- Final validation
+:::
+::::
+
+## The Cost of Poor Validation
+
+Unvalidated requirements can grow into expensive problems.
+
+:::: {.cards .three-two}
+::: {.card .bar}
+### Rework
+:::
+
+::: {.card .bar}
+### Delays
+:::
+
+::: {.card .bar}
+### Defects
+:::
+
+::: {.card .bar}
+### Increased costs
+:::
+
+::: {.card .bar}
+### Stakeholder dissatisfaction
+:::
+::::
+
+::: {.success}
+Correcting a sentence is usually easier than correcting a system that is already in use.
+:::
+
+## Validation Workflow
+
+:::: {.process}
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Requirements
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Review
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Validation
+:::
+
+::: {.item}
+![](images/icons/chat-square-text.svg)
+
+### Stakeholder Feedback
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Approved
+:::
+::::
+
+Validation builds confidence before implementation begins.
+
+## Best Practices
+
+:::: {.arrows}
+::: {.item}
+### Validate requirements early
+:::
+
+::: {.item}
+### Involve stakeholders frequently
+:::
+
+::: {.item}
+### Review both functional and non-functional requirements
+:::
+
+::: {.item}
+### Use AI as a review assistant
+:::
+
+::: {.item}
+### Document assumptions explicitly
+:::
+::::
+
+## Key Takeaways {.photo-left}
+
+::: {.photo}
+![](images/lesson-4-4/mountain-peak.jpg){alt="Rocky mountain peak at sunrise"}
+:::
+
+- Validation ensures requirements reflect stakeholder needs
+- Validation differs from analysis and refinement
+- Reviews help identify remaining defects
+- AI can support validation activities
+- Final responsibility remains human
+
+## Conclusion
+
+Together, these activities create more reliable requirements.
+
+:::: {.timeline}
+::: {.item}
+### Elicitation
+Discovers needs
+:::
+
+::: {.item}
+### User Stories
+Document needs
+:::
+
+::: {.item}
+### Analysis
+Improves quality
+:::
+
+::: {.item}
+### Validation
+Confirms correctness
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-left}
+
+::: {.photo}
+![](images/lesson-4-4/theater-stage.jpg){alt="Empty theater with a lit stage"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+What makes a requirement truly **"validated"**?
+:::
+
+::: {.card .outline}
+Which validation activity provides the **most value**?
+:::
+
+::: {.card .outline}
+How can AI improve requirement **reviews**?
+:::
+
+::: {.card .outline}
+What **risks** remain even after validation?
+:::
+::::

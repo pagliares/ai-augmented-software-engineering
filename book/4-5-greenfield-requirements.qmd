@@ -1,0 +1,101 @@
+---
+title: "4.5 Greenfield Example: Developing Requirements for a New System"
+subtitle: "Chapter 4 · AI-Assisted Requirements Engineering"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 4](../modules/module-04/index.qmd).
+
+This section follows one need of **BlueVelvet Music Store** from the first conversation to an approved requirement. The store will sell guitars, vinyl records, CDs, and accessories. There are no requirements, no architecture, and no code.
+
+Section 3.5 showed how to chain prompts in a new project. Here the attention moves from the prompts to the requirements: what changes at each step, and who authorizes the change. The dialogues are fictional, written for this book.
+
+## Step 1: Prepare the Conversation
+
+The team asks an assistant about the goals of an online music store. The answer is predictable: increase sales, improve the customer experience, expand the online presence, and simplify purchases. Asked for stakeholders, it lists customers, administrators, inventory managers, payment providers, and shipping providers.
+
+These lists do not enter the requirements document. They become questions. "Increase sales" becomes "What would have to happen in the first year for you to consider the store a success?".
+
+## Step 2: Talk to the Stakeholder
+
+In the interview, the manager says:
+
+> "Item 7. People call us all day asking if we have a certain artist. They don't know the name of the record, only the artist. Sometimes they spell it wrong. If we don't have it, I'd like to know that they asked."
+
+There are three needs in this answer. Customers want to find products by artist. They make spelling mistakes. The manager wants to know what was searched for and not found. The third is a need of the store, not of the customer, and it would hardly appear in a generated list for "an online music store".
+
+## Step 3: Draft from the Notes
+
+With the notes attached and the request of Section 4.2, which demands evidence and allows "TO DECIDE", the assistant produces:
+
+```text
+US-12 As a customer, I want to search for products by artist, so that
+      I can find out whether the store has what I am looking for.
+      Source: item 7, "asking if we have a certain artist"
+  AC-1 Products whose artist matches the search are displayed.
+  AC-2 Small spelling mistakes are tolerated.
+       TO DECIDE: how many wrong letters?
+  AC-3 If no product matches, a message says so.
+
+US-13 As the store manager, I want to see the searches without results,
+      so that I can decide what to buy.
+      Source: item 7, "I'd like to know that they asked"
+  AC-1 The list shows the term and the date of each search.
+  AC-2 The list shows the e-mail address of the customer.
+```
+
+It is a good draft. The benefits are specific, and the doubt is explicit.
+
+## Step 4: Analyze
+
+The team reviews the draft before asking for an AI review. Two points stand out.
+
+In US-13, criterion AC-2 has no source. The manager asked to know *that they asked*, not *who* asked. The e-mail address is personal data, and collecting it creates legal obligations. A plausible detail in one line would have changed the nature of the system.
+
+In US-12, "small spelling mistakes" is vague. The assistant, asked for alternatives, explains that a tolerance that is too high returns irrelevant artists. The team prefers to replace the rule with examples: "Zepelin" must find "Led Zeppelin".
+
+Only then does the team ask the assistant for a review. It returns five points. Two are new and useful: whether the search ignores accents, as in "João" and "Joao", and what happens to products that are out of stock. The other three are generic, and the team discards them.
+
+## Step 5: Prioritize
+
+In the meeting, the assistant's suggestion was US-12 as *must have* and US-13 as *could have*. The manager disagrees. The searches without results were the main reason for the interest in the project, and US-13 becomes *should have*. The wishlist and the customer reviews, both suggested by the assistant, go to *won't have this time*.
+
+Nothing in the prompt could have led to this order. It depended on what the manager considers important.
+
+## Step 6: Validate and Approve
+
+The team shows a drawing of the screen and reads a scenario: "Marina searches for *Zepelin*. The store has two records by Led Zeppelin, one of them out of stock. Both appear, and the second is marked *out of stock*."
+
+The manager corrects it: "If it's out of stock, she should be able to ask us to notify her." This is a new candidate requirement, and it returns to Step 2. US-12 is approved in its current version, with the name of the manager and the date.
+
+@tbl-bluevelvet-path summarizes what changed and who decided.
+
+| Step | What changed | Who decided |
+|:---|:---|:---|
+| Draft | Two stories from one answer | The team, based on the notes |
+| Analysis | E-mail address removed | The team |
+| Analysis | Vague tolerance replaced by an example | The team, to be confirmed |
+| AI review | Accents and stock included | The team, after an AI suggestion |
+| Prioritization | US-13 raised to *should have* | The manager |
+| Validation | New candidate: notification | The manager |
+
+: The path of the search requirement {#tbl-bluevelvet-path tbl-colwidths="[22,46,32]"}
+
+## What AI Contributed
+
+The assistant wrote most of the text, organized the notes, and suggested two good questions. It also added a requirement that nobody had requested. Both facts belong in the evaluation.
+
+The decisive information came from other places: a sentence about phone calls, a reader who noticed a missing source, and a manager who disagreed with a priority. The benefits of AI in a new project, such as faster drafts, more alternatives, and better documentation, are real when these other sources exist. Without them, the same speed fills the project with plausible inventions.
+
+::: {.callout-important title="Key takeaways"}
+- **Turn generated lists into questions** before talking to stakeholders.
+- **The most valuable needs are often specific to the business** and absent from generated lists.
+- **A criterion without a source is a warning.** One line can create a legal obligation.
+- **Record what changed and who decided.** It shows what the assistant contributed and what it did not.
+:::
+
+## Reflection: From a Need to a Requirement
+
+1. Which step of the example benefited most from AI? Which would have failed without people?
+2. How would you have noticed the criterion about the e-mail address if the draft had no sources?
+3. Write one acceptance criterion for the notification requested by the manager. What is still *to decide*?
+4. Which requirement of your greenfield project comes from a sentence that someone actually said?

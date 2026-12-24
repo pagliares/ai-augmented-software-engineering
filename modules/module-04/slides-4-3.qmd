@@ -1,0 +1,527 @@
+---
+pagetitle: "Module 4 · Lesson 4.3 · Requirements Analysis and Refinement"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-4-3.pdf) · [Course website](../../index.html)
+:::
+
+## Requirements<br>Analysis and<br>Refinement {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-4-3/holographic-table.jpg){alt="Illustration of a team around a table with holographic figures"}
+:::
+
+Improving requirement quality, clarifying stakeholder expectations, and using AI to support analysis throughout the engineering lifecycle.
+
+## Why Requirements Need Refinement
+
+Initial requirements are rarely perfect. They commonly hide problems that surface only after development begins.
+
+:::: {.cards .three-two}
+::: {.card}
+### Ambiguities
+:::
+
+::: {.card}
+### Missing information
+:::
+
+::: {.card}
+### Inconsistencies
+:::
+
+::: {.card}
+### Incorrect assumptions
+:::
+
+::: {.card}
+### Excessive complexity
+:::
+::::
+
+::: {.success}
+Refinement improves quality **before** development starts.
+:::
+
+## Requirements Engineering Is Iterative
+
+:::: {.cycle}
+::: {.card}
+### Elicit Needs
+:::
+
+::: {.card}
+### Document Requirements
+:::
+
+::: {.card}
+### Analyze & Refine
+:::
+
+::: {.card}
+### Validate & Loop
+:::
+::::
+
+::: {.note}
+Requirements evolve as understanding deepens and stakeholder needs become clearer.
+:::
+
+## Goals of Requirements Analysis
+
+:::: {.icons .two}
+::: {.item}
+![](images/icons/lightbulb.svg)
+
+### Clarity
+Make every requirement unambiguous.
+:::
+
+::: {.item}
+![](images/icons/puzzle.svg)
+
+### Completeness
+Cover all known workflows and stakeholders.
+:::
+
+::: {.item}
+![](images/icons/sliders.svg)
+
+### Consistency
+Remove conflicts and contradictions.
+:::
+
+::: {.item}
+![](images/icons/gear.svg)
+
+### Feasibility
+Check technical and economic viability.
+:::
+::::
+
+The result: fewer misunderstandings across the team.
+
+## Common<br>Requirement<br>Problems {.photo-right}
+
+::: {.photo}
+![](images/lesson-4-3/untangling-hands.jpg){alt="Hands untangling many threads"}
+:::
+
+- Ambiguous wording
+- Missing requirements
+- Contradictory requirements
+- Unrealistic expectations
+- Unclear stakeholder value
+
+## Ambiguity Example
+
+:::: {.cards .two}
+::: {.card .light}
+### Requirement
+The system shall load quickly.
+:::
+
+::: {.card}
+### Questions it raises
+- How quickly?
+- Under what conditions?
+- For which users?
+:::
+::::
+
+Ambiguity makes implementation, and testing, difficult.
+
+## Improving Ambiguous Requirements
+
+:::: {.cards .two}
+::: {.card .light}
+### Before
+The system shall load quickly.
+:::
+
+::: {.card}
+### After
+With up to 200 simultaneous users, the homepage shall be displayed within 2 seconds for 95% of requests.
+:::
+::::
+
+::: {.warn}
+Who decided on 200 users, 2 seconds, and 95%? Numbers suggested by AI are placeholders until a stakeholder confirms them.
+:::
+
+Specific, measurable requirements are easier to implement, estimate, and verify.
+
+## Completeness Analysis {.compact}
+
+::::::: {.split .wide-photo}
+![](images/lesson-4-3/clipboard-checklist.jpg){alt="Clipboard with a checklist and a pen on a desk"}
+
+:::::: {.item}
+### Questions to ask
+
+- Is important information missing?
+- Are all stakeholders represented?
+- Are all major workflows covered?
+- Are constraints documented?
+::::::
+:::::::
+
+::: {.info}
+AI can quickly point to possible gaps. It cannot know about a need that nobody mentioned.
+:::
+
+## Consistency Analysis
+
+:::: {.cards .two}
+::: {.card .light}
+### Requirement A
+Only administrators may delete products.
+:::
+
+::: {.card .light}
+### Requirement B
+Inventory managers may delete products.
+:::
+::::
+
+::: {.danger}
+These requirements directly conflict.
+:::
+
+Consistency analysis identifies contradictions before they reach development and create defects.
+
+## Feasibility Analysis
+
+:::: {.cards .two .numbered-cards}
+::: {.card}
+### Technical
+Is the requirement technically feasible?
+:::
+
+::: {.card}
+### Economic
+Is it economically viable to build?
+:::
+
+::: {.card}
+### Constraints
+Can it fit within project limits?
+:::
+
+::: {.card}
+### Alignment
+Does it match organizational goals?
+:::
+::::
+
+## AI-Assisted<br>Requirement<br>Review {.photo-right}
+
+::: {.photo}
+![](images/lesson-4-3/reviewer-screens.jpg){alt="Developer reviewing text on two large screens"}
+:::
+
+> "Review the following requirements. Identify ambiguities, missing information, inconsistencies, and risks."
+
+::: {.note}
+AI can speed up a review. It can also raise false alarms and miss real problems.
+:::
+
+## [GREENFIELD EXAMPLE]{.tag}<br>BlueVelvet Example
+
+:::: {.cards .two}
+::: {.card .light}
+### Requirement
+Customers should be able to search for products.
+:::
+
+::: {.card}
+### AI Review Surfaces
+- Which search criteria are supported?
+- Should search support partial matches?
+- Should filters be available?
+:::
+::::
+
+AI helps to uncover missing details quickly. The answers come from the stakeholders.
+
+## Refining User Stories
+
+::::: {.split}
+::: {.item}
+### Initial Story
+
+> As a customer, I want to buy products, so that I can receive them at home.
+
+Large stories are often decomposed into smaller, deliverable units.
+:::
+
+::: {.ladder}
+1. Browse products
+2. Add products to cart
+3. Select shipping
+4. Complete payment
+5. Track order
+:::
+:::::
+
+## Story Decomposition Benefits
+
+:::: {.cards .two}
+::: {.card}
+### Smaller Units
+Easier to implement incrementally.
+:::
+
+::: {.card}
+### Better Estimation
+More accurate sizing and planning.
+:::
+
+::: {.card}
+### Easier Testing
+Focused, verifiable scope.
+:::
+
+::: {.card}
+### Less Complexity
+Reduced cognitive load per task.
+:::
+::::
+
+## Refining Acceptance Criteria
+
+:::: {.cards .two}
+::: {.card .light}
+### Vague
+Payment should work correctly.
+:::
+
+::: {.card}
+### Refined
+- A valid credit card payment is accepted
+- An invalid card is rejected, with a message
+- A confirmation is displayed after the payment
+:::
+::::
+
+Specific acceptance criteria make quality measurable and testable.
+
+## Prioritizing Requirements
+
+Not all requirements have equal importance. The MoSCoW method sorts work by value and necessity.
+
+:::: {.cards .two}
+::: {.card .bar}
+### Must Have
+Without it, the release makes no sense
+:::
+
+::: {.card .bar}
+### Should Have
+Important, but the release can work without it
+:::
+
+::: {.card .bar}
+### Could Have
+Desirable, if there is time
+:::
+
+::: {.card .bar}
+### Won't Have This Time
+Agreed to be out of this release
+:::
+::::
+
+## AI-Assisted<br>Prioritization {.photo-left}
+
+::: {.photo}
+![](images/lesson-4-3/wooden-blocks.jpg){alt="Hands arranging wooden blocks"}
+:::
+
+> "Classify the following requirements using MoSCoW prioritization. Explain the rationale."
+
+::: {.warn}
+AI can support decisions, but stakeholders must approve priorities.
+:::
+
+## Identifying Missing Requirements
+
+::::::: {.split .photo-wide}
+![](images/lesson-4-3/magnifier-map.jpg){alt="Magnifying glass over old papers"}
+
+:::::: {.item}
+> "Review the following user stories. Identify possible missing requirements or edge cases."
+
+AI can suggest scenarios that the team has not considered. Each one is a question, not yet a requirement.
+::::::
+:::::::
+
+## [BROWNFIELD EXAMPLE]{.tag}<br>Sparkling Waters Hostel
+
+:::: {.cards .two}
+::: {.card .light}
+### Prompt
+*"Analyze the inferred requirements from the guest management module."*
+:::
+
+::: {.card}
+### Identify
+- Missing requirements
+- Ambiguities
+- Possible business rules
+:::
+::::
+
+Especially useful for requirements recovery in legacy systems.
+
+## Human Responsibilities
+
+:::: {.cards .two}
+::: {.card .light}
+### AI Can
+- Suggest improvements
+- Identify issues
+- Highlight risks
+- Propose refinements
+:::
+
+::: {.card}
+### Humans Remain Responsible For
+- Decisions
+- Priorities
+- Stakeholder alignment
+- Final approval
+:::
+::::
+
+## Best Practices
+
+:::: {.ruled}
+::: {.item}
+[01]{.number}
+
+### Review requirements early
+:::
+
+::: {.item}
+[02]{.number}
+
+### Eliminate ambiguity
+:::
+
+::: {.item}
+[03]{.number}
+
+### Improve completeness
+:::
+
+::: {.item}
+[04]{.number}
+
+### Prioritize requirements
+:::
+
+::: {.item}
+[05]{.number}
+
+### Validate assumptions with stakeholders
+:::
+::::
+
+## Requirements Analysis Workflow
+
+:::: {.cycle}
+::: {.card}
+### Requirement
+:::
+
+::: {.card}
+### Review
+:::
+
+::: {.card}
+### Identify Issues
+:::
+
+::: {.card}
+### Refine & Validate
+:::
+::::
+
+::: {.note}
+Quality improves through repeated iteration, not a single pass.
+:::
+
+## Key Takeaways
+
+:::: {.steps}
+::: {.item}
+### Initial requirements are rarely perfect
+:::
+
+::: {.item}
+### Analysis identifies problems before implementation
+:::
+
+::: {.item}
+### Refinement improves clarity and completeness
+:::
+
+::: {.item}
+### AI supports review and refinement activities
+:::
+
+::: {.item}
+### Human validation remains essential
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-left}
+
+::: {.photo}
+![](images/lesson-4-3/chair-circle-plants.jpg){alt="Circle of chairs in a sunny room with plants"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+Which requirement **quality problem** is most common?
+:::
+
+::: {.card .outline}
+How can AI help identify **missing requirements**?
+:::
+
+::: {.card .outline}
+Why is **ambiguity** dangerous?
+:::
+
+::: {.card .outline}
+How should teams balance **AI suggestions** and **stakeholder input**?
+:::
+::::
