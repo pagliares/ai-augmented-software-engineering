@@ -1,0 +1,125 @@
+---
+title: "8.1 AI-Assisted Test Design and Test Case Generation"
+subtitle: "Chapter 8 · AI-Assisted Testing and Quality Assurance"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 8](../modules/module-08/index.qmd).
+
+Ask an assistant for test cases for a search page, and you will receive thirty in a few seconds. Some are excellent. Some are the same case with other words. And some verify rules that nobody ever decided, such as "the search ignores accents", written in the same confident tone as the others.
+
+The difficulty is no longer to produce cases. It is to know which ones deserve to exist. This section discusses how to design tests with the help of AI, from the requirement to a short list that a person can defend.
+
+## What a Test Case Contains
+
+A **test case** describes how one behavior will be checked. It has the initial situation, the input, the action, and the **expected result**. Without the last one, there is no test. There is only an execution that somebody watched.
+
+A test case is not yet code. "Given a cart with 10 units, when the customer adds one more, the system refuses and explains why" can be read by a manager, a tester, or an assistant. An **automated test** is the translation of this sentence into code that a machine executes. It is worth keeping the two apart, because reviewing ten lines of a table takes two minutes, and reviewing ten methods takes much longer. The errors of design are easier to see in the table.
+
+## Few Values That Matter
+
+Consider this rule of **BlueVelvet Music Store**:
+
+> A customer can order from 1 to 10 units of each product.
+
+It is impossible to test every number, and it is not necessary. Two classical techniques choose the values.
+
+**Equivalence partitioning** divides the inputs into groups that the system should treat in the same way. Here there are three: below 1, from 1 to 10, and above 10. One value represents each group. If 5 works, we suppose that 4 and 6 also work.
+
+**Boundary value analysis** adds the limits of the groups, where `<` and `<=` are easily confused. For this rule, they are 0, 1, 10, and 11: the last value that is valid and the first that is not, on each side.
+
+The groups are a hypothesis, and not a fact. If someone wrote a special treatment for 5 units, the test with 3 will not notice. There are also groups that the rule does not mention, such as an empty field, a text, or 2.5 units. An assistant is good at remembering them.
+
+When a feature combines several choices, the numbers grow quickly. With three delivery options, four payment methods, two types of customer, and three regions, there are 72 combinations. Instead of testing all, we can require that **every pair** of values appears together at least once. For this example, 12 cases are enough. The technique is called **pairwise testing**. An assistant can propose the cases, but use a program to check whether all the pairs are really there.
+
+## Where the Cases Come From
+
+An assistant can derive test cases from requirements, stories, acceptance criteria, use cases, and source code. The last source is different from the others. The criteria say what the system **should** do. The code says what it **does**. A test derived from the code expects the current behavior, including the errors, as we saw in Section 7.4. Section 8.3 returns to this subject.
+
+For this reason, begin with the criteria, and ask for the origin of each case:
+
+```text
+Propose test cases for the story and the criteria attached.
+For each case, give the input, the expected result, and the
+criterion that it comes from.
+If no criterion gives the expected result, write "QUESTION"
+in its place.
+Do not write code.
+```
+
+The fourth sentence changes the result more than any other. Without it, the assistant completes what is missing with what is usual, and does not warn us. With it, the gaps become visible.
+
+@tbl-quantity-cases shows a possible answer, after the review.
+
+| # | Quantity | Expected | Source |
+|:---:|:---|:---|:---|
+| 1 | 1 | Accepted | US-07, AC-1 |
+| 2 | 10 | Accepted | US-07, AC-1 |
+| 3 | 0 | Rejected, with a message | US-07, AC-1 |
+| 4 | 11 | Rejected, with a message | US-07, AC-1 |
+| 5 | 10, with 4 in stock | **QUESTION** | None |
+
+: Test cases for the quantity of a product {#tbl-quantity-cases tbl-colwidths="[8,30,37,25]"}
+
+The fifth line is the most valuable, and it is not a test yet. Should the store refuse, offer the 4 units, or accept the order and wait? The answer belongs to the manager. A question found while we design a test costs a conversation. The same question found by a customer costs much more.
+
+## Positive, Negative, and What Nobody Asked
+
+**Positive** cases verify that the system works when everything is right. **Negative** cases verify what it does when something is wrong: a wrong password, a product that does not exist, an empty field, a person without permission.
+
+Generated lists tend to have many of the first and few of the second. When the negative cases are there, their results are often vague. "The system shows an error" is not an expected result. Which error? Does the person know what to do? Was anything saved?
+
+There is one negative case that deserves special attention. Customer 1 is signed in and asks for the address of the order of customer 2. The user is known, the request is well formed, and the order exists. The answer should be "no", and it is easy to forget to ask.
+
+Qualities can also be tested, if they can be measured. "The search is fast" has no test. "95% of the searches take less than 1 second, with 50 simultaneous users" has one. The assistant will gladly suggest the numbers. The commitment, however, belongs to the team.
+
+## Scenarios That Others Can Read
+
+Some teams write the cases in **Gherkin**, a structured format with *Given*, *When*, and *Then*:
+
+```text
+Scenario: Search by part of the name
+  Given the store has the products
+    "Acoustic guitar" and "Kind of Blue"
+  When the customer searches for "GUIT"
+  Then the result is "Acoustic guitar"
+```
+
+Compare it with a frequent answer of the assistants: "Given products exist, when the customer searches for guitar, then matching products are displayed". The second has the correct format and says almost nothing. Which products? What is "matching"? Concrete data makes the difference.
+
+The format has a cost, because each sentence must be connected to code. It is justified when people who do not program really read the scenarios. If only the developers read them, a clear test in code may be enough.
+
+## Reviewing the List
+
+Before you ask for the cases, write three or five of your own. It takes a few minutes, and it protects you from an effect that we have seen in other chapters: after reading a long list, it is difficult to notice what is not there.
+
+Then review the proposal in this order:
+
+1. **Coverage of the criteria.** Which criterion has no case?
+2. **Origin.** Which expected result has no source?
+3. **Repetition.** Which cases belong to the same group of values?
+4. **Precision.** Would two people agree about whether the test passed?
+
+The third is not only a matter of elegance. Forty cases, of which thirty are repeated, hide the absence of the one that mattered.
+
+To look for gaps, ask in the opposite direction: "Which situation has no criterion? Give at most five, beginning with the most harmful to the customer". The limit is important. It forces a choice, and it makes the review possible.
+
+## When the System Already Exists
+
+An assistant that receives only the sentence "test the registration of guests of a hostel" proposes reasonable cases: a repeated guest is rejected, a guest without a name is rejected, a person without permission is rejected. We executed the three against the back end of **Sparkling Waters Hostel**. All of them were **accepted**, with status 201.
+
+The cases are not absurd. They are requirements that somebody could want. They do not describe this system, and nobody has decided that they should. In an existing system, the first question about an expected result is whether it describes what is, or what we would like it to be. Section 8.6 deals with this.
+
+::: {.callout-important title="Key takeaways"}
+- **A test case has an expected result, and the result has a source.** Ask for both.
+- **Groups and limits give few values that matter.** Thirty cases may contain five.
+- **Ask the assistant to write "QUESTION"** where the criteria do not answer.
+- **Make your own list first.** What is missing is harder to see than what is wrong.
+- **Review the table before the code.** Errors of design are cheaper there.
+:::
+
+## Reflection: Choosing What to Test
+
+1. Write the test cases for the rule "the password has from 8 to 64 characters". How many do you need?
+2. Which question would you ask the manager about the fifth line of @tbl-quantity-cases? Which answer would you expect?
+3. Ask an assistant for test cases for a feature of your project. How many belong to the same group of values?
+4. Is there a test case that you would remove even though it is correct? Why?

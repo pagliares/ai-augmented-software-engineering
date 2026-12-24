@@ -1,0 +1,855 @@
+---
+pagetitle: "Module 8 · Lesson 8.5 · Greenfield Example: Designing and Implementing a Test Strategy"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-8-5.pdf) · [Course website](../../index.html)
+:::
+
+## Greenfield Example:<br>Designing a<br>Test Strategy {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-8-5/robots-office.jpg){alt="Robots and people in an office"}
+:::
+
+From the criteria to the automated tests of a feature that does not exist yet: a case study with the **BlueVelvet Music Store**.
+
+## The Feature {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-5/blue-desk-monitor.jpg){alt="Monitor with code on a dark desk"}
+:::
+
+**Register products** in the catalog of the store.
+
+:::: {.cards}
+
+::: {.card}
+### Register
+New items, with name, price, and barcode
+:::
+
+::: {.card}
+### Validate
+The required fields and their limits
+:::
+
+::: {.card}
+### Prevent Repetition
+The same product is not registered twice
+:::
+
+::: {.card}
+### Keep the Data
+What was saved can be read again
+:::
+::::
+
+::: {.info}
+In Lesson 6.5, we implemented the registration, and the tests came at the end. Now they come **first**.
+:::
+
+## From Requirements to Tests
+
+:::: {.process}
+
+::: {.item}
+### User Story
+Who needs it, and why
+:::
+
+::: {.item}
+### Criteria
+What is accepted
+:::
+
+::: {.item}
+### Strategy
+What to test, at which level
+:::
+
+::: {.item}
+### Test Cases
+Inputs and results
+:::
+
+::: {.item}
+### Automated Tests
+Before the code
+:::
+::::
+
+Testing begins before programming. The tests will fail at first, and this is expected.
+
+## [USER STORY]{.tag}<br>The Need of the Administrator {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-5/store-monitor.jpg){alt="Person in front of a monitor with products"}
+
+::::: {.item}
+
+> As an administrator, I want to register products, so that customers can find them and buy them.
+
+:::::
+
+::::::
+
+:::: {.arrows}
+
+::: {.item}
+### Only an administrator: there is a rule of **permission**
+:::
+
+::: {.item}
+### Customers find them: a wrong registration appears in the **search** and in the **purchase**
+:::
+::::
+
+## Acceptance Criteria {.dense}
+
+| | Criterion |
+|---|---|
+| AC-1 | The name, the price, and the barcode are required |
+| AC-2 | The price is greater than zero |
+| AC-3 | The stock is not informed in the registration. It starts at zero |
+| AC-4 | If a field is invalid, the answer says which one |
+| AC-5 | Two products cannot have the same barcode |
+
+: {tbl-colwidths="[12,88]"}
+
+::: {.info}
+The first version of AC-5 was "repeated products are rejected". Repeated **how**? Many records are called "Greatest Hits". The question went to the manager, and the answer was the barcode.
+:::
+
+## Before the Tests, the Strategy {.dense}
+
+> With the time that we have, what do we need to know about this feature?
+
+:::: {.cards .two .numbered-cards}
+
+::: {.card}
+### What Can Go Wrong?
+Risks, and not functions
+:::
+
+::: {.card}
+### How Much Does It Matter?
+Harm to the customer and to the store
+:::
+
+::: {.card}
+### Where Would We Notice?
+The level of the test
+:::
+
+::: {.card}
+### When Is It Enough?
+The condition to stop
+:::
+::::
+
+::: {.warn}
+Asked for a "test strategy", an assistant produces eight pages with every known type of test. A strategy **chooses**, and says what will not be done.
+:::
+
+## The Strategy in One Table {.dense}
+
+| Risk | Harm | Level | Decision |
+|---|---|---|---|
+| Wrong price accepted | High | HTTP | One test for each limit |
+| Client chooses the stock | High | HTTP | One test |
+| Repeated product | Medium | Unit, and database | Two tests |
+| Someone without permission registers | High | HTTP | Two roles |
+| Slow with many products | Low, for now | None | Review with 10,000 products |
+
+::: {.success}
+The last line is part of the strategy. The team **decided** not to test this now, and wrote when it will think again.
+:::
+
+## [STEP 1]{.tag}<br>Generate the Test Cases {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Prompt
+```
+Propose test cases for US-03, with
+the attached criteria and risks.
+Give input, expected result, criterion,
+and level.
+At most 15. Mark with QUESTION what
+the criteria do not answer.
+```
+
+:::::
+
+::::: {.item}
+
+### Part of the Answer
+
+:::: {.arrows}
+
+::: {.item}
+### Valid product: 201, stock 0
+:::
+
+::: {.item}
+### Without a name: 400, field `name`
+:::
+
+::: {.item}
+### Price of zero: 400, field `price`
+:::
+
+::: {.item}
+### Repeated barcode: 409
+:::
+
+::: {.item}
+### Barcode with letters: **QUESTION**
+:::
+::::
+
+:::::
+
+::::::
+
+## [STEP 2]{.tag}<br>Look for the Limits {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Name
+Empty, only spaces, very long
+:::
+
+::: {.card}
+### Price
+0, 0.01, negative, 10.999
+:::
+
+::: {.card}
+### Barcode
+Empty, with spaces, with letters
+:::
+
+::: {.card}
+### Additional Fields
+`stock`, `id`
+:::
+
+::: {.card}
+### Repetition
+The same barcode, twice in a row
+:::
+::::
+
+::: {.warn}
+"Very long" and "10.999" have no answer in the criteria. The team asked, and the manager decided: 200 characters, and two decimal places.
+:::
+
+## [STEP 3]{.tag}<br>Generate the Unit Tests {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-5/test-code-monitor.jpg){alt="Monitor with test code"}
+:::
+
+The service has one rule: it does not register a repeated barcode.
+
+:::: {.cards}
+
+::: {.card .bar}
+### New Barcode
+The product is sent to the repository
+:::
+
+::: {.card .bar}
+### Repeated Barcode
+Error, and **nothing** is saved
+:::
+::::
+
+Two tests. The validation of the fields happens before the service.
+
+::: {.info}
+The assistant proposed eleven. Nine verified the double of the repository, or repeated the validation at the wrong level.
+:::
+
+## [STEP 4]{.tag}<br>Generate the Integration Tests {.dense}
+
+```
+Write tests for POST /products that send HTTP requests, with a real
+database. One for each approved case of the level HTTP.
+After each rejection, check that no product was saved.
+The implementation does not exist yet. Do not write it.
+```
+
+:::: {.cards .two}
+
+::: {.card}
+### Status
+201, 400, or 409
+:::
+
+::: {.card}
+### Body
+Which field is invalid?
+:::
+
+::: {.card}
+### Database
+One new product, or none
+:::
+
+::: {.card}
+### Permission
+403 for a customer
+:::
+::::
+
+::: {.note}
+They need the addresses and the formats. This forced the team to decide them **before** programming.
+:::
+
+## [STEP 5]{.tag}<br>Test the API as a Client {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### `POST /products`
+Register, and receive the address
+:::
+
+::: {.card}
+### `GET /products/{id}`
+Follow this address, and compare
+:::
+
+::: {.card}
+### `PUT /products/{id}`
+Change the price only
+:::
+
+::: {.card}
+### `DELETE /products/{id}`
+Remove, and then receive 404
+:::
+::::
+
+::: {.info}
+One test that uses the four operations in sequence verifies what the separate tests assume: that the answer of one is useful for the next.
+:::
+
+## [STEP 6]{.tag}<br>Generate the Test Data {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-5/spreadsheet-laptop.jpg){alt="Laptop with a table of data"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .bar}
+### Valid
+Records, CDs, and instruments
+:::
+
+::: {.card .bar}
+### Invalid
+One wrong field at a time
+:::
+
+::: {.card .bar}
+### Repeated
+The same barcode, another name
+:::
+
+::: {.card .bar}
+### At the Limits
+0.01, and 200 characters
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+**One** wrong field at a time. If the name and the price are both wrong, the test passes even when only one is checked.
+:::
+
+## [STEP 7]{.tag}<br>Scenarios for the Manager {.dense}
+
+```
+Scenario: The barcode is already registered
+  Given the product "Kind of Blue" with the barcode 789
+  When the administrator registers "Kind of Blue (Deluxe)" with 789
+  Then the registration is refused
+  And the answer says that 789 belongs to "Kind of Blue"
+```
+
+::: {.success}
+The manager read it and asked for the last line. It was not in the criteria: "otherwise, how will I know which one it is?"
+:::
+
+A scenario is worth its cost when somebody who does not program reads it.
+
+## [STEP 8]{.tag}<br>Execute
+
+:::: {.process .four}
+
+::: {.item}
+### Without the Code
+All fail. Correct
+:::
+
+::: {.item}
+### With the Code
+Some pass
+:::
+
+::: {.item}
+### The Others
+The code or the test?
+:::
+
+::: {.item}
+### All Pass
+Is it finished?
+:::
+::::
+
+::: {.warn}
+A test that passes **before** the code exists is suspicious. It verifies nothing.
+:::
+
+## [WHAT THE TESTS DID NOT ASK]{.tag}<br>Two at the Same Moment {.dense}
+
+```{.java code-line-numbers="false"}
+if (repository.existsByBarcode(data.barcode()))
+    throw new DuplicateProductException();
+return repository.save(new Product(data));
+```
+
+The unit test passes. The test through HTTP, with one request after the other, also passes: 201, and then 409.
+
+::: {.info}
+What happens when two administrators register the same product **at the same moment**?
+:::
+
+Both ask "does it exist?", both hear "no", and both save.
+
+## [EXPERIMENT]{.tag}<br>200 Pairs of Requests {.dense}
+
+Two simultaneous requests with the same barcode, repeated 200 times, with Spring Boot 4 and a database in memory:
+
+| Version | Repeated products | Answer to the second request |
+|---|---|---|
+| Check in the service | **85 of 200** | 201 in 85 cases, and 409 in the others |
+| + unique constraint in the database | 0 | **500** in 80 cases, and 409 in the others |
+| + treatment of the error | 0 | 409 always |
+
+::: {.danger}
+In the first version, the unit test and the test with one request after the other were green. The numbers change at each execution and in each computer, and the defect does not.
+:::
+
+## What This Example Teaches {.dense}
+
+:::: {.arrows}
+
+::: {.item}
+### The rule belongs in the **database**, which sees both requests. The service only gives a better message
+:::
+
+::: {.item}
+### The unit test could not notice: its double answers what we told it
+:::
+
+::: {.item}
+### The second version **solved** the repetition and created an internal error. Without executing again, we would not know
+:::
+::::
+
+::: {.warn}
+The assistant can write this test. It needed someone to ask the question.
+:::
+
+## Reviewing the Tests {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-5/two-screens-developer.jpg){alt="Developer in front of screens with code"}
+:::
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Criteria
+Does each one have a test? AC-4 needs one for each field
+:::
+
+::: {.card}
+### Limits
+On both sides?
+:::
+
+::: {.card}
+### Assertions
+Which error would each one find?
+:::
+
+::: {.card}
+### Rules
+Does the expected value come from the criterion?
+:::
+
+::: {.card}
+### Excess
+Which tests can be removed?
+:::
+::::
+
+## Coverage {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Of Requirements
+Does each criterion have a test?
+:::
+
+::: {.card}
+### Of Lines
+Was each line executed?
+:::
+
+::: {.card}
+### Of Branches
+Was each side of an `if` executed?
+:::
+
+::: {.card}
+### Of Methods
+Was each method called?
+:::
+::::
+
+::: {.info}
+The version with 85 repeated products had 100% of its service covered. Coverage shows the code without tests. It does not show the **question** without tests.
+:::
+
+The first one needs a person or an assistant that reads the criteria. No common tool measures it.
+
+## Reading the Results {.dense}
+
+:::: {.cards .three}
+
+::: {.card}
+### All Pass
+The confidence increases, as much as the tests deserve
+:::
+
+::: {.card}
+### Some Fail
+An error in the code, or in the test. Find out before changing
+:::
+
+::: {.card}
+### A Surprise
+A result that nobody expected. Usually the most valuable
+:::
+::::
+
+::: {.warn}
+Passing tests do not prove that the code is correct. They show that the errors **we thought of** are not there.
+:::
+
+## Refining with AI {.photo-right .dense .tight}
+
+::: {.photo}
+![](images/lesson-8-5/robot-chat-monitor.jpg){alt="Monitor with a conversation with an assistant"}
+:::
+
+```
+Here are the strategy and the tests.
+Which situations of real use are not
+represented? Give at most five, with
+the harm that each one would cause.
+```
+
+:::: {.cards}
+
+::: {.card}
+### Permission
+Expired session
+:::
+
+::: {.card}
+### Simultaneous Use
+Two administrators
+:::
+
+::: {.card}
+### Database Unavailable
+Which message?
+:::
+
+::: {.card}
+### Network
+The answer is lost, and the user tries again
+:::
+::::
+
+The strategy decides which ones enter.
+
+## At Every Change {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-5/pipeline-screen.jpg){alt="Monitor with the steps of a pipeline"}
+
+::::: {.item}
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### New Feature
+New risks in the table, and then tests
+:::
+
+::: {.card}
+### New Requirement
+Change the expected value, with the decision
+:::
+
+::: {.card}
+### Each Commit
+Execute the suite
+:::
+
+::: {.card}
+### Each Month
+Read the table again
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.note}
+The strategy is one page in the repository. If it is longer, nobody will update it.
+:::
+
+## Human Responsibilities {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### AI Can
+
+:::: {.cards}
+
+::: {.card .outline}
+### Generate cases, tests, and data
+:::
+
+::: {.card .outline}
+### Suggest limits and situations
+:::
+
+::: {.card .outline}
+### Explain the failures
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Humans Must
+
+:::: {.cards}
+
+::: {.card}
+### Choose the risks that matter
+:::
+
+::: {.card}
+### Answer the questions, with the manager
+:::
+
+::: {.card}
+### Approve the tests
+:::
+
+::: {.card}
+### Decide that it is enough
+:::
+::::
+
+:::::
+
+::::::
+
+## Common Mistakes {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Unstable Requirements
+Many tests for something that will change tomorrow
+:::
+
+::: {.card}
+### Forgotten Criteria
+Tests that no criterion needs
+:::
+
+::: {.card}
+### Weak Assertions
+Only the status is verified
+:::
+
+::: {.card}
+### Only the Usual Path
+No failures
+:::
+
+::: {.card}
+### Trust Without Reading
+"It generated 40 tests, so it is well tested"
+:::
+::::
+
+## Lessons from BlueVelvet {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### The Strategy Came First
+One table reduced 40 possible tests to 15
+:::
+
+::: {.card}
+### The Tests Asked Questions
+Barcode, length, decimal places, message
+:::
+
+::: {.card}
+### The Level Mattered
+Two unit tests, and the rest through HTTP
+:::
+
+::: {.card}
+### The Defect Was Between the Tests
+Nobody had asked about two requests
+:::
+::::
+
+::: {.note}
+The team and the manager are fictional. The code of the experiment was executed.
+:::
+
+## Key Takeaways {.dense}
+
+:::: {.arrows}
+
+::: {.item}
+### A strategy begins with **risks**, and says what will not be tested
+:::
+
+::: {.item}
+### The criteria are the source of the expected results
+:::
+
+::: {.item}
+### Writing tests before the code reveals decisions that are missing
+:::
+
+::: {.item}
+### A rule about repetition needs protection in the **database**
+:::
+
+::: {.item}
+### AI generates the tests. People ask the questions
+:::
+::::
+
+## Discipline Makes<br>the Speed Useful {.photo-left}
+
+::: {.photo}
+![](images/lesson-8-5/confident-engineer.jpg){alt="Person with crossed arms among servers"}
+:::
+
+:::: {.arrows}
+
+::: {.item}
+### Begin with the requirements
+:::
+
+::: {.item}
+### Choose, and write down the choice
+:::
+
+::: {.item}
+### Execute, and look for the surprise
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-5/long-table.jpg){alt="Team around a long table"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### First tests
+Which tests would you write first for a new feature?
+:::
+
+::: {.card .outline}
+### Easy to forget
+Which other features have the problem of "two at the same moment"?
+:::
+
+::: {.card .outline}
+### Complete suite?
+Can AI generate all the tests of a new feature?
+:::
+
+::: {.card .outline}
+### Your project
+What did you decide **not** to test? Is it written?
+:::
+::::

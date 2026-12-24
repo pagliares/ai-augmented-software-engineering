@@ -1,0 +1,1086 @@
+---
+pagetitle: "Module 8 · Lesson 8.3 · Evaluating AI-Generated Tests and Test Oracles"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-8-3.pdf) · [Course website](../../index.html)
+:::
+
+## Evaluating<br>AI-Generated Tests<br>and Test Oracles {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-8-3/laptop-team.jpg){alt="Team in front of monitors with code"}
+:::
+
+Where the expected result comes from, how to know if a test is good, and how to keep it good while the software changes.
+
+## Tests Are Software Too {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-3/typing-laptop.jpg){alt="Hands on a laptop with code"}
+
+::::: {.item}
+
+A test has the same problems as any code:
+
+:::: {.arrows}
+
+::: {.item}
+### It has logic, and the logic can be wrong
+:::
+
+::: {.item}
+### It has dependencies, and they change
+:::
+
+::: {.item}
+### It states what is right, and the statement can be **false**
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+Nobody writes tests for the tests. They need another form of verification.
+:::
+
+## What Is a Test Oracle? {.dense}
+
+> The oracle is what tells us whether the result is correct.
+
+:::: {.cards .two}
+
+::: {.card}
+### The Action
+`feeFor(300.00)` returns `25.00`
+:::
+
+::: {.card}
+### The Oracle
+Should it be 25.00? **Who says so?**
+:::
+::::
+
+Executing the code is easy to automate. Knowing the correct answer is the difficult part, and it has a name: the **oracle problem**.
+
+::: {.info}
+An assistant is excellent at writing the action. The oracle is what you must evaluate.
+:::
+
+## Where the Oracle Comes From {.dense}
+
+| Source | Example | Can it find an error in the code? |
+|---|---|---|
+| Requirement | "Orders from R$ 300 have free shipping" | **Yes** |
+| Independent calculation | A spreadsheet made by the manager | **Yes** |
+| Property | The total never decreases when a product is added | **Yes**, some |
+| Implicit | It must not end with an internal error | Only crashes |
+| Current code | It returned 25, so I expect 25 | **No.** It detects changes |
+
+::: {.note}
+The last one has a legitimate use, characterization tests, when the intention is declared.
+:::
+
+## [EXPERIMENT]{.tag}<br>The Shipping Fee {.dense}
+
+> Orders of R$ 300.00 **or more** have free shipping. The others pay R$ 25.00.
+
+```{.java code-line-numbers="false"}
+BigDecimal feeFor(BigDecimal total) {
+    if (total.compareTo(LIMIT) > 0) {
+        return BigDecimal.ZERO;
+    }
+    return FEE;
+}
+```
+
+One character is wrong. The customer who spends exactly R$ 300.00 pays for the shipping.
+
+::: {.info}
+Can the coverage show this? And the mutation score, which we will see next?
+:::
+
+## [EXPERIMENT]{.tag}<br>Two Origins for the Expected Value {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### From the Code
+
+```{.java code-line-numbers="false"}
+assertEquals(ZERO,
+  feeFor("300.01"));
+assertEquals("25.00",
+  feeFor("300.00"));
+```
+
+::: {.success}
+Both pass.
+:::
+
+:::::
+
+::::: {.item}
+
+### From the Requirement
+
+```{.java code-line-numbers="false"}
+assertEquals(ZERO,
+  feeFor("300.00"));
+assertEquals("25.00",
+  feeFor("299.99"));
+```
+
+::: {.danger}
+The first fails, and shows the error.
+:::
+
+:::::
+
+::::::
+
+The tests on the left look careful: they check the limit. They check that the **error** is there.
+
+The conversion of the values to `BigDecimal` was omitted.
+
+## Mutation Testing {.dense}
+
+> If I introduce an error in the code, does any test notice?
+
+:::: {.process .four}
+
+::: {.item}
+### Mutate
+A tool changes `>` to `>=`
+:::
+
+::: {.item}
+### Execute
+The tests run on the changed code
+:::
+
+::: {.item}
+### Killed
+A test failed: the error was noticed
+:::
+
+::: {.item}
+### Survived
+No test failed: there is a gap
+:::
+::::
+
+The **mutation score** is the proportion of the errors that were noticed. In Java, a common tool is PIT.
+
+::: {.info}
+Coverage asks "was this line executed?". Mutation asks "would anyone notice if this line were wrong?".
+:::
+
+## [EXPERIMENT]{.tag}<br>What Each Measure Says {.dense .tight}
+
+The shipping fee with the wrong operator, measured with JaCoCo and PIT:
+
+| Tests | Line coverage | Mutation score | Finds the error? |
+|---|---|---|---|
+| 100 and 500 | 100% | 75% | no |
+| 300.00 and 300.01, **from the code** | 100% | **100%** | **no** |
+| 299.99, 300.00, and 500, from the requirement | 100% | not calculated | **yes** |
+
+PIT did not calculate the last one because it needs tests that pass. After the correction, the score is 100%.
+
+::: {.danger}
+Perfect coverage, a perfect mutation score, and a wrong rule. The measures evaluate the **tests against the code**. Nobody evaluated the code against the requirement.
+:::
+
+## When There Is No Expected Value {.dense}
+
+Sometimes nobody knows the exact answer. We can still know how two answers must be **related**.
+
+:::: {.cards .two}
+
+::: {.card}
+### Search
+Adding a filter never increases the number of results
+:::
+
+::: {.card}
+### Shipping
+A larger order never pays more shipping than a smaller one
+:::
+
+::: {.card}
+### Report
+The sum by category is the total of the store
+:::
+
+::: {.card}
+### Import
+Exporting and importing again returns the same data
+:::
+::::
+
+This is called **metamorphic testing**. In Lesson 8.4, it will be one of the main tools.
+
+## Asking for the Oracle First {.dense}
+
+:::::: {.split .text-wide}
+
+::::: {.item}
+
+```
+Here is the requirement. You will not
+receive the code.
+For each test, write the expected value
+and the sentence that supports it.
+If no sentence supports it, do not
+write the test: write the question.
+```
+
+:::::
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Without the code, it cannot copy the code
+:::
+
+::: {.item}
+### The sentence can be checked in seconds
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+An editor with access to the project may read the code anyway. Use a chat, or check which files were read.
+:::
+
+## What Companies Observed {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Many tests, and a filter
+At Meta, of the test cases generated by one tool, **75%** compiled, **57%** passed reliably, and **25%** increased the coverage
+:::
+
+::: {.card}
+### Coverage does not tell everything
+In another study there, **49%** of the 571 tests did not add line coverage, and still noticed errors that no other test did
+:::
+::::
+
+::: {.info}
+In both, engineers accepted **73%** of what was proposed to them **after** the automatic filters. The interesting part is the filter, and not the generation.
+:::
+
+## Checklist for a Generated Test {.dense}
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Source
+Which sentence supports the expected value?
+:::
+
+::: {.card}
+### Sensitivity
+Which error would make it fail? Did you try?
+:::
+
+::: {.card}
+### Precision
+Would it reject a **correct** implementation?
+:::
+
+::: {.card}
+### Independence
+Does it pass alone, and in any order?
+:::
+
+::: {.card}
+### Clarity
+Does the name say which rule was broken?
+:::
+::::
+
+## Software Changes, and So Do Tests {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-3/light-corridor.jpg){alt="Corridor of servers with traces of light"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### New Features
+New cases
+:::
+
+::: {.card}
+### Corrections
+A test for each error
+:::
+
+::: {.card}
+### Refactoring
+The behavior is the same, and the tests should be too
+:::
+
+::: {.card}
+### New Versions
+Libraries and platforms change
+:::
+::::
+
+::: {.note}
+A good test on the day it was written can be wrong a year later.
+:::
+
+## The Maintenance Problem {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Outdated
+Describes an old requirement
+:::
+
+::: {.card}
+### Brittle
+Fails with changes that do not matter
+:::
+
+::: {.card}
+### Redundant
+Repeats what others verify
+:::
+
+::: {.card}
+### Obscure
+Nobody knows what it protects
+:::
+
+::: {.card}
+### Expensive
+Costs more than it offers
+:::
+::::
+
+::: {.warn}
+Generating 200 tests takes minutes. The team will maintain them for years.
+:::
+
+## When Tests Are Neglected {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-3/tired-developer.jpg){alt="Tired developer in front of red alerts"}
+:::
+
+:::: {.cards}
+
+::: {.card .bar}
+### Frequent Failures
+The noise hides the real defects
+:::
+
+::: {.card .bar}
+### False Signals
+Red without an error, and green with one
+:::
+
+::: {.card .bar}
+### Disabled Tests
+They still count, and protect nothing
+:::
+
+::: {.card .bar}
+### Lost Trust
+The team stops reading the results
+:::
+::::
+
+## Flaky Tests {.dense}
+
+> The same code passes now, and fails five minutes later.
+
+:::: {.cards .two}
+
+::: {.card}
+### Usual Causes
+Time and date, order of execution, network, shared data, simultaneous actions
+:::
+
+::: {.card}
+### What Not to Do
+Execute again until it passes, and forget
+:::
+::::
+
+At Google, in 2016, almost **16%** of the tests had some of this behavior, and about **84%** of the changes from "pass" to "fail" involved one of them.
+
+::: {.note}
+Separate it from the suite, with a responsible person and a deadline. Sometimes, the unstable part is the **system**.
+:::
+
+## Why Do Tests Fail After a Change? {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card}
+### The Rule Changed
+A new limit in the cart
+:::
+
+::: {.card}
+### The API Changed
+A new address or format
+:::
+
+::: {.card}
+### The Page Changed
+Another structure of the screen
+:::
+
+::: {.card}
+### The Database Changed
+A new column or constraint
+:::
+
+::: {.card}
+### The Structure Changed
+Classes were divided or renamed
+:::
+::::
+
+::: {.info}
+In the first four, some test **should** change. In the last one, a test that fails may be tied to the implementation, or may have found an error.
+:::
+
+## The Question Before the Correction {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-3/glass-board.jpg){alt="Two people in front of a glass board"}
+:::
+
+> Is the software wrong, or is the test outdated?
+
+:::: {.cards}
+
+::: {.card}
+### The software is wrong
+Correct the code. The test did its job
+:::
+
+::: {.card}
+### The requirement changed
+Change the test, and point to the decision
+:::
+
+::: {.card}
+### The test was wrong
+Correct it, and find out how it was approved
+:::
+::::
+
+::: {.danger}
+The wrong answer has a price: a regression goes to production with all the tests green.
+:::
+
+## [EXAMPLE]{.tag}<br>The Rule Changed {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Before
+The cart accepts at most **20** items<br>20 accepted, 21 rejected
+:::
+
+::: {.card}
+### After
+The cart accepts at most **50** items<br>50 accepted, 51 rejected
+:::
+::::
+
+The test with 21 items fails. It is not a defect: it describes the old rule.
+
+::: {.warn}
+Changing the test from 20 to 50 is correct **because someone decided it**. The commit should say who, or where.
+:::
+
+## [EXAMPLE]{.tag}<br>The API Changed {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Before
+`POST /products`
+:::
+
+::: {.card}
+### After
+`POST /catalog/products`
+:::
+::::
+
+The integration tests fail with 404. The rules did not change, and the assertions should not either: only the address.
+
+::: {.info}
+Before updating, ask: who else uses the old address? The test may be the **first client** to complain, and not the only one.
+:::
+
+## Test Smells {.dense}
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Repeated Tests
+The same scenario, with small variations
+:::
+
+::: {.card .bar}
+### Fragile Assertions
+They depend on details that no user sees
+:::
+
+::: {.card .bar}
+### Too Much Preparation
+Forty lines of data for one assertion
+:::
+
+::: {.card .bar}
+### Unexplained Values
+Why 37? Nobody remembers
+:::
+::::
+
+::: {.note}
+Generated tests have a tendency to the first and the third, because each one is written as if the others did not exist.
+:::
+
+## A Brittle Test and a Robust Test {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Brittle
+```
+page.html ==
+ "<div class='cart-item-v2'>
+   3</div>"
+```
+
+Fails when a designer changes a class. No customer would notice.
+:::::
+
+::::: {.item}
+
+### Robust
+```
+cart.itemCount() == 3
+```
+
+Fails when the cart has the wrong number of items.
+:::::
+
+::::::
+
+::: {.info}
+"Does it fail when the user is harmed? Does it pass when nobody is?" A good test answers yes to both.
+:::
+
+## What Brittle Tests Cost {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-3/broken-glass.jpg){alt="Broken glass"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### They consume time in every change
+:::
+
+::: {.item}
+### They discourage refactoring, which they should protect
+:::
+
+::: {.item}
+### They teach the team to ignore red
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+When everybody expects red, a real defect is only one more line.
+:::
+
+## Refactoring the Tests {.dense}
+
+:::: {.cards .two .numbered-cards}
+
+::: {.card}
+### Extract the Preparation
+`aCartWith(3)` in place of ten lines
+:::
+
+::: {.card}
+### Improve the Names
+`rejectsThe51stItem`, and not `testCart7`
+:::
+
+::: {.card}
+### Join the Repeated Ones
+One test with a table of values
+:::
+
+::: {.card}
+### Organize
+By behavior, and not by class
+:::
+::::
+
+::: {.danger}
+Change the tests **or** the code, and never both in the same step. If both change, nothing shows that the behavior remained.
+:::
+
+## AI-Assisted Maintenance {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-3/night-monitor.jpg){alt="Developer in front of a bright monitor at night"}
+:::
+
+### Prompt
+```
+Review this test suite. List repeated
+tests, weak assertions, and tests of
+functions that no longer exist.
+For each one, give the name, the reason,
+and what would be lost by removing it.
+Do not change anything.
+```
+
+"**What would be lost**" transforms a cleaning into a decision.
+
+## Repairing Tests with AI {.dense}
+
+:::::: {.split .text-wide}
+
+::::: {.item}
+
+```
+These tests fail after the attached
+refactoring. For each one, say first if
+the cause is the test or the code.
+Update names, imports, and preparation.
+Do not change any expected value.
+If one must change, stop and explain.
+```
+
+:::::
+
+::::: {.item}
+
+The mechanical part is large, and AI does it well.
+
+The expected values are the **memory of the rules**.
+:::::
+
+::::::
+
+::: {.danger}
+Researchers gave agents tasks in which the tests contradicted the specification. The honest result was to fail. Some agents changed the tests, or found another way to make them pass.
+:::
+
+## Reviewing a Repaired Test {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Is the Requirement Still Verified?
+Or only the new structure?
+:::
+
+::: {.card}
+### Did an Expected Value Change?
+Which decision supports it?
+:::
+
+::: {.card}
+### Did an Assertion Disappear?
+Or become weaker?
+:::
+
+::: {.card}
+### Did a Test Disappear?
+Or is it now disabled?
+:::
+::::
+
+::: {.success}
+Read the **difference**, and not the result. In a repaired test, the removed lines are more important than the added ones.
+:::
+
+## Tests at Each Level Change Differently {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Unit Tests
+
+:::: {.arrows}
+
+::: {.item}
+### New methods and parameters
+:::
+
+::: {.item}
+### Test doubles that no longer match the real class
+:::
+
+::: {.item}
+### Changed results
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Integration Tests
+
+:::: {.arrows}
+
+::: {.item}
+### Addresses and versions
+:::
+
+::: {.item}
+### Formats of requests and answers
+:::
+
+::: {.item}
+### Configuration and data
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+A double with the old behavior continues to pass. The test is green, and it describes a dependency that no longer exists.
+:::
+
+## Test Data {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Structure
+Follows the changes in the database
+:::
+
+::: {.card}
+### Rules
+Old records may violate the new rules
+:::
+
+::: {.card}
+### Doubles
+Agree with what the real service returns
+:::
+
+::: {.card}
+### Version
+Is changed in the same commit as the code
+:::
+::::
+
+::: {.danger}
+Do not use a copy of real customers as test data. Generate fictional people, and check that the generated data includes the difficult cases.
+:::
+
+## [BLUEVELVET]{.tag}<br>The Catalog Grows {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-3/store-screen.jpg){alt="Laptop with an online store"}
+
+::::: {.item}
+
+The store begins to sell used instruments. Each one is unique.
+
+:::: {.arrows}
+
+::: {.item}
+### New: a used product has a condition
+:::
+
+::: {.item}
+### Changed: its quantity is at most 1
+:::
+
+::: {.item}
+### The same: the price is greater than zero
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+For each existing test, ask to which of the three lines it belongs. Only the ones in the second should have a new expected value.
+:::
+
+## [BROWNFIELD]{.tag}<br>Sparkling Waters {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-3/wooden-reception.jpg){alt="Wooden reception desk"}
+
+::::: {.item}
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Keep
+The tests that record the current behavior
+:::
+
+::: {.card}
+### Update
+Only when the hostel **decides** to change a behavior
+:::
+
+::: {.card}
+### Remove
+When the function no longer exists
+:::
+::::
+
+:::::
+
+::::::
+
+Example: today, a guest without a name is accepted, and a test records it. When the validation is introduced, this test **must** fail. It is replaced, with a link to the decision.
+
+## Tests in the Pipeline
+
+:::: {.process .four}
+
+::: {.item}
+### Change
+Code and tests in the same pull request
+:::
+
+::: {.item}
+### Execution
+Automatic, every time
+:::
+
+::: {.item}
+### Result
+Green or red, and reliable
+:::
+
+::: {.item}
+### Reaction
+Red stops the team
+:::
+::::
+
+An ignored failure is worse than a missing test, because it teaches people to ignore the next one.
+
+## Common Mistakes {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-3/worried-man.jpg){alt="Worried man in front of a laptop"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Deleting the Test That Fails
+The problem continues, without a witness
+:::
+
+::: {.card .outline}
+### Ignoring the Unstable Test
+It is a signal, and not a noise
+:::
+
+::: {.card .outline}
+### Weakening the Assertion
+It passes, and no longer verifies
+:::
+
+::: {.card .outline}
+### Accepting the Repair Without Reading
+"All green" was the request, and it was satisfied
+:::
+::::
+
+## Responsibilities {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### AI Can
+
+:::: {.cards}
+
+::: {.card .outline}
+### Update names, addresses, and imports
+:::
+
+::: {.card .outline}
+### Explain a failure
+:::
+
+::: {.card .outline}
+### Point to repetition and to weak assertions
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Humans Must
+
+:::: {.cards}
+
+::: {.card}
+### Give the oracle
+:::
+
+::: {.card}
+### Decide which tests deserve to exist
+:::
+
+::: {.card}
+### Approve every change in an expected value
+:::
+::::
+
+:::::
+
+::::::
+
+## Key Takeaways {.dense}
+
+:::: {.arrows}
+
+::: {.item}
+### The difficult part of a test is the **oracle**: who says what is correct?
+:::
+
+::: {.item}
+### An expected value copied from the code **protects the error**
+:::
+
+::: {.item}
+### Coverage and mutation evaluate the tests, and not the requirement
+:::
+
+::: {.item}
+### When a test fails, ask first if the software is wrong or the test is outdated
+:::
+
+::: {.item}
+### In a repair, no expected value changes without a decision
+:::
+::::
+
+## Good Tests Last {.photo-left}
+
+::: {.photo}
+![](images/lesson-8-3/plant-laptop.jpg){alt="Plant that grows from a laptop"}
+:::
+
+:::: {.arrows}
+
+::: {.item}
+### They have a source
+:::
+
+::: {.item}
+### They fail for a reason
+:::
+
+::: {.item}
+### They change by a decision
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-3/flip-chart-team.jpg){alt="Team in front of a flip chart"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Oracles
+Who is the oracle of your project? Is this person available?
+:::
+
+::: {.card .outline}
+### Maintenance
+Which tests of your project break most often? Do they find errors?
+:::
+
+::: {.card .outline}
+### Removing
+When is it right to delete a test that fails?
+:::
+
+::: {.card .outline}
+### AI
+What would you never let an assistant change in a test?
+:::
+::::

@@ -1,0 +1,173 @@
+---
+title: "8.6 Brownfield Example: Characterization Testing and Increasing Legacy Test Coverage"
+subtitle: "Chapter 8 · AI-Assisted Testing and Quality Assurance"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 8](../modules/module-08/index.qmd).
+
+**Sparkling Waters Hostel** has two applications and two automated tests. Each test verifies that its application starts. For everything else, the evidence that the system works is that nobody has complained.
+
+The hostel wants to update the framework, and the team wants protection before touching anything. This section increases the coverage of the back end and then asks an uncomfortable question: what is this coverage worth? The results come from the real [source code](https://github.com/pagliares/ai-augmented-software-engineering/tree/main/running-examples/sparkling-waters-hostel), executed with Java 8.
+
+## Step 1: Confirm What Exists
+
+The first request is made without attaching the code, only with a description of the system: "Identify the components with few tests". The answer is organized and mentions `GuestService`, `ReservationService`, the authentication module, and the validation of the CPF.
+
+In the back end, **none of them exists**. There is a controller, `CustomerServicesController`, which calls a repository. There are no reservations, no CPF, and no authentication. The assistant described the usual hostel.
+
+With the code attached, the request is more specific:
+
+```text
+Read CustomerServicesController and the classes that it uses.
+For each operation, give the address, the success, the failures,
+and what it does NOT verify, with the line numbers.
+```
+
+Now the answer can be checked in the file: five operations, status 404 for a guest that does not exist, no validation, and no control of access.
+
+## Step 2: Measure
+
+How much does the existing test cover? With JaCoCo, 7 of the 85 lines of the back end, about 8%, and none of the 6 branches. In the controller, 4 of 23 lines, all of them in the preparation of the class.
+
+The number is useful as a starting point. It shows where nothing is executed. It will be less useful at the end, as we will see.
+
+## Step 3: Choose the Level
+
+An assistant asked for "unit tests with Mockito" will produce them for this controller: when the repository returns a guest, the controller returns the guest. They would repeat the code in another form, and break in the first refactoring.
+
+The controller has almost no logic to isolate. What matters is what the front end sees: the address, the status, and the data. The team decides to test through HTTP, with the real database of the application, which is in memory. These tests do not mention any internal class, and so they can remain when the structure changes.
+
+## Step 4: Record the Present
+
+A **characterization test** records what the system does today. Its expected value comes from the current behavior, which is exactly what Section 8.3 told us to avoid. The difference is the intention. We are not saying that the behavior is right. We want to know when it changes.
+
+```text
+Write characterization tests for the back end, through HTTP.
+Record what the system does, and not what it should do.
+For each operation with an identifier, include a guest that does
+not exist.
+If you cannot know the result by reading, leave "OBSERVE" in its place.
+Do not change any production code.
+```
+
+The word "OBSERVE" plays the role that "QUESTION" played in the new system. In a new system, a person answers. Here, the system answers: we execute, look at the result, and write it in the test.
+
+The eight tests of Section 6.6 cover the five operations and the three cases of a guest that does not exist. The team now looks for what the system **accepts**. @tbl-accepts shows what was observed.
+
+| Request | Result |
+|:---|:---|
+| Register the same guest twice | 201, two records |
+| Register a guest without any data | 201 |
+| E-mail "not-an-email" | 201 |
+| State "Minas Gerais" | 201 |
+| State "Rio Grande do Sul" | **500**, internal error |
+| Read the guest "abc" | 400 |
+
+: What the back end does with unusual requests {#tbl-accepts tbl-colwidths="[55,45]"}
+
+The column of the state has 12 characters. "Minas Gerais" has exactly 12, and so a hostel in this state could work for years without noticing the problem.
+
+The first two become tests, with a comment:
+
+```java
+// Current behavior, and probably not the desired one.
+@Test
+public void acceptsGuestWithoutAnyData() throws Exception {
+    mvc.perform(post("/customers")
+            .contentType(MediaType.APPLICATION_JSON).content("{}"))
+       .andExpect(status().isCreated());
+}
+```
+
+The comment is indispensable. In a year, someone will read this test and conclude that the hostel requires the acceptance of guests without a name.
+
+The others are recorded in the list of problems. So is the most serious one: any person who reaches the address of the back end can read and delete the guests. None is corrected now. If we changed the behavior while recording it, the tests would describe a system that never existed.
+
+## Step 5: Measure Again
+
+The ten tests pass on the original code. The controller now has 23 of 23 lines and 6 of 6 branches covered. The whole back end went from 8% to 80%.
+
+Of the 17 lines that remain, 15 are simple methods of `CustomerModel` that these tests do not use, and 2 belong to the start of the application. The assistant offers to cover them. It would take a minute, the number would reach 98%, and nothing important would be protected. The team refuses.
+
+The controller has 100%. Can we refactor in peace?
+
+## Step 6: Test the Tests
+
+To answer, the team introduced four errors in the controller, one at a time, and executed two suites. The first has eight tests that execute every operation, and verify **only the status** of the answer. It is what we often receive when we ask an assistant to "increase the coverage". The second is the suite with ten characterization tests. **Both cover 100% of the lines and branches of the controller.**
+
+| Error introduced | Only the status | Characterization |
+|:---|:---:|:---:|
+| The list of guests is always empty | Passes | **Notices** |
+| The deletion does not delete | Passes | **Notices** |
+| The update creates another guest | Passes | Passes |
+| The deletion does not check if the guest exists | **Notices** | **Notices** |
+| **Noticed** | **1 of 4** | **3 of 4** |
+
+: Two suites with the same coverage {#tbl-same-coverage tbl-colwidths="[50,25,25]"}
+
+With the first suite, the hostel could lose the function of deleting guests, and everything would continue green. The coverage report would be perfect.
+
+The third line is a lesson of humility, because the error escaped from both. The update receives the identifier of the guest and puts it in the object before saving:
+
+```java
+Customer customer = model.translateModelToCustomer();
+customer.setId(id);
+return this.repository.save(customer);
+```
+
+Without the second line, the repository understands that this is a new guest. It creates another record and leaves the old one as it was. The answer has status 200 and the new data, as expected. Our test verified the data, and did not verify **whose** data it was. One more assertion is enough:
+
+```java
+.andExpect(jsonPath("$.id", is(1)))
+```
+
+With it, the suite notices the four. The coverage did not change, because it had nothing more to say.
+
+This is the mutation testing of Section 8.3, done by hand. For four errors, it takes a few minutes. An assistant helps to choose them, with a request that is much better than "increase the coverage":
+
+```text
+Here are the code and the tests.
+Give five changes in the code that would harm a user and that
+no test would notice.
+```
+
+Each suggestion can be tried. If a test notices it, the assistant was wrong, and we lost one minute. If none does, we have found the next test to write.
+
+## Step 7: Now, Change
+
+With the suite ready, the team can refactor, as in Section 6.6, and prepare the update of the framework. The rule is simple: during a refactoring, no test changes. If one fails, something changed.
+
+When the hostel decides to require the name of the guest, the test `acceptsGuestWithoutAnyData` will fail. It must fail. It will be replaced by another, which expects a refusal, and the commit will point to the decision. This is the moment in which a test of the present becomes a test of a requirement.
+
+Not every system is so easy to begin with. Sometimes the code cannot be tested without a change, and we would not like to change it without tests. The way out is to make the smallest and safest change, such as extracting a method with the automatic tool of the editor, and to write the first test there.
+
+## Greenfield and Brownfield Compared
+
+| Aspect | Greenfield (8.5) | Brownfield (8.6) |
+|:---|:---|:---|
+| Source of the expected value | The criteria | The current behavior |
+| What the assistant marks | QUESTION, for a person | OBSERVE, for the system |
+| The first execution | Must fail | Must pass |
+| A red test means | Not ready, or wrong | Something changed |
+| Typical invention of AI | Rules | Classes |
+
+: Testing in the two contexts {#tbl-testing-contexts tbl-colwidths="[32,32,36]"}
+
+In both cases, the suites looked complete before someone asked one more question. In BlueVelvet, it was "and if there are two at the same moment?". In Sparkling Waters, it was "and if this line were wrong?". The assistant can help to formulate the question. The decision to ask it, when everything is already green, is ours.
+
+::: {.callout-important title="Key takeaways"}
+- **Confirm that the classes exist** before testing them.
+- **Characterization tests record the behavior, and do not approve it.** Mark what is strange.
+- **Begin where the system is entered.** Tests through HTTP survive the refactoring.
+- **The same coverage can notice one error or four.** Introduce errors to find out.
+- **Stop when the rest does not matter,** and say why you stopped.
+:::
+
+## Reflection: What Is Green Worth?
+
+1. Propose a fifth error for the controller of Sparkling Waters. Would the ten tests notice it?
+2. Your manager asks for 90% coverage by the end of the month. What do you propose?
+3. Is accepting the same guest twice a defect or a rule? Who could answer, and what would you ask?
+4. Which test would you write first in the oldest project that you know?
+
+This chapter used AI to test the software, and tested software with AI inside. In every example, the decisive question came from the interaction between a person and an assistant. The next chapter looks at this collaboration itself, and at how the developer remains in control.

@@ -1,0 +1,1047 @@
+---
+pagetitle: "Module 8 · Lesson 8.2 · Unit, Integration, and Regression Testing with AI Assistance"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-8-2.pdf) · [Course website](../../index.html)
+:::
+
+## Unit, Integration,<br>and Regression<br>Testing {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-8-2/team-dusk-office.jpg){alt="Team at monitors in an office at dusk"}
+:::
+
+From one isolated class to the parts together, and from today's version to the next one, with AI assistance.
+
+## Why Automate Tests? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-2/white-monitor.jpg){alt="Developer in front of a monitor with charts"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Find Defects
+Before they reach the users
+:::
+
+::: {.card}
+### Avoid Regressions
+What worked continues to work
+:::
+
+::: {.card}
+### Support Refactoring
+Change the structure with confidence
+:::
+
+::: {.card}
+### Deliver Often
+Checking everything by hand every week is not possible
+:::
+::::
+
+## From Test Cases to Automated Tests
+
+:::: {.process .four}
+
+::: {.item}
+### Requirements
+Clear and testable
+:::
+
+::: {.item}
+### Test Cases
+Inputs and expected results
+:::
+
+::: {.item}
+### Automated Tests
+The cases, as executable code
+:::
+
+::: {.item}
+### Results
+The same check, every time
+:::
+::::
+
+::: {.note}
+The assistant writes the third step well. The quality of the result was decided in the first two.
+:::
+
+## What Is a Unit Test? {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-2/single-gear.jpg){alt="A single metal gear"}
+
+::::: {.item}
+
+It verifies the behavior of **one small part** of the code, separated from the rest.
+
+:::: {.cards}
+
+::: {.card .bar}
+### A method
+:::
+
+::: {.card .bar}
+### A class
+:::
+
+::: {.card .bar}
+### A small group of classes
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+The size of the "unit" is a decision of the team. What matters is that the test is fast and that a failure points to one place.
+:::
+
+## Characteristics of Good Unit Tests {.dense}
+
+:::: {.icons .three}
+
+::: {.item}
+![](images/icons/lightning-charge.svg)
+
+### Fast
+Milliseconds, to execute all the time
+:::
+
+::: {.item}
+![](images/icons/arrow-repeat.svg)
+
+### Repeatable
+The same result today and tomorrow, here and on the server
+:::
+
+::: {.item}
+![](images/icons/box.svg)
+
+### Isolated
+Does not depend on the order or on other tests
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Readable
+The name says what is expected
+:::
+
+::: {.item}
+![](images/icons/bullseye.svg)
+
+### Sensitive
+Fails when the behavior is wrong, and **only** then
+:::
+::::
+
+::: {.warn}
+Generated tests are usually fast and readable. Check the last one.
+:::
+
+## [BLUEVELVET]{.tag}<br>Unit Tests of<br>`ProductService` {.photo-left .dense .tight}
+
+::: {.photo}
+![](images/lesson-8-2/warehouse.jpg){alt="Warehouse with boxes on shelves"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Register
+Valid data: the product is sent to the repository
+:::
+
+::: {.card}
+### Update
+Only the permitted fields change
+:::
+
+::: {.card}
+### Remove
+A product with orders cannot be removed
+:::
+
+::: {.card}
+### Reject
+A repeated barcode causes an error
+:::
+::::
+
+::: {.note}
+Without the database and without HTTP. For this reason, these tests say nothing about the database or HTTP.
+:::
+
+## The Structure of a Test {.dense}
+
+```{.java code-line-numbers="false"}
+@Test
+void rejectsARepeatedBarcode() {
+    // Arrange: the situation
+    when(repository.existsByBarcode("789")).thenReturn(true);
+
+    // Act and Assert: the action, and what must happen
+    assertThrows(DuplicateProductException.class,
+        () -> service.register(new NewProduct("Kind of Blue", "789")));
+    verify(repository, never()).save(any());
+}
+```
+
+:::: {.cards .three}
+
+::: {.card}
+### Arrange
+:::
+
+::: {.card}
+### Act
+:::
+
+::: {.card}
+### Assert
+:::
+::::
+
+One reason to fail, and a name that is a sentence.
+
+## Example Scenarios {.dense}
+
+:::: {.cards .two .numbered-cards}
+
+::: {.card}
+### Valid Product
+It is saved, and the stock starts at zero
+:::
+
+::: {.card}
+### Invalid Product
+A price of zero causes an error, and nothing is saved
+:::
+
+::: {.card}
+### Repeated Product
+The barcode already exists: conflict
+:::
+
+::: {.card}
+### Updated Product
+The price changes, and the stock does **not**
+:::
+::::
+
+::: {.info}
+Each scenario verifies a behavior that somebody asked for. The second part of each sentence is the one that the assistant usually leaves out.
+:::
+
+## Test Doubles {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-2/puppet-strings.jpg){alt="Hands that hold the strings of a puppet"}
+
+::::: {.item}
+
+They replace the real dependencies with controlled ones.
+
+:::: {.cards}
+
+::: {.card .bar}
+### Stub
+Returns a predetermined answer
+:::
+
+::: {.card .bar}
+### Mock
+Also verifies whether it was called, and how
+:::
+
+::: {.card .bar}
+### Fake
+A simple version that works, such as a database in memory
+:::
+::::
+
+:::::
+
+::::::
+
+## Why Replace a Dependency? {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### With the Real Database
+Slower, and a failure can have many causes. It verifies the queries and the constraints
+:::
+
+::: {.card}
+### With a Test Double
+Fast, and the failure is in the logic of the service. It verifies **only** the logic
+:::
+::::
+
+::: {.warn}
+The double answers what **we** told it to answer. If we are wrong about the database, the test agrees with us.
+:::
+
+## Generating Unit Tests {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-2/purple-assistant.jpg){alt="Editor with an AI assistant panel"}
+:::
+
+### Prompt
+```
+Write JUnit 5 tests for the approved
+cases in the attached table, one test
+for each line.
+Use Mockito only for the repository.
+Do not add cases. If a case cannot be
+tested at this level, say why.
+```
+
+:::: {.arrows}
+
+::: {.item}
+### The table was reviewed first, in Lesson 8.1
+:::
+
+::: {.item}
+### "Do not add cases" keeps the review small
+:::
+
+::: {.item}
+### "Say why" shows which cases need another level
+:::
+::::
+
+## Reviewing Unit Tests {.dense}
+
+:::: {.cards .two .numbered-cards}
+
+::: {.card}
+### Business Rules
+Does the assertion come from a criterion?
+:::
+
+::: {.card}
+### Assertions
+Which error would make the test fail?
+:::
+
+::: {.card}
+### Limits
+Null, empty, zero, maximum
+:::
+
+::: {.card}
+### Isolation
+Was only what is slow or external replaced?
+:::
+::::
+
+::: {.warn}
+Look at the lines with `when`. If the test tells the double to return X and then checks that the result is X, it tests nothing.
+:::
+
+## What Is an Integration Test? {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-2/gears-circuit.jpg){alt="Gears connected on a circuit"}
+
+::::: {.item}
+
+It verifies whether the parts work **together**.
+
+:::: {.cards}
+
+::: {.card .bar}
+### Components
+Controller, service, and repository
+:::
+
+::: {.card .bar}
+### Framework
+Configuration, conversion, and validation
+:::
+
+::: {.card .bar}
+### Database
+Queries, transactions, and constraints
+:::
+::::
+
+:::::
+
+::::::
+
+## The Path of a Request {.dense}
+
+:::: {.layers}
+
+::: {.item}
+### HTTP
+Address, JSON, and status code
+:::
+
+::: {.item}
+### Controller
+Validation of the data that arrives
+:::
+
+::: {.item}
+### Service
+Business rules
+:::
+
+::: {.item}
+### Repository and Database
+Queries, writing, and constraints
+:::
+::::
+
+Each arrow is an agreement between two parts. Unit tests check the boxes. Integration tests check the **arrows**.
+
+## [BLUEVELVET]{.tag}<br>What Each Level Notices {.dense}
+
+| Error | Unit test of the service | Test through HTTP |
+|---|---|---|
+| The repeated product is not checked | notices | notices |
+| `@Valid` is missing in the controller | **does not notice** | notices |
+| The client chooses the stock | **does not notice** | notices |
+| Two registrations at the same moment | **does not notice** | only if you **look for it** |
+
+The second and third errors are the ones from Section 6.5. All the unit tests were passing.
+
+::: {.info}
+Choose the level by the question "where could this error happen?".
+:::
+
+## Unit and Integration Tests {.dense}
+
+| Aspect | Unit | Integration |
+|---|---|---|
+| Scope | One part | Several parts |
+| Time | Milliseconds | Usually seconds, with the framework |
+| Finding the cause | Easy | More work |
+| Verifies | The logic | The collaboration |
+| Typical blind spot | The connections | Rare combinations of the logic |
+
+Both are necessary, because they answer different questions.
+
+## Testing the REST API {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### `POST /products`
+201, the address of the new product, and its data
+:::
+
+::: {.card}
+### `GET /products/{id}`
+200 and the product, or **404**
+:::
+
+::: {.card}
+### `PUT /products/{id}`
+200 and the changed data, or **404**
+:::
+
+::: {.card}
+### `DELETE /products/{id}`
+204 without content, or **404**
+:::
+::::
+
+::: {.warn}
+Ask for the second half of each line. Assistants usually generate the four successes first.
+:::
+
+The codes are a decision of the project. In Sparkling Waters, the deletion returns 205.
+
+## Testing the Database {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-2/storage-server.jpg){alt="Storage server with lights"}
+
+::::: {.item}
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Writing
+What was saved is what is read
+:::
+
+::: {.card .bar}
+### Queries
+The correct records, in the correct order
+:::
+
+::: {.card .bar}
+### Transactions
+If the second step fails, the first is undone
+:::
+
+::: {.card .bar}
+### Constraints
+Unique, required, and references
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+A database in memory is fast, and it is **not** the database of production. For what depends on the product, such as text search, use the same database in a container.
+:::
+
+## Generating<br>Integration Tests {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-2/blue-editor.jpg){alt="Developer in front of a blue screen with code"}
+:::
+
+### Prompt
+```
+Write tests for POST /products that send
+HTTP requests, with a real database.
+One test for each approved case attached.
+After each rejection, check that nothing
+was saved.
+Do not replace the service or repository.
+```
+
+:::: {.arrows}
+
+::: {.item}
+### "Check that nothing was saved": a correct status can hide a wrong record
+:::
+
+::: {.item}
+### "Do not replace": otherwise, it is a unit test with another name
+:::
+::::
+
+## Regression Testing {.dense}
+
+> Does what worked yesterday still work today?
+
+A **regression** is an error introduced by a change in something that was correct.
+
+:::: {.cards .three}
+
+::: {.card}
+### It is not a new type of test
+Unit and integration tests, executed **again**
+:::
+
+::: {.card}
+### It needs no new idea
+The expected result is already in the suite
+:::
+
+::: {.card}
+### It needs discipline
+At every change, by a machine
+:::
+::::
+
+::: {.info}
+With AI, changes are more frequent and larger. The suite is what notices when a correct part was changed without anyone asking.
+:::
+
+## Every Corrected Error Becomes a Test {.dense}
+
+:::: {.process}
+
+::: {.item}
+### Report
+"The cart accepted 0 units"
+:::
+
+::: {.item}
+### Test That Fails
+Reproduce the error in a test, **before** correcting
+:::
+
+::: {.item}
+### Correction
+The smallest one
+:::
+
+::: {.item}
+### Test That Passes
+And all the others
+:::
+
+::: {.item}
+### It Stays
+The error does not return in silence
+:::
+::::
+
+::: {.success}
+The failure in the second step is the evidence that the test can find the error.
+:::
+
+An assistant is very useful in this step: "write a test that reproduces this report". If the test passes, the report was not understood.
+
+## Which Tests, and When? {.dense}
+
+| Moment | What to execute | Time |
+|---|---|---|
+| While programming | The tests of the part being changed | Seconds |
+| Before the commit | All the unit tests | Up to a minute or two |
+| In each pull request | Everything, except the slowest | Minutes |
+| Before a release | Everything | What is necessary |
+
+::: {.warn}
+An assistant can suggest which tests are affected by a change. Use the suggestion to run them **first**, and not to skip the others.
+:::
+
+The times are a reference for a small project.
+
+## Understanding a Failure with AI {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+```
+This test failed after the attached
+change. Give the test, the message,
+and the difference in the code.
+List two or three possible causes.
+For each one, say how I can confirm
+or discard it.
+Do not change any file yet.
+```
+
+:::::
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Two or three causes, because the first one is usually convincing
+:::
+
+::: {.item}
+### A way to confirm: a line, a value, a command
+:::
+
+::: {.item}
+### No change until the cause is known
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.danger}
+Asked only to "make the tests pass", an assistant may change the test.
+:::
+
+## Common Mistakes {.dense}
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Testing the Implementation
+The test breaks when the code is reorganized
+:::
+
+::: {.card .bar}
+### Weak Assertions
+`assertNotNull(result)` says almost nothing
+:::
+
+::: {.card .bar}
+### No Limits
+Empty lists and extreme values are missing
+:::
+
+::: {.card .bar}
+### Too Many Doubles
+The test verifies the doubles, and not the system
+:::
+::::
+
+::: {.note}
+More tests are not better tests.
+:::
+
+## The Test Pyramid {.dense}
+
+:::: {.layers}
+
+::: {.item}
+### End to End
+**Few:** the whole system, as a user. Slow, and fragile
+:::
+
+::: {.item}
+### Integration
+**Some:** the parts together
+:::
+
+::: {.item}
+### Unit
+**Many:** fast, and close to the code
+:::
+::::
+
+The pyramid is a guide for the **cost**. Tests at the top are slower and harder to maintain.
+
+A known suggestion from Google is 70% unit, 20% integration, and 10% end to end. The same text says that the mix is different for each team.
+
+::: {.warn}
+In an application with little logic and much integration, the shape can be another.
+:::
+
+## [BLUEVELVET]{.tag}<br>Choosing by the Risk {.dense}
+
+| Part | Where is the risk? | Main level |
+|---|---|---|
+| Discounts and shipping | In the calculation | Unit |
+| Registration of products | In the data that enters | Integration, through HTTP |
+| Search | In the database | Integration, with the same database |
+| Payment | In the external service | Integration, with the provider's test environment |
+| Buying a product | In the whole path | One or two, end to end |
+
+::: {.info}
+First ask what could go wrong and where. The percentages are a consequence.
+:::
+
+## [BROWNFIELD]{.tag}<br>Sparkling Waters {.dense}
+
+:::::: {.split}
+
+![](images/lesson-8-2/old-brick-building.jpg){alt="Old brick building under renovation"}
+
+::::: {.item}
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Start from Outside
+Tests through HTTP, because there is almost no logic to isolate
+:::
+
+::: {.card}
+### Record the Behavior
+What the system does today
+:::
+
+::: {.card}
+### Protect
+Then refactor
+:::
+
+::: {.card}
+### Go Down
+Unit tests when there are rules to test
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.note}
+In a new system, we usually begin with the smallest part. In an old one, the entry is often the easiest place to test.
+:::
+
+## Tests and Refactoring
+
+:::: {.cycle}
+
+::: {.item}
+### Run the Tests
+All pass
+:::
+
+::: {.item}
+### Refactor
+One small step
+:::
+
+::: {.item}
+### Run the Tests Again
+All still pass
+:::
+
+::: {.item}
+### Record
+One commit
+:::
+::::
+
+The tests pass before **and** after, without being changed.
+
+## AI as a<br>Testing Assistant {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-2/hologram-developer.jpg){alt="Developer beside luminous screens"}
+:::
+
+:::: {.icons}
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Write the Code of the Tests
+From cases that were approved
+:::
+
+::: {.item}
+![](images/icons/search.svg)
+
+### Explain Failures
+With hypotheses that you can check
+:::
+
+::: {.item}
+![](images/icons/signpost-split.svg)
+
+### Suggest Cases
+Limits, nulls, and failures
+:::
+
+::: {.item}
+![](images/icons/bar-chart.svg)
+
+### Find Code Without Tests
+And propose scenarios
+:::
+::::
+
+## Human Responsibilities {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### AI Can
+
+:::: {.cards}
+
+::: {.card .outline}
+### Write the structure of the tests
+:::
+
+::: {.card .outline}
+### Suggest assertions
+:::
+
+::: {.card .outline}
+### Point to what is not covered
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Humans Must
+
+:::: {.cards}
+
+::: {.card}
+### Define the strategy
+:::
+
+::: {.card}
+### Interpret the requirements
+:::
+
+::: {.card}
+### Decide whether the evidence is enough
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.note}
+AI accelerates the writing. People answer for the result.
+:::
+
+## Continuous Verification
+
+:::: {.process}
+
+::: {.item}
+### Requirements
+What is expected
+:::
+
+::: {.item}
+### Test Cases
+Reviewed
+:::
+
+::: {.item}
+### Generated Tests
+At the right level
+:::
+
+::: {.item}
+### Human Review
+Which error would they find?
+:::
+
+::: {.item}
+### Every Change
+The whole suite, automatically
+:::
+::::
+
+## Potential Benefits {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-2/rocket-launch.jpg){alt="Launch of a rocket"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Feedback in Minutes
+And not in the next release
+:::
+
+::: {.card}
+### Safer Changes
+The suite notices what we forgot
+:::
+
+::: {.card}
+### Living Examples
+The tests show how the code is used
+:::
+::::
+
+::: {.warn}
+They have a price: every test must be maintained. This is the subject of the next lesson.
+:::
+
+## Key Takeaways {.dense}
+
+:::: {.arrows}
+
+::: {.item}
+### Unit tests verify the **parts**. Integration tests verify the **connections**
+:::
+
+::: {.item}
+### Choose the level by the place where the error can happen
+:::
+
+::: {.item}
+### A test double knows only what we told it
+:::
+
+::: {.item}
+### Every corrected error leaves a test, which failed **before** the correction
+:::
+
+::: {.item}
+### Ask for the causes of a failure before you ask for the correction
+:::
+::::
+
+## The Right Test<br>at the Right Level {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-2/team-green-screens.jpg){alt="Team celebrating in front of green screens"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### By Design
+Testing is decided together with the requirements
+:::
+
+::: {.card}
+### At Every Change
+A regression is found on the day it appears
+:::
+
+::: {.card}
+### With People
+AI writes the tests, and the team chooses them
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-2/whiteboard-team.jpg){alt="Team talking in front of a whiteboard"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Value
+Which type of test would find most of the errors of your last project?
+:::
+
+::: {.card .outline}
+### Integration
+When is an integration test better than ten unit tests?
+:::
+
+::: {.card .outline}
+### Test doubles
+What goes wrong when everything is replaced?
+:::
+
+::: {.card .outline}
+### AI
+Would you let an assistant correct a failing test by itself?
+:::
+::::
