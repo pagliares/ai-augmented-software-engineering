@@ -25,7 +25,7 @@ The contents show the status of each chapter:
 | 4 | AI-Assisted Requirements Engineering | [In progress]{.status .status-draft} |
 | 5 | AI-Assisted Software Architecture and Design | [In progress]{.status .status-draft} |
 | 6 | AI Coding Assistants and AI-Powered Development Environments | [In progress]{.status .status-draft} |
-| 7 | Verification and Evaluation of AI-Generated Software Artifacts | [Coming soon]{.status .status-soon} |
+| 7 | Verification and Evaluation of AI-Generated Software Artifacts | [In progress]{.status .status-draft} |
 | 8 | AI-Assisted Testing and Quality Assurance | [Coming soon]{.status .status-soon} |
 | 9 | Human–AI Collaboration and Developer Control | [Coming soon]{.status .status-soon} |
 | 10 | AI Agents | [Coming soon]{.status .status-soon} |
@@ -87,3 +87,11 @@ The contents show the status of each chapter:
 - [6.4 Documentation Generation and Maintenance](6-4-documentation.qmd)
 - [6.5 Greenfield Example: Implementing a New Feature with AI Assistance](6-5-greenfield-implementation.qmd)
 - [6.6 Brownfield Example: Understanding and Improving Existing Code](6-6-brownfield-improvement.qmd)
+
+### Chapter 7 sections
+
+- [7.1 Why Verification Matters in AI-Augmented Development](7-1-why-verification-matters.qmd)
+- [7.2 Evaluating AI-Generated Requirements](7-2-evaluating-requirements.qmd)
+- [7.3 Evaluating AI-Generated Architectures and Designs](7-3-evaluating-architectures.qmd)
+- [7.4 Evaluating AI-Generated Code and Tests](7-4-evaluating-code-and-tests.qmd)
+- [7.5 Human Review, Traceability, and Verification Evidence](7-5-review-traceability-evidence.qmd)

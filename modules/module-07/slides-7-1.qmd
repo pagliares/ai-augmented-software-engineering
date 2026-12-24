@@ -1,0 +1,835 @@
+---
+pagetitle: "Module 7 · Lesson 7.1 · Why Verification Matters in AI-Augmented Development"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-7-1.pdf) · [Course website](../../index.html)
+:::
+
+## Why Verification<br>Matters {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-7-1/glass-meeting.jpg){alt="Team in a glass room with a holographic screen"}
+:::
+
+AI generates artifacts quickly. Speed is not correctness.
+
+**Evidence, not confidence, earns trust.**
+
+## The Promise of AI-Augmented Development
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Requirements
+:::
+
+::: {.card}
+### Architecture
+:::
+
+::: {.card}
+### Code
+:::
+
+::: {.card}
+### Tests
+:::
+
+::: {.card}
+### Documentation
+:::
+::::
+
+AI can draft all of these in minutes. The work of checking them does not shrink in the same proportion.
+
+::: {.warn}
+The more we generate, the more there is to verify.
+:::
+
+## The Verification Challenge
+
+> How do we know whether an AI-generated artifact is **correct**?
+
+:::: {.cards .two}
+
+::: {.card}
+### Generation
+AI produces an artifact quickly, in a confident tone
+:::
+
+::: {.card}
+### Approval
+A qualified person checks that it is correct, complete, and suitable, and answers for it
+:::
+::::
+
+They are two different activities. One does not replace the other.
+
+## AI Is Probabilistic {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-7-1/neural-network.jpg){alt="Luminous network of connections"}
+:::
+
+:::: {.cards}
+
+::: {.card .bar}
+### It predicts likely outputs
+There is no guarantee of a correct answer
+:::
+
+::: {.card .bar}
+### It generates plausible responses
+Plausible is not the same as accurate
+:::
+
+::: {.card .bar}
+### It does not announce its doubts
+The tone is the same when it is right and when it is wrong
+:::
+::::
+
+::: {.warn}
+Confidence does not imply correctness.
+:::
+
+## A Convincing Answer Can Still Be Wrong {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-1/magnifier-page.jpg){alt="Magnifying glass on a printed page"}
+
+::::: {.item}
+
+AI-generated artifacts may look:
+
+:::: {.arrows}
+
+::: {.item}
+### Professional and well structured
+:::
+
+::: {.item}
+### Technically plausible
+:::
+
+::: {.item}
+### Detailed and complete
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.danger}
+They may still contain important defects. Good appearance used to be a sign of care. **Now it costs nothing.**
+:::
+
+## Software Engineering<br>Requires Evidence {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-7-1/evidence-wall.jpg){alt="Person examining a wall covered with notes and connections"}
+:::
+
+:::: {.icons}
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+A source for each one
+:::
+
+::: {.item}
+![](images/icons/search.svg)
+
+### Analysis
+Reasons that others can examine
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Testing
+Results that can be repeated
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Validation
+Confirmation by those who need the system
+:::
+::::
+
+Evidence matters more than confidence, ours included.
+
+## Generation Is Not Verification
+
+:::: {.process .four}
+
+::: {.item}
+![](images/icons/chat-dots.svg)
+
+### Prompt
+Ask for the artifact
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Review
+Read the output
+:::
+
+::: {.item}
+![](images/icons/shield-check.svg)
+
+### Verify
+Compare it with something external
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Decide
+Accept, correct, or reject
+:::
+::::
+
+Stopping at the first step, and accepting the output without review, is not a professional workflow.
+
+::: {.info}
+Reading is not enough. To verify is to **compare**: with a requirement, with a source, or with an execution.
+:::
+
+## What Verification Looks For
+
+:::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/bug.svg)
+
+### Errors
+Something is wrong
+:::
+
+::: {.card}
+![](images/icons/puzzle.svg)
+
+### Omissions
+Something is missing
+:::
+
+::: {.card}
+![](images/icons/question-circle.svg)
+
+### Unsupported Assumptions
+Nobody decided it
+:::
+
+::: {.card}
+![](images/icons/share.svg)
+
+### Inconsistencies
+Two parts disagree
+:::
+
+::: {.card}
+![](images/icons/shield-lock.svg)
+
+### Security Weaknesses
+Someone can abuse it
+:::
+::::
+
+Omissions are the most difficult: nothing on the page shows that they are there.
+
+## [EXAMPLE]{.tag}<br>An AI-Generated Requirement {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Generated Requirement
+
+> The system shall provide **fast** search capabilities.
+
+:::::
+
+::::: {.item}
+
+### What Is Missing?
+
+- What does "fast" mean? 100 milliseconds? 2 seconds?
+- With how many users and products?
+- How will it be measured?
+
+:::::
+
+::::::
+
+::: {.warn}
+It sounds reasonable, and nobody can verify it.
+:::
+
+## [EXAMPLE]{.tag}<br>An AI-Generated Architecture {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-1/whiteboard-boxes.jpg){alt="Whiteboard with a diagram of many services"}
+
+::::: {.item}
+
+> "Use a microservices architecture."
+
+Before accepting, ask:
+
+:::: {.arrows}
+
+::: {.item}
+### Which requirement needs it?
+:::
+
+::: {.item}
+### Can the team operate it?
+:::
+
+::: {.item}
+### What does it cost, compared with one application?
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+A recommendation without a reason is only a popular answer.
+:::
+
+## [EXAMPLE]{.tag}<br>AI-Generated Code {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### It Appears Correct
+
+:::: {.arrows}
+
+::: {.item}
+### It compiles
+:::
+
+::: {.item}
+### It looks professional
+:::
+
+::: {.item}
+### It follows the conventions
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### It May Still Contain
+
+:::: {.arrows}
+
+::: {.item}
+### Subtle errors
+:::
+
+::: {.item}
+### Security vulnerabilities
+:::
+
+::: {.item}
+### A wrong business rule
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.danger}
+The compiler checks the language. It does not know the requirement.
+:::
+
+## [EXAMPLE]{.tag}<br>AI-Generated Tests {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-1/green-red-tests.jpg){alt="Screen with green check marks above red alerts"}
+
+::::: {.item}
+
+All the tests may pass and still:
+
+:::: {.arrows}
+
+::: {.item}
+### Ignore the special cases
+:::
+
+::: {.item}
+### Say nothing about the business rules
+:::
+
+::: {.item}
+### Confirm an error of the code
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+Tests also need review. **Green means that the code agrees with the tests**, and nothing more.
+:::
+
+## Verification Across the SDLC
+
+:::: {.process}
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+Is there a source?
+:::
+
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Architecture
+Is there a driver?
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Code
+Does it satisfy the criteria?
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Tests
+Can they fail?
+:::
+
+::: {.item}
+![](images/icons/rocket-takeoff.svg)
+
+### Release
+Who approved it?
+:::
+::::
+
+No artifact is exempt. Each one is the base of the next, and an error that passes is copied.
+
+## Verification and Validation {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Verification
+Are we building the artifact **correctly**?<br><br>Compares it with the specification, the standards, and the design
+:::
+
+::: {.card}
+### Validation
+Are we building the **right** artifact?<br><br>Compares it with the needs of the users and of the business
+:::
+::::
+
+A system can satisfy every requirement and serve nobody. Both questions must be answered.
+
+::: {.info}
+AI can help with the first. The second depends on people who are not in the conversation.
+:::
+
+## The Cost of Undetected Errors {.dense}
+
+:::: {.layers}
+
+::: {.item}
+### Requirement
+"The search shows all the products"
+:::
+
+::: {.item}
+### Design
+A list without pages
+:::
+
+::: {.item}
+### Code
+All the products loaded at each search
+:::
+
+::: {.item}
+### Tests
+Confirm that everything is returned
+:::
+::::
+
+One sentence nobody questioned is now in four places. AI makes these copies in minutes.
+
+::: {.info}
+You will see charts in which each phase multiplies the cost by a fixed number. A study of 171 projects **did not confirm** such a general effect.
+:::
+
+## Human Review<br>Remains Essential {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-7-1/signing-desk.jpg){alt="Person reviewing a document at a desk"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### AI assists with
+Generation, analysis, and suggestions
+:::
+
+::: {.card}
+### Humans own
+Approval, acceptance of risks, final decisions, and accountability
+:::
+::::
+
+The person who approves needs time, knowledge, and the authority to say **no**.
+
+## Trust, but Verify {.compact}
+
+:::: {.cycle}
+
+::: {.item}
+### Generate
+A small part, with AI
+:::
+
+::: {.item}
+### Review
+Read it and look for what is missing
+:::
+
+::: {.item}
+### Verify
+Compare it with the criteria and execute it
+:::
+
+::: {.item}
+### Decide
+Accept, correct, or reject
+:::
+::::
+
+::: {.success}
+Each correction improves the next request.
+:::
+
+## How Much Verification Is Enough? {.dense}
+
+| Question | Less verification | More verification |
+|---|---|---|
+| What happens if it is wrong? | A text looks strange | A customer pays twice |
+| Would we notice? | Immediately | Months later, or never |
+| Can we undo it? | Yes, with one commit | No: the data was lost or exposed |
+| Who is affected? | Only the team | Customers, or third parties |
+
+::: {.info}
+**Everything** is verified. The depth depends on the risk, not on who wrote the artifact.
+:::
+
+A prototype that will be discarded tomorrow does not need the review of a payment.
+
+## BlueVelvet:<br>Verify Before<br>Accepting {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-7-1/two-monitors.jpg){alt="Developer in front of two monitors with code"}
+:::
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Is it correct?
+Does it do what was intended?
+:::
+
+::: {.card}
+### Is it complete?
+Are there gaps or forgotten cases?
+:::
+
+::: {.card}
+### Is it aligned?
+Does it serve the goals of the store?
+:::
+::::
+
+Apply the three questions to each requirement, design, module, and test, **before** the approval.
+
+## Sparkling Waters:<br>Validate Recovered<br>Artifacts {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-7-1/lamp-code.jpg){alt="Developer reading code under a lamp"}
+:::
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Is the analysis accurate?
+Does it describe this system, or a typical hostel?
+:::
+
+::: {.card}
+### Are the assumptions valid?
+What was observed, and what was inferred?
+:::
+
+::: {.card}
+### Are the rules preserved?
+What proves that the refactoring is safe?
+:::
+::::
+
+Here the reference exists: **the code and its execution**.
+
+## Common Verification Activities {.dense}
+
+:::: {.icons .two}
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements Reviews
+Clarity, completeness, and source
+:::
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Architecture Reviews
+Drivers, trade-offs, and risks
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Code Reviews
+Logic, security, and design
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Test Reviews
+Assertions, special cases, and origin
+:::
+
+::: {.item}
+![](images/icons/shield-lock.svg)
+
+### Security Reviews
+Permissions, data, and dependencies
+:::
+
+::: {.item}
+![](images/icons/terminal.svg)
+
+### Execution
+What really happens
+:::
+::::
+
+## AI Can Help<br>Verification Too {.photo-right .dense .tight}
+
+::: {.photo}
+![](images/lesson-7-1/highlighted-screen.jpg){alt="Person in front of a screen with highlighted lines"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Review an artifact
+Look for problems in the structure
+:::
+
+::: {.card}
+### Find inconsistencies
+Compare two documents
+:::
+
+::: {.card}
+### Identify risks
+Suggest what may go wrong
+:::
+
+::: {.card}
+### Look for omissions
+Propose cases that nobody mentioned
+:::
+::::
+
+::: {.warn}
+It is a second opinion, not an approval. In a study with two models, review by AI improved the code of one and **made the code of the other worse**.
+:::
+
+## The Professional Mindset {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### A Poor Mindset
+"The AI generated it, so it must be **correct**."<br><br>Treats the output as the truth and passes the defects on
+:::
+
+::: {.card .light}
+### A Professional Mindset
+"The AI generated it, so it must be **reviewed**."<br><br>Treats the output as a first draft and looks for evidence
+:::
+::::
+
+The opposite error also exists: rejecting a good solution only because AI wrote it.
+
+## What Verification<br>Offers {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-7-1/team-toast.jpg){alt="Team celebrating around a table"}
+:::
+
+:::: {.arrows}
+
+::: {.item}
+### Fewer Defects
+Some are found before the users find them
+:::
+
+::: {.item}
+### Easier Maintenance
+Someone in the team understands each part
+:::
+
+::: {.item}
+### Justified Confidence
+We know what was checked, and what was not
+:::
+
+::: {.item}
+### Fewer Surprises
+The known risks were accepted by someone
+:::
+::::
+
+## Key Takeaways
+
+:::: {.cards .two .numbered-cards}
+
+::: {.card}
+### AI-generated artifacts are not automatically correct
+Quality is verified, not assumed
+:::
+
+::: {.card}
+### Confidence is not evidence
+Plausible and accurate are different things
+:::
+
+::: {.card}
+### Every artifact deserves review
+With a depth that depends on the risk
+:::
+
+::: {.card}
+### Human accountability does not change
+People own the decisions
+:::
+::::
+
+## Conclusion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-7-1/engineer-portrait.jpg){alt="Engineer in front of a screen with code"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### AI Offers
+Fast drafts, alternatives, and a second opinion
+:::
+
+::: {.card}
+### Engineers Add
+Verification, evidence, and responsibility for the results
+:::
+::::
+
+::: {.success}
+Effective engineers verify **before** they approve.
+:::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-7-1/round-table.jpg){alt="Meeting around a round table"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Which AI-generated artifact worries you most?
+Requirements? Code? Tests?
+:::
+
+::: {.card .outline}
+### Should all AI-generated code be reviewed?
+Is there a case in which you would accept it without reading?
+:::
+
+::: {.card .outline}
+### Can AI verify its own outputs?
+What are the limits?
+:::
+
+::: {.card .outline}
+### Which activity is worth the most effort?
+Where would you spend one hour of review?
+:::
+::::

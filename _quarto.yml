@@ -104,6 +104,13 @@ website:
             - book/6-4-documentation.qmd
             - book/6-5-greenfield-implementation.qmd
             - book/6-6-brownfield-improvement.qmd
+        - section: "Chapter 7 · Verification and Evaluation of AI-Generated Software Artifacts"
+          contents:
+            - book/7-1-why-verification-matters.qmd
+            - book/7-2-evaluating-requirements.qmd
+            - book/7-3-evaluating-architectures.qmd
+            - book/7-4-evaluating-code-and-tests.qmd
+            - book/7-5-review-traceability-evidence.qmd
   page-footer:
     center: '[![](/resources/cover/professor-mini.jpg){.rodape-foto width="40" height="40" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(224,145,86,0.6)" fig-alt="Photo of Rodrigo Martins Pagliares"} [[AI-Augmented Software Engineering]{style="display:block"} [Prof. Rodrigo Martins Pagliares](https://pagliares.github.io/) · UNIFAL-MG]{style="display:block;line-height:1.45"}]{style="display:inline-flex;align-items:center;gap:0.7rem;text-align:left"}'
 

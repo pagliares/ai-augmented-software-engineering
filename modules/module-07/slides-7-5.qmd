@@ -1,0 +1,1004 @@
+---
+pagetitle: "Module 7 · Lesson 7.5 · Human Review, Traceability, and Verification Evidence"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-7-5.pdf) · [Course website](../../index.html)
+:::
+
+## Human Review,<br>Traceability, and<br>Evidence {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-7-5/control-room.jpg){alt="Two people in front of several monitors"}
+:::
+
+Who answers for an artifact produced with AI, and **how they show** that it was verified.
+
+## The Accountability<br>Question {.photo-right}
+
+::: {.photo}
+![](images/lesson-7-5/worried-developer.jpg){alt="Developer thinking in front of monitors"}
+:::
+
+AI can generate requirements, architectures, code, tests, and documentation.
+
+::: {.warn}
+When something goes wrong, **who is responsible?**
+:::
+
+## AI Does Not Answer for the Result {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+It suggests and assists. It cannot:
+
+:::: {.arrows}
+
+::: {.item}
+### Accept responsibility
+:::
+
+::: {.item}
+### Sign a contract
+:::
+
+::: {.item}
+### Answer before the law
+:::
+
+::: {.item}
+### Approve a release
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+::: {.headline}
+Accountability remains human.
+:::
+
+:::::
+
+::::::
+
+## [A REAL CASE]{.tag}<br>"It Was the Chatbot" {.dense}
+
+In 2022, the chatbot of Air Canada told a customer that a discount could be requested after the trip. The rule of the company said the opposite.
+
+:::: {.cards .two}
+
+::: {.card}
+### The Argument
+The company suggested that the chatbot was responsible for its own actions
+:::
+
+::: {.card .light}
+### The Decision, in 2024
+The company is responsible for **all the information on its website**, from a page or from a chatbot
+:::
+::::
+
+::: {.info}
+The amount was small, about 812 Canadian dollars. The principle is what matters to us.
+:::
+
+## Human Accountability<br>Does Not Change {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-7-5/desk-code.jpg){alt="Developer writing code at night"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Requirements
+The authority to approve belongs to people
+:::
+
+::: {.card}
+### Architecture
+The decisions depend on human judgment
+:::
+
+::: {.card}
+### Code
+Those who approve it answer for it
+:::
+
+::: {.card}
+### Deployment
+The release is a human decision
+:::
+::::
+
+AI changes the work. It does not change who answers for it.
+
+## AI as a Team Member? {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-5/robot-colleague.jpg){alt="Robot and person in front of the same monitor"}
+
+::::: {.item}
+
+It may resemble a junior developer, an analyst, or an architect.
+
+It is **not** a member of the organization: it has no position, no contract, and nothing to lose.
+
+:::::
+
+::::::
+
+::: {.note}
+You can assign a **task** to it. You cannot assign the **responsibility** for the task.
+:::
+
+## The Human-in-the-Loop Principle {.compact}
+
+:::: {.cycle}
+
+::: {.item}
+### Human Intention
+What we want, and why
+:::
+
+::: {.item}
+### AI Assistance
+A proposal
+:::
+
+::: {.item}
+### Human Review
+Comparison with the evidence
+:::
+
+::: {.item}
+### Human Decision
+Accept, correct, or reject
+:::
+::::
+
+The loop begins and ends with a person. A person who only clicks "approve" is **not** in the loop.
+
+## Why Human<br>Oversight Matters {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-7-5/red-alert.jpg){alt="Red alert on the door of a server rack"}
+:::
+
+:::: {.cards}
+
+::: {.card .bar}
+### Hallucinations
+Plausible and incorrect results
+:::
+
+::: {.card .bar}
+### Incomplete Analysis
+The context of the organization is missing
+:::
+
+::: {.card .bar}
+### Security Risks
+Unsafe code enters without being noticed
+:::
+::::
+
+::: {.warn}
+Oversight only works if the person has **time, knowledge, and the authority to refuse**.
+:::
+
+## [HUMAN REVIEW]{.tag}<br>What Makes a Review Real? {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### A Formality
+"Looks good to me", two minutes after 800 lines<br><br>No question, no record<br><br>Nothing is ever rejected
+:::
+
+::: {.card .light}
+### A Review
+A small change, read with the criterion beside it<br><br>Questions, and something executed<br><br>A record of what was **not** verified
+:::
+::::
+
+::: {.info}
+A simple test: can the reviewer **explain** the change without the help of the assistant?
+:::
+
+## [EVIDENCE]{.tag}<br>From Weak to Strong {.dense}
+
+| What we have | What it shows |
+|---|---|
+| "The assistant says that it is correct" | Nothing: it is the same source |
+| "I read it, and it looks right" | That someone read it |
+| A second reviewer, with the criteria | That two people agree, and on what |
+| A test that passes | That one case works |
+| A test that **failed with the error** and passes with the correction | That the test detects this error |
+
+::: {.info}
+Good evidence can be **repeated by another person** and could have had a different result.
+:::
+
+## Traceability Matters {.photo-left}
+
+::: {.photo}
+![](images/lesson-7-5/magnifier-report.jpg){alt="Magnifying glass on a printed report"}
+:::
+
+:::: {.arrows}
+
+::: {.item}
+### Where did it come from?
+:::
+
+::: {.item}
+### What did AI generate?
+:::
+
+::: {.item}
+### Who reviewed it, and against what?
+:::
+
+::: {.item}
+### Who approved it, and when?
+:::
+::::
+
+## [TRACEABILITY]{.tag}<br>From the Need to the Evidence {.dense}
+
+| Need | Requirement | Code | Evidence |
+|---|---|---|---|
+| Interview, item 7 | US-12, AC-1: search by artist | `ProductService` | Test with an exact list |
+| Interview, item 7 | US-12, AC-3: message without results | Search page | **None** |
+| **None** | **None** | Field `customerEmail` | Test passes |
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### A Gap in the Second Line
+A requirement that nobody verified
+:::
+
+::: {.card .bar}
+### A Gap in the Third Line
+Code that nobody requested. The test passes, and it is still wrong
+:::
+::::
+
+Traceability is useful because of the **empty cells**.
+
+## [DECISION]{.tag}<br>Accept, Correct, or Reject {.dense}
+
+| Decision | When | What is recorded |
+|---|---|---|
+| **Accept** | The evidence covers the criteria and the risk | The evidence and the approver |
+| **Correct** | The idea is right, and a part is wrong | The defect, and what changed |
+| **Reject** | There is no need, no source, or it cannot be verified | The reason, so that it does not return |
+
+::: {.warn}
+"We could not verify it" is **not** a reason to accept. It is a reason to reduce the change, look for evidence, or reject it.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>A Verification Record {.dense .tight}
+
+| Field | Content |
+|---|---|
+| Change | Extract `findCustomer()` in the back end, suggested and written by AI |
+| Reference | The current behavior, in 8 characterization tests |
+| Evidence | 8 of 8 pass on the original code, and 8 of 8 on the changed code |
+| **Rejected** | Removing the call in `deleteCustomer`: status 500 instead of 404 |
+| **Not verified** | The behavior with another version of Spring Data |
+| Decision | Accepted, with the name of the reviewer and the date |
+
+It fits in the description of a pull request. The two most useful lines are **Rejected** and **Not verified**.
+
+## Governance in Software Engineering {.dense}
+
+:::: {.icons .two}
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Who Can Approve?
+The authority to accept a change
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Who Reviews?
+The person responsible for examining it
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Which Verification?
+The mandatory steps
+:::
+
+::: {.item}
+![](images/icons/sliders.svg)
+
+### Which Controls?
+The limits and the rules
+:::
+::::
+
+::: {.note}
+Governance answers these questions **before** the problem happens.
+:::
+
+## What Is AI Governance? {.dense}
+
+The set of rules, responsibilities, and controls for an organization to use AI in a safe and responsible way.
+
+:::: {.cards .two}
+
+::: {.card}
+### Policies
+Rules for the use of AI
+:::
+
+::: {.card}
+### Processes
+The steps of the work and of the review
+:::
+
+::: {.card}
+### Responsibilities
+Who decides what
+:::
+
+::: {.card}
+### Controls
+Technical barriers and approvals
+:::
+::::
+
+In a team of three students, it may be **half a page**. Module 15 returns to this subject.
+
+## AI Governance Objectives
+
+:::: {.roadmap .straight}
+
+::: {.item}
+![](images/icons/shield-check.svg)
+
+### Reduce the risks
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Improve the quality
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Make the use of AI visible
+:::
+
+::: {.item}
+![](images/icons/bank.svg)
+
+### Comply with laws and contracts
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Keep the responsibilities clear
+:::
+::::
+
+## Governance Across the SDLC {.dense}
+
+:::: {.process}
+
+::: {.item}
+### Requirements
+Source and approval
+:::
+
+::: {.item}
+### Architecture
+Recorded decisions
+:::
+
+::: {.item}
+### Implementation
+Mandatory review
+:::
+
+::: {.item}
+### Tests
+Origin in the criteria
+:::
+
+::: {.item}
+### Deployment
+Authorization and monitoring
+:::
+::::
+
+Governance is not a gate at the end. A question that appears only on the day of the release arrives **too late**.
+
+## Approval Workflows
+
+:::: {.process .four}
+
+::: {.item}
+![](images/icons/robot.svg)
+
+### AI Generates
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### A Person Reviews
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Someone Decides
+:::
+
+::: {.item}
+![](images/icons/puzzle.svg)
+
+### Integration
+:::
+::::
+
+The path is the same for all artifacts. The **depth** changes with the risk: a text on a page needs one reviewer, and the payment may need two.
+
+::: {.note}
+The authority to approve always remains human.
+:::
+
+## [CASE STUDY]{.tag}<br>BlueVelvet {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-7-5/team-diagram.jpg){alt="Person presenting a diagram to a team"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### AI Generates
+User stories, diagrams, controllers, services, and tests
+:::
+
+::: {.card}
+### Governance Defines
+Who approves the requirements? The store manager<br>Who approves the architecture? The technical leader<br>Who authorizes the release? A named person
+:::
+::::
+
+A small team can give two roles to the same person. It should not leave a role **without a person**.
+
+## [CASE STUDY]{.tag}<br>Sparkling Waters {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### AI Suggests
+Refactoring, modernization, and security corrections
+:::
+
+::: {.card}
+### Humans Answer
+Who accepts the risk? Who approves the change? Who confirms the behavior?
+:::
+::::
+
+::: {.note}
+In an existing system, there is one more question: **who depends on this behavior** and was not consulted?
+:::
+
+## Documentation of AI Usage {.dense}
+
+Keep what is necessary to **reconstruct the decision**, and not everything.
+
+:::: {.cards .two .numbered-cards}
+
+::: {.card}
+### The Request
+The important prompts, or a summary
+:::
+
+::: {.card}
+### The Artifact
+Which part was generated
+:::
+
+::: {.card}
+### The Review
+Who, when, against what
+:::
+
+::: {.card}
+### The Approval
+The decision and its reason
+:::
+::::
+
+::: {.warn}
+Prompts and answers may contain personal data and secrets. They need the same care as the rest of the project.
+:::
+
+## AI-Assisted Code Reviews
+
+:::: {.process .three}
+
+::: {.item}
+![](images/icons/robot.svg)
+
+### AI Review
+Known problems, quickly
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Human Review
+Requirements, context, and risk
+:::
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Final Approval
+With a name
+:::
+::::
+
+AI can review the code that AI wrote. It is useful, and **it is not sufficient**.
+
+::: {.info}
+The human reviewer should read the change **before** the comments of the AI. Otherwise, the review tends to be about the comments.
+:::
+
+## Compliance and Regulation {.photo-left .dense .tight}
+
+::: {.photo}
+![](images/lesson-7-5/hospital-corridor.jpg){alt="Hospital corridor with equipment"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Personal Data
+LGPD, in Brazil
+:::
+
+::: {.card}
+### Health
+Anvisa RDC 657/2022, for software as a medical device
+:::
+
+::: {.card}
+### Aviation
+DO-178C, a standard accepted by the authorities
+:::
+
+::: {.card}
+### Automotive
+ISO 26262, an industry standard for functional safety
+:::
+
+::: {.card}
+### Finance
+SOX, in the United States, for financial reports
+:::
+::::
+
+Some are laws. Others are standards that contracts or authorities demand. In all of them, **"the AI did it" is not an answer**.
+
+## [EXAMPLE]{.tag}<br>Governance in Healthcare {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-5/hospital-team.jpg){alt="Hospital team in front of monitors"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Who approved the requirement?
+:::
+
+::: {.item}
+### Who approved the architecture?
+:::
+
+::: {.item}
+### Who approved the deployment?
+:::
+
+::: {.item}
+### Where is the evidence?
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.note}
+The use of AI does not change these obligations. It increases the amount of material that needs an answer.
+:::
+
+## Ethical Considerations {.dense}
+
+:::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/people.svg)
+
+### Fairness
+Does the result harm a group of people?
+:::
+
+::: {.card}
+![](images/icons/eye.svg)
+
+### Transparency
+Do the people affected know?
+:::
+
+::: {.card}
+![](images/icons/lock.svg)
+
+### Privacy
+Which data was sent to the tool?
+:::
+
+::: {.card}
+![](images/icons/shield-lock.svg)
+
+### Security
+Which vulnerability can we introduce?
+:::
+
+::: {.card}
+![](images/icons/arrow-repeat.svg)
+
+### Reliability
+Is the result consistent?
+:::
+::::
+
+None of these questions is answered by a test that passes.
+
+## Accountability Anti-Patterns {.dense}
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Blind Acceptance
+The output goes to production without verification
+:::
+
+::: {.card .bar}
+### Skipped Review
+"There was no time"
+:::
+
+::: {.card .bar}
+### No Traceability
+Nobody knows who approved it, or why
+:::
+
+::: {.card .bar}
+### Undefined Responsibility
+"I thought that you had looked at it"
+:::
+::::
+
+::: {.danger}
+The last one is the most common in teams of students, and it needs no AI to happen.
+:::
+
+## Organizational<br>Policies {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-7-5/policy-binders.jpg){alt="Stack of folders beside a laptop"}
+:::
+
+:::: {.steps}
+
+::: {.item}
+### Mandatory Review
+No generated code enters without a person
+:::
+
+::: {.item}
+### Human Authorization
+Each deployment has someone responsible
+:::
+
+::: {.item}
+### Guidelines for the Use of AI
+Permitted tools, data, and tasks
+:::
+
+::: {.item}
+### Record
+What is documented, and where
+:::
+::::
+
+## [A REAL POLICY]{.tag}<br>AI in the Linux Kernel {.dense}
+
+The project accepts contributions made with AI, with conditions:
+
+:::: {.cards .two}
+
+::: {.card}
+### Signature
+An AI agent **must not** add `Signed-off-by`. Only a person can certify the origin of the code
+:::
+
+::: {.card}
+### Review
+The person reviews all the generated code and takes full responsibility
+:::
+
+::: {.card}
+### Transparency
+Say which tools were used, for what, and how the change was tested
+:::
+
+::: {.card}
+### Understanding
+You must be able to defend everything that you submit
+:::
+::::
+
+::: {.info}
+"If you are unable to do so, then **do not submit** the resulting changes."
+:::
+
+## Human Responsibilities
+
+However capable AI becomes, a person or an organization must answer for:
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Decisions
+:::
+
+::: {.card}
+### Acceptance of Risks
+:::
+
+::: {.card}
+### Compliance
+:::
+
+::: {.card}
+### Quality
+:::
+
+::: {.card}
+### Results of the Software
+:::
+::::
+
+## The Professional<br>Mindset {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-7-5/signing-document.jpg){alt="Person signing a document at night"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### "The AI generated it."
+Explains the origin, and answers nothing
+:::
+
+::: {.card .light}
+### "I approved it, and this is the evidence."
+Takes responsibility, and lets others check
+:::
+::::
+
+::: {.note}
+To approve is to answer for it.
+:::
+
+## Governance Workflow
+
+:::: {.process}
+
+::: {.item}
+### Generation
+With the sources
+:::
+
+::: {.item}
+### Human Review
+With the criteria
+:::
+
+::: {.item}
+### Verification
+With evidence
+:::
+
+::: {.item}
+### Approval
+With a name
+:::
+
+::: {.item}
+### Release
+With monitoring
+:::
+::::
+
+After the release, the use of the system produces **new evidence**. An incident returns to the requirements.
+
+## Benefits of Good Governance
+
+:::: {.cards .two}
+
+::: {.card}
+### Quality
+What is reviewed tends to improve
+:::
+
+::: {.card}
+### Lower Risk
+Failures are found earlier
+:::
+
+::: {.card}
+### Compliance
+The records answer an audit
+:::
+
+::: {.card}
+### Trust
+Customers and colleagues can check
+:::
+::::
+
+There is also a cost. A rule that nobody needs is followed without attention, and it teaches the team to ignore the others.
+
+## Key Takeaways
+
+:::: {.objectives}
+
+::: {.item}
+### AI assists
+It does not assume responsibility
+:::
+
+::: {.item}
+### A review needs a reference
+And leaves a record
+:::
+
+::: {.item}
+### Evidence can be repeated
+And could have had another result
+:::
+
+::: {.item}
+### Traceability shows the gaps
+Look for the empty cells
+:::
+
+::: {.item}
+### Humans decide
+To accept, to correct, or to reject
+:::
+::::
+
+## Conclusion {.dense}
+
+:::::: {.split .wide-photo}
+
+::::: {.item}
+
+AI is changing every phase of software engineering. This change **does not transfer the responsibility**.
+
+:::: {.arrows}
+
+::: {.item}
+### Verification remains essential
+:::
+
+::: {.item}
+### Governance organizes it
+:::
+
+::: {.item}
+### Accountability remains human
+:::
+::::
+
+:::::
+
+![](images/lesson-7-5/city-window.jpg){alt="Person looking at a city through a window"}
+
+::::::
+
+::: {.success}
+Responsible use of AI needs technology **and** process.
+:::
+
+## [END OF MODULE 7]{.tag}<br>The Responsibility<br>Is Yours {.photo-left}
+
+::: {.photo}
+![](images/lesson-7-5/evening-team.jpg){alt="Team meeting in front of a city at dusk"}
+:::
+
+In this module, we evaluated requirements, architectures, designs, code, and tests generated by AI.
+
+> The responsibility for the quality of the software belongs to the **people who approve it and put it into use**.
+
+## Open Floor Discussion
+
+:::: {.cards .two}
+
+::: {.card .outline}
+### Disclosure
+Should an organization say that AI generated part of the code? To whom?
+:::
+
+::: {.card .outline}
+### Accountability
+Could an AI ever answer for a result? What would have to change?
+:::
+
+::: {.card .outline}
+### Valuable Controls
+Which rule would bring the greatest benefit to your project?
+:::
+
+::: {.card .outline}
+### The Limit
+How much human review is necessary before a deployment?
+:::
+::::

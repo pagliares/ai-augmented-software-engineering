@@ -1,0 +1,1110 @@
+---
+pagetitle: "Module 7 · Lesson 7.4 · Evaluating AI-Generated Code and Tests"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-7-4.pdf) · [Course website](../../index.html)
+:::
+
+## Evaluating<br>AI-Generated<br>Code and Tests {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-7-4/team-screens.jpg){alt="Team in front of large screens with code"}
+:::
+
+Evaluating implementations, finding defects and risks, and taking responsibility for what is accepted.
+
+## Why Review Code? {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-7-4/code-wall.jpg){alt="Developer in front of a wide monitor with code"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### On the Surface
+It compiles, it passes the tests, and it looks professional
+:::
+
+::: {.card}
+### Below It
+Hidden errors, vulnerabilities, poor design, and wrong business rules
+:::
+::::
+
+::: {.warn}
+Compiling is not verifying.
+:::
+
+## AI Can Generate Code Quickly
+
+:::: {.cards .three .with-icons}
+
+::: {.card}
+![](images/icons/layers.svg)
+
+### Code
+Classes, controllers, services, and repositories
+:::
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Tests
+Unit, integration, and end-to-end
+:::
+
+::: {.card}
+![](images/icons/file-text.svg)
+
+### Documentation
+Comments, API descriptions, and README files
+:::
+::::
+
+::: {.info}
+If the same conversation produces the code, the tests, and the documentation, the three may **agree on the same error**.
+:::
+
+## Common Review Questions
+
+:::: {.objectives}
+
+::: {.item}
+### Correct?
+Does it do what was requested?
+:::
+
+::: {.item}
+### Maintainable?
+Can others work with it?
+:::
+
+::: {.item}
+### Secure?
+Which abuse does it allow?
+:::
+
+::: {.item}
+### Testable?
+Can the behavior be verified?
+:::
+
+::: {.item}
+### Consistent?
+Does it follow the rules of the project?
+:::
+::::
+
+## Code Review Checklist {.dense}
+
+:::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Correct
+Each criterion has its lines
+:::
+
+::: {.card}
+![](images/icons/eye.svg)
+
+### Readable
+The intention is clear
+:::
+
+::: {.card}
+![](images/icons/wrench.svg)
+
+### Maintainable
+A change stays in one place
+:::
+
+::: {.card}
+![](images/icons/clock-history.svg)
+
+### Testable
+It can be executed in isolation
+:::
+
+::: {.card}
+![](images/icons/shield-lock.svg)
+
+### Secure
+Data and permissions are checked
+:::
+
+::: {.card}
+![](images/icons/link-45deg.svg)
+
+### Consistent
+It respects the architecture
+:::
+::::
+
+## Correctness Comes First {.statement}
+
+> Does the implementation satisfy the requirement?
+
+Code that solves the wrong problem is incorrect, however elegant it is.
+
+:::: {.cards .two}
+
+::: {.card}
+### A criterion without a line
+A function is **missing**
+:::
+
+::: {.card}
+### A line without a criterion
+Something was **invented**
+:::
+::::
+
+## [BLUEVELVET]{.tag}<br>Search by Product Name {.dense}
+
+**Requirement:** customers can search for products by name, without distinguishing uppercase and lowercase.
+
+:::::: {.split .text-wide}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Does it return **all** the correct products?
+:::
+
+::: {.item}
+### Does it return **only** the correct ones?
+:::
+
+::: {.item}
+### What happens with an empty text or with "%"?
+:::
+
+::: {.item}
+### What does the customer see when nothing is found?
+:::
+::::
+
+:::::
+
+![](images/lesson-7-4/store-laptop.jpg){alt="Laptop with the page of an online store"}
+
+::::::
+
+::: {.info}
+The questions come from the **requirement**. If you begin by reading the code, you tend to agree with it.
+:::
+
+## Readability Review {.dense}
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Meaningful Names
+Do they say what the element represents?
+:::
+
+::: {.card .bar}
+### Understandable Methods
+Can you follow the logic at the first reading?
+:::
+
+::: {.card .bar}
+### Clear Intention
+Is the reason for each block visible?
+:::
+
+::: {.card .bar}
+### Reasonable Complexity
+Is it proportional to the problem?
+:::
+::::
+
+::: {.note}
+Generated code usually has good names. Check whether the method **does** what its name says.
+:::
+
+## [ANTI-PATTERN]{.tag}<br>The 500-Line Method {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+```{.java code-line-numbers="false"}
+void processOrder(Order order) {
+  // line 1
+  // line 2
+  // ...
+  // line 500
+}
+```
+
+:::::
+
+::::: {.item}
+
+### Review Questions
+
+:::: {.arrows}
+
+::: {.item}
+### How many responsibilities does it have?
+:::
+
+::: {.item}
+### Which methods could be extracted?
+:::
+
+::: {.item}
+### Is the complexity justified?
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+Nobody reviews 500 lines with attention. The first correction is in the **request**: ask for smaller parts.
+:::
+
+## Architecture Compliance {.dense}
+
+:::: {.layers}
+
+::: {.item}
+### Controllers
+Receive the requests
+:::
+
+::: {.item}
+### Services
+Contain the business rules
+:::
+
+::: {.item}
+### Repositories
+Access the data
+:::
+::::
+
+Does the generated code respect the layers **of this project**?
+
+::: {.danger}
+A frequent violation: a business rule in the controller, because the example was shorter that way.
+:::
+
+## Security Review {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-7-4/padlock.jpg){alt="Padlock on the door of a server rack"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Input Validation
+Is each piece of data checked on the server?
+:::
+
+::: {.card}
+### Authorization
+Is the permission verified in **each** operation?
+:::
+
+::: {.card}
+### Secrets
+Are there passwords or keys in the code?
+:::
+
+::: {.card}
+### Data Exposure
+Does the answer or the log reveal too much?
+:::
+::::
+
+::: {.danger}
+Security problems rarely appear by themselves. You must look for them.
+:::
+
+## [SECURITY]{.tag}<br>The Authorization Gap {.dense}
+
+```{.java code-line-numbers="false"}
+@GetMapping("/{id}")
+public Customer getCustomer(@PathVariable Long id) {
+    Optional<Customer> customer = this.repository.findById(id);
+    // ...
+}
+```
+
+:::::: {.split}
+
+::::: {.item}
+
+The code is correct: it finds the guest with that number.
+
+**Who** may ask for it? In the back end of Sparkling Waters, anyone who can reach the address.
+
+:::::
+
+::::: {.item}
+
+### The Question
+
+Should every user see **every** record?
+
+:::::
+
+::::::
+
+::: {.danger}
+The compiler does not know the rules of access. If the review does not ask, nobody will.
+:::
+
+## Performance Review {.dense}
+
+:::: {.cards .three}
+
+::: {.card}
+### N+1 Queries
+One query for the list, and another for **each** item
+:::
+
+::: {.card}
+### Repeated Operations
+The same calculation, many times in one request
+:::
+
+::: {.card}
+### Growth
+It works with 10 products. And with 50,000?
+:::
+::::
+
+::: {.info}
+These problems hide in code that works. **Measure** before optimizing: the assistant also suggests improvements that change nothing.
+:::
+
+## Maintainability Review {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-4/server-cables.jpg){alt="Server racks with tangled cables"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Can it be changed safely?
+:::
+
+::: {.item}
+### Does it repeat something that already exists?
+:::
+
+::: {.item}
+### Are the modules too connected?
+:::
+
+::: {.item}
+### Can someone in the team explain it?
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.note}
+Without the whole repository in the context, the assistant writes **again** what the project already has.
+:::
+
+## Refactoring Review {.dense}
+
+> Did the behavior remain the same?
+
+:::: {.cards .three}
+
+::: {.card}
+### The Structure Improves
+Clearer names, less duplication
+:::
+
+::: {.card}
+### The Behavior Does Not Change
+The same inputs, the same results
+:::
+
+::: {.card}
+### The Tests Confirm
+They pass before **and** after
+:::
+::::
+
+::: {.warn}
+"All the tests pass" is worth as much as the tests. In Section 6.6, 7 of the 8 tests passed with a changed behavior. Only one noticed the error.
+:::
+
+## Reviewing<br>AI-Generated Tests {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-7-4/orange-blue-code.jpg){alt="Developer in front of orange and blue screens"}
+:::
+
+> How do we know that the test is correct?
+
+A generated test needs an expected value. Where does it come from?
+
+:::: {.cards}
+
+::: {.card}
+### From the requirement
+The test can find an error in the code
+:::
+
+::: {.card}
+### From the code
+The test **confirms** what the code does
+:::
+::::
+
+::: {.danger}
+In a study with three Python projects, 8% to 17% of the generated tests demanded the **wrong** behavior.
+:::
+
+## Test Review Checklist {.dense}
+
+:::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/bullseye.svg)
+
+### Verifies Behavior
+The result, not the internal steps
+:::
+
+::: {.card}
+![](images/icons/eye.svg)
+
+### Understandable
+The name says what is expected
+:::
+
+::: {.card}
+![](images/icons/arrow-repeat.svg)
+
+### Repeatable
+The same result every time
+:::
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Meaningful Assertions
+They come from a criterion
+:::
+
+::: {.card}
+![](images/icons/exclamation-triangle.svg)
+
+### Important Scenarios
+Usual, limit, and failure
+:::
+::::
+
+## Common Test Problems {.dense}
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Tied to the Implementation
+It fails when the code is reorganized, even if the behavior is right
+:::
+
+::: {.card .bar}
+### No Special Cases
+Only the usual path is tested
+:::
+
+::: {.card .bar}
+### Weak Assertions
+`assertNotNull` says almost nothing about correctness
+:::
+
+::: {.card .bar}
+### False Security
+Two hundred tests, and few that could fail
+:::
+::::
+
+::: {.warn}
+The number of tests is not the quality of the tests.
+:::
+
+## [ANTI-PATTERN]{.tag}<br>The Weak Assertion {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+```{.java code-line-numbers="false"}
+@Test
+void testSearch() {
+  var result =
+    service.search("guitar");
+
+  assertNotNull(result);
+}
+```
+
+:::::
+
+::::: {.item}
+
+### What Is Wrong?
+
+:::: {.arrows}
+
+::: {.item}
+### It passes with an **empty** list
+:::
+
+::: {.item}
+### It passes with the **wrong** products
+:::
+
+::: {.item}
+### The name does not say what is expected
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.danger}
+The assertion must verify the requirement, and not only the absence of `null`.
+:::
+
+## [BETTER]{.tag}<br>A Stronger Assertion {.dense .tight}
+
+:::::: {.split .text-wide}
+
+::::: {.item}
+
+```{.java code-line-numbers="false"}
+@Test
+void searchReturnsOnlyMatchingProducts() {
+  var results = service.search("guitar");
+
+  assertFalse(results.isEmpty());
+  assertTrue(results.stream().allMatch(p ->
+    p.getName().contains("guitar")));
+}
+```
+
+:::::
+
+::::: {.item}
+
+### What Improved
+
+:::: {.arrows}
+
+::: {.item}
+### It fails with an empty list
+:::
+
+::: {.item}
+### It fails with a wrong product
+:::
+
+::: {.item}
+### The name describes the behavior
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+It is better, and it still has **two defects**. Can you find them? Think of the product "Electric Guitar", and of a search that returns only the first result.
+:::
+
+## [BLUEVELVET]{.tag}<br>The Assertion from the Criterion {.dense}
+
+The test has its own data: "Acoustic guitar", "Electric Guitar", "Guitar strings", and "Kind of Blue".
+
+```{.java code-line-numbers="false"}
+@Test
+void findsEveryProductWithTheWordIgnoringCase() {
+  var names = service.search("guitar").stream()
+      .map(Product::getName).toList();
+
+  assertEquals(List.of("Acoustic guitar", "Electric Guitar",
+                       "Guitar strings"), names);
+}
+```
+
+::: {.success}
+The expected result was written **by hand**, from the requirement, before executing the code.
+:::
+
+It also fixes the order of the list. If the order does not matter, compare without it.
+
+## [EXPERIMENT]{.tag}<br>Five Implementations, Three Tests {.dense}
+
+| The search... | `assertNotNull` | `allMatch` | Exact list |
+|---|---|---|---|
+| is correct | passes | **fails** | passes |
+| always returns an empty list | **passes** | fails | fails |
+| returns all the products | **passes** | fails | fails |
+| distinguishes uppercase letters | **passes** | **passes** | fails |
+| returns only the first result | **passes** | **passes** | fails |
+
+::: {.danger}
+In bold, the wrong answers. The second test **rejects the correct code** and accepts two errors.
+:::
+
+To evaluate a test, ask: **which error would make it fail?** Then introduce the error and see.
+
+## 100% Coverage {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+Coverage does not guarantee:
+
+:::: {.cards .two}
+
+::: {.card .outline}
+### Correctness
+:::
+
+::: {.card .outline}
+### Quality
+:::
+
+::: {.card .outline}
+### Security
+:::
+
+::: {.card .outline}
+### Requirements
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### In Our Example
+
+The search that distinguishes uppercase letters, with only the `assertNotNull` test, has **100% of its lines covered**.
+
+:::::
+
+::::::
+
+::: {.info}
+Coverage shows which lines were **executed**, not what was verified. Use it to find code that was forgotten, and not as a goal.
+:::
+
+A study with 31,000 test suites reached the same recommendation.
+
+## Reviewing Generated Unit Tests {.dense}
+
+:::: {.icons .two}
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Business Rules
+Does each rule have a test that mentions it?
+:::
+
+::: {.item}
+![](images/icons/signpost-split.svg)
+
+### Special Cases
+Limits, null, empty, and very large values
+:::
+
+::: {.item}
+![](images/icons/x-circle.svg)
+
+### Failures
+Are the expected errors verified?
+:::
+
+::: {.item}
+![](images/icons/question-circle.svg)
+
+### Assumptions
+Is the data of the test visible and explained?
+:::
+::::
+
+Also check **what was simulated**. A test that simulates everything verifies only the simulation.
+
+## Reviewing Generated Integration Tests {.dense}
+
+They verify whether the parts work **together**.
+
+:::: {.cards .three}
+
+::: {.card}
+### Interaction
+Do the components exchange the correct data?
+:::
+
+::: {.card}
+### Persistence
+Is it written and read as expected?
+:::
+
+::: {.card}
+### API
+Are the status codes and the contents correct?
+:::
+::::
+
+::: {.note}
+Check whether the integration is real. If the repository was replaced by a simulation, it is a unit test with another name.
+:::
+
+In Section 6.5, the unit tests of the service passed, and the controller accepted `"stock": 999`.
+
+## [BLUEVELVET]{.tag}<br>Reviewing the Complete Feature {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### `ProductController`
+Does it accept only the permitted fields? Who can call it?
+:::
+
+::: {.card}
+### `ProductService`
+Are the business rules here, and correct?
+:::
+
+::: {.card}
+### `ProductRepository`
+Are the queries correct and efficient?
+:::
+
+::: {.card}
+### Tests
+Which error would each one find?
+:::
+::::
+
+::: {.info}
+Finish with the whole path: one request, from the page to the database and back.
+:::
+
+## [BROWNFIELD]{.tag}<br>Sparkling Waters Hostel {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-7-4/stone-hostel.jpg){alt="Stone building of a hostel at dusk"}
+
+::::: {.item}
+
+Changes proposed by AI: refactoring, tests, and modernization.
+
+:::: {.arrows}
+
+::: {.item}
+### Did the behavior change?
+:::
+
+::: {.item}
+### Were the rules preserved?
+:::
+
+::: {.item}
+### What exactly improved?
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+Without tests, execute the new ones on the **original code** first. If they fail there, they describe a system that does not exist.
+:::
+
+## AI-Assisted Code Reviews {.dense .tight}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Prompt
+
+```
+Review this change against the
+attached acceptance criteria.
+Look for: errors of logic, missing
+authorization, untested cases, and
+violations of the architecture.
+For each finding, give the line and
+an input that shows the problem.
+If there is no such input, say so.
+```
+
+:::::
+
+::::: {.item}
+
+### What AI Can Contribute
+
+:::: {.arrows}
+
+::: {.item}
+### A quick first reading of a large change
+:::
+
+::: {.item}
+### Known problems, recognized by their form
+:::
+
+::: {.item}
+### Gaps in the tests
+:::
+
+::: {.item}
+### Explanations for the reviewer
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+"**An input that shows the problem**" transforms an opinion into something that you can execute. It does not replace the human review.
+:::
+
+## Human<br>Responsibilities {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-7-4/raised-hand.jpg){alt="Person raising a hand in a meeting"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### AI Can
+Generate, review, suggest, and find common problems
+:::
+
+::: {.card}
+### Humans Remain Responsible For
+Approving the change, verifying the result, authorizing the deployment, and answering for the quality
+:::
+::::
+
+Do not approve what you cannot explain.
+
+## Verification Workflow
+
+:::: {.process}
+
+::: {.item}
+### Generation
+A small change
+:::
+
+::: {.item}
+### Automated Checks
+Compilation, tests, and analysis
+:::
+
+::: {.item}
+### Code Review
+Criteria, security, and design
+:::
+
+::: {.item}
+### Test Review
+Which error would they find?
+:::
+
+::: {.item}
+### Decision
+Accept, correct, or reject
+:::
+::::
+
+The machine goes first because it is cheap. Human attention is used for what the machine **cannot** decide.
+
+## Common Review Mistakes {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Blind Trust
+"It compiles and the tests pass"
+:::
+
+::: {.card}
+### Only the Syntax
+Comments about spaces, none about the logic
+:::
+
+::: {.card}
+### Forgetting the Business Rules
+Nobody opened the requirement
+:::
+
+::: {.card}
+### Forgetting the Maintenance
+It works today, and nobody understands it
+:::
+::::
+
+::: {.note}
+A study at Microsoft found that reviews detect **fewer defects than people expect**. They also spread knowledge. Do not depend on them alone.
+:::
+
+## Benefits of a Careful Review
+
+:::: {.cards .two}
+
+::: {.card}
+### Quality
+The code satisfies the criteria
+:::
+
+::: {.card}
+### Fewer Defects
+Some do not reach production
+:::
+
+::: {.card}
+### Security
+Vulnerabilities found before an attacker
+:::
+
+::: {.card}
+### Knowledge
+More than one person understands the code
+:::
+::::
+
+The last one is the easiest to lose when AI writes and AI reviews.
+
+## Key Takeaways {.dense}
+
+:::: {.arrows}
+
+::: {.item}
+### Generated **code** needs careful human review
+:::
+
+::: {.item}
+### Generated **tests** also have defects: review them too
+:::
+
+::: {.item}
+### Correctness is worth more than appearance
+:::
+
+::: {.item}
+### Coverage shows what was executed, not what was verified
+:::
+
+::: {.item}
+### Ask which error each test would find, and **try it**
+:::
+
+::: {.item}
+### Human accountability does not change
+:::
+::::
+
+## AI Accelerates.<br>Humans Verify. {.statement}
+
+:::: {.cards .three}
+
+::: {.card}
+### AI Accelerates
+Code, tests, and suggestions in minutes
+:::
+
+::: {.card}
+### The Reviews Remain
+For the code and for the tests
+:::
+
+::: {.card}
+### Engineers Decide
+Before any deployment
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-7-4/flip-chart.jpg){alt="Team in front of a flip chart"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### The most difficult to detect?
+Which problem passes through a review most easily?
+:::
+
+::: {.card .outline}
+### The most dangerous?
+A missing test, or a wrong one that passes?
+:::
+
+::: {.card .outline}
+### AI reviewing AI?
+What changes if the reviewer is another model?
+:::
+
+::: {.card .outline}
+### Not negotiable?
+Which activity would you never skip, even with a short deadline?
+:::
+::::

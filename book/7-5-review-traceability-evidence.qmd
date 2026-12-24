@@ -1,0 +1,144 @@
+---
+title: "7.5 Human Review, Traceability, and Verification Evidence"
+subtitle: "Chapter 7 · Verification and Evaluation of AI-Generated Software Artifacts"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 7](../modules/module-07/index.qmd).
+
+In November 2022, a customer of Air Canada asked the chatbot on the company's website about a special fare for people traveling because of a death in the family. The chatbot answered that the discount could be requested after the trip. The rule of the company, on another page, said the opposite, and the refund was denied.
+
+In the tribunal, the company suggested that the chatbot was a separate entity, responsible for its own actions. The decision called this "a remarkable submission". It should be obvious, it said, that the company is responsible for all the information on its website, whether it comes from a static page or from a chatbot ([Moffatt v. Air Canada, 2024](https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do)).
+
+The amount was small, about 812 Canadian dollars. The argument, however, appears in many teams, in other words: "it was the assistant that wrote it". This section discusses why it does not work, and what to have in its place.
+
+## Assigning the Task, Not the Responsibility
+
+You can give a task to an assistant. You cannot give it the responsibility for the result. It has no position in the organization, does not sign contracts, does not answer before the law, and loses nothing if the system fails.
+
+The comparison with a junior colleague, useful in Section 6.1, reaches its limit here. A colleague can explain why they decided something, learn from the consequences, and refuse to do what seems wrong. When a generated change is approved, the only person in a position to do these things is the one who approved it.
+
+This is not a reason to avoid AI. It is a reason to make sure that the approval means something.
+
+## When a Review Is Real
+
+"There is a human in the loop" is a frequent promise. It says nothing about what the human does. A person who receives forty changes per day and presses the same button forty times is in the diagram, and not in the process.
+
+For a review to be real, the reviewer needs four things:
+
+- **time**, in proportion to the change;
+- **knowledge** to notice what is wrong;
+- **a reference** to compare with, as in Section 7.1;
+- **the authority to say no**, without having to justify the delay to everyone.
+
+There are signs that one of them is missing. Nothing is ever rejected. The comments are only about formatting. The approval arrives two minutes after eight hundred lines. The reviewer cannot explain the change without asking the assistant.
+
+The order also matters. If an AI review is available, read the change first. Otherwise, you will review the comments of the AI, and what it did not notice will remain unnoticed.
+
+## What Counts as Evidence
+
+**Verification evidence** is what allows another person to conclude, without trusting you, that the artifact was checked. @tbl-evidence goes from the weakest to the strongest.
+
+| What we have | What it shows |
+|:---|:---|
+| The assistant states that it is correct | Nothing, because it is the same source |
+| "I read it, and it looks right" | That someone read it |
+| Two people compared it with the criteria | What they looked for, and that they agree |
+| A test passes | That one case works |
+| A test failed with the error and passes with the correction | That the test is capable of noticing this error |
+
+: Evidence, from weak to strong {#tbl-evidence tbl-colwidths="[50,50]"}
+
+Two characteristics distinguish good evidence. It can be **repeated** by another person. And it **could have had a different result**. A verification that could never fail, such as the `assertNotNull` of the previous section, is a ceremony.
+
+Not everything needs the last line of the table. For the text of a page, two readers may be sufficient. The depth depends on the risk.
+
+## A Verification Record
+
+Evidence that nobody recorded disappears in a week. The record can be short. This one describes the change made in **Sparkling Waters Hostel** in Section 6.6, with its real results:
+
+```text
+Change:        extract findCustomer() in CustomerServicesController
+Use of AI:     suggestion and code by an assistant
+Reference:     current behavior, in 8 characterization tests
+Evidence:      8 of 8 pass on the original code
+               8 of 8 pass on the changed code
+Rejected:      removal of the call in deleteCustomer
+               (1 test failed: status 500 instead of 404)
+Not verified:  behavior with another version of Spring Data
+Decision:      accepted, with the name of the reviewer and the date
+```
+
+It fits in the description of a pull request. The two most useful fields are the ones that people usually leave out. **Rejected** prevents someone from proposing the same simplification next month. **Not verified** tells the person who upgrades the framework where to look first.
+
+Admitting what was not verified may seem a weakness. It is what makes the rest credible.
+
+## Traceability: Looking for Empty Cells
+
+Section 4.4 presented traceability as the possibility of following a requirement back to its source and forward to its tests. With generated artifacts, it becomes an instrument of verification. @tbl-trace-matrix takes three items of the notification of Section 7.2, at a certain moment of the development.
+
+| Source | Criterion | Code | Evidence |
+|:---|:---|:---|:---|
+| Validation meeting | AC-1, only for products out of stock | `requestNotification` | Test of rejection |
+| Validation meeting | AC-6, link to cancel | `cancelRequest` | **None** |
+| **None** | **None** | `sendWeeklyOffers` | Test passes |
+
+: Part of a traceability matrix {#tbl-trace-matrix tbl-colwidths="[24,32,24,20]"}
+
+The complete lines are not interesting. The matrix is useful because of the **empty cells**.
+
+In the second line, a requirement was implemented, and nobody verified it. In the third, there is code that no one requested. The assistant probably completed the module with what modules of this kind usually have. It has a test, and the test passes. Without the matrix, it would look like the best part of the system. In practice, the store would send advertising to people who gave their address for another purpose.
+
+An assistant can prepare the matrix, and it can also invent links to complete it. Open some of them, beginning with those that seem too convenient.
+
+## Accept, Correct, or Reject
+
+Every evaluation ends in one of three decisions.
+
+**Accept**, when the evidence covers the criteria with a depth compatible with the risk. **Correct**, when the idea is right and a part is wrong. Record the defect, because it improves the next request. **Reject**, when there is no need, no source, or no way to verify.
+
+The last case deserves attention. "We could not verify it, but it seems to work" is usually treated as a reason to accept. It is a reason to divide the change, to look for another form of evidence, or to give up. Generating again costs little. This is an advantage of AI that few teams use: it is much easier to discard something that nobody spent a week writing.
+
+## Rules Before the Problem
+
+When these decisions depend on the memory of each person, they are forgotten on the first difficult day. **Governance** is the name for deciding beforehand who approves, what must be verified, and which controls exist. The word suggests large companies and thick documents. For a team of three students, half a page is sufficient:
+
+```text
+1. Every change is reviewed by someone who did not request it.
+2. The description says where AI was used and what was verified.
+3. Payment, sign-in, and personal data need two reviewers.
+4. No personal data or passwords in prompts.
+5. Only Ana or Bruno authorizes a release.
+```
+
+Each line can be observed, and this distinguishes it from "use AI responsibly".
+
+A demanding example is public. The project of the Linux kernel accepts contributions made with AI. Its rules say that an AI agent **must not** add the `Signed-off-by` line, with which the author certifies the origin of the code, because only a person can do this. The person reviews all the generated code and takes full responsibility ([Linux kernel, n.d.](https://docs.kernel.org/process/coding-assistants.html)). Another document asks contributors to say which tools they used and how the change was tested, and to be able to defend everything they submit. "If you are unable to do so, then do not submit the resulting changes" ([Linux kernel, n.d.](https://github.com/torvalds/linux/blob/master/Documentation/process/generated-content.rst)).
+
+Notice what the rules do not do. They do not prohibit AI, and they do not trust it. They keep a person in the place where the responsibility is.
+
+Rules also have a cost. If every change of text needs two approvals, people will approve without reading, and will do the same with the payment. A few rules, applied where the risk is, work better than many.
+
+## When the Law Asks
+
+In some areas, the record is an obligation. In Brazil, the LGPD regulates personal data, and a resolution of Anvisa, RDC 657/2022, deals with software used as a medical device. In aviation, the DO-178C standard is accepted by the American authority as a means, although not the only one, of showing that the software is safe ([FAA](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-115D.pdf)). In the automotive industry, ISO 26262 is the reference for functional safety. Some of these are laws, and others are standards required by contracts or authorities. None of them has an exception for generated code.
+
+Specific laws about AI are changing. In the European Union, the obligations for high-risk systems, which include human oversight, were postponed to December 2027 for one group of systems and to August 2028 for another ([Regulation 2026/1744](https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/)). In Brazil, the vote on bill 2338/2023 in the Chamber of Deputies was postponed to February 2027 ([Metrópoles, 2026](https://www.metropoles.com/brasil/apos-impasse-camara-decide-adiar-votacao-do-marco-legal-da-ia)). These facts were checked in **December 2026**. Look for the current situation before using them. Chapter 15 returns to the subject.
+
+A team that already knows what was generated, who reviewed it, and with what evidence will have little to change, whatever the final text says.
+
+::: {.callout-important title="Key takeaways"}
+- **You can assign the task to AI, and not the responsibility.** "It was the chatbot" is not a defense.
+- **A real review needs time, knowledge, a reference, and the authority to refuse.**
+- **Good evidence can be repeated, and could have had another result.**
+- **Record what was rejected and what was not verified.**
+- **In a traceability matrix, look for the empty cells.** Code without a requirement is also a problem.
+:::
+
+## Reflection: Signing Your Name
+
+1. Write the verification record of a change that you made recently. Which field was the most difficult?
+2. In your team, who can say no to a change? Has it ever happened?
+3. Write five rules for the use of AI in your project. How would someone notice that one of them was not followed?
+4. An assistant could one day make fewer errors than a human reviewer. Would this change who answers for the result?
+
+This chapter evaluated what AI produces. The next one uses AI to evaluate the software itself, with a deeper look at testing.

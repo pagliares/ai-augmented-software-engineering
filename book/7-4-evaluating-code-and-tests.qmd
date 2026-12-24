@@ -1,0 +1,169 @@
+---
+title: "7.4 Evaluating AI-Generated Code and Tests"
+subtitle: "Chapter 7 · Verification and Evaluation of AI-Generated Software Artifacts"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 7](../modules/module-07/index.qmd).
+
+Code has an advantage over the other artifacts: it can be executed. We do not need to imagine what it does. This advantage creates a temptation, which is to execute it, see that it works, and conclude that it is correct.
+
+"It works" means that it worked once, with the data we chose. This section discusses how to review the code, and then the tests, which usually come from the same assistant and deserve the same suspicion.
+
+## Begin with the Requirement
+
+The order of reading influences the result. If you open the code first, you follow its reasoning and tend to agree with it. Open the requirement first and write what you expect. Consider this one, for **BlueVelvet Music Store**:
+
+> Customers can search for products by name, without distinguishing uppercase and lowercase letters.
+
+What should happen with "guitar"? With "GUITAR"? With a text that does not exist? With an empty text? The last question has no answer in the requirement, and we have learned this before reading any line.
+
+Now read the code looking for two things. A criterion without a line that satisfies it is an **omission**. A line without a criterion that needs it is an **invention**. It may be a good idea, and someone must approve it.
+
+## Six Perspectives
+
+Nobody can look for everything at the same time. It is more productive to read the same short change more than once, each time with one question:
+
+1. **Correctness.** Does each criterion have its line?
+2. **Security.** Who can call this, and with what data?
+3. **Architecture.** Is each responsibility in the layer that the project defines for it?
+4. **Performance.** What happens with a thousand times more data?
+5. **Readability.** Can I explain this method without the assistant?
+6. **Maintenance.** Does it repeat something that the project already has?
+
+Generated code usually does well in the fifth, at least in appearance. The names are good. Check whether the method does what its name promises.
+
+The second is the one that most depends on you. This is the operation that returns a guest in the back end of **Sparkling Waters Hostel**:
+
+```java
+@GetMapping("/{id}")
+public Customer getCustomer(@PathVariable Long id){
+    Optional<Customer> customer = this.repository.findById(id);
+    if(customer.isPresent()){
+        return customer.get();
+    }
+    throw new CustomerNotFoundException("Customer not found with id: " + id);
+}
+```
+
+It is correct, readable, and treats the case of the guest that does not exist. It also delivers the name, the address, and the phone number of any guest to anyone who can reach the server and count from 1. There is no wrong line to point at. The problem is the line that does not exist, and no compiler, test, or tool will ask for it if the requirement says nothing about access.
+
+## Small Changes
+
+All of this depends on size. With eighty lines, a reviewer finds problems. With eight hundred, the reviewer finds two spaces out of place and approves. If a change is too large to be reviewed, the solution is not a more dedicated reviewer. Return it and ask for smaller parts.
+
+Reviews also have limits, even when they are done well. A study of code review at Microsoft showed that finding defects is the main expectation, and that the reviews produce fewer defects than expected. Other benefits, such as sharing knowledge and finding better solutions, are frequent ([Bacchelli and Bird, 2013](https://microsoft.com/en-us/research/?p=164195)). Reading must be combined with execution.
+
+## Who Tests the Tests?
+
+The assistant also generated a test for the search:
+
+```java
+@Test
+void testSearch() {
+    var result = service.search("guitar");
+    assertNotNull(result);
+}
+```
+
+It passes. What do we know now? That the method returns something. An empty list is something. A list with all the products of the store is also something.
+
+A better version checks the content:
+
+```java
+@Test
+void searchReturnsOnlyMatchingProducts() {
+    var results = service.search("guitar");
+    assertFalse(results.isEmpty());
+    assertTrue(results.stream()
+        .allMatch(p -> p.getName().contains("guitar")));
+}
+```
+
+It has a name that describes a behavior, rejects the empty list, and rejects wrong products. Many reviewers would approve it. Is it good?
+
+We can answer by experiment. We wrote five versions of the search, one correct and four with an error, and executed the tests against each one. The store of the test has four products: "Acoustic guitar", "Electric Guitar", "Guitar strings", and "Kind of Blue". A third test compares the result with the exact list of the first three, written by hand from the requirement:
+
+```java
+@Test
+void findsEveryProductWithTheWordIgnoringCase() {
+    var names = service.search("guitar").stream()
+        .map(Product::getName).toList();
+    assertEquals(List.of("Acoustic guitar", "Electric Guitar",
+                         "Guitar strings"), names);
+}
+```
+
+@tbl-test-experiment shows the results. In bold, the answers that are wrong.
+
+| The search... | `assertNotNull` | `allMatch` | Exact list |
+|:---|:---:|:---:|:---:|
+| is correct | passes | **fails** | passes |
+| always returns an empty list | **passes** | fails | fails |
+| returns all the products | **passes** | fails | fails |
+| distinguishes uppercase letters | **passes** | **passes** | fails |
+| returns only the first result | **passes** | **passes** | fails |
+
+: Three tests against five versions of the search {#tbl-test-experiment tbl-colwidths="[40,20,20,20]"}
+
+The first test accepts everything. The second has a surprise: it **rejects the correct version**. The correct search finds "Electric Guitar", and the test demands "guitar" in lowercase. A developer in a hurry, with a red test and a green assistant, would "correct" the search until it passed, and the version that passes is the one that violates the requirement.
+
+It also accepts a search that returns only the first result. It checks that every product returned is right, and never that every right product is returned.
+
+The third test distinguishes the five cases. Its advantage is not technical. Someone read the requirement and wrote the expected answer without looking at the code. It has a cost too: it fixes the order of the results. If the order does not matter, the comparison should ignore it.
+
+## Which Error Would Make It Fail?
+
+The experiment suggests a simple question for the review of any test: **which error would make it fail?** If nobody can answer, the test protects nothing.
+
+It is also possible to try. Introduce an error in the code, execute the tests, and see whether one of them notices. Then undo the change. There are tools that do this systematically, in a technique called **mutation testing**. By hand, with the two or three errors that worry you most, it takes five minutes. Chapter 8 returns to it.
+
+## Coverage Measures Something Else
+
+The search that distinguishes uppercase letters, together with the `assertNotNull` test, has **100% of its lines covered**. We measured it with JaCoCo, a common tool for Java. All the lines were executed, and nothing about the result was checked.
+
+A study generated 31,000 test suites for five large Java programs. When the number of tests was taken into account, the correlation between coverage and the capacity to find faults was only low to moderate. The authors recommend that coverage not be used as a quality target ([Inozemtseva and Holmes, 2014](https://cs.ubc.ca/~rtholmes/papers/icse_2014_inozemtseva.pdf)).
+
+It has a good use in the opposite direction. Low coverage shows code that no test executes. High coverage does not show that the code is tested.
+
+There is a particular danger here. If you ask an assistant to "raise the coverage to 90%", it will. The easiest way is many tests that execute much and verify little.
+
+## Tests That Protect the Error
+
+Where did the expected value come from? In a generated test, there are two possible origins. If the assistant read the requirement, the test can disagree with the code. If it read the code, the test describes what the code does, **including the error**.
+
+Research has found this effect. In 24 Java repositories, the expected results generated by language models tended to capture the actual behavior of the program more than the intended one ([Konstantinou et al., 2024](https://arxiv.org/abs/2410.21136v1)). Another study introduced faults in 145 changes of three Python projects and generated tests for them. Between 8% and 17% of the tests demanded the faulty behavior, and between 2.4% and 4.8% revealed the fault. Most of those that protected the fault were still passing at the end of the period studied ([Charoosaei et al., 2026](https://arxiv.org/abs/2610.11835)).
+
+A test that protects an error is worse than no test. When someone corrects the code, it turns red and says that the correction is wrong.
+
+There is one situation in which copying the current behavior is the objective: the characterization tests of Section 6.6. The difference is in the declared intention. A characterization test says "this is what the system does", and not "this is right".
+
+## An AI Review That Can Be Checked
+
+An assistant can also review the change. The request determines whether the answer will be useful:
+
+```text
+Review this change against the attached acceptance criteria.
+Look for errors of logic, missing authorization, and cases
+without a test.
+For each finding, give the line and an input that shows
+the problem, with the expected and the actual result.
+If you cannot give such an input, put the finding in a
+separate list called "opinions".
+```
+
+An input can be executed. In a minute, you know whether the finding is real, and if it is, you already have a new test. The list of opinions is not useless. It only has another weight.
+
+::: {.callout-important title="Key takeaways"}
+- **Read the requirement before the code,** and write what you expect.
+- **The most serious problem may be a line that does not exist,** as in the case of access.
+- **Ask which error would make each test fail,** and try it.
+- **The expected value must come from the requirement.** Copied from the code, it protects the error.
+- **Coverage shows what was executed.** It does not show what was verified.
+:::
+
+## Reflection: Trusting a Green Bar
+
+1. Before reading the table, would you have approved the second test? What would have made you doubt it?
+2. Write a sixth version of the search, with an error that the third test does not find.
+3. Choose a test of your project. Introduce an error that it should notice. What happened?
+4. Your team has a goal of 80% coverage. What would you propose in its place, or together with it?
