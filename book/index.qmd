@@ -20,7 +20,7 @@ The contents show the status of each chapter:
 | Chapter | Title | Status |
 |:-:|---|:-:|
 | 1 | Introduction | [In progress]{.status .status-draft} |
-| 2 | Foundations of Generative AI and Large Language Models | [Coming soon]{.status .status-soon} |
+| 2 | Foundations of Generative AI and Large Language Models | [In progress]{.status .status-draft} |
 | 3 | Prompt and Context Engineering for Software Engineers | [Coming soon]{.status .status-soon} |
 | 4 | AI-Assisted Requirements Engineering | [Coming soon]{.status .status-soon} |
 | 5 | AI-Assisted Software Architecture and Design | [Coming soon]{.status .status-soon} |
@@ -44,3 +44,10 @@ The contents show the status of each chapter:
 - [1.3 Generative AI and the Software Industry](1-3-software-industry.qmd)
 - [1.4 The AI-Augmented Development Paradigm](1-4-development-paradigm.qmd)
 - [1.5 The Greenfield and Brownfield Examples](1-5-running-examples.qmd)
+
+### Chapter 2 sections
+
+- [2.1 Artificial Intelligence, Machine Learning, and Generative AI](2-1-ai-ml-genai.qmd)
+- [2.2 Large Language Models](2-2-large-language-models.qmd)
+- [2.3 Tokens, Context Windows, and Embeddings](2-3-tokens-context-embeddings.qmd)
+- [2.4 Reasoning Models, Hallucinations, and Limitations](2-4-reasoning-hallucinations-limitations.qmd)

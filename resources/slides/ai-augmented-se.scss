@@ -163,6 +163,39 @@ $presentation-h2-font-size: 1.65em;
     &:nth-child(3) { grid-area: 2 / 2; &::after { content: "←"; left: -72px; top: 40px; } }
     &:nth-child(4) { grid-area: 2 / 1; &::after { content: "↑"; left: 48%; top: -66px; } } } }
 
+// ---- Pictures as small thumbnails beside each item -----------------------
+.reveal .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 40px; margin-top: 40px;
+  > div { position: relative; min-height: 114px; padding-left: 224px; }
+  img { position: absolute; left: 0; top: 0; width: 200px; height: 114px; object-fit: cover; }
+  &.square > div { min-height: 160px; padding-left: 184px; }
+  &.square img { width: 160px; height: 160px; } }
+
+// ---- Nested boxes: a field inside another --------------------------------
+.reveal .nest { border: 2px solid $line; background: rgba($ink, 0.07); padding: 18px 26px 26px; color: $ink; font-weight: 600; p { margin: 0 0 14px; }
+  .nest .nest .nest { padding-bottom: 18px; p { margin: 0; } } }
+
+// ---- One idea above, its variants below ----------------------------------
+.reveal .fan > p { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin: 0; }
+.reveal .fan span { grid-column: span 3; box-sizing: border-box; border: 1px solid $line; padding: 16px 10px; text-align: center; color: $ink; }
+.reveal .fan .core { grid-column: 1 / -1; position: relative; margin-bottom: 34px; background: $panel; font-weight: 600;
+  &::after { content: "↓"; position: absolute; left: 0; right: 0; bottom: -46px; font-size: 1.2em; } }
+.reveal .fan .node:nth-child(6) { grid-column: 1 / -1; }
+.reveal .fan .node:nth-child(2):nth-last-child(3), .reveal .fan .node:nth-child(2):nth-last-child(3) ~ .node { grid-column: span 2; }
+
+// ---- Large figures, text tokens, and compact cards -----------------------
+.reveal .figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 48px 0 40px; text-align: center; }
+.reveal .figure { font-size: 2.6em; font-weight: 600; line-height: 1.2; color: $ink; }
+.reveal .tok { background: rgba($ink, 0.16); color: $ink; padding: 2px 8px; white-space: nowrap; }
+.reveal .cards.four { grid-template-columns: repeat(4, 1fr); }
+.reveal .cards.five { grid-template-columns: repeat(5, 1fr); }
+.reveal .cards.four, .reveal .cards.five { margin-top: 28px; }
+.reveal .cards + p, .reveal .cards + .warn + p, .reveal .slides section .cards + blockquote { margin-top: 18px; }
+.reveal .row-icons .card { display: flex; align-items: center; gap: 20px; p { margin: 0; line-height: 0; } .item-title { margin: 0; } }
+.reveal .numbered-cards { counter-reset: item; .card { counter-increment: item; position: relative; padding-left: 78px;
+  &::before { content: counter(item); position: absolute; left: 20px; top: 18px; width: 40px; line-height: 40px; text-align: center; background: $bg; color: $ink; font-weight: 600; } } }
+.reveal .process.three { grid-template-columns: repeat(3, 1fr); }
+.reveal h2 .tag { font-size: 16px; font-weight: 400; vertical-align: middle; }
+
 // ---- Large names and quotes ----------------------------------------------
 .reveal .headline { font-size: 2.6em; font-weight: 700; line-height: 1.15; color: $ink; margin-bottom: 28px; }
 .reveal .slides section.example { padding-top: 130px; }

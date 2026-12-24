@@ -11,6 +11,7 @@ The module presents a practical mental model of how LLMs are trained, process co
 
 Students will study tokens, context windows, embeddings, non-deterministic behavior, hallucinations, and other limitations that affect the correctness and reliability of AI-assisted software engineering activities.
 
+**In the book:** [2.1 Artificial Intelligence, Machine Learning, and Generative AI](../../book/2-1-ai-ml-genai.qmd) · [2.2 Large Language Models](../../book/2-2-large-language-models.qmd) · [2.3 Tokens, Context Windows, and Embeddings](../../book/2-3-tokens-context-embeddings.qmd) · [2.4 Reasoning Models, Hallucinations, and Limitations](../../book/2-4-reasoning-hallucinations-limitations.qmd)
 
 ## Video lessons
 
@@ -31,7 +32,11 @@ Durations are recording estimates.
 
 ## Materials
 
-Slides and videos will be linked here as they are published.
+- **Lesson 2.1:** [slides](slides-2-1.qmd) · [PDF](slides-2-1.pdf){download="ai-augmented-se-lesson-2-1-slides.pdf"}
+- **Lesson 2.2:** [slides](slides-2-2.qmd) · [PDF](slides-2-2.pdf){download="ai-augmented-se-lesson-2-2-slides.pdf"}
+- **Lesson 2.3:** [slides](slides-2-3.qmd) · [PDF](slides-2-3.pdf){download="ai-augmented-se-lesson-2-3-slides.pdf"}
+- **Lesson 2.4:** [slides](slides-2-4.qmd) · [PDF](slides-2-4.pdf){download="ai-augmented-se-lesson-2-4-slides.pdf"}
+- **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones
 

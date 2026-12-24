@@ -1,0 +1,105 @@
+---
+title: "2.1 Artificial Intelligence, Machine Learning, and Generative AI"
+subtitle: "Chapter 2 · Foundations of Generative AI and Large Language Models"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 2](../modules/module-02/index.qmd).
+
+Chapter 1 discussed how engineers can work with AI while remaining accountable for the results. To make those decisions well, we need to know what kind of system we are working with. A spam filter, a recommendation service, and a coding assistant are all called "AI", but they are built differently and fail differently.
+
+This section separates four terms that are often used as synonyms: Artificial Intelligence, Machine Learning, Deep Learning, and Generative AI. The rest of the chapter then concentrates on the systems behind today's coding assistants.
+
+## What Is Artificial Intelligence?
+
+**Artificial Intelligence**, or **AI**, is the field concerned with systems that perform tasks associated with human intelligence. Such tasks include reasoning from incomplete information, learning from experience, planning a sequence of actions, and perceiving the environment.
+
+The definition is intentionally broad. It describes what a system does, not how it does it. A program that schedules deliveries using rules written by specialists belongs to AI, even if it never learns anything from data. So does a system that recognizes faces after being trained on many photographs.
+
+Many AI systems are already ordinary parts of software products: virtual assistants, movie recommendations, fraud detection in card payments, and driver assistance in cars. Users rarely think of them as AI. Engineers should, because each one makes decisions that can be wrong and must be evaluated.
+
+## How the Fields Relate
+
+@fig-ai-fields shows how the four terms relate to one another.
+
+![AI, Machine Learning, Deep Learning, and Generative AI](figures/ai-fields.svg){#fig-ai-fields width="85%" fig-alt="Four nested boxes. Artificial Intelligence contains Machine Learning, which contains Deep Learning, which contains Generative AI."}
+
+- **Machine Learning (ML)** is a branch of AI in which systems learn patterns from data.
+- **Deep Learning** is a branch of ML based on neural networks with many layers. It is behind most recent advances in images, speech, and language.
+- **Generative AI (GenAI)** refers to systems that create new content. Today they are built mostly with deep learning, which is why the figure places them there.
+
+The nesting explains a common confusion. Every generative system discussed in this book is an AI system, but most AI systems are not generative. When a stakeholder asks to "add AI" to a product, the first question is which kind of capability would address the need.
+
+## What Is Machine Learning?
+
+In traditional programming, a developer writes the rules. The program applies them to data and produces an output. In machine learning, the developer supplies examples, and a training process produces a **model** that captures the patterns found in them. The model is then applied to new data.
+
+| Aspect | Traditional programming | Machine learning |
+|:---|:---|:---|
+| Developer supplies | Rules | Examples and a training objective |
+| Result of development | Program | Trained model |
+| Behavior comes from | Explicit instructions | Patterns learned from data |
+| Typical correction | Change the code | Change the data, the objective, or the training |
+| Typical evidence | Tests of specified behavior | Performance on examples not used in training |
+
+: Traditional programming and machine learning {#tbl-programming-ml tbl-colwidths="[24,36,40]"}
+
+Suppose BlueVelvet Music Store must limit each order to ten copies of the same album. This is a rule, and an `if` statement expresses it exactly. Now suppose the store wants to detect fraudulent orders. Nobody can list every sign of fraud, and the signs change over time. Learning from past orders is then a reasonable option.
+
+The example also shows when ML is unnecessary. If the rule is known and stable, writing it down is cheaper, easier to test, and easier to explain.
+
+### Three Types of Learning
+
+ML methods are often grouped by the information available during training:
+
+- **Supervised learning** uses examples labeled with the expected answer, such as messages marked as spam or not spam.
+- **Unsupervised learning** looks for structure in data without labels, such as groups of customers with similar purchases.
+- **Reinforcement learning** learns from feedback on actions, such as points won or lost in a game.
+
+These types can be combined. As Section 2.2 explains, language models learn first from text without manual labels and are later adjusted using human examples and feedback.
+
+### Learning Depends on Data
+
+More examples can improve a model, but improvement is not automatic. The model must be trained on them, and they must represent the situations in which it will be used. A fraud detector trained only on orders from one country may perform poorly when the store begins to sell abroad.
+
+Data quality is therefore an engineering concern. Errors, gaps, and biases in the examples can reappear in the behavior of the model, where they are harder to see than in source code.
+
+## Why Machine Learning Advanced
+
+Many central ideas of ML are decades old. Their recent impact resulted from several developments that reinforced one another:
+
+- **Data at scale:** large digital datasets became available.
+- **Computing power:** specialized processors, such as GPUs and TPUs, accelerated training.
+- **Better algorithms:** deep learning architectures improved results on many tasks.
+- **Adoption:** models moved from research laboratories into production systems.
+
+The last item concerns software engineers most directly. A model in production needs interfaces, monitoring, security, and maintenance, like any other component.
+
+## What Is Generative AI?
+
+Much of traditional ML analyzes existing data. It classifies a message, estimates a price, or detects an anomaly. GenAI creates content: text, source code, images, audio, or video. It learns patterns from large collections of examples and uses them to produce new material with similar characteristics.
+
+The difference changes how we evaluate results. A classifier chooses among known answers, so we can count how often it is right. A generated requirement or function has no single correct form. Two different implementations may both be acceptable, and an implementation that looks acceptable may be wrong.
+
+Familiar systems include conversational assistants, such as ChatGPT, Gemini, and Claude; coding assistants, such as GitHub Copilot; and image generators, such as Midjourney and Stable Diffusion. Products and their names change quickly. The distinction between analyzing and creating is more durable.
+
+## What This Means for Software Engineering
+
+GenAI matters to software engineers because much of their work consists of producing and transforming artifacts: requirements, designs, code, tests, and documentation. All of them can be drafted by a generative system, as Section 1.3 discussed.
+
+The benefits depend on the task. Section 1.3 also described a controlled experiment in which developers finished one task 55.8% faster with AI assistance and a study in which experienced developers took 19% longer. Neither number is a general rate. A prototype produced in a few hours, likewise, shows that an idea is feasible, not that a system is ready.
+
+The main risks follow from how the technology works. Generated content can be incorrect while sounding convincing. Generated code can contain vulnerabilities. People can accept artifacts they have not verified. The next sections explain where these behaviors come from, so that evaluation can target the likely problems.
+
+::: {.callout-important title="Key takeaways"}
+- **AI is the broad field.** It covers any system that performs tasks associated with human intelligence.
+- **Machine learning learns from data.** Patterns come from examples instead of handwritten rules.
+- **Generative AI creates content.** Its outputs need evaluation, because plausible is not the same as correct.
+- **The right tool depends on the problem.** A known, stable rule may need no AI at all.
+:::
+
+## Reflection: Choosing the Right Kind of System
+
+1. List three systems you use that contain AI. For each one, say whether it is generative and what evidence supports your answer.
+2. Choose one BlueVelvet feature. Would you implement it with explicit rules, with machine learning, or with generative AI? Justify your choice.
+3. What data would you need to train a model that detects fraudulent orders? What could go wrong if the data came from a single year?
+4. Why is it harder to evaluate a generated requirement than the result of a spam filter?

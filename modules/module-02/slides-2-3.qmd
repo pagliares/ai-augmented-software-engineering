@@ -1,0 +1,717 @@
+---
+pagetitle: "Module 2 · Lesson 2.3 · Tokens, Context Windows, and Embeddings"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-2-3.pdf) · [Course website](../../index.html)
+:::
+
+## Tokens, Context<br>Windows and<br>Embeddings {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-2-3/office-displays.jpg){alt="Office team working with translucent displays"}
+:::
+
+Core concepts behind modern LLMs — how language becomes data, how models process it, and why it matters for AI-augmented software engineering.
+
+## Why LLMs Cannot<br>Read Text Directly {.photo-left}
+
+::: {.photo}
+![](images/lesson-2-3/binary-chip.jpg){alt="Binary digits rising from a processor"}
+:::
+
+:::: {.cards .two}
+::: {.card}
+### Computers speak numbers
+Raw text is meaningless to a processor — everything must be numeric.
+:::
+
+::: {.card}
+### Multiple transformations
+Text → Tokens → Embeddings → Inference
+:::
+
+::: {.card .wide}
+### Two key steps
+Tokens handle vocabulary. Embeddings handle meaning.
+:::
+::::
+
+## What Is a Token? {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-2-3/letter-blocks.jpg){alt="Row of wooden blocks with letters"}
+
+:::::: {.item}
+A **token** is the fundamental unit an LLM processes: a whole word, a piece of a word, or a single character.
+::::::
+
+:::::::
+
+:::: {.arrows .three}
+::: {.item}
+### Words or word fragments
+:::
+
+::: {.item}
+### Special characters & punctuation
+:::
+
+::: {.item}
+### The atomic building block of LLM input
+:::
+::::
+
+## Examples of Tokens {.compact}
+The same text can be tokenized in different ways depending on the model.
+
+::::::: {.split}
+:::: {.cards}
+::: {.card}
+### Input Text
+[Software Engineering]{.tok}
+:::
+
+::: {.card}
+### Tokenization A
+[Software]{.tok} · [Engineering]{.tok}
+:::
+
+::: {.card}
+### Tokenization B
+[Soft]{.tok} · [ware]{.tok} · [Engine]{.tok} · [ering]{.tok}
+:::
+::::
+:::::: {.item}
+::: {.info}
+Tokenization strategy is model-specific. The same prompt can produce a different token count depending on which LLM you use — directly affecting cost and context usage.
+:::
+
+Rare words and technical jargon are often split into sub-word fragments. Common words typically remain whole.
+::::::
+
+:::::::
+
+## Why Tokenization Exists
+
+:::: {.icons .two}
+::: {.item}
+![](images/icons/arrows-angle-contract.svg)
+
+### Vocabulary compression
+Fewer unique tokens than unique words — keeps the model's vocabulary manageable
+:::
+
+::: {.item}
+![](images/icons/globe.svg)
+
+### Multilingual support
+Sub-word tokenization handles many languages from a shared vocabulary
+:::
+
+::: {.item}
+![](images/icons/gem.svg)
+
+### Rare word handling
+Unknown words are decomposed into known fragments — no word is truly unseen
+:::
+
+::: {.item}
+![](images/icons/cpu.svg)
+
+### Training scalability
+Fixed vocabulary size makes training feasible on massive corpora
+:::
+::::
+
+## From Text to Tokens
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/keyboard.svg)
+
+### User Prompt
+:::
+
+::: {.item}
+![](images/icons/scissors.svg)
+
+### Tokenization
+:::
+
+::: {.item}
+![](images/icons/hash.svg)
+
+### Token IDs
+:::
+
+::: {.item}
+![](images/icons/cpu.svg)
+
+### Model Processing
+:::
+::::
+
+Every LLM interaction begins with this pipeline. Text is converted to numeric token IDs before the model ever sees it — the model operates entirely on sequences of numbers, never raw text.
+
+## Tokens and Cost {.photo-left .compact}
+
+::: {.photo}
+![](images/lesson-2-3/coins.jpg){alt="Stack of coins beside a laptop"}
+:::
+
+:::: {.cards}
+::: {.card}
+### Input tokens
+Your prompt, instructions, and documents all count
+:::
+
+::: {.card}
+### Output tokens
+Every generated token costs too — verbose responses add up
+:::
+::::
+
+::: {.warn}
+Larger prompts = higher cost. Efficient prompt design is a real engineering skill — especially at scale.
+:::
+
+Most commercial LLM APIs charge per token. Understanding tokenization helps you write smarter, leaner prompts.
+
+## What Is a Context Window? {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-2-3/dark-window.jpg){alt="Light entering a dark room through a window"}
+
+:::::: {.item}
+The **context window** is the model's working memory — everything it can see and reason about in a single interaction.
+::::::
+
+:::::::
+
+:::: {.cards .five}
+::: {.card .bar}
+### Your messages
+:::
+
+::: {.card .bar}
+### Conversation history
+:::
+
+::: {.card .bar}
+### System instructions
+:::
+
+::: {.card .bar}
+### Uploaded documents
+:::
+
+::: {.card .bar}
+### Generated responses
+:::
+::::
+
+## Understanding Context Windows {.compact}
+
+::: {.big}
+100,000 tokens
+:::
+
+A model with a 100K context window must fit *all of the following* within that limit simultaneously:
+
+:::: {.cards .three-two .with-icons .row-icons}
+::: {.card}
+![](images/icons/chat-dots.svg)
+
+### User messages
+:::
+
+::: {.card}
+![](images/icons/clock-history.svg)
+
+### Chat history
+:::
+
+::: {.card}
+![](images/icons/gear.svg)
+
+### System prompt
+:::
+
+::: {.card}
+![](images/icons/file-text.svg)
+
+### Uploaded docs
+:::
+
+::: {.card}
+![](images/icons/stars.svg)
+
+### AI responses
+:::
+::::
+
+Window sizes vary by model. Many current models accept more, up to about a million tokens.
+
+## Why Context<br>Windows Matter {.photo-left}
+
+::: {.photo}
+![](images/lesson-2-3/file-cabinet.jpg){alt="Overflowing file cabinet"}
+:::
+
+:::: {.steps}
+::: {.item}
+### Long conversations exhaust context fast
+Every message back and forth consumes tokens from the shared budget
+:::
+
+::: {.item}
+### Large documents push limits
+Large codebases or specs may not fit in one window
+:::
+
+::: {.item}
+### Context limits shape AI behavior
+What the model can't see, it can't reason about
+:::
+::::
+
+## Context Windows in<br>Software Engineering {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-2-3/programmer-night.jpg){alt="Programmer at night in front of two monitors"}
+
+:::::: {.item}
+Context windows directly constrain how much of a software system an AI can analyze at once.
+
+:::: {.ruled}
+::: {.item}
+[01]{.number}
+
+### Analyzing source code
+:::
+
+::: {.item}
+[02]{.number}
+
+### Reviewing pull requests
+:::
+
+::: {.item}
+[03]{.number}
+
+### Understanding requirements
+:::
+
+::: {.item}
+[04]{.number}
+
+### Summarizing architecture docs
+:::
+
+::: {.item}
+[05]{.number}
+
+### Recovering legacy systems
+:::
+::::
+::::::
+
+:::::::
+
+## The Challenge of Large Systems
+
+::: {.note}
+Case Study: **BlueVelvet Music Store**
+:::
+
+A real-world project accumulates many artifacts — each consuming tokens when passed to an LLM.
+
+:::: {.cards .three-two .with-icons .row-icons}
+::: {.card}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+:::
+
+::: {.card}
+![](images/icons/building.svg)
+
+### Architecture
+:::
+
+::: {.card}
+![](images/icons/code-slash.svg)
+
+### Source code
+:::
+
+::: {.card}
+![](images/icons/journal-check.svg)
+
+### Tests
+:::
+
+::: {.card}
+![](images/icons/journal-text.svg)
+
+### Documentation
+:::
+::::
+
+## Brownfield Challenges {.compact}
+
+::::::: {.split .photo-wide}
+![](images/lesson-2-3/old-server-room.jpg){alt="Aging server room with tangled cables"}
+
+:::::: {.item}
+::: {.note}
+Case Study: **Sparkling Waters Hostel**
+:::
+
+Legacy systems compound the context problem — missing docs, undocumented decisions and, in larger systems, sprawling codebases.
+
+**AI tools must intelligently select what context to include.**
+::::::
+
+:::::::
+
+:::: {.cards .four}
+::: {.card .bar}
+Legacy source code across many files
+:::
+
+::: {.card .bar}
+Existing architecture (partially documented)
+:::
+
+::: {.card .bar}
+Historical decisions with no rationale
+:::
+
+::: {.card .bar}
+Documentation gaps everywhere
+:::
+::::
+
+## What Is an<br>Embedding? {.photo-left}
+
+::: {.photo}
+![](images/lesson-2-3/vector-clusters.jpg){alt="Clusters of points in a three-dimensional space"}
+:::
+
+:::: {.cards .two}
+::: {.card}
+### Numerical meaning
+Text → high-dimensional vector that encodes semantic content
+:::
+
+::: {.card}
+### Similarity by distance
+Similar concepts produce vectors that are close together in space
+:::
+
+::: {.card .wide}
+### Foundation for retrieval
+Enables finding related content without exact keyword matching
+:::
+::::
+
+## From Tokens to Embeddings
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Text
+:::
+
+::: {.item}
+![](images/icons/hash.svg)
+
+### Tokens
+:::
+
+::: {.item}
+![](images/icons/share.svg)
+
+### Embeddings
+:::
+
+::: {.item}
+![](images/icons/cpu.svg)
+
+### LLM Processing
+:::
+::::
+
+Tokens are discrete IDs. Inside the LLM, each one becomes a dense vector that encodes *meaning*, which lets the model work with relationships between concepts, not just symbols.
+
+::: {.note}
+For search, separate **embedding models** turn whole passages into a single vector.
+:::
+
+## Understanding Semantic Similarity {.compact}
+
+::::::: {.split}
+::: {.fan}
+[Similar Meaning]{.core}
+[Customer]{.node}
+[Buyer]{.node}
+[Client]{.node}
+:::
+
+:::::: {.item}
+### Different words. Related meaning.
+"Customer," "Buyer," and "Client" are close in meaning. Embeddings reflect this — their vectors are geometrically close.
+
+> Embeddings capture relationships that go far beyond exact wording or spelling.
+
+This helps systems match intent, not just keywords. Close does not mean identical: in your project, each term may have its own definition.
+::::::
+
+:::::::
+
+## Embeddings Enable<br>Semantic Search {.compact}
+
+::::::: {.split .wide-photo}
+:::: {.cards}
+::: {.card}
+### Keyword Search
+Matches **exact words**. Precise for names and codes, but miss a synonym → miss the result.
+:::
+
+::: {.card}
+### Semantic Search
+Matches **meaning**. Looks for what you meant, not just what you typed.
+:::
+::::
+![](images/lesson-2-3/magnifier-network.jpg){alt="Magnifying glass over a network of connected points"}
+
+:::::::
+
+## Embeddings and RAG {.compact}
+**Retrieval-Augmented Generation (RAG)** fetches relevant knowledge, often with embeddings, before generating a response.
+
+:::: {.process .four}
+::: {.item}
+![](images/icons/question-circle.svg)
+
+### Question
+:::
+
+::: {.item}
+![](images/icons/share.svg)
+
+### Embedding Search
+:::
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Retrieve Docs
+:::
+
+::: {.item}
+![](images/icons/chat-square-text.svg)
+
+### LLM Response
+:::
+::::
+
+Instead of relying solely on training data, RAG retrieves current, project-specific knowledge — which can improve accuracy and grounding when the right documents are found.
+
+## Why Software Engineers<br>Should Care {.photo-right .compact}
+
+::: {.photo}
+![](images/lesson-2-3/workstation.jpg){alt="Programmer at a workstation at night"}
+:::
+
+:::: {.icons}
+::: {.item}
+![](images/icons/database.svg)
+
+### RAG systems
+Power AI tools that retrieve project-specific knowledge on demand
+:::
+
+::: {.item}
+![](images/icons/search.svg)
+
+### AI search engines
+Find relevant docs, functions, or patterns semantically — not just by filename
+:::
+
+::: {.item}
+![](images/icons/book.svg)
+
+### Documentation assistants
+Surface the right spec or architecture decision when you need it most
+:::
+
+::: {.item}
+![](images/icons/tools.svg)
+
+### Knowledge bases & dev tools
+IDE plugins, code review assistants, and onboarding tools can use embeddings
+:::
+::::
+
+## Putting Everything Together {.compact}
+
+:::: {.process}
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Text
+:::
+
+::: {.item}
+![](images/icons/hash.svg)
+
+### Tokens
+:::
+
+::: {.item}
+![](images/icons/share.svg)
+
+### Embeddings
+:::
+
+::: {.item}
+![](images/icons/cpu.svg)
+
+### LLM
+:::
+
+::: {.item}
+![](images/icons/chat-square-text.svg)
+
+### Generated Output
+:::
+::::
+
+:::: {.cards .three}
+::: {.card}
+### Tokens
+Enable computation — break text into processable numeric units
+:::
+
+::: {.card}
+### Context Window
+Controls scope — limits how much the model can consider at once
+:::
+
+::: {.card}
+### Embeddings
+Capture meaning — represent concepts as comparable vectors in space
+:::
+::::
+
+## Looking Ahead
+[NEXT LESSON]{.tag}
+
+### Reasoning Models, Hallucinations and Limitations
+
+:::: {.cards .three-two .numbered-cards}
+::: {.card}
+### Chain-of-thought reasoning
+:::
+
+::: {.card}
+### Hallucinations — causes and mitigation
+:::
+
+::: {.card}
+### Knowledge cutoffs
+:::
+
+::: {.card}
+### Tool use and function calling
+:::
+
+::: {.card}
+### Practical limitations of LLMs
+:::
+::::
+
+## Key Takeaways {.compact}
+
+:::: {.cards .two .with-icons}
+::: {.card}
+![](images/icons/box.svg)
+
+### LLMs process tokens
+Not raw text — everything is transformed into numeric sequences first
+:::
+
+::: {.card}
+![](images/icons/window.svg)
+
+### Context windows set limits
+Working memory is finite — smart context management is essential
+:::
+
+::: {.card}
+![](images/icons/share.svg)
+
+### Embeddings encode meaning
+Semantic similarity enables retrieval beyond keyword matching
+:::
+
+::: {.card}
+![](images/icons/rocket-takeoff.svg)
+
+### Foundation for modern AI systems
+RAG, semantic search, and many AI dev tools build on these primitives
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right}
+
+::: {.photo}
+![](images/lesson-2-3/discussion-table.jpg){alt="Colleagues talking around a table with laptops"}
+:::
+
+:::: {.cards}
+::: {.card .outline}
+Why might a **large context window** be useful when working with a real software project?
+:::
+
+::: {.card .outline}
+What **challenges arise** when asking an AI to analyze a large, legacy codebase?
+:::
+
+::: {.card .outline}
+When are **embeddings more useful** than simple keyword matching for search?
+:::
+
+::: {.card .outline}
+How might **RAG** improve AI-assisted software engineering in your current work?
+:::
+::::
