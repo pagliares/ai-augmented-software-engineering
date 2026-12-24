@@ -11,7 +11,7 @@ Two instructor-led examples are revisited throughout the modules. Students apply
 
 **BlueVelvet Music Store (greenfield)** is a new e-commerce application whose selected, prioritized features will be developed from scratch.
 
-**Sparkling Waters Hostel (brownfield)** is an existing hostel management and reservation system developed using Spring Boot and front-end technologies, including HTML, CSS, JavaScript, and Bootstrap. [See the source code on GitHub](https://github.com/pagliares/ai-augmented-software-engineering/tree/main/running-examples/sparkling-waters-hostel).
+**Sparkling Waters Hostel (brownfield)** is an existing hostel management system developed using Spring Boot and front-end technologies, including HTML, CSS, JavaScript, and Bootstrap. [See the source code on GitHub](https://github.com/pagliares/ai-augmented-software-engineering/tree/main/running-examples/sparkling-waters-hostel).
 
 ## Milestones
 
