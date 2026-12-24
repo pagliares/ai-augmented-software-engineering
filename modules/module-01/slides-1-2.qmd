@@ -245,8 +245,8 @@ Popularized AI-assisted inline code completion
 ::: {.item}
 ![](images/lesson-1-2/tool-cursor.jpg){width="100%" alt="Monitor with an AI-native code editor"}
 
-### Cursor
-Introduced AI-native development workflows
+### Grok Build
+Formerly Cursor: introduced AI-native development workflows
 :::
 
 ::: {.item}

@@ -93,7 +93,7 @@ This is particularly relevant when AI proposes an architecture. A recommendation
 ## Generative AI: Natural Language as a Development Interface
 GenAI adds a form of interaction in which developers describe a task using instructions, examples, code, and other context. A system can then propose an explanation, implementation, test suite, or design.
 
-This course illustrates this development through coding assistants such as GitHub Copilot, Cursor, Claude Code, and Codex. The broader shift concerns the kinds of assistance available: inline suggestions, conversational exploration, changes across files, and workflows that use development tools.
+This course illustrates this development through coding assistants such as GitHub Copilot, Grok Build (formerly Cursor), Claude Code, and Codex. The broader shift concerns the kinds of assistance available: inline suggestions, conversational exploration, changes across files, and workflows that use development tools.
 
 For example, a developer might ask an assistant to add product filtering to an application. The assistant may inspect relevant files, propose changes, and run tests. To evaluate the result, the developer must still establish the expected filtering behavior, inspect the changes, and assess whether the checks provide sufficient evidence.
 

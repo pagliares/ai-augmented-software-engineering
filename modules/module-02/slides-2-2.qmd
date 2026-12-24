@@ -142,7 +142,8 @@ DeepSeek — open weights, high performance, cost-efficient
 ::: {.card}
 ![](images/icons/cursor.svg)
 
-### Cursor
+### Grok Build
+Formerly Cursor
 :::
 
 ::: {.card}
@@ -534,7 +535,7 @@ Acts on outputs, observes results, iterates
 :::: {.arrows}
 ::: {.item}
 ### AI tools are now common
-Copilot, Cursor, and agents are part of many daily workflows
+Copilot, Grok Build, and agents are part of many daily workflows
 :::
 
 ::: {.item}
