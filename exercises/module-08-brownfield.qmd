@@ -1,0 +1,81 @@
+---
+title: "AI-Assisted Testing for Brownfield Development"
+subtitle: "Module 8 · Home exercise 8.10"
+---
+
+Record with tests what one part of your existing system does today, find an error that the tests do not notice, and use them to protect a small change. The tests and the change are the last part of Milestone 2, Implementation and Quality Assurance, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 34 minutes. **Work:** individually or with your project team. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), running, and an AI assistant. A free one is enough, in the editor or in a chat.
+
+## Steps
+
+### 1. Observe the system without AI (6 min)
+
+Choose **one operation** that is not protected by tests, such as a registration, a search, or a calculation. Create `brownfield/tests.md` with:
+
+- the operation, the files, and how many tests exist for it today;
+- **three observations** in the running system: one usual input, one that does not exist or is empty, and one strange input. For each one, write what you did and what the system answered;
+- one behavior that surprised you, or that you believe is wrong. Do not correct it now.
+
+Create a branch and commit the file before you use AI.
+
+If you chose Sparkling Waters, do not use the name of the guest, which was used in the demonstration. You could use the registration of the same guest twice, or the pages that each user can open in the front end.
+
+### 2. Record the present (9 min)
+
+Create `prompts/characterize.md`. Attach the files, and do **not** attach your observations. Your prompt must:
+
+- ask for **four or five characterization tests**, which record what the system does, and not what it should do;
+- ask for tests from the outside, through the address, the screen, or the public function, and not through internal details;
+- ask for `OBSERVE` where the result cannot be known by reading the code;
+- say that no other file may be changed.
+
+Run the tests on the **original** code. Replace each `OBSERVE` by the result that you saw. If a test fails, the test is wrong about the present: correct the test. Then compare the tests with your three observations, and add what is missing.
+
+Mark the strange behavior with a comment, such as `Current behavior, and probably not the desired one`. Commit the tests.
+
+If the system cannot be tested automatically, write five manual checks with the exact input and the observed result, and explain why.
+
+### 3. Test the tests (8 min)
+
+Think of **one error** that would harm a user, and ask the assistant for **two others that your tests would not notice**. For each one, write your prediction, put the error in the code, run the tests, and undo it.
+
+| Error introduced | My prediction | Which test failed? |
+|---|---|---|
+| | | |
+
+If no test noticed an error, make **one** test stronger, and try the same error again. Commit.
+
+### 4. Make a change and explain each red test (6 min)
+
+Choose one small change for the same operation. It can be the correction of the behavior that surprised you, or a new rule. Write the decision in one sentence, with what must stay as it is.
+
+Ask the assistant for the change, and say **not to change the tests**. Read the difference and run all the tests. For each red test, write one of these answers:
+
+- **decided:** the change was meant to do this. Update the test in the same commit, and mention the decision;
+- **regression:** something else broke. Correct the code;
+- **not requested:** the assistant changed something more. Undo that part.
+
+If no test turned red, write a test that fails without the change and passes with it.
+
+### 5. Record the activity (5 min)
+
+At the end of `prompts/characterize.md`, note the date, the tool, the model if shown, and one limitation of the prompts. Write in `brownfield/tests.md` how many tests exist now, and one part of the system that remains without protection.
+
+Then create `portfolio/08-brownfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, describe one behavior that you recorded and would not like to keep, and who can decide about it.
+
+## Before you finish
+
+- [ ] The three observations were committed before any use of AI.
+- [ ] The tests passed on the original code before any change, or the manual checks were recorded.
+- [ ] Three errors were introduced and undone, each one with a prediction.
+- [ ] Every red test after the change has an explanation.
+- [ ] No test was changed or disabled only to become green.
+
+You may discover that the change breaks more than you expected and decide not to make it. In that case, keep the tests and the reason, and the exercise is complete.
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential code to the assistant. Work in a branch or in a copy, and never test on a system that other people are using.
+:::
+
+[Module 8](../modules/module-08/index.qmd) · [Greenfield exercise](module-08-greenfield.qmd) · [All exercises](index.qmd)
