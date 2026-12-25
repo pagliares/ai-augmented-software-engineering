@@ -37,6 +37,8 @@ Durations are recording estimates.
 - **Lesson 11.4:** [slides](slides-11-4.qmd) · [PDF](slides-11-4.pdf){download="ai-augmented-se-lesson-11-4-slides.pdf"}
 - **Lesson 11.5:** [slides](slides-11-5.qmd) · [PDF](slides-11-5.pdf){download="ai-augmented-se-lesson-11-5-slides.pdf"}
 - **Lesson 11.6:** [slides](slides-11-6.qmd) · [PDF](slides-11-6.pdf){download="ai-augmented-se-lesson-11-6-slides.pdf"}
+- **Exercise 11.9:** [Agentic Workflows for Greenfield Development](../../exercises/module-11-greenfield.qmd)
+- **Exercise 11.10:** [Agentic Workflows for Brownfield Development](../../exercises/module-11-brownfield.qmd)
 - **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones
