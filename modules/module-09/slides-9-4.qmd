@@ -1,0 +1,1161 @@
+---
+pagetitle: "Module 9 · Lesson 9.4 · Productivity, Quality, Learning, and Skill Retention"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-9-4.pdf) · [Course website](../../index.html)
+:::
+
+## Productivity, Quality,<br>Learning, and<br>Skill Retention {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-9-4/night-lab.jpg){alt="Developers in a dark room with projections"}
+:::
+
+What AI changes in the work, in the software, and in the people who make it.
+
+## Does AI Make<br>Developers More<br>Productive? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-4/wide-screens.jpg){alt="Developer in front of three wide screens"}
+:::
+
+Many developers say yes:
+
+:::: {.cards}
+
+::: {.card}
+### Faster implementation
+:::
+
+::: {.card}
+### Less repetitive code
+:::
+
+::: {.card}
+### Quicker start in a new project
+:::
+::::
+
+::: {.note}
+They may be right. But feeling faster, writing faster, and **delivering** faster are three different things.
+:::
+
+## What Is Productivity? {.statement}
+
+::: {.headline}
+Value delivered ÷ time and effort
+:::
+
+It is not the number of lines, of commits, or of accepted suggestions. A day in which we removed 300 lines, or discovered that a feature was not necessary, can be the most productive of the month.
+
+::: {.info}
+The formula helps us to think, and not to calculate. Nobody has a unit for "value".
+:::
+
+## Beyond the Speed of Coding {.dense}
+
+:::: {.icons .two}
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Requirements
+Understanding and negotiating what to build
+:::
+
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Design
+Choosing a structure that can be maintained
+:::
+
+::: {.item}
+![](images/icons/bug.svg)
+
+### Debugging
+Finding and correcting the causes
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Testing
+Verifying the behavior
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Reviewing
+Reading what others, or the AI, wrote
+:::
+
+::: {.item}
+![](images/icons/tools.svg)
+
+### Maintaining
+Changing the software for years
+:::
+::::
+
+::: {.warn}
+If writing code is 30% of the work, making it **twice as fast** saves 15% of the total. If the review grows, it saves less.
+:::
+
+## Four Dimensions<br>Together {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-4/tall-pillars.jpg){alt="Tall pillars of a building"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Speed
+How long until it is delivered?
+:::
+
+::: {.card}
+### Quality
+Does it work, and is it safe?
+:::
+
+::: {.card}
+### Maintainability
+How much will the next change cost?
+:::
+
+::: {.card}
+### Understanding
+Who can explain it?
+:::
+::::
+
+::: {.note}
+The first appears on the same day. The last takes months to be missed. For this reason, we measure the first one too much.
+:::
+
+## What Experiments Say {.dense}
+
+| Study | Who and what | Result with AI |
+|---|---|---|
+| Peng et al., 2023 | One new and specific task | **55.8% faster** |
+| METR, 2025 | 16 experienced developers, 246 tasks in their own projects | **19% slower** |
+| METR, 2026 | Newer tools, two groups | 18% and 4% faster, and both may be zero |
+
+::: {.info}
+They do not contradict each other. The task, the person, the project, and the tool were different. "AI increases productivity by X%" is always an incomplete sentence.
+:::
+
+Sources: [Peng et al.](https://arxiv.org/abs/2302.06590), [METR 2025](https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf), [METR 2026](https://metr.org/blog/2026-02-24-uplift-update/). The authors of the last one consider its data unreliable.
+
+## The Feeling and the Clock {.dense}
+
+In the METR study of 2025, there are three answers to the same question:
+
+:::: {.figures}
+
+::: {.item}
+[24%]{.figure}
+
+### faster
+What they expected, before the tasks
+:::
+
+::: {.item}
+[20%]{.figure}
+
+### faster
+What they believed had happened, after the tasks
+:::
+
+::: {.item}
+[19%]{.figure}
+
+### slower
+What was measured
+:::
+::::
+
+::: {.warn}
+They were experienced, and were wrong about their own work. An opinion survey measures the **opinion**.
+:::
+
+## Where AI Helps Most {.dense}
+
+:::::: {.split .photo-wide}
+![](images/lesson-9-4/pink-waveform.jpg){alt="Laptop with lines of light"}
+
+::::: {.item}
+
+Repetitive tasks, with little ambiguity, and easy to check:
+
+:::: {.arrows}
+
+::: {.item}
+### Repetitive structure
+:::
+
+::: {.item}
+### Drafts of tests
+:::
+
+::: {.item}
+### Explanation of code
+:::
+
+::: {.item}
+### Drafts of documents
+:::
+
+::: {.item}
+### Exploring a library
+:::
+::::
+
+:::::
+::::::
+
+::: {.note}
+The third characteristic decides. If checking takes as long as doing, there was no gain.
+:::
+
+## What Depends on People {.dense}
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Negotiating Requirements
+Between people who want different things
+:::
+
+::: {.card .bar}
+### Choosing the Architecture
+With consequences that last for years
+:::
+
+::: {.card .bar}
+### Accepting Risks
+Somebody has to answer for them
+:::
+
+::: {.card .bar}
+### Approving
+With enough knowledge to refuse
+:::
+::::
+
+These tasks were rarely limited by the speed of typing, and AI does not remove their limit.
+
+## [BLUEVELVET]{.tag}<br>The Flow Changes, and the Phases Remain {.dense}
+
+| Phase | Before | With AI | What appears |
+|---|---|---|---|
+| Requirements | The team writes | AI drafts | Looking for invented rules |
+| Design | The team compares two options | AI proposes five | Discarding four |
+| Code | The team writes | AI writes most of it | Reading more than writing |
+| Tests | Few, at the end | Many, from the beginning | Checking the expected results |
+
+::: {.info}
+The last column is work too. It did not exist before, and it rarely appears in the promises.
+:::
+
+## Productivity Can<br>Be Misleading {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-4/clock-notes.jpg){alt="Clock among notes on a desk"}
+:::
+
+> Today, the AI generated 5,000 lines. In the next two weeks, the team corrected defects.
+
+Was the team more productive?
+
+:::: {.cards}
+
+::: {.card}
+### On Monday
+Yes, a lot
+:::
+
+::: {.card}
+### At the end of the month
+Probably not
+:::
+::::
+
+::: {.warn}
+The answer depends on **when we stop the clock**. Speed and result must be evaluated together.
+:::
+
+## Quality Is Part<br>of the Speed {.dense}
+
+:::::: {.split .photo-wide}
+![](images/lesson-9-4/broken-circuit.jpg){alt="Broken circuit board among wires"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### More defects
+:::
+
+::: {.item}
+### More rework
+:::
+
+::: {.item}
+### Slower changes
+:::
+
+::: {.item}
+### Less trust from the users
+:::
+::::
+
+:::::
+::::::
+
+::: {.note}
+Each item feeds the next one. The time that seemed to be saved returns as interruptions, with interest.
+:::
+
+## Measuring Quality {.dense}
+
+No number tells the whole story.
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Defects
+How many arrive at the users, and how serious they are
+:::
+
+::: {.card}
+### Coverage
+What the tests execute, and not what they verify
+:::
+
+::: {.card}
+### Maintainability
+How long a small change takes
+:::
+
+::: {.card}
+### Security
+Problems found, and time to correct them
+:::
+
+::: {.card}
+### Users
+Do they achieve what they came to do?
+:::
+::::
+
+::: {.warn}
+Every measure that becomes a target is improved, with or without improving the software. In Section 8.6, two suites with the same coverage noticed 1 and 3 of 4 errors.
+:::
+
+## Measuring the Effect of AI {.dense}
+
+| Dimension | A useful measure | A misleading measure |
+|---|---|---|
+| Speed | Time from the request to the use | Generated lines |
+| Effort | Hours of review and correction | Accepted suggestions |
+| Quality | Defects after the delivery | Number of tests |
+| People | What they say, and what they can explain | Hours of use of the tool |
+
+::: {.info}
+The SPACE framework recommends at least three dimensions, including the opinion of the people.
+:::
+
+Forsgren et al., [The SPACE of Developer Productivity](https://queue.acm.org/detail.cfm?id=3454124) (2021). The table is ours.
+
+## An Amplifier {.dense}
+
+The DORA report of 2025, with almost 5,000 participants, found that the adoption of AI is associated with:
+
+:::: {.cards .two}
+
+::: {.card}
+### More deliveries
+The throughput increases
+:::
+
+::: {.card}
+### More instability
+More deliveries need correction
+:::
+::::
+
+It describes the main role of AI as that of an **amplifier**: it makes good organizations better, and increases the problems of the others.
+
+::: {.warn}
+It is a survey: it shows what happens together, and not what causes what.
+:::
+
+[State of AI-assisted Software Development](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf), DORA, 2025.
+
+## The Experience<br>of the Developer {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-4/warm-laptop.jpg){alt="Smiling person with a laptop in warm light"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Confidence
+To enter an unknown subject
+:::
+
+::: {.card}
+### Creativity
+Time for what is difficult and interesting
+:::
+
+::: {.card}
+### Satisfaction
+Less repetitive work
+:::
+
+::: {.card}
+### Learning
+An explanation at any moment
+:::
+::::
+
+::: {.warn}
+The last one needs care. **Having access** to an explanation and **learning** are not the same.
+:::
+
+## Hidden Costs {.dense}
+
+:::::: {.split .photo-wide}
+![](images/lesson-9-4/magnifier.jpg){alt="Magnifying glass on a document with numbers"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .outline}
+### Review and correction
+:::
+
+::: {.card .outline}
+### Requests that had to be repeated
+:::
+
+::: {.card .outline}
+### Subscriptions and use
+:::
+
+::: {.card .outline}
+### Dependence on a service
+:::
+
+::: {.card .outline}
+### What people stop learning
+:::
+::::
+
+:::::
+::::::
+
+The first four appear in the hours or in the invoice. The last one does not appear anywhere.
+
+## Learning and Producing {.dense}
+
+A mathematics experiment, with almost a thousand high school students, separated the two:
+
+| | During the practice, with AI | In the exam, without AI |
+|---|---|---|
+| Common assistant | Grades **48% higher** | Grades **17% lower** than those of students who never had it |
+| Assistant that gives hints, and not the answers | Grades 127% higher | The loss was largely avoided |
+
+::: {.info}
+The students did not lack ability. They practiced something else: asking.
+:::
+
+Bastani et al., [Generative AI without guardrails can harm learning](https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html), PNAS, 2025.
+
+## And Among Programmers? {.dense}
+
+52 programmers learned a Python library that they did not know. Half of them could use an assistant.
+
+:::: {.cards .two}
+
+::: {.card}
+### 50%
+average in the test of those who used AI
+:::
+
+::: {.card}
+### 67%
+average of those who did not
+:::
+::::
+
+:::: {.cards .two}
+
+::: {.card .outline}
+### Time
+The difference was about two minutes, and not significant
+:::
+
+::: {.card .outline}
+### Where the difference was greatest
+In the questions about finding errors, which is what a reviewer needs
+:::
+::::
+
+::: {.note}
+It was a small study, with a task of about one hour, and a chat instead of an agent. It was made by a company that sells an assistant.
+:::
+
+Shen and Tamkin, [How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245) (2026), Anthropic. Preprint.
+
+## It Depends on How We Ask {.dense}
+
+In the same study, the way of using AI separated the results. The groups were small, from 2 to 7 people.
+
+:::::: {.split style="align-items: start"}
+::::: {.item}
+
+### Below 40% in the Test
+
+:::: {.arrows}
+
+::: {.item}
+### Delegating everything
+:::
+
+::: {.item}
+### Beginning alone, and delegating more and more
+:::
+
+::: {.item}
+### Asking the AI to find each error
+:::
+::::
+
+:::::
+::::: {.item}
+
+### 65% or More
+
+:::: {.arrows}
+
+::: {.item}
+### Asking about concepts, and writing the code
+:::
+
+::: {.item}
+### Asking for the code **with** the explanation
+:::
+
+::: {.item}
+### Generating, and then asking until understanding
+:::
+::::
+
+:::::
+::::::
+
+::: {.success}
+The three on the right also used AI. The difference was who did the **thinking**.
+:::
+
+## What May Become Weaker {.dense}
+
+:::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/code-slash.svg)
+
+### Writing
+Beginning a program from an empty page
+:::
+
+::: {.card}
+![](images/icons/bug.svg)
+
+### Debugging
+Forming a hypothesis, and testing it
+:::
+
+::: {.card}
+![](images/icons/book.svg)
+
+### Reading
+Following code that nobody summarized
+:::
+
+::: {.card}
+![](images/icons/lightbulb.svg)
+
+### Imagining
+Having a second idea, different from the first
+:::
+::::
+
+::: {.warn}
+The four are necessary to **review** what the AI makes. If they disappear, the control disappears with them.
+:::
+
+It is the irony of Lesson 9.1: the more we delegate, the more the difficult cases depend on a skill that we practice less.
+
+## Keeping the Skill {.dense}
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Try first
+Ten minutes alone, before the first question
+:::
+
+::: {.card}
+### Predict before executing
+"I think that it will return an empty list"
+:::
+
+::: {.card}
+### Ask for hints
+"Do not give the code. Which concept am I missing?"
+:::
+
+::: {.card}
+### Explain without looking
+To a colleague, or on paper
+:::
+
+::: {.card}
+### Do without AI, sometimes
+One small task per week, from beginning to end
+:::
+::::
+
+::: {.info}
+They are not a punishment. Pilots practice manual flight, and musicians practice scales.
+:::
+
+## Two Requests, Two Results {.dense}
+
+:::::: {.split style="align-items: start"}
+::::: {.item}
+
+### To Deliver
+
+```
+Write a method that finds the
+guests with repeated e-mails.
+```
+
+::: {.warn}
+In two minutes, there is a method.
+:::
+
+:::::
+::::: {.item}
+
+### To Learn
+
+```
+I want to find guests with repeated
+e-mails. My idea is to compare each
+one with all the others.
+Do not write code. What is the
+problem with my idea when there
+are 50,000 guests?
+```
+
+::: {.success}
+In ten minutes, there is a method, and a reason.
+:::
+
+:::::
+::::::
+
+Both are legitimate. The problem is to use the first **believing** that we are doing the second.
+
+## Not Everything Has to Be Remembered {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Can be delegated
+The syntax of a configuration file. The order of the parameters. The format of a date
+:::
+
+::: {.card}
+### Must remain ours
+How data moves in the system. Why a design was chosen. How to find the cause of a failure
+:::
+::::
+
+::: {.note}
+The question is not "can the AI do this?". It is "**could I notice** if the AI did it wrong?"
+:::
+
+For those who are beginning, the second list is longer. What an experienced person delegates may be what a student needs to do ten times.
+
+## The Cycle of Quality
+
+:::: {.cycle}
+
+::: {.item .card}
+### AI Generates
+A small part
+:::
+
+::: {.item .card}
+### Person Reviews
+And learns with what they read
+:::
+
+::: {.item .card}
+### Tests Verify
+Today, and in every change
+:::
+
+::: {.item .card}
+### Use Shows
+What nobody had imagined
+:::
+::::
+
+## Sustainable Productivity {.dense}
+
+:::: {.roadmap .straight}
+
+::: {.item}
+![](images/icons/building.svg)
+
+### Clear architecture
+:::
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Useful documentation
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Automated tests
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Code review
+:::
+
+::: {.item}
+![](images/icons/recycle.svg)
+
+### Payment of the technical debt
+:::
+::::
+
+AI helps with all of them, and does not replace any. They are what allows the speed of the first month to exist in the twelfth.
+
+## [SPARKLING WATERS]{.tag}<br>Did It Improve? {.dense}
+
+In one week, with AI, the team refactored two classes, created thirty tests, and documented the system.
+
+:::: {.cards .two}
+
+::: {.card}
+### What the report says
+2 classes, 30 tests, 12 pages
+:::
+
+::: {.card}
+### What we should ask
+Does the next change take less time? Would the tests notice an error? Can somebody besides the author explain the code?
+:::
+::::
+
+::: {.warn}
+The first column can be filled in on Friday. The second requires waiting for the next change, and **measuring it**.
+:::
+
+The numbers are illustrative.
+
+## The Team {.dense}
+
+:::::: {.split .photo-wide}
+![](images/lesson-9-4/dashboard-room.jpg){alt="Team in front of a screen with charts"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card}
+### Common Rules
+And not one for each person
+:::
+
+::: {.card}
+### Shared Requests
+What worked is in the repository
+:::
+
+::: {.card}
+### Conversations
+AI answers questions that used to begin a friendship
+:::
+::::
+
+:::::
+::::::
+
+::: {.info}
+A beginner who asks only the AI does not disturb anybody, and nobody discovers what they do not know. Preserve the moments of working together.
+:::
+
+## Metrics of the Team {.dense}
+
+:::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/clock-history.svg)
+
+### Time of a Feature
+From the request to the use
+:::
+
+::: {.card}
+![](images/icons/eye.svg)
+
+### Time of Review
+Waiting, and reading
+:::
+
+::: {.card}
+![](images/icons/bug.svg)
+
+### Defects Found Before
+By tests and reviews
+:::
+
+::: {.card}
+![](images/icons/arrow-repeat.svg)
+
+### Errors That Returned
+What worked, and stopped working
+:::
+
+::: {.card}
+![](images/icons/wrench.svg)
+
+### Time to Recover
+From the failure to the correction
+:::
+::::
+
+::: {.danger}
+Use them to improve the process, and never to compare people. A person who is measured by lines will produce lines.
+:::
+
+## Continuous Improvement {.dense}
+
+Once a month, look at one real task and ask:
+
+:::: {.cycle}
+
+::: {.item .card}
+### Did we save time?
+Including the review
+:::
+
+::: {.item .card}
+### Did the quality improve?
+Or only the quantity?
+:::
+
+::: {.item .card}
+### Was there rework?
+What caused it?
+:::
+
+::: {.item .card}
+### What did we learn?
+And what will we change?
+:::
+::::
+
+## Responsibilities<br>That Remain {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-4/whiteboard-man.jpg){alt="Person writing on a whiteboard"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### AI can
+Speed up tasks, reduce repetition, and suggest alternatives
+:::
+
+::: {.card}
+### People must
+Define what success is, measure it, balance speed and quality, and take care of the **people** of the team
+:::
+::::
+
+::: {.note}
+Including those who are beginning. If the simple tasks go to the AI, somebody must decide how the next experts will learn.
+:::
+
+## A Common Misconception {.dense}
+
+> Generating code faster always means being more productive.
+
+:::: {.cards .two}
+
+::: {.card}
+### Quality
+Does it work well?
+:::
+
+::: {.card}
+### Maintainability
+Can it change?
+:::
+
+::: {.card}
+### Reliability
+Does it continue to work?
+:::
+
+::: {.card}
+### Value
+Did anyone need it?
+:::
+::::
+
+::: {.info}
+If the last answer is "no", the speed only made us arrive earlier at the wrong place.
+:::
+
+## Principles for Sustainable Work {.dense}
+
+:::: {.ruled}
+
+::: {.item}
+### Automate What Is Repetitive
+And easy to check
+:::
+
+::: {.item}
+### Review What Was Generated
+According to the risk
+:::
+
+::: {.item}
+### Protect the Quality
+The rules are the same for people and for AI
+:::
+
+::: {.item}
+### Measure Results
+And not the use of the tool
+:::
+
+::: {.item}
+### Reserve Time to Learn
+In the plan, and not in what remains of the day
+:::
+::::
+
+## Along the Modules {.dense}
+
+AI took part in every phase, and people were necessary in all of them.
+
+:::: {.thumbs}
+
+::: {.item}
+![](images/lesson-9-4/requirements-document.jpg){alt="Requirements document with notes"}
+
+### Requirements
+Validating the need
+:::
+
+::: {.item}
+![](images/lesson-9-4/architecture-board.jpg){alt="Architecture diagram on a whiteboard"}
+
+### Architecture
+Deciding and recording
+:::
+
+::: {.item}
+![](images/lesson-9-4/typing-hands.jpg){alt="Hands on a laptop with code"}
+
+### Programming
+Reading and understanding
+:::
+
+::: {.item}
+![](images/lesson-9-4/test-results.jpg){alt="Monitor with test results"}
+
+### Testing
+Knowing what to expect
+:::
+
+::: {.item}
+![](images/lesson-9-4/docs-laptop.jpg){alt="Laptop with documentation"}
+
+### Documentation
+Checking against reality
+:::
+
+::: {.item}
+![](images/lesson-9-4/pair-review.jpg){alt="Two people reviewing code"}
+
+### Review
+Being able to say no
+:::
+::::
+
+## Key Takeaways {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-9-4/compass.jpg){alt="Compass on a wooden table"}
+:::
+
+:::: {.arrows}
+
+::: {.item}
+### Productivity is value, and not volume
+:::
+
+::: {.item}
+### The experiments give **different** answers. Measure your own work
+:::
+
+::: {.item}
+### We are bad judges of our own speed
+:::
+
+::: {.item}
+### AI can increase the grade of today and reduce the learning
+:::
+
+::: {.item}
+### Asking to understand preserves the skill that the **control** needs
+:::
+::::
+
+## Conclusion {.dense}
+
+:::::: {.split .photo-wide}
+![](images/lesson-9-4/boardroom.jpg){alt="Presentation in a meeting room"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .bar}
+### AI can improve productivity
+When it is used with intention, and measured
+:::
+
+::: {.card .bar}
+### Productivity and quality go together
+And are evaluated together
+:::
+
+::: {.card .bar}
+### Learning is part of the work
+And needs a place in it
+:::
+::::
+
+:::::
+::::::
+
+## [END OF MODULE 9]{.tag}<br>What Remains Ours {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-4/night-team.jpg){alt="Team working at night around a table"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Models of collaboration
+The level belongs to the task
+:::
+
+::: {.card}
+### Approval and control
+Understand, direct, stop, and undo
+:::
+
+::: {.card}
+### Vibe coding
+Good for sketches, dangerous for what stays
+:::
+
+::: {.card}
+### Productivity and skill
+Measure the result, and take care of the learning
+:::
+::::
+
+Module 10 begins the study of AI agents. The more they can do alone, the more important these four subjects become.
+
+## Open Floor Discussion {.dense}
+
+:::: {.cards .two}
+
+::: {.card .outline}
+### Measuring success
+How would you know, in six months, whether AI helped your team?
+:::
+
+::: {.card .outline}
+### Speed and quality
+When is it acceptable to deliver something worse, earlier?
+:::
+
+::: {.card .outline}
+### Your skill
+What could you do a year ago that you would not do today without AI? Does it matter?
+:::
+
+::: {.card .outline}
+### The next experts
+If AI does the tasks of beginners, how does somebody stop being a beginner?
+:::
+::::

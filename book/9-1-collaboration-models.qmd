@@ -1,0 +1,148 @@
+---
+title: "9.1 Models of Human–AI Collaboration in Software Engineering"
+subtitle: "Chapter 9 · Human–AI Collaboration and Developer Control"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 9](../modules/module-09/index.qmd).
+
+Imagine two teams that ask an assistant for the same feature, on the same day, with the same tool. Both receive code that works. The first divided the task, read each part, and rejected one of them. The second opened the screen, liked it, and published it.
+
+A month later, a defect appears. The first team finds it in twenty minutes. The second asks the assistant what the system does.
+
+The example is fictional, but the difference is familiar. It was not in the tool, and not even in the code. It was in the **collaboration**: who decided, who checked, and who understood. This section gives names to the possible arrangements, so that we can choose one instead of falling into it.
+
+## Four Questions
+
+Section 6.1 compared the tools by how much they do before a person looks. Now we look at the same scene from the side of the person. A **model of collaboration** answers four questions:
+
+1. Who decides **what** will be done?
+2. Who decides **how**?
+3. Who **checks** the result, and against which reference?
+4. Who will be able to **explain** it later, without asking the assistant again?
+
+The fourth is the easiest to forget. When the answer is "nobody", nothing fails on that day. The bill arrives with the first difficult change.
+
+## Five Levels of Assistance
+
+@tbl-assistance-levels describes five common arrangements. The limits between them are not exact, and most tools offer several.
+
+| Level | The person | The AI | What must be reviewed |
+|:---|:---|:---|:---|
+| 1. Suggestion | Writes the code | Completes the line | A few lines, immediately |
+| 2. Conversation | Asks and decides | Explains and proposes | An answer or an excerpt |
+| 3. Pair | Directs each step | Executes each step | One small change at a time |
+| 4. Delegation | Defines the task and accepts the result | Plans, edits, and tests | A plan and a complete change |
+| 5. Supervision | Defines rules and handles exceptions | Works on several tasks | Results, samples, and alerts |
+
+: Levels of assistance {#tbl-assistance-levels tbl-colwidths="[18,27,25,30]"}
+
+Going down the table, the request becomes shorter and the review becomes longer. The typing disappears, and what remains is deciding and judging.
+
+At the level of **suggestion**, the programmer already has a plan and the AI only types faster. The risk is small and frequent: accepting a line that looks like the one we wanted. In a **conversation**, nothing changes in the project until we carry the answer to the code. The assistant sees only what we show it, and a correct answer may be wrong for our case.
+
+The **pair** borrows its name from pair programming, in which one person drives, writing the code, and the other navigates, looking ahead and asking questions. With an assistant, both arrangements are possible. The AI can drive, while we say the next step and read each change. Or we can drive, while it looks for what we forgot. The first is more comfortable when we know the subject and there is a lot to type. The second is better when we want to learn.
+
+**Delegation** treats the task as we would for a colleague who has just arrived: an objective, limits, and criteria. A good delegation also says where the autonomy ends:
+
+```text
+Objective: guests can be searched by last name.
+Limits:    only the back end; no new dependency.
+Criteria:  the four in the attached issue.
+Stop and ask if: the database needs to change.
+```
+
+Finally, in **supervision**, several agents work at the same time and one person follows them. What limits this level is not the machine. Five agents produce five changes that somebody must understand. If the capacity of review does not grow together with the production, the queue only changes its place. Chapters 10 and 11 return to agents.
+
+## What This Partner Does Not Have
+
+The word "pair" is useful, and it can mislead. An assistant differs from a human partner in some important ways.
+
+It rarely disagrees. A good colleague says "are you sure?" without being invited, while the assistant tends to follow the direction that we gave. If you want objections, ask for them. It also does not know the history of the project, except for what is written. The reason for a strange line may be in the memory of a person who works in another room. And it does not answer for the result, as we saw in Section 7.5. The commit has your name.
+
+There is one more difference, which does not appear in the code. When two people program together, both learn, and the team becomes less dependent on each one. An hour with an assistant can produce the same code without this effect.
+
+## In, On, or Outside the Loop
+
+Another way of describing the collaboration is by the position of the person. Kief Morris distinguishes three ([Morris, 2026](https://www.martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html)).
+
+**In the loop**, the person inspects each result before the work continues. **Outside the loop**, the person says what they want, looks at the final result, and leaves everything in the middle to the agent. **On the loop**, the person takes care of what guides the agent: the instructions, the tests, the limits, and the automatic checks.
+
+The third position is often misunderstood as looking from far away. It is quite active. Suppose that an agent creates a controller that accesses the database directly, against the architecture of the team. In the loop, we correct the controller. On the loop, we also ask why the agent could do this, and we add a rule that the build verifies. The next ten controllers will be better, and nobody will need to remember.
+
+It is not a competition between the three. A new rule about payment deserves a person in the loop. Fifty similar changes, protected by good tests, can be conducted from outside of each one. For a prototype that will exist for an afternoon, being outside may be reasonable. Section 9.3 studies this last case.
+
+## The Level Belongs to the Task
+
+It is common to hear "I am at the level of agents" or "our company is at level 4", as if it were a rank. The level is better understood as a choice for each task. Five questions help:
+
+- **Can it be undone?** A text on a page, yes. An e-mail to a thousand customers, no.
+- **Who is harmed by an error?** Nobody, the team, or the public.
+- **How easy is it to check?** A sum is easy. A problem that appears only with two simultaneous users is not.
+- **Do I know the subject?** Without knowledge, I can read the result, and I cannot judge it.
+- **Do I need to learn this?** If so, delegating has a cost that will not appear in the delivery. Section 9.4 returns to it.
+
+@tbl-task-levels applies the questions to **BlueVelvet Music Store**.
+
+| Task | Level | Reason |
+|:---|:---|:---|
+| Text of the page "About us" | Delegation | Easy to read and to undo |
+| Twenty fictional products for the tests | Delegation | Easy to check |
+| Search by part of the name | Pair | Decisions appear on the way |
+| Calculation of the shipping | Pair, with the tests first | An error costs money at each order |
+| Choice of the architecture | Conversation | The team must defend the decision |
+| Permissions of the administrators | Pair, with a second reviewer | An error may be invisible |
+
+: The level for each task {#tbl-task-levels tbl-colwidths="[36,28,36]"}
+
+The same person may go through three levels before lunch.
+
+In **Sparkling Waters Hostel**, the questions are the same and the beginning is different. In a system that already exists, the first level is almost always the conversation: what does this code do, and who depends on it? Then come the characterization tests, which can be delegated and reviewed. Only after that comes the change, in small steps. In Section 6.6, a line that seemed useless was the one that produced status 404. If we had delegated a general cleaning, it could have disappeared, with a convincing explanation.
+
+## Two Ways of Using the Same Tool
+
+A study observed 20 programmers with an assistant and noticed that they alternated between two modes ([Barke et al., 2023](https://arxiv.org/abs/2206.15000)). In **acceleration**, the person knows what to do and wants to get there faster. In **exploration**, the person does not know how to begin and uses the assistant to discover options.
+
+In the first mode, a quick look is often sufficient, because we compare the suggestion with something that is already in our head. In the second, there is nothing to compare with. The danger is to be exploring and to review as if we were accelerating. When you notice that you accepted something because it "seems right", ask which of the two modes you were in.
+
+## Higher Is Not Better
+
+When the levels are drawn as a ladder, the top looks like the objective. Research about automation has discussed this for decades. Ben Shneiderman argues that automation and human control are not the two ends of the same line, but two separate dimensions, and that a good design can achieve high levels of both ([Shneiderman, 2020](https://arxiv.org/abs/2002.04087)).
+
+For software, this means that the four combinations exist. Copying code from a forum without reading has little automation and little control. Writing everything by hand has little automation and much control. Accepting everything that an agent does has much automation and little control. The interesting combination is the last one: an agent that does a lot, inside clear limits, with good tests, small changes, and an easy way back.
+
+There is an older warning. In 1983, Lisanne Bainbridge wrote about the operators of automated factories and called attention to some **ironies of automation** ([Bainbridge, 1983](https://gwern.net/doc/sociology/technology/1983-bainbridge.pdf)). The machine does the easy part, and the person is left with what could not be automated, which is the difficult part. The person who only watches loses the practice that will be necessary when something goes wrong. And the more advanced the system, the more important the contribution of the person may be.
+
+It is enough to replace "factory" by "repository". We ask people who write less and less code to find the errors that the AI did not notice.
+
+## Changing the Level on the Way
+
+The level chosen at the beginning is a hypothesis, and the task may contradict it. Go down one level when the third correction did not solve the problem, when the change touches files that you did not expect, when a decision appears that nobody had discussed, or when you can no longer explain what is happening. Go up when the last changes were accepted without corrections, the tests would notice an error, and the next tasks are similar.
+
+Going down is not a failure. It is the control working.
+
+A team also needs to agree on some of this. Otherwise, each person uses a different model, and the reviewer discovers it at the end. Half a page is sufficient:
+
+```text
+1. We say in the pull request which level was used.
+2. Payment, sign-in, and personal data: pair, two reviewers.
+3. An agent works in its own branch, without access to production.
+4. Who accepts the change must explain it without the assistant.
+5. We review this list every month.
+```
+
+The products will change, and the first three lines may change with them. The fourth will remain.
+
+::: {.callout-important title="Key takeaways"}
+- **A model of collaboration says who decides, who checks, and who can explain.**
+- **The level belongs to the task,** and not to the person, the company, or the tool.
+- **Choose by the harm, the way back, the ease of checking,** and what you need to learn.
+- **More automation does not require less control.** It requires control in other places.
+- **Change the level when the task surprises you.**
+:::
+
+## Reflection: Where Are You?
+
+1. List three tasks that you did with AI this week. What was the level of each one? Did you choose it?
+2. Answer the four questions of this section about the last change that you accepted.
+3. For your project, prepare a table like @tbl-task-levels, with six tasks. On which one did your group disagree?
+4. Which of the ironies of Bainbridge have you already noticed in yourself?

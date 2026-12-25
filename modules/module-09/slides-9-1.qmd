@@ -1,0 +1,703 @@
+---
+pagetitle: "Module 9 · Lesson 9.1 · Models of Human–AI Collaboration in Software Engineering"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-9-1.pdf) · [Course website](../../index.html)
+:::
+
+## Models of<br>Human–AI<br>Collaboration {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-9-1/collaborative-team.jpg){alt="Team working together in a modern office"}
+:::
+
+Who does the work, who decides, and who understands the result.
+
+## One Request, Two Teams {.dense}
+
+Two teams ask an assistant for the same feature. Both receive code that works.
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Team A
+Divided the task, read each part, and rejected one of them
+:::
+
+::: {.card .bar}
+### Team B
+Tried the screen, liked it, and published it
+:::
+
+::: {.card .bar}
+### One month later
+Finds a defect in twenty minutes
+:::
+
+::: {.card .bar}
+### One month later
+Asks the assistant what the system does
+:::
+::::
+
+::: {.note}
+The tool was the same. The **collaboration** was different.
+:::
+
+This example is fictional. This module studies what changed between the two.
+
+## Four Questions<br>That Define a Model {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-1/whiteboard-explain.jpg){alt="Person explaining a drawing on a whiteboard"}
+:::
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Who decides **what** to do?
+The objective, the limits, and the priority
+:::
+
+::: {.card}
+### Who decides **how**?
+The design, the libraries, and the steps
+:::
+
+::: {.card}
+### Who **checks**?
+And with which reference
+:::
+
+::: {.card}
+### Who can **explain** it later?
+Without asking the assistant again
+:::
+::::
+
+::: {.info}
+The fourth is the easiest to forget, because nothing fails on the day when the answer is "nobody".
+:::
+
+## Five Levels of Assistance {.dense .tight}
+
+| Level | The person | The AI | What we review |
+|---|---|---|---|
+| **1. Suggestion** | Writes the code | Completes the line | A few lines, immediately |
+| **2. Conversation** | Asks and decides | Explains and proposes | An answer or an excerpt |
+| **3. Pair** | Directs each step | Executes each step | One small change at a time |
+| **4. Delegation** | Defines the task and accepts | Plans, edits, and tests | A plan and a complete change |
+| **5. Supervision** | Defines rules, and handles exceptions | Works on several tasks | Results, samples, and alerts |
+
+::: {.note}
+Going down the table, the request becomes shorter and the review becomes longer. Most tools offer several of these levels, so the level is **our** choice.
+:::
+
+## Suggestion and Conversation {.dense}
+
+:::::: {.split style="align-items: start"}
+::::: {.item}
+
+### Suggestion
+
+:::: {.arrows}
+
+::: {.item}
+### The programmer has the plan
+:::
+
+::: {.item}
+### The AI types faster
+:::
+
+::: {.item}
+### The control is almost total
+:::
+::::
+
+::: {.warn}
+The risk is small and frequent: accepting a line that **looks like** the one we wanted.
+:::
+
+:::::
+::::: {.item}
+
+### Conversation
+
+:::: {.arrows}
+
+::: {.item}
+### Good for understanding and comparing
+:::
+
+::: {.item}
+### Nothing changes in the project
+:::
+
+::: {.item}
+### The person carries the result to the code
+:::
+::::
+
+::: {.warn}
+The assistant sees only what we show it. A correct answer may be wrong for **this** project.
+:::
+
+:::::
+::::::
+
+## Pair Programming<br>with an Assistant {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-1/pair-screens.jpg){alt="Two people in front of the same screens"}
+:::
+
+In pair programming, one person **drives**, writing the code, and the other **navigates**, looking ahead and questioning.
+
+:::: {.cards}
+
+::: {.card}
+### The AI drives
+You say the next step, and read each change
+:::
+
+::: {.card}
+### The AI navigates
+You write, and it looks for what you forgot
+:::
+::::
+
+::: {.info}
+When you want to learn, choose the second. When you know the subject well and the typing is long, choose the first.
+:::
+
+## What This Pair Does Not Have {.dense}
+
+:::::: {.split .photo-wide}
+![](images/lesson-9-1/holographic-colleague.jpg){alt="Developer beside a holographic figure"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .outline}
+### It rarely disagrees
+Ask for objections
+:::
+
+::: {.card .outline}
+### It does not know the history
+Only what is written
+:::
+
+::: {.card .outline}
+### It does not learn with the team
+Write down what was agreed
+:::
+
+::: {.card .outline}
+### It does not answer for the result
+The commit has your name
+:::
+::::
+
+:::::
+::::::
+
+Pair programming with people also spreads knowledge in the team. An assistant does not replace this effect.
+
+## Delegation {.dense}
+
+The task is given as we would give it to a colleague who has just arrived.
+
+:::: {.process .four}
+
+::: {.item}
+### Task
+Objective, limits, and criteria
+:::
+
+::: {.item}
+### Plan
+Reviewed **before** the code
+:::
+
+::: {.item}
+### Execution
+In a separate branch
+:::
+
+::: {.item}
+### Acceptance
+Reading, tests, and decision
+:::
+::::
+
+```
+Objective: guests can be searched by last name.
+Limits:    only the back end; no new dependency.
+Criteria:  the four in the attached issue.
+Stop and ask if: the database needs to change.
+```
+
+::: {.note}
+The last line is the most useful one. It says **where the autonomy ends**.
+:::
+
+## Supervision {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-9-1/control-center.jpg){alt="Control center with many screens"}
+:::
+
+Several agents work at the same time, and one person follows them.
+
+:::: {.cards}
+
+::: {.card}
+### What we gain
+Tasks that waited in a list begin to move
+:::
+
+::: {.card}
+### What we need
+Rules, automatic checks, and permissions, prepared **before**
+:::
+
+::: {.card}
+### What limits us
+Attention. Five agents, five changes to understand
+:::
+::::
+
+::: {.warn}
+If the review does not grow together with the production, the queue only changes its place.
+:::
+
+Modules 10 and 11 return to agents.
+
+## In, On, or Outside the Loop {.dense}
+
+| Position | The person | Typical situation |
+|---|---|---|
+| **In** the loop | Inspects each change before it continues | A new rule about payment |
+| **On** the loop | Improves the rules, tests, and instructions that guide the agent | Many similar changes, with good tests |
+| **Outside** the loop | Says what they want and looks at the result | A prototype for one afternoon |
+
+::: {.info}
+"On the loop" does not mean looking from far away. When the result is bad, the person corrects **what produced it**, and not only the result.
+:::
+
+Based on Kief Morris, [Humans and Agents in Software Engineering Loops](https://www.martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html) (2026). The examples are ours.
+
+## Two Ways of Using the Same Tool {.dense}
+
+A study observed 20 programmers with an assistant and found two modes.
+
+:::::: {.split .photo-wide}
+![](images/lesson-9-1/chess-player.jpg){alt="Person thinking in front of a chessboard"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card}
+### Acceleration
+"I know what to do. I want to get there faster."<br>Short suggestions, checked quickly
+:::
+
+::: {.card}
+### Exploration
+"I do not know how to begin."<br>Several options, compared slowly
+:::
+::::
+
+:::::
+::::::
+
+::: {.warn}
+The danger is to be in the second mode and to review as if we were in the first.
+:::
+
+Barke, James, and Polikarpova, [Grounded Copilot](https://arxiv.org/abs/2206.15000) (2023).
+
+## The Level Belongs to the Task {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-1/forked-road.jpg){alt="Road that divides into two"}
+:::
+
+It is not a characteristic of the person, or of the tool.
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Can it be undone?
+A text, yes. Data sent to a customer, no
+:::
+
+::: {.card}
+### Who is harmed by an error?
+Nobody, the team, or the public
+:::
+
+::: {.card}
+### How easy is it to check?
+A sum is easy. A race condition is not
+:::
+
+::: {.card}
+### Do I know the subject?
+Without knowledge, I cannot judge
+:::
+
+::: {.card}
+### Do I need to learn it?
+If so, doing less by hand has a cost
+:::
+::::
+
+## [BLUEVELVET]{.tag}<br>One Project, Several Levels {.dense .tight}
+
+| Task | Level | Reason |
+|---|---|---|
+| Text of the page "About us" | Delegation | Easy to read and to undo |
+| Twenty products to test the catalog | Delegation | Fictional data, easy to check |
+| Search by part of the name | Pair | Decisions appear on the way |
+| Calculation of the shipping | Pair, with tests first | An error costs money at each order |
+| Choice between a monolith and services | Conversation | The team must defend the decision |
+| Permissions of the administrators | Pair, with a second reviewer | An error may be invisible |
+
+::: {.note}
+Nobody in the team is "at level 3". The same person passes through several levels on the same day.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>The Same Question, Existing Code {.dense}
+
+:::::: {.split .photo-wide}
+![](images/lesson-9-1/reception-keys.jpg){alt="Keys behind the reception of a hostel"}
+
+::::: {.item}
+
+The first level is almost always **conversation**: what does this do, and who depends on it?
+
+:::: {.arrows}
+
+::: {.item}
+### Understand
+Conversation, with line numbers
+:::
+
+::: {.item}
+### Protect
+Characterization tests, delegated and reviewed
+:::
+
+::: {.item}
+### Change
+Pair, in small steps
+:::
+::::
+
+:::::
+::::::
+
+::: {.info}
+In Section 6.6, a line that seemed useless was the rule that produced status 404. A delegated "cleaning" could have removed it.
+:::
+
+## Higher Is Not Better {.dense}
+
+It is common to draw the levels as a ladder, with full autonomy as the prize.
+
+:::: {.cards .two}
+
+::: {.card}
+### Low automation, low control
+Copying code from a forum without reading
+:::
+
+::: {.card}
+### Low automation, high control
+Writing everything by hand. Slow, and sometimes right
+:::
+
+::: {.card}
+### High automation, low control
+Accepting everything that the agent does
+:::
+
+::: {.card}
+### High automation, high control
+**Clear limits, good tests, small changes, and an easy way back**
+:::
+::::
+
+::: {.success}
+Automation and control are not opposites. The good design of the process allows both.
+:::
+
+Based on Ben Shneiderman, [Human-Centered Artificial Intelligence](https://arxiv.org/abs/2002.04087) (2020). The four examples are ours.
+
+## An Old Irony {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-9-1/control-desk.jpg){alt="Person at a desk with control screens"}
+:::
+
+In 1983, Lisanne Bainbridge studied operators of automated factories and described the **ironies of automation**:
+
+:::: {.arrows}
+
+::: {.item}
+### The machine does the easy part, and the person receives the difficult part
+:::
+
+::: {.item}
+### The person who only watches loses the practice needed to intervene
+:::
+
+::: {.item}
+### The more advanced the system, the more important the person may be
+:::
+::::
+
+::: {.warn}
+Replace "factory" by "repository". The person who no longer writes code is asked to find the error that the AI did not notice.
+:::
+
+[Ironies of Automation](https://gwern.net/doc/sociology/technology/1983-bainbridge.pdf), *Automatica*, 1983.
+
+## Changing the Level on the Way {.dense}
+
+The level chosen at the beginning is a hypothesis.
+
+:::::: {.split style="align-items: start"}
+::::: {.item}
+
+### Go Down When
+
+:::: {.arrows}
+
+::: {.item}
+### The third correction did not solve it
+:::
+
+::: {.item}
+### You can no longer explain the change
+:::
+
+::: {.item}
+### The change touches files that you did not expect
+:::
+
+::: {.item}
+### A new decision appeared
+:::
+::::
+
+:::::
+::::: {.item}
+
+### Go Up When
+
+:::: {.arrows}
+
+::: {.item}
+### The last changes were accepted without corrections
+:::
+
+::: {.item}
+### The tests would notice an error
+:::
+
+::: {.item}
+### The next tasks are similar
+:::
+::::
+
+:::::
+::::::
+
+::: {.note}
+Going down is not a failure of the tool or of the person. It is the control working.
+:::
+
+## The Agreement of the Team {.dense}
+
+Without an agreement, each person uses a different model, and the reviewer discovers it at the end.
+
+```
+1. We say in the pull request which level was used.
+2. Payment, sign-in, and personal data: pair, two reviewers.
+3. An agent works in its own branch, without access to production.
+4. Who accepts the change must explain it without the assistant.
+5. We review this list every month.
+```
+
+::: {.info}
+Line 4 is the most demanding one, and it will still be valid when all the products have changed.
+:::
+
+## Common Mistakes {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card}
+### One level for everything
+The most comfortable one, almost always
+:::
+
+::: {.card}
+### Level chosen by the tool
+"It opened in agent mode"
+:::
+
+::: {.card}
+### Delegating the doubt
+Asking the AI to decide what the team did not discuss
+:::
+
+::: {.card}
+### Supervision without rules
+Five agents and no automatic check
+:::
+
+::: {.card}
+### Invisible use
+The reviewer does not know how the code was made
+:::
+::::
+
+::: {.danger}
+The most expensive one is the third. The assistant always answers, and so nobody notices that a decision was made.
+:::
+
+## Three Roles<br>That Remain {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-1/brass-scales.jpg){alt="Brass scales on a table"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Decide
+What is worth building, and with which limits
+:::
+
+::: {.card}
+### Judge
+Whether the evidence is sufficient for the risk
+:::
+
+::: {.card}
+### Answer
+For the result, before the users and the team
+:::
+::::
+
+At level 1, these roles are mixed with the typing, and we hardly notice them. At level 5, they are **the whole job**.
+
+## Key Takeaways {.dense}
+
+:::: {.arrows}
+
+::: {.item}
+### A model of collaboration says who decides, who checks, and who can **explain**
+:::
+
+::: {.item}
+### The five levels describe tasks, and not people
+:::
+
+::: {.item}
+### Choose by the harm, the way back, the ease of checking, and what you **need to learn**
+:::
+
+::: {.item}
+### More automation does not require less control
+:::
+
+::: {.item}
+### Change the level when the task surprises you
+:::
+::::
+
+## The Right Distance {.photo-left}
+
+::: {.photo}
+![](images/lesson-9-1/lighthouse.jpg){alt="Lighthouse over the sea"}
+:::
+
+:::: {.arrows}
+
+::: {.item}
+### Close enough to understand
+:::
+
+::: {.item}
+### Far enough to be useful
+:::
+
+::: {.item}
+### Always able to stop
+:::
+::::
+
+Next lesson: how to build this control into the process.
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-1/team-coffee.jpg){alt="Team talking with cups of coffee"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Your level
+Which level do you use most? Did you choose it?
+:::
+
+::: {.card .outline}
+### The limit
+Which task would you never delegate, even with good tests?
+:::
+
+::: {.card .outline}
+### The team
+Should the reviewer know how the code was made? Why?
+:::
+
+::: {.card .outline}
+### The future
+If the AI made fewer errors than you, would you still be in the loop?
+:::
+::::
