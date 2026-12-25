@@ -1,0 +1,85 @@
+---
+title: "Responsible AI-Augmented Greenfield Development"
+subtitle: "Module 15 · Home exercise 15.7"
+---
+
+Find one proof for each risk of your new system, correct one of them, and decide what is not ready to be published. The table of risks and its decisions are part of Milestone 4, Final Delivery and Demonstration, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 25 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, and an AI assistant. A free one is enough.
+
+If your project is BlueVelvet, do not use the summary of the reviews, which was used in the demonstration.
+
+## Steps
+
+### 1. Look at what left, without AI (6 min)
+
+Create `greenfield/risks.md` with this table. In the first line, look at **two requests** that you made during the course, in the folder `prompts/` or in the history of your assistant. Write which data, files, or keys went with them.
+
+| Subject | Evidence, with the file or the command | Who feels it | Can we undo it? | Decision | Owner |
+|---|---|---|---|---|---|
+| Privacy | | | | | |
+| Security | | | | | |
+| License | | | | | |
+| Governance | | | | | |
+
+If your system has a feature that calls a model, look also at the data that it sends.
+
+Commit the file before you use AI.
+
+### 2. Ask the files (7 min)
+
+Complete the **Evidence** of the other three lines.
+
+- **Security.** Search the whole history for a key or a password, and not only the current files: `git log --oneline -S "password"`. Repeat with a word of your project, such as `key` or `token`. Then write one place where a stranger can write a text that your system shows or sends to a model.
+- **License.** Choose **two libraries** that AI suggested, or the two that you know least. Find the license of each one with a command, and not with the assistant.
+- **Governance.** Choose one thing that AI produced in your project, and answer: who approved it, and where is this written?
+
+| Your project uses | Command |
+|---|---|
+| Maven | `mvn license:add-third-party`, and open `target/generated-sources/license/THIRD-PARTY.txt` |
+| npm | `npm view <name> license` |
+| Python | `pip show <name>` |
+
+"I looked, and I found nothing" is a good answer, if you write the command.
+
+### 3. Ask for what you did not see (5 min)
+
+Ask your assistant for **three risks** of your system, and keep the request in `prompts/risks.md`. Give it your table and one or two files, without keys or personal data. For each risk, ask for the file, the line, and one way to verify it.
+
+Verify **two** of them. Add to the table only what you confirmed. Below it, write what was wrong, or true for any system in the world.
+
+### 4. Correct one, and decide about the others (4 min)
+
+Correct the risk with the best relation between damage and effort. A small correction is enough: remove a field from a request, exchange a library, or show a text without HTML. Repeat the verification that found it.
+
+For the others, write a decision: **reduce, avoid, accept, or do not publish yet**. Each one needs the name of a person.
+
+If you find a real key in the history, **revoke it first**. Deleting it is not enough.
+
+### 5. Record the activity (3 min)
+
+At the end of `prompts/risks.md`, note the date, the tool, and the model if shown.
+
+Then create `portfolio/15-greenfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, answer: which risk existed since the first week, and what would have shown it earlier?
+
+## Before you finish
+
+- [ ] The privacy line was written before any use of AI.
+- [ ] Each line has a file or a command as evidence, also when nothing was found.
+- [ ] The licenses came from a command, and not from the assistant.
+- [ ] One risk was corrected, and verified again.
+- [ ] Each decision has the name of a person.
+- [ ] There is no key, password, or personal data in the table.
+
+You may conclude that something is not ready to be published. This is a result, and not a failure.
+
+::: {.callout-note}
+## If your project has little code
+Evaluate the documents, the images, and the requests. A text can have personal data, an image can have an owner, and a decision can have no author.
+:::
+
+::: {.callout-important}
+Do not test the security of systems that are not yours. Do not send keys, personal data, or confidential information to the assistant, not even to ask if they are a problem.
+:::
+
+[Module 15](../modules/module-15/index.qmd) · [Brownfield exercise](module-15-brownfield.qmd) · [All exercises](index.qmd)

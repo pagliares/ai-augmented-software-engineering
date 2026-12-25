@@ -1,0 +1,77 @@
+---
+title: "Responsible AI-Augmented Brownfield Development"
+subtitle: "Module 15 · Home exercise 15.8"
+---
+
+Look at all the changes that AI helped to make in your existing system, together and not one by one, and decide which ones may be put into use. The audit is part of Milestone 4, Final Delivery and Demonstration, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 25 minutes. **Work:** individually or with your project team. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), running, with the changes that you made during the course, and an AI assistant. A free one is enough.
+
+If you chose Sparkling Waters, audit **your** changes, and not the eight of the demonstration. The access to the back end without sign-in does not count as your finding in step 3.
+
+## Steps
+
+### 1. List the changes, without AI (6 min)
+
+Create `brownfield/audit.md`. Look at the history with `git log --oneline`, and choose from **three to five changes** that were made with AI. Look also at the branches that you did not merge.
+
+| Change | Files | Where is the use of AI recorded? | Who verified it, and how? |
+|---|---|---|---|
+| | | | |
+
+Write "nowhere" and "nobody" when this is the truth. Do not correct the old records now.
+
+Commit the file before you use AI.
+
+### 2. Ask four questions about the sum (6 min)
+
+Find the last commit **before** the first of these changes, and compare it with today. Exchange `<before>` for its code.
+
+| Question | How to look | What did you find? |
+|---|---|---|
+| Which libraries entered? | `git diff <before> -- <dependency file>` | |
+| Did a notice of author or license leave? | `git diff <before>`, and look for lines with `-` and *author*, *copyright*, or *license* | |
+| Which new data is stored, shown, or sent? | The forms, the tables, and the calls to other systems | |
+| Which protection was changed or removed? | Files of configuration, permissions, and tests | |
+
+The dependency file is `pom.xml`, `package.json`, `requirements.txt`, or similar. If a command shows nothing, write this. It is also evidence.
+
+### 3. Look for what was already there (4 min)
+
+The comparison shows only what changed. Now try one thing in the **running system**: reach a page or data without signing in, or as a person with fewer permissions.
+
+Write what you did, what happened, and if your changes made it better, worse, or neither. If the system has no sign-in, write who can use it, and which data this person can see.
+
+### 4. Ask for another audit, and verify it (5 min)
+
+Ask your assistant to audit the same changes, and keep the request in `prompts/audit.md`. Give it the difference, without keys or personal data. Ask for **three findings**, each one with the file, the line, and one way to verify it.
+
+Verify two, and write in `brownfield/audit.md`: true, false, or impossible to verify. Then write one thing that you found and the assistant did not.
+
+### 5. Decide, and record (4 min)
+
+End the audit with one sentence for each change: **enters, enters with a condition, or waits**. Each condition needs the name of a person and a moment, such as "before the delivery".
+
+At the end of `prompts/audit.md`, note the date, the tool, and the model if shown. Then create `portfolio/15-brownfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, answer: which change would you not accept today, and what do you know now that you did not know then?
+
+## Before you finish
+
+- [ ] The list of changes was written before any use of AI.
+- [ ] The four questions have an answer, also when nothing was found.
+- [ ] One verification was made in the running system.
+- [ ] Two findings of the assistant were verified.
+- [ ] Each change has a decision, and each condition has a person.
+- [ ] There is no key, password, or personal data in the audit.
+
+It is not necessary to correct anything in this exercise. An honest audit with an open problem is worth more than one without problems.
+
+::: {.callout-note}
+## If you made fewer than three changes with AI
+Audit the ones that you have, and also the tests, documents, or diagrams that AI helped to write. They change what people believe about the system.
+:::
+
+::: {.callout-important}
+Use only your local copy. Never try this in a system that other people are using. Do not send passwords, access keys, personal data, or confidential code to the assistant.
+:::
+
+[Module 15](../modules/module-15/index.qmd) · [Greenfield exercise](module-15-greenfield.qmd) · [All exercises](index.qmd)
