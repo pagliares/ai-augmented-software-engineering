@@ -1,0 +1,157 @@
+---
+title: "8.5 Greenfield Example: Designing and Implementing a Test Strategy"
+subtitle: "Chapter 8 · AI-Assisted Testing and Quality Assurance"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 8](../modules/module-08/index.qmd).
+
+The team of **BlueVelvet Music Store** returns to the registration of products. In Section 6.5, it wrote the code first, and the tests arrived in time to confirm an error that a person had already found. Now it will do the opposite. The team and the manager are fictional. The experiment at the end was executed with Spring Boot 4.
+
+## Step 1: A Question About One Word
+
+The story is known. It has a new field, the barcode, and a new criterion:
+
+```text
+US-03 As an administrator, I want to register a product, so that
+      customers can find it and buy it.
+  AC-1 The name, the price, and the barcode are required.
+  AC-2 The price is greater than zero.
+  AC-3 The stock is not informed in the registration. It starts at zero.
+  AC-4 If a field is invalid, the answer says which one.
+  AC-5 Repeated products are rejected.
+```
+
+The assistant receives the criteria and proposes, for AC-5, a test that registers "Greatest Hits" twice. The second must be refused.
+
+One developer has a collection of records and laughs. Dozens of artists have an album with this name. If the store followed the test, it could sell only one of them. What is a repeated product? The same name? The same name and artist? The same recording, on vinyl and on CD?
+
+The manager answers without hesitation: the same **barcode**. AC-5 becomes "two products cannot have the same barcode". The test was wrong, and it was the best contribution of the day.
+
+## Step 2: The Strategy
+
+Asked for a "test strategy", the assistant returns eight pages with unit, integration, system, acceptance, performance, security, usability, and compatibility tests. Everything is correct, and nothing was chosen.
+
+A strategy is a choice. The team asks other questions: what can go wrong, how much would it matter, and where would we notice? The result fits in one table.
+
+| Risk | Harm | Level | Decision |
+|:---|:---|:---|:---|
+| A wrong price is accepted | High | HTTP | One test for each limit |
+| The client chooses the stock | High | HTTP | One test |
+| A repeated product is accepted | Medium | Unit, and database | Two tests |
+| Someone without permission registers | High | HTTP | One for each role |
+| It is slow with many products | Low, for now | None | Think again with 10,000 products |
+
+: Test strategy for the registration of products {#tbl-strategy tbl-colwidths="[33,15,20,32]"}
+
+The last line is as important as the others. Nobody forgot the performance. The team decided not to test it now, and wrote when it will reconsider. A strategy that does not say what is left out is only a list of wishes.
+
+## Step 3: The Cases
+
+With the criteria and the risks, the request is more precise:
+
+```text
+Propose test cases for US-03, with the attached criteria and risks.
+Give the input, the expected result, the criterion, and the level.
+At most 15. Mark with QUESTION what the criteria do not answer.
+```
+
+Three questions come back. Can a name have 5,000 characters? What happens with a price of 10.999? Can the barcode have letters? The manager decides on 200 characters, two decimal places, and only digits. They are small decisions, and somebody would have made them alone, while programming, without telling anyone.
+
+The team also writes one scenario in Gherkin, because the manager will read it:
+
+```text
+Scenario: The barcode is already registered
+  Given the product "Kind of Blue" with the barcode 789
+  When the administrator registers "Kind of Blue (Deluxe)" with 789
+  Then the registration is refused
+```
+
+The manager reads it and asks for another line: "And the answer says that 789 belongs to 'Kind of Blue'". Otherwise, how would the administrator know which product to look for? It was not in any criterion.
+
+## Step 4: The Tests, Before the Code
+
+The service has only one rule, about the repetition. The assistant proposes eleven unit tests. Nine verify the double of the repository or repeat, at the wrong level, the validation that happens before the service. The team keeps two: a new barcode is saved, and a repeated one is refused and **not** saved.
+
+The other cases go through HTTP:
+
+```text
+Write tests for POST /products that send HTTP requests, with a real
+database. One for each approved case of the level HTTP.
+After each rejection, check that no product was saved.
+The implementation does not exist yet. Do not write it.
+```
+
+All the tests fail, as they should. One that passed at this moment would be suspicious.
+
+The data deserves a detail. In each invalid case, **only one** field is wrong. If the name and the price were both invalid, the test would pass even if the system verified only one of them.
+
+Then the code is generated, one layer at a time, and the tests become green. The review does not find anything serious. It seems to be the end.
+
+## Step 5: The Question That Was Missing
+
+Before finishing, the team asks the assistant for five situations of real use that the tests do not represent, with the harm of each one. Four are postponed. The fifth is: "Two administrators register the same product at the same moment".
+
+Look at the service:
+
+```java
+Product register(NewProduct data) {
+    if (repository.existsByBarcode(data.barcode()))
+        throw new DuplicateProductException();
+    return repository.save(new Product(data));
+}
+```
+
+It verifies and then saves. Between the two lines, there is a small interval. If two requests arrive together, both can ask "does it exist?", both can hear "no", and both save.
+
+Does it really happen, or is it a theoretical concern? It is possible to try. We sent two simultaneous requests with the same barcode, and repeated this 200 times. Then we corrected the code, in two steps, and repeated the experiment. @tbl-simultaneous shows the results.
+
+| Version | Repeated products | The second request received |
+|:---|:---:|:---|
+| Only the check in the service | **85 of 200** | 201 in 85 cases, and 409 in 115 |
+| With a unique constraint in the database | 0 | **500** in 80 cases, and 409 in 120 |
+| With the error of the constraint translated | 0 | 409 in 200 |
+
+: Two simultaneous registrations, 200 times {#tbl-simultaneous tbl-colwidths="[42,22,36]"}
+
+In almost half of the attempts, AC-5 was violated. The numbers depend on the computer and change at each execution. The defect does not.
+
+And the tests? The unit test passes in the three versions. The test through HTTP, with one request after the other, also passes in the three: 201 and then 409. With these two tests, the first version of the service has 100% of its lines and branches covered.
+
+The first correction puts the rule where both requests can be seen: a **unique constraint** in the database. The repetition disappears, and the administrator receives an internal error, which does not explain anything. Only the third version satisfies the criteria. If the team had not executed the experiment again after the first correction, it would have exchanged one defect for another, and celebrated.
+
+The check in the service remains. In the usual case, it gives a clear message. The guarantee is in the database.
+
+## Step 6: How Much Is Enough?
+
+The team stops when each criterion has a test, each risk in the table has its decision, and nobody can name an error that would harm a customer and pass unnoticed. It is a judgment, and it can be wrong. For this reason, the table stays in the repository, and changes when the feature changes.
+
+The test with simultaneous requests raises one last discussion. It depends on time, and a test that depends on time can become flaky. The team decides to keep in the suite a simpler one, which writes directly to the database two products with the same barcode and expects the refusal. It is fast, it always gives the same result, and it protects the constraint that matters.
+
+## What Happened
+
+| Moment | What AI contributed | What people contributed |
+|:---|:---|:---|
+| Criteria | A literal test of "repeated" | "Greatest Hits", and the barcode |
+| Strategy | Every known type of test | The choice, and what stays out |
+| Cases | Limits, and three questions | The answers |
+| Tests | The code | Two unit tests in place of eleven |
+| Refinement | The situation with two administrators | The decision to execute it, twice |
+
+: Contributions to the tests of the registration {#tbl-test-path tbl-colwidths="[18,40,42]"}
+
+It is worth noticing the last line. The assistant named the problem. It had also written the service with the problem and the tests that did not notice it, a few minutes before. Knowing something and using it at the right moment are different things, for models and for people. The useful habit is to ask the second question.
+
+::: {.callout-important title="Key takeaways"}
+- **A test case that looks absurd may reveal a vague criterion.** Take it to whoever decides.
+- **A strategy chooses.** It says which risks matter, at which level, and what will not be tested.
+- **Tests written before the code reveal decisions** that would be made in silence.
+- **"Check, and then save" is not a guarantee.** Put rules of uniqueness in the database.
+- **Execute again after the correction.** It may have created another error.
+:::
+
+## Reflection: Choosing What Not to Test
+
+1. Write the table of the strategy for a feature of your project, with at least one line that says "none".
+2. In BlueVelvet, where else could two simultaneous requests cause harm? Think of the stock.
+3. The team rejected nine of eleven unit tests. What would be the cost of keeping them?
+4. Would you keep the test with simultaneous requests in the suite? Defend the opposite opinion too.

@@ -1,0 +1,878 @@
+---
+pagetitle: "Module 8 · Complementary material · AI-Assisted Code Review"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-8-extra-code-review.pdf) · [Course website](../../index.html)
+:::
+
+## AI-Assisted<br>Code Review {.photo-left .opening}
+
+::: {.photo}
+![](images/extra-code-review/hologram-office.jpg){alt="Team in an office with luminous panels"}
+:::
+
+Complementary material of Module 8: AI as a second reader of a change, before the human review.
+
+## Why Code Reviews Matter {.photo-right .dense}
+
+::: {.photo}
+![](images/extra-code-review/warm-monitors.jpg){alt="Developer in front of two monitors"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Defects
+Some are found before production
+:::
+
+::: {.card}
+### Security
+Vulnerabilities appear earlier
+:::
+
+::: {.card}
+### Maintainability
+The code remains clear for the next person
+:::
+
+::: {.card}
+### Standards
+The team follows the same decisions
+:::
+::::
+
+::: {.info}
+Many defects can be found before the code is executed. Others, only by executing it.
+:::
+
+## What Is a Code Review? {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/extra-code-review/bright-office.jpg){alt="Developer in a bright office"}
+
+::::: {.item}
+
+The examination of a change by another person, before it enters the main code.
+
+:::: {.arrows}
+
+::: {.item}
+### Improve the quality
+:::
+
+::: {.item}
+### Share knowledge
+:::
+
+::: {.item}
+### Reduce defects
+:::
+
+::: {.item}
+### Maintain the standards
+:::
+::::
+
+:::::
+
+::::::
+
+## The Traditional Workflow
+
+:::: {.process .four}
+
+::: {.item}
+### Pull Request
+The author describes the change
+:::
+
+::: {.item}
+### Human Review
+Another person reads it
+:::
+
+::: {.item}
+### Comments
+Questions and corrections
+:::
+
+::: {.item}
+### Approval
+And integration
+:::
+::::
+
+It depends on the knowledge, the time, and the attention of people. In a team that produces much code, the review becomes the **bottleneck**, and AI increases the amount of code.
+
+## What AI Adds {.photo-right .dense}
+
+::: {.photo}
+![](images/extra-code-review/neural-screen.jpg){alt="Monitor with a neural network"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### A First Reading
+Of every change, in minutes
+:::
+
+::: {.card}
+### Suggestions
+Comments with a proposed correction
+:::
+
+::: {.card}
+### Known Problems
+Recognized by their form
+:::
+::::
+
+::: {.warn}
+It adds comments. Whether they are useful must be checked.
+:::
+
+## The Assisted Workflow
+
+:::: {.process}
+
+::: {.item}
+### Pull Request
+With the intention of the change
+:::
+
+::: {.item}
+### Automated Checks
+Compilation, tests, analysis
+:::
+
+::: {.item}
+### AI Review
+A first list of findings
+:::
+
+::: {.item}
+### Human Review
+The change, **and** the findings
+:::
+
+::: {.item}
+### Approval
+By a person
+:::
+::::
+
+AI adds a step. It does not replace any.
+
+## What Can AI Review? {.dense}
+
+:::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/code-slash.svg)
+
+### Source Code
+Logic, structure, and implementation
+:::
+
+::: {.card}
+![](images/icons/share.svg)
+
+### Pull Requests
+The change and its description
+:::
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Tests
+Assertions, and cases that are missing
+:::
+
+::: {.card}
+![](images/icons/file-text.svg)
+
+### Documentation and Configuration
+Agreement with the code
+:::
+::::
+
+::: {.note}
+The more context it receives, such as criteria, conventions, and decisions, the fewer generic comments it makes.
+:::
+
+## Looking for Defects {.dense}
+
+:::::: {.split}
+
+![](images/extra-code-review/red-code.jpg){alt="Screen with code and red marks"}
+
+::::: {.item}
+
+```
+Review this change against the criteria.
+For each defect, give the line and an
+input that shows it, with the expected
+and the actual result.
+```
+
+Usual findings: null values, missing validation, inverted conditions, and exceptions without treatment.
+
+:::::
+
+::::::
+
+::: {.info}
+The input that shows the problem can be executed. "Identify possible defects" produces opinions.
+:::
+
+## Maintainability {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/extra-code-review/tangled-cables.jpg){alt="Tangled cables in a rack"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Methods with many responsibilities
+:::
+
+::: {.item}
+### Classes that change for many reasons
+:::
+
+::: {.item}
+### Logic repeated in other modules
+:::
+
+::: {.item}
+### Names that say something else
+:::
+::::
+
+:::::
+
+::::::
+
+```
+Review this class for maintainability. For each problem, give the lines
+and one probable change that would be difficult because of it.
+```
+
+Without a probable change, it may be only a preference.
+
+## Architecture Compliance {.photo-left .dense}
+
+::: {.photo}
+![](images/extra-code-review/drawing-meeting.jpg){alt="Two people with a diagram on a table"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Limits
+Does the code remain in its layer?
+:::
+
+::: {.card}
+### Responsibilities
+Is each rule where the project puts it?
+:::
+
+::: {.card}
+### Dependencies
+Is there a new one? Was it intentional?
+:::
+::::
+
+::: {.warn}
+The assistant knows usual architectures. It does not know **yours**, unless you attach the decisions.
+:::
+
+## [BLUEVELVET]{.tag}<br>Reviewing the Layers {.dense}
+
+:::: {.layers}
+
+::: {.item}
+### Controller
+Receives the requests and validates the data
+:::
+
+::: {.item}
+### Service
+Contains the business rules
+:::
+
+::: {.item}
+### Repository
+Accesses the data
+:::
+::::
+
+:::: {.arrows}
+
+::: {.item}
+### Does every call go from top to bottom, without skipping a layer?
+:::
+
+::: {.item}
+### Is there a business rule in the controller?
+:::
+::::
+
+::: {.info}
+This rule can be verified by an automated test, for example with ArchUnit. What a tool verifies does not need the attention of a reviewer.
+:::
+
+## Security {.photo-left .dense}
+
+::: {.photo}
+![](images/extra-code-review/red-lock.jpg){alt="Red padlock on a circuit"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Authorization
+Is the permission checked in **each** operation?
+:::
+
+::: {.card}
+### Input Validation
+Does the server check the data?
+:::
+
+::: {.card}
+### Data Exposure
+Are there personal data or passwords in answers and logs?
+:::
+
+::: {.card}
+### Injection
+Do texts of the user become commands or queries?
+:::
+::::
+
+::: {.danger}
+The absence of a check does not appear in the difference. Ask: "what is missing here?"
+:::
+
+## Performance {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/extra-code-review/green-datacenter.jpg){alt="Data center with panels"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### One query for each item of a list
+:::
+
+::: {.item}
+### Repeated calls to the database
+:::
+
+::: {.item}
+### Loops inside loops over large data
+:::
+
+::: {.item}
+### Everything in memory at the same time
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+AI points to **possible** problems. Before correcting, measure with realistic data. Many suggestions improve something that nobody notices.
+:::
+
+## Reviewing the Tests {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/extra-code-review/green-tests-laptop.jpg){alt="Laptop with a list of passed tests"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .bar}
+### Weak Assertions
+They pass without proving anything
+:::
+
+::: {.card .bar}
+### Missing Cases
+Limits and failures
+:::
+
+::: {.card .bar}
+### Missing Rules
+A criterion without a test
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+Ask for an error in the code that **no test would notice**. Then introduce it, and see if it is true.
+:::
+
+## [EXAMPLE]{.tag}<br>A Weak Assertion {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+```{.java code-line-numbers="false"}
+@Test
+void testCreateOrder() {
+  Order result =
+    service.createOrder(cart);
+
+  assertNotNull(result);
+}
+```
+
+:::::
+
+::::: {.item}
+
+### Comment of the Assistant
+> The assertion confirms only that an object was returned. It does not verify the items, the total, or the status.
+
+:::::
+
+::::::
+
+::: {.success}
+A useful comment: specific, and easy to confirm.
+:::
+
+What is still missing is the correct total. The assistant can calculate it from the code. **You** must find it in the requirement.
+
+## Understanding a Pull Request {.photo-right .dense}
+
+::: {.photo}
+![](images/extra-code-review/review-monitor.jpg){alt="Monitor with a code review"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### What Changed
+A summary of the files
+:::
+
+::: {.card}
+### Why
+The relation to the requirement
+:::
+
+::: {.card}
+### Risks
+What may stop working
+:::
+
+::: {.card}
+### Where to Look
+The parts that deserve attention
+:::
+::::
+
+::: {.warn}
+A summary is a map, and it can omit a street. If the author's description and the summary disagree, begin there.
+:::
+
+## Explaining Complex Code {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/extra-code-review/old-papers.jpg){alt="Person reading old papers among servers"}
+
+::::: {.item}
+
+Useful for:
+
+:::: {.arrows}
+
+::: {.item}
+### People who arrive in the team
+:::
+
+::: {.item}
+### Old systems
+:::
+
+::: {.item}
+### Modernization
+:::
+::::
+
+:::::
+
+::::::
+
+```
+Explain this method in at most ten lines, with the line numbers.
+Then list what cannot be known by reading only this file.
+```
+
+The second sentence shows where the explanation ends and the guess begins.
+
+## [BROWNFIELD]{.tag}<br>Sparkling Waters {.photo-left .dense}
+
+::: {.photo}
+![](images/extra-code-review/whiteboard-diagram.jpg){alt="Developer in front of a diagram on a whiteboard"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Analyze the Controllers
+The code has 72 lines: "bloated methods" were **not** found
+:::
+
+::: {.card}
+### Look for Technical Debt
+One check is repeated three times
+:::
+
+::: {.card}
+### Review the Proposals
+Does the behavior remain?
+:::
+
+::: {.card}
+### Check the Structure
+Two applications, and an open back end
+:::
+::::
+
+::: {.note}
+A generic answer about "legacy systems" would have invented the first one. See Section 6.6.
+:::
+
+## When AI Reviews AI
+
+:::: {.cycle}
+
+::: {.item}
+### AI Generates
+The change
+:::
+
+::: {.item}
+### AI Reviews
+The change
+:::
+
+::: {.item}
+### People Review Both
+The code and the findings
+:::
+
+::: {.item}
+### Integrate
+And observe
+:::
+::::
+
+::: {.danger}
+Two models can share the same mistake, especially if they received the same incomplete requirement. Their agreement is **not** independent evidence.
+:::
+
+## Limitations {.photo-left .dense}
+
+::: {.photo}
+![](images/extra-code-review/robot-arm.jpg){alt="Developer in front of a robotic arm"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Missed Defects
+Particularly the ones that depend on the business
+:::
+
+::: {.card .outline}
+### Misunderstood Requirements
+It knows only what it received
+:::
+
+::: {.card .outline}
+### Unnecessary Changes
+The code becomes different, and not better
+:::
+
+::: {.card .outline}
+### False Alarms
+Correct code presented as wrong
+:::
+::::
+
+## False Alarms and Missed Defects {.dense}
+
+| | There is a defect | There is no defect |
+|---|---|---|
+| **AI comments** | Useful finding | **False alarm:** costs time and patience |
+| **AI is silent** | **Missed defect:** gives false confidence | Correct silence |
+
+::: {.warn}
+The false alarm is annoying, and we see it. The missed defect is **invisible**. The silence of the assistant is not an approval.
+:::
+
+Each team can measure it: of the last 20 comments, how many caused a correction?
+
+## What One Company Observed {.dense}
+
+A study followed a tool for AI review in three projects of a company, with 1,568 reviewed pull requests.
+
+:::: {.cards .two}
+
+::: {.card}
+### 73.8%
+Of the automated comments were resolved
+:::
+
+::: {.card}
+### 5 h 52 min → 8 h 20 min
+The average time to close a pull request **increased**
+:::
+::::
+
+The developers noticed a small improvement in the quality, and mentioned wrong and irrelevant comments.
+
+::: {.info}
+More comments mean more work. It may be worth it, and it is not automatically faster.
+:::
+
+## Human Responsibilities {.photo-left .dense}
+
+::: {.photo}
+![](images/extra-code-review/quiet-meeting-room.jpg){alt="Meeting room with a diagram on the screen"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### AI Can
+Analyze, explain, and suggest
+:::
+
+::: {.card}
+### Humans Must
+Understand the change, approve it, and accept the risk
+:::
+::::
+
+::: {.danger}
+If you cannot explain the change without the assistant, you are not ready to approve it.
+:::
+
+## Good Practices {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Requirement First
+The intention, and then the code
+:::
+
+::: {.card}
+### Your Reading First
+And then the comments of the AI
+:::
+
+::: {.card}
+### Small Changes
+For people and for models
+:::
+
+::: {.card}
+### Confirm Each Finding
+It is a hypothesis
+:::
+
+::: {.card}
+### A Person Approves
+With a name
+:::
+::::
+
+::: {.note}
+Reading the comments of the AI first directs your attention to what it saw, and away from what it did not.
+:::
+
+## Potential Benefits {.photo-left .dense}
+
+::: {.photo}
+![](images/extra-code-review/build-success.jpg){alt="Team celebrating a successful build"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Quick Feedback
+The author corrects before the human review
+:::
+
+::: {.card}
+### Regularity
+Every change receives the same first check
+:::
+
+::: {.card}
+### Attention
+People can concentrate on rules, risks, and design
+:::
+::::
+
+::: {.warn}
+The last one happens only if people really use the time for this.
+:::
+
+## The Main Risk {.dense}
+
+> The AI review seems complete, and the team stops asking whether it is.
+
+:::: {.cards .two}
+
+::: {.card}
+### Excessive Trust
+"The AI has already looked at it"
+:::
+
+::: {.card}
+### False Confidence
+No comments, so no problems
+:::
+
+::: {.card}
+### Lost Context
+The rule was in a conversation, and not in the code
+:::
+
+::: {.card}
+### Lost Knowledge
+Nobody read the change, so nobody knows it
+:::
+::::
+
+::: {.danger}
+The human review must be able to **refuse**. Otherwise, it is a stamp.
+:::
+
+## Key Takeaways {.dense}
+
+:::: {.arrows}
+
+::: {.item}
+### Reviews find defects and spread knowledge
+:::
+
+::: {.item}
+### AI is a quick first reader, and not an approver
+:::
+
+::: {.item}
+### Ask for the line and for an **input that shows the problem**
+:::
+
+::: {.item}
+### False alarms cost time. Missed defects cost more
+:::
+
+::: {.item}
+### The approval and the responsibility belong to people
+:::
+::::
+
+## A Second Reader,<br>Not a Judge {.photo-left}
+
+::: {.photo}
+![](images/extra-code-review/corridor-team.jpg){alt="Team walking in a bright corridor"}
+:::
+
+:::: {.arrows}
+
+::: {.item}
+### AI makes the first reading faster
+:::
+
+::: {.item}
+### The human reading remains
+:::
+
+::: {.item}
+### Someone signs
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/extra-code-review/notes-developer.jpg){alt="Developer with a laptop and colored notes"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Most benefit
+In which type of review would AI help you most?
+:::
+
+::: {.card .outline}
+### Easiest
+Which defects does it find well?
+:::
+
+::: {.card .outline}
+### Most difficult
+Which ones will it continue to miss?
+:::
+
+::: {.card .outline}
+### Mandatory?
+Should every pull request receive an AI review?
+:::
+::::

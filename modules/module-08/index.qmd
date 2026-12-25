@@ -33,7 +33,14 @@ Durations are recording estimates.
 
 ## Materials
 
-Slides and videos will be linked here as they are published.
+- **Lesson 8.1:** [slides](slides-8-1.qmd) · [PDF](slides-8-1.pdf){download="ai-augmented-se-lesson-8-1-slides.pdf"}
+- **Lesson 8.2:** [slides](slides-8-2.qmd) · [PDF](slides-8-2.pdf){download="ai-augmented-se-lesson-8-2-slides.pdf"}
+- **Lesson 8.3:** [slides](slides-8-3.qmd) · [PDF](slides-8-3.pdf){download="ai-augmented-se-lesson-8-3-slides.pdf"}
+- **Lesson 8.4:** [slides](slides-8-4.qmd) · [PDF](slides-8-4.pdf){download="ai-augmented-se-lesson-8-4-slides.pdf"}
+- **Lesson 8.5:** [slides](slides-8-5.qmd) · [PDF](slides-8-5.pdf){download="ai-augmented-se-lesson-8-5-slides.pdf"}
+- **Lesson 8.6:** [slides](slides-8-6.qmd) · [PDF](slides-8-6.pdf){download="ai-augmented-se-lesson-8-6-slides.pdf"}
+- **Complementary material, AI-Assisted Code Review:** [slides](slides-8-extra-code-review.qmd) · [PDF](slides-8-extra-code-review.pdf){download="ai-augmented-se-module-8-code-review-slides.pdf"}
+- **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones
 

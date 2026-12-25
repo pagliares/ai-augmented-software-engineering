@@ -1,0 +1,959 @@
+---
+pagetitle: "Module 8 · Lesson 8.1 · AI-Assisted Test Design and Test Case Generation"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-8-1.pdf) · [Course website](../../index.html)
+:::
+
+## AI-Assisted<br>Test Design and<br>Test Case Generation {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-8-1/test-room.jpg){alt="Team in a dark room with many monitors"}
+:::
+
+Using AI to design tests, from the requirements to a set of cases that a person can defend.
+
+## Why Testing Matters {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-1/blue-dashboards.jpg){alt="Developer in front of screens with charts"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Correctness
+Does the software behave as expected?
+:::
+
+::: {.card}
+### Requirements
+Does it satisfy what was specified?
+:::
+
+::: {.card}
+### Resilience
+Does it handle unexpected situations?
+:::
+
+::: {.card}
+### Stability
+Does it keep working after changes?
+:::
+::::
+
+::: {.note}
+Testing increases confidence. It can show that there are errors, and never that there are none.
+:::
+
+## What Is a Test Case? {.dense}
+
+A test case is a structured specification of how one behavior will be checked.
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-1/open-notebook.jpg){alt="Open notebook with a checklist and a pen"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .bar}
+### Preconditions
+The state of the system before the execution
+:::
+
+::: {.card .bar}
+### Inputs
+The data provided to the system
+:::
+
+::: {.card .bar}
+### Steps
+The sequence of actions
+:::
+
+::: {.card .bar}
+### Expected Result
+What the system should produce
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+Without an expected result, it is not a test. It is only an execution.
+:::
+
+## Test Cases and Automated Tests
+
+| Test case | Automated test |
+|---|---|
+| A specification that people can read | Code that the machine executes |
+| Describes **what** to test and what to expect | Executes the test and compares the result |
+| Does not depend on the technology | Depends on the technology |
+
+::: {.note}
+AI can help to generate both. Begin with the first: it is much easier to review ten lines of a table than ten methods.
+:::
+
+## Sources for Test Cases {.dense}
+
+:::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/file-text.svg)
+
+### Requirements
+What was agreed
+:::
+
+::: {.card}
+![](images/icons/people.svg)
+
+### User Stories
+Who needs it, and why
+:::
+
+::: {.card}
+![](images/icons/card-checklist.svg)
+
+### Acceptance Criteria
+The conditions to accept it
+:::
+
+::: {.card}
+![](images/icons/diagram-3.svg)
+
+### Use Cases
+The main path and the alternatives
+:::
+
+::: {.card}
+![](images/icons/code-slash.svg)
+
+### Source Code
+What the system does **today**
+:::
+::::
+
+::: {.warn}
+The last source is different. A test generated from the code expects what the code does, including its errors.
+:::
+
+## From the Requirement to the Result
+
+:::: {.process}
+
+::: {.item}
+### Requirements
+The expected behavior
+:::
+
+::: {.item}
+### Test Cases
+What to check, with which data
+:::
+
+::: {.item}
+### Automated Tests
+The cases, in code
+:::
+
+::: {.item}
+### Execution
+The same way every time
+:::
+
+::: {.item}
+### Results
+Agreement or difference
+:::
+::::
+
+Every step depends on the one before it. An error in the first arrives, intact, at the last.
+
+## [EXAMPLE]{.tag}<br>A User Story {.photo-right}
+
+::: {.photo}
+![](images/lesson-8-1/sofa-shopping.jpg){alt="Person on a sofa with a laptop"}
+:::
+
+> As a customer, I want to search for products, so that I can find the items I want quickly.
+
+This story suggests many scenarios. AI can list them in seconds, including some that we would forget.
+
+It can also list scenarios for rules that **nobody has decided**.
+
+## [EXAMPLE]{.tag}<br>Its Acceptance Criteria {.dense}
+
+Acceptance criteria are the best source, because each one already describes something that can be observed.
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-1/reading-criteria.jpg){alt="Person reading a document beside a pile of papers"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Search by Name
+The search accepts part of the name, in uppercase or lowercase
+:::
+
+::: {.item}
+### Results
+All the products that match are shown, and only them
+:::
+
+::: {.item}
+### Nothing Found
+The page says that no product was found
+:::
+::::
+
+:::::
+
+::::::
+
+## AI-Assisted Generation {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### Prompt
+```
+Propose test cases for the story and
+the criteria attached.
+For each case, give the input, the
+expected result, and the criterion
+that it comes from.
+If no criterion gives the expected
+result, write "QUESTION" in its place.
+Do not write code.
+```
+
+:::::
+
+::::: {.item}
+
+### What to Expect
+
+:::: {.cards .two}
+
+::: {.card}
+### Valid Search
+"guitar"
+:::
+
+::: {.card}
+### Nothing Found
+"xyz"
+:::
+
+::: {.card}
+### Part of a Name
+"guit"
+:::
+
+::: {.card}
+### Empty Search
+**QUESTION**
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.info}
+The last two sentences of the request do most of the work. They separate what was decided from what the assistant would guess.
+:::
+
+## Positive Test Cases {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-1/green-check.jpg){alt="Screen with a large green check mark"}
+:::
+
+They verify the expected behavior under normal conditions.
+
+:::: {.icons}
+
+::: {.item}
+![](images/icons/person-check.svg)
+
+### Sign-In
+Correct credentials give access
+:::
+
+::: {.item}
+![](images/icons/search.svg)
+
+### Search
+The matching products are returned
+:::
+
+::: {.item}
+![](images/icons/cart.svg)
+
+### Checkout
+The order is registered
+:::
+
+::: {.item}
+![](images/icons/person-plus.svg)
+
+### Registration
+The new account is created
+:::
+::::
+
+## Negative Test Cases {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-1/red-alert.jpg){alt="Monitor with a red error message"}
+:::
+
+They verify what the system does when something is wrong.
+
+:::: {.cards}
+
+::: {.card .outline}
+### Invalid Credentials
+A wrong password, or an unknown user
+:::
+
+::: {.card .outline}
+### A Product That Does Not Exist
+The address has a number that was never used
+:::
+
+::: {.card .outline}
+### Missing Required Fields
+The form is incomplete
+:::
+
+::: {.card .outline}
+### Access Without Permission
+The user is known, and may not do this
+:::
+::::
+
+::: {.info}
+"It fails" is not an expected result. **How** does it fail, and what does the person see?
+:::
+
+## Boundary Values {.dense}
+
+> A customer can order from 1 to 10 units of each product.
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-1/steel-ruler.jpg){alt="Steel ruler that measures a metal part"}
+
+::::: {.item}
+
+Many errors are at the limits, where `<` and `<=` are easy to confuse.
+
+| Quantity | Expected |
+|---|---|
+| 0 | rejected |
+| **1** | accepted |
+| **10** | accepted |
+| 11 | rejected |
+
+:::::
+
+::::::
+
+Two values for each limit: the last one that is valid, and the first one that is not.
+
+## Equivalence Partitioning {.dense}
+
+Instead of testing every value, divide the inputs into groups that the system should treat in the same way.
+
+:::: {.cards .three}
+
+::: {.card}
+### Below
+0, -1, -50<br>**All rejected**
+:::
+
+::: {.card}
+### Valid
+1, 2, ... 10<br>**All accepted**
+:::
+
+::: {.card}
+### Above
+11, 12, 5,000<br>**All rejected**
+:::
+::::
+
+One value represents each group. Then add the limits.
+
+::: {.warn}
+The groups are a hypothesis. If the code treats 5 units in a special way, nobody will notice by testing 3. Ask also for the groups that are not numbers: empty, text, 2.5.
+:::
+
+## Combinations Grow Quickly {.dense}
+
+Three delivery options, four payment methods, two types of customer, and three regions:
+
+:::: {.cards .two}
+
+::: {.card}
+### All the combinations
+3 × 4 × 2 × 3 = **72 cases**
+:::
+
+::: {.card}
+### Every pair at least once
+**12 cases** are enough here
+:::
+::::
+
+::: {.info}
+Many failures depend on one value, or on two values together. Testing every **pair** finds a good part of them with much less work.
+:::
+
+Ask the assistant for the cases, and use a tool to check that all the pairs are there. Counting is not its strong point.
+
+## [BLUEVELVET]{.tag}<br>Product Search {.dense}
+
+:::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/bullseye.svg)
+
+### Complete Name
+"Kind of Blue"
+:::
+
+::: {.card}
+![](images/icons/puzzle.svg)
+
+### Part of the Name
+"blue"
+:::
+
+::: {.card}
+![](images/icons/x-circle.svg)
+
+### Nothing Found
+"xyz"
+:::
+
+::: {.card}
+![](images/icons/question-circle.svg)
+
+### Empty Search
+Everything, nothing, or a message?
+:::
+
+::: {.card}
+![](images/icons/hash.svg)
+
+### Special Characters
+"%", "AC/DC", "Beyoncé"
+:::
+::::
+
+::: {.warn}
+Should "Beyonce" find "Beyoncé"? The criteria do not say. The test case became a **question for the manager**.
+:::
+
+## Generating Gherkin Scenarios {.dense}
+
+:::::: {.split .text-wide}
+
+::::: {.item}
+
+```
+Scenario: Search by part of the name
+  Given the store has the products
+    "Acoustic guitar" and "Kind of Blue"
+  When the customer searches for "GUIT"
+  Then the result is "Acoustic guitar"
+```
+
+:::::
+
+![](images/lesson-8-1/code-profile.jpg){alt="Developer in front of a screen with code"}
+
+::::::
+
+:::: {.arrows}
+
+::: {.item}
+### Concrete data, and not "products exist"
+:::
+
+::: {.item}
+### A result that can be checked, and not "matching products are displayed"
+:::
+::::
+
+::: {.note}
+Gherkin helps when people who do not program **read** the scenarios. If only developers read them, a clear test in code may be enough.
+:::
+
+## Looking for Missing Cases {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-1/magnifier-document.jpg){alt="Magnifying glass on a printed document"}
+
+::::: {.item}
+
+### Prompt
+```
+Here are the criteria and our list
+of test cases.
+Which criterion has no case?
+Which situation has no criterion?
+Give at most five, beginning with
+the most harmful to the customer.
+```
+
+:::::
+
+::::::
+
+Make your own list **before** asking. Otherwise, you will only see what the assistant saw.
+
+::: {.info}
+"At most five" is important. Without a limit, you receive forty cases, and the good one is number 31.
+:::
+
+## Beyond the Functions {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-1/metrics-screen.jpg){alt="Monitor with performance charts"}
+:::
+
+:::: {.icons}
+
+::: {.item}
+![](images/icons/speedometer2.svg)
+
+### Performance
+Load, and response time
+:::
+
+::: {.item}
+![](images/icons/shield-lock.svg)
+
+### Security
+Sign-in, permissions, and injection
+:::
+
+::: {.item}
+![](images/icons/cloud.svg)
+
+### Availability
+What happens when a service stops
+:::
+
+::: {.item}
+![](images/icons/people.svg)
+
+### Usability
+Accessibility, and ease of use
+:::
+::::
+
+::: {.warn}
+"The search is fast" cannot be tested. "95% of the searches in less than 1 second, with 50 users" can. The numbers come from people, and not from the assistant.
+:::
+
+## Security Test Cases {.dense}
+
+:::::: {.split}
+
+![](images/lesson-8-1/red-padlock.jpg){alt="Red padlock on a circuit board"}
+
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .bar}
+### Invalid Session
+A false or changed session is refused
+:::
+
+::: {.card .bar}
+### Access Without Permission
+The address of an administrative page is typed directly
+:::
+
+::: {.card .bar}
+### Another Person's Data
+Customer 1 asks for the order of customer 2
+:::
+
+::: {.card .bar}
+### Expired Session
+The user must sign in again
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.danger}
+The third is the easiest to forget. The user is signed in, the request is well formed, and the answer should be "no".
+:::
+
+## [EXAMPLE]{.tag}<br>A Table Before the Code {.dense}
+
+| # | Quantity | Expected | Source |
+|---|---|---|---|
+| 1 | 1 | accepted | US-07, AC-1 |
+| 2 | 10 | accepted | US-07, AC-1 |
+| 3 | 0 | rejected, with a message | US-07, AC-1 |
+| 4 | 11 | rejected, with a message | US-07, AC-1 |
+| 5 | 10, with 4 in stock | **QUESTION** | none |
+
+::: {.success}
+Five lines, reviewed in two minutes. The last one found a rule that nobody had discussed.
+:::
+
+The column **Source** is what distinguishes a requirement from an invention.
+
+## Reviewing<br>the Generated Cases {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-1/sticky-notes-wall.jpg){alt="Person in front of a wall with notes"}
+:::
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Coverage of the Requirements
+Does every criterion have at least one case?
+:::
+
+::: {.card}
+### Missing Scenarios
+Which important path is not there?
+:::
+
+::: {.card}
+### Clear Expected Results
+Would two people agree about pass or fail?
+:::
+
+::: {.card}
+### Limits and Failures
+Are they there, and not only the usual path?
+:::
+
+::: {.card}
+### Sources
+Does each expected result come from somewhere?
+:::
+::::
+
+## Common Problems {.dense}
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Missing Business Rules
+The rule was not in the prompt
+:::
+
+::: {.card}
+### Invented Rules
+The rule is not in any document
+:::
+
+::: {.card}
+### Repeated Scenarios
+Ten cases for the same group of values
+:::
+
+::: {.card}
+### Only the Usual Path
+Few cases of failure
+:::
+
+::: {.card}
+### Vague Results
+"The system works correctly"
+:::
+::::
+
+::: {.warn}
+Repetition is not harmless. A long list tires the reviewer, and hides what is missing.
+:::
+
+## [BROWNFIELD]{.tag}<br>Sparkling Waters: Registering a Guest {.dense}
+
+Asked for test cases, an assistant that did not read the code proposes four expected results. The third column comes from the execution.
+
+| Case | Proposed | What the back end does |
+|---|---|---|
+| Complete guest | registered | 201, registered |
+| Same guest again | rejected | 201, **registered twice** |
+| Without a name | rejected | 201, **registered** |
+| Without permission | rejected | 201: the back end **does not check** |
+
+::: {.info}
+The proposals are reasonable requirements, and they do not describe this system. Section 8.6 deals with this difference.
+:::
+
+## AI as a<br>Testing Assistant {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-1/robot-desk.jpg){alt="Robot and person in front of monitors"}
+:::
+
+:::: {.icons}
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Test Cases
+From stories, criteria, and code
+:::
+
+::: {.item}
+![](images/icons/database.svg)
+
+### Test Data
+Varied, at the limits, and without real people
+:::
+
+::: {.item}
+![](images/icons/chat-square-text.svg)
+
+### Scenarios
+In Gherkin or in plain text
+:::
+
+::: {.item}
+![](images/icons/signpost-split.svg)
+
+### Special Cases
+Including some that we would forget
+:::
+::::
+
+## Human Responsibilities {.dense}
+
+:::::: {.split}
+
+::::: {.item}
+
+### AI Can
+
+:::: {.cards}
+
+::: {.card .outline}
+### Suggest scenarios
+:::
+
+::: {.card .outline}
+### Write the cases in a uniform format
+:::
+
+::: {.card .outline}
+### Point to possible gaps
+:::
+::::
+
+:::::
+
+::::: {.item}
+
+### Humans Must
+
+:::: {.cards}
+
+::: {.card}
+### Decide what deserves to be tested
+:::
+
+::: {.card}
+### Interpret the requirements
+:::
+
+::: {.card}
+### Answer the questions, or take them to someone who can
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.note}
+The expected result is a decision about the product. It does not belong to the assistant.
+:::
+
+## From the Requirements to the Approved Cases
+
+:::: {.process}
+
+::: {.item}
+### Requirements
+Objectives and criteria
+:::
+
+::: {.item}
+### Your List
+Three to five cases, without AI
+:::
+
+::: {.item}
+### AI Proposal
+Many candidates, with sources
+:::
+
+::: {.item}
+### Human Review
+Remove, correct, and ask
+:::
+
+::: {.item}
+### Automation
+Only of what was approved
+:::
+::::
+
+## Potential Benefits {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-1/celebrating-desk.jpg){alt="Person celebrating in front of a monitor"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Speed
+The first list appears in seconds
+:::
+
+::: {.card}
+### Variety
+Situations that we would not remember
+:::
+
+::: {.card}
+### Better Questions
+The gaps in the criteria appear before the code
+:::
+::::
+
+::: {.warn}
+The review takes time, and it is part of the cost. More cases are not more quality.
+:::
+
+## Key Takeaways {.dense}
+
+:::: {.arrows}
+
+::: {.item}
+### A test case has an **expected result**, and the result has a **source**
+:::
+
+::: {.item}
+### Groups of values and their limits produce **few cases that matter**
+:::
+
+::: {.item}
+### Ask the assistant to mark what the criteria do not answer
+:::
+
+::: {.item}
+### Make your own list before you ask for one
+:::
+
+::: {.item}
+### A question found while designing a test is already a benefit
+:::
+::::
+
+## Good Testing Begins<br>with Good Cases {.photo-left}
+
+::: {.photo}
+![](images/lesson-8-1/standing-window.jpg){alt="Person standing beside a monitor at night"}
+:::
+
+:::: {.arrows}
+
+::: {.item}
+### The requirements are the best input
+:::
+
+::: {.item}
+### AI speeds up the design
+:::
+
+::: {.item}
+### People decide what is expected
+:::
+::::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-1/lamp-meeting.jpg){alt="Team around a table at night"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Forgotten scenarios
+Which test cases are the easiest to forget in practice?
+:::
+
+::: {.card .outline}
+### AI and the limits
+How would you ask for the limits that nobody mentioned?
+:::
+
+::: {.card .outline}
+### Always review?
+Is there any generated test that you would accept without reading?
+:::
+
+::: {.card .outline}
+### The most difficult defects
+Which errors can almost never be found by testing?
+:::
+::::

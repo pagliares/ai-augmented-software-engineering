@@ -1,0 +1,813 @@
+---
+pagetitle: "Module 8 · Lesson 8.6 · Brownfield Example: Characterization Testing and Increasing Legacy Test Coverage"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-8-6.pdf) · [Course website](../../index.html)
+:::
+
+## Brownfield Example:<br>Characterization<br>and Legacy Coverage {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-8-6/busy-office.jpg){alt="Team at monitors in an office"}
+:::
+
+Tests for a system that already works, and that nobody dares to change: a case study with the **Sparkling Waters Hostel**.
+
+## Introducing<br>Sparkling<br>Waters Hostel {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-6/stone-reception.jpg){alt="Reception desk with a stone wall"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### The System
+Management of guests, built around 2020, with two Spring Boot applications
+:::
+
+::: {.card .outline}
+### What It Has
+Registration and consultation of guests, sign-in, and two roles
+:::
+
+::: {.card .outline}
+### What It Does **Not** Have
+Reservations, and a layer of services in the back end
+:::
+::::
+
+::: {.info}
+The objective is to increase the confidence **without changing the behavior**.
+:::
+
+## The Legacy Testing Problem {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-6/cable-mess.jpg){alt="Tangled cables between racks"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Few Tests
+One for each application. It checks only that the application starts
+:::
+
+::: {.card}
+### Unknown Behavior
+Little documentation: the code is the reference
+:::
+
+::: {.card}
+### Unknown Coverage
+Nobody had measured it
+:::
+
+::: {.card}
+### Difficult to Isolate
+The parts were not designed for tests
+:::
+::::
+
+::: {.warn}
+Without tests, we discover a regression when a guest complains.
+:::
+
+## Why Increase the Coverage? {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-6/safety-net.jpg){alt="Safety net under a light"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Notice regressions early
+:::
+
+::: {.item}
+### Refactor with protection
+:::
+
+::: {.item}
+### Update the framework
+:::
+
+::: {.item}
+### Learn how the system behaves
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.note}
+The objective is not a number. It is to be able to **change** something on Friday and sleep on Saturday.
+:::
+
+## The Workflow
+
+:::: {.process .four}
+
+::: {.item}
+### Understand
+What does it do?
+:::
+
+::: {.item}
+### Generate
+Tests that record it
+:::
+
+::: {.item}
+### Execute
+On the **original** code
+:::
+
+::: {.item}
+### Review
+Surprises, gaps, and errors
+:::
+::::
+
+In a legacy system, we begin with what exists, and not with what should exist.
+
+## [STEP 1]{.tag}<br>Understand the Behavior {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-6/night-coder.jpg){alt="Developer in front of screens at night"}
+:::
+
+```
+Read CustomerServicesController and the
+classes that it uses.
+For each operation, give the address, the
+success, the failures, and what it does
+NOT verify, with the line numbers.
+```
+
+:::: {.arrows}
+
+::: {.item}
+### Five operations: list, read, register, update, and delete
+:::
+
+::: {.item}
+### Two answers of failure: 404, and what nobody treats
+:::
+
+::: {.item}
+### **No** validation, and **no** authentication
+:::
+::::
+
+## [STEP 2]{.tag}<br>Find What Has No Tests {.dense}
+
+Measured with JaCoCo, executing the only existing test of the back end:
+
+| Class | Lines covered | Branches covered |
+|---|---|---|
+| `CustomerServicesController` | 4 of 23 | 0 of 6 |
+| `CustomerModel` | 0 of 31 | none exist |
+| `Customer` | 2 of 26 | none exist |
+| **Whole back end** | **7 of 85 (8%)** | **0 of 6** |
+
+::: {.danger}
+Asked without the code, an assistant may answer `GuestService`, `ReservationService`, and "authentication module". **None of the three exists** in this back end.
+:::
+
+## [STEP 3]{.tag}<br>Unit Tests? {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-6/code-closeup.jpg){alt="Monitor with code"}
+:::
+
+> "Generate JUnit tests for GuestService using Mockito."
+
+There is no service. The controller calls the repository.
+
+:::: {.cards}
+
+::: {.card}
+### With a Double of the Repository
+It would verify that the controller calls `findById`. A refactoring would break the test
+:::
+
+::: {.card}
+### Through HTTP
+It verifies what the front end sees. A refactoring does not break it
+:::
+::::
+
+::: {.info}
+Here, the correct answer to the prompt is: "not at this level". Unit tests will come when there are rules to isolate.
+:::
+
+## [STEP 4]{.tag}<br>Tests Through HTTP {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Requests
+Status, headers, and body
+:::
+
+::: {.card}
+### Database
+What was written, and what was removed
+:::
+
+::: {.card}
+### Failures
+A guest that does not exist, in each operation
+:::
+
+::: {.card}
+### Permission
+Only in the **front end**: `ROLE_ADMIN` to register and to change
+:::
+::::
+
+::: {.warn}
+A test of the back end that expects "403 without permission" fails, and it should: the protection is not there. It is a finding, and not a reason to correct the code now.
+:::
+
+## Characterization<br>Tests {.photo-right}
+
+::: {.photo}
+![](images/lesson-8-6/archaeologist.jpg){alt="Archaeologist who cleans a vase"}
+:::
+
+> What does the system do **today**?
+
+They record the current behavior, right or wrong, before any change.
+
+The archaeologist does not repair the vase while digging it out.
+
+## [STEP 5]{.tag}<br>Preserve the Behavior
+
+:::: {.process .three}
+
+::: {.item}
+### Observe
+Execute, and look at the real answer
+:::
+
+::: {.item}
+### Record
+Write it as the expected result
+:::
+
+::: {.item}
+### Protect
+Now refactor. A red test means that something changed
+:::
+::::
+
+::: {.note}
+It reverses the rule of Lesson 8.3. The expected value comes from the code **on purpose**, and the name or a comment must say so.
+:::
+
+## Generating Characterization Tests {.dense}
+
+```
+Write characterization tests for the back end, through HTTP.
+Record what the system does, and not what it should do.
+For each operation with an identifier, include a guest that does not exist.
+If you cannot know the result by reading, leave "OBSERVE" in its place.
+Do not change any production code.
+```
+
+:::: {.arrows}
+
+::: {.item}
+### We execute the ones marked with OBSERVE, and copy the real answer
+:::
+
+::: {.item}
+### Then the complete suite runs on the original code. Everything must pass
+:::
+::::
+
+::: {.success}
+The eight tests of Lesson 6.6 are the beginning. Now we add what the system **accepts**.
+:::
+
+## [EXAMPLE]{.tag}<br>Recording Something Strange {.dense}
+
+```{.java code-line-numbers="false"}
+// Current behavior, and probably not the desired one. See issue 12.
+@Test
+public void acceptsGuestWithoutAnyData() throws Exception {
+    mvc.perform(post("/customers")
+            .contentType(MediaType.APPLICATION_JSON).content("{}"))
+       .andExpect(status().isCreated());
+}
+```
+
+A guest without a name, an address, or a phone is registered with status 201.
+
+::: {.warn}
+Without the comment, the next person will think that this is a requirement. The number of the issue is an example.
+:::
+
+## [STEP 6]{.tag}<br>The Limits of What Exists {.dense .tight}
+
+:::::: {.split}
+
+![](images/lesson-8-6/maze.jpg){alt="Maze seen from above"}
+
+::::: {.item}
+
+| Request | Observed |
+|---|---|
+| Same guest twice | 201, two records |
+| E-mail "not-an-email" | 201 |
+| State "Minas Gerais" | 201 |
+| State "Rio Grande do Sul" | **500** |
+| `/customers/abc` | 400 |
+
+:::::
+
+::::::
+
+The column of the state has 12 characters. "Minas Gerais" has exactly 12.
+
+::: {.danger}
+Asked for limits, an assistant also suggested an invalid CPF and invalid reservation dates. The system has neither a CPF nor reservations.
+:::
+
+## [STEP 7]{.tag}<br>Security Tests {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-6/keypad-door.jpg){alt="Door with a numeric keypad"}
+:::
+
+In the **front end**, where the protection is:
+
+:::: {.cards}
+
+::: {.card}
+### Invalid Sign-In
+Returns to the sign-in page
+:::
+
+::: {.card}
+### `ROLE_USER`
+Sees the guests, and cannot register one
+:::
+
+::: {.card}
+### Without a Session
+Is sent to the sign-in page
+:::
+::::
+
+In the **back end**:
+
+::: {.danger}
+Any person who reaches the address reads and deletes guests. Record it as a problem with priority, and not only as a test.
+:::
+
+## [STEP 8]{.tag}<br>Measure Again {.dense}
+
+| Back end | Before | With 10 characterization tests |
+|---|---|---|
+| Lines of the controller | 4 of 23 | **23 of 23** |
+| Branches of the controller | 0 of 6 | **6 of 6** |
+| Lines of the whole back end | 7 of 85 (8%) | 68 of 85 (80%) |
+
+Fifteen of the 17 remaining lines are methods of `CustomerModel` that no test uses, and the other two are in the start of the application.
+
+::: {.info}
+Testing them would take us to 98%, and would protect nothing important. We stop here, on purpose.
+:::
+
+The controller has 100%. Is it protected?
+
+## [EXPERIMENT]{.tag}<br>The Same Coverage, Two Suites {.dense}
+
+Both cover **100%** of the lines and branches of the controller. We introduced four errors, one at a time:
+
+| Error introduced | 8 tests, only the status | 10 characterization tests |
+|---|---|---|
+| The list is always empty | passes | **notices** |
+| The deletion deletes nothing | passes | **notices** |
+| The update creates another guest | passes | passes |
+| The deletion no longer checks if the guest exists | **notices** | **notices** |
+
+::: {.danger}
+One error of four, and three of four, with the same coverage. And one escaped from **both**.
+:::
+
+## [EXPERIMENT]{.tag}<br>The Error That Escaped {.dense}
+
+```{.java code-line-numbers="false"}
+Customer customer = model.translateModelToCustomer();
+// customer.setId(id);      <- the line that we removed
+return this.repository.save(customer);
+```
+
+Without this line, the update registers a **new** guest and leaves the old one as it was. The status is 200, and the body has the new data.
+
+One more assertion solves it:
+
+```{.java code-line-numbers="false"}
+.andExpect(jsonPath("$.id", is(1)))
+```
+
+::: {.success}
+Now four of four. We found the gap by introducing an error, and not by reading the report of coverage.
+:::
+
+## The Complete Path
+
+:::: {.process}
+
+::: {.item}
+### Legacy Code
+Does not change
+:::
+
+::: {.item}
+### Analysis with AI
+With lines, and confirmed
+:::
+
+::: {.item}
+### Tests
+From the observed behavior
+:::
+
+::: {.item}
+### Execution
+On the original
+:::
+
+::: {.item}
+### Errors Introduced
+Do the tests notice?
+:::
+::::
+
+A person decides at each step. The last one is the most often skipped.
+
+## Test Before<br>Refactoring {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-6/tightrope.jpg){alt="Person on a tightrope over a net"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Without a Net
+Refactor, and hope
+:::
+
+::: {.card}
+### With a Net
+Tests, execution, refactoring, and execution again
+:::
+::::
+
+::: {.warn}
+Sometimes the code cannot be tested without a small change. Then make the **smallest and safest** one, such as extracting a method with the tool of the editor, and continue with the tests.
+:::
+
+## Reviewing the Tests {.dense}
+
+:::: {.cards .two .numbered-cards}
+
+::: {.card}
+### Do They Describe the Present?
+They pass on the original code
+:::
+
+::: {.card}
+### Do They Verify the Result?
+The data, and not only the status
+:::
+
+::: {.card}
+### Do They Include the Failures?
+A guest that does not exist, in each operation
+:::
+
+::: {.card}
+### Is What Is Strange Marked?
+With a comment and an issue
+:::
+::::
+
+::: {.info}
+The second question separates the two suites of the experiment.
+:::
+
+## Asking for the Gaps {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-6/analyst-monitors.jpg){alt="Person in front of monitors with charts"}
+
+::::: {.item}
+
+```
+Here are the code and the tests.
+Give five changes in the code that would
+harm a user and that no test would notice.
+```
+
+:::: {.arrows}
+
+::: {.item}
+### Each answer can be tried in a minute
+:::
+
+::: {.item}
+### If a test notices it, the answer was wrong
+:::
+::::
+
+:::::
+
+::::::
+
+::: {.warn}
+"Increase the coverage to 90%" produces tests that **execute**. This request produces tests that **notice**.
+:::
+
+## Supporting Modernization {.dense}
+
+:::: {.process}
+
+::: {.item}
+### Legacy
+Spring Boot 2.0, Java 8
+:::
+
+::: {.item}
+### Tests
+Through HTTP
+:::
+
+::: {.item}
+### Safe Refactoring
+Small steps
+:::
+
+::: {.item}
+### Update
+One version at a time
+:::
+
+::: {.item}
+### Modern System
+The same behavior, or a decided change
+:::
+::::
+
+The tests through HTTP survive the change of version better, because they do not know the internal classes.
+
+::: {.info}
+In Lesson 6.6, we saw that deleting a guest that does not exist depends on the version of Spring Data. This suite would notice it.
+:::
+
+## Human Responsibilities {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-6/human-robot-hands.jpg){alt="Human hand and robotic hand"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### AI Can
+Explain the code, write the tests, and suggest errors to introduce
+:::
+
+::: {.card}
+### Humans Must
+Choose what to protect first, decide what is a defect, and approve
+:::
+::::
+
+::: {.danger}
+"Is this behavior a defect or a rule?" can only be answered by who knows the hostel.
+:::
+
+## Common Mistakes {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-8-6/caution-door.jpg){alt="Door with caution tape"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Refactoring First
+The reference is lost
+:::
+
+::: {.card .outline}
+### Coverage as Theater
+100%, and three of four errors unnoticed
+:::
+
+::: {.card .outline}
+### Correcting While Recording
+The test describes a system that never existed
+:::
+
+::: {.card .outline}
+### Tests for What Does Not Exist
+`ReservationService`
+:::
+::::
+
+## Lessons Learned {.dense}
+
+:::::: {.split .photo-wide}
+
+![](images/lesson-8-6/hotel-lobby.jpg){alt="Lobby of a hotel"}
+
+::::: {.item}
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Confirm that the classes exist
+:::
+
+::: {.card}
+### Begin with the entry of the system
+:::
+
+::: {.card}
+### Record also what is strange
+:::
+
+::: {.card}
+### Introduce errors to evaluate the suite
+:::
+
+::: {.card}
+### Stop when the rest does not matter
+:::
+::::
+
+:::::
+
+::::::
+
+## Greenfield and Brownfield Testing {.dense}
+
+| | Greenfield (8.5) | Brownfield (8.6) |
+|---|---|---|
+| The oracle | The criteria | The current behavior |
+| First test | Fails, because there is no code | Passes, because the code exists |
+| A failure means | The code is not ready, or is wrong | Something changed |
+| First step | Choose the risks | Discover the behavior |
+| Danger of AI | Invented rules | Invented classes |
+
+In both, the test is worth what it is able to notice.
+
+## Key Takeaways {.dense}
+
+:::: {.arrows}
+
+::: {.item}
+### Characterization tests record the behavior, and **do not approve it**
+:::
+
+::: {.item}
+### In a system without layers, begin with tests through HTTP
+:::
+
+::: {.item}
+### The same coverage can protect very much or almost nothing
+:::
+
+::: {.item}
+### Introduce an error, and see if anyone notices
+:::
+
+::: {.item}
+### Problems that were found go to a list, and not to the same commit
+:::
+::::
+
+## Tested Systems<br>Can Evolve {.statement}
+
+> With tests, an old system is a system that we can change.
+
+:::: {.cards .three}
+
+::: {.card}
+### Understand
+What it does today
+:::
+
+::: {.card}
+### Protect
+What must not change
+:::
+
+::: {.card}
+### Evolve
+One small step at a time
+:::
+::::
+
+## Module 8 in Review {.dense}
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Design Test Cases
+With a source for each expected result
+:::
+
+::: {.card}
+### Test at the Right Level
+Unit, integration, and regression
+:::
+
+::: {.card}
+### Evaluate the Tests
+The oracle, coverage, and mutation
+:::
+
+::: {.card}
+### Test What Varies
+Dataset, criteria, repetition, and limit
+:::
+
+::: {.card}
+### Apply
+To a new system, and to an old one
+:::
+::::
+
+::: {.note}
+Testing is not only finding defects. It is what allows the software to change.
+:::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-8-6/circle-meeting.jpg){alt="Team seated in a circle"}
+:::
+
+:::: {.cards}
+
+::: {.card .outline}
+### Where to begin?
+If you received Sparkling Waters tomorrow, what would you test first?
+:::
+
+::: {.card .outline}
+### A strange behavior
+Would you correct the state with 12 characters now or later?
+:::
+
+::: {.card .outline}
+### How much is enough?
+When would you stop?
+:::
+
+::: {.card .outline}
+### Modernization
+Which test would you like to have before changing the version?
+:::
+::::

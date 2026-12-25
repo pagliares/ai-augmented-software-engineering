@@ -1,0 +1,128 @@
+---
+title: "8.2 Unit, Integration, and Regression Testing with AI Assistance"
+subtitle: "Chapter 8 · AI-Assisted Testing and Quality Assurance"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 8](../modules/module-08/index.qmd).
+
+In Section 6.5, the team of **BlueVelvet Music Store** had unit tests for the registration of products, and all of them passed. At the same time, a request to register a new product could erase an old one. The tests were not badly written. They were looking at another place.
+
+A test sees only what it executes. This section discusses how to choose the place, what an assistant contributes at each level, and how the tests continue to be useful after the day they were written.
+
+## Unit Tests
+
+A **unit test** verifies a small part of the code, separated from the rest. It can be a method, a class, or a small group of classes. The exact size matters less than two properties: the test takes milliseconds, and when it fails, we know where to look.
+
+This one verifies that the service refuses a repeated barcode:
+
+```java
+@Test
+void rejectsARepeatedBarcode() {
+    when(repository.existsByBarcode("789")).thenReturn(true);
+
+    assertThrows(DuplicateProductException.class,
+        () -> service.register(new NewProduct("Kind of Blue", "789")));
+
+    verify(repository, never()).save(any());
+}
+```
+
+It has the usual three moments: arrange the situation, act, and assert the result. The last line is easy to forget. An error message is not enough if the product was saved anyway.
+
+The repository is not the real one. It is a **test double**, an object that takes the place of a dependency. A double that only returns prepared answers is a **stub**. One that also records how it was called is a **mock**. A simple version that really works, such as a list in memory, is a **fake**.
+
+Doubles make the test fast and precise. They have a price: they answer what **we** told them to answer. In the first line of the test, we state that the database will find the barcode. If we are wrong about how the database behaves, the test will agree with us. Section 8.5 shows a case in which this matters.
+
+## Integration Tests
+
+An **integration test** verifies whether the parts work together. In a web application, a useful form is to send an HTTP request, let it pass through the controller, the service, and the repository, and look at the answer and at the database.
+
+It is slower, and a failure can have several causes. In exchange, it sees the connections: the conversion of the JSON, the validation, the configuration of the framework, the queries, the constraints. @tbl-levels shows what each level would have noticed in the registration of products.
+
+| Error | Unit test of the service | Test through HTTP |
+|:---|:---|:---|
+| The repeated product is not checked | Notices | Notices |
+| `@Valid` is missing in the controller | **Does not notice** | Notices |
+| The client chooses the stock | **Does not notice** | Notices |
+| Two registrations at the same moment | **Does not notice** | Only if someone looks for it |
+
+: Errors and the levels that notice them {#tbl-levels tbl-colwidths="[40,30,30]"}
+
+Beware of generated tests with "Integration" in the name that replace the service or the repository by a mock. They can be useful, but they do not verify the integration of what was replaced.
+
+The database deserves a decision. A database in memory is convenient and is not the same product that will be used in production. For the ordinary operations, the difference rarely matters. For text search or special types, execute the tests against the same database, which can be started in a container.
+
+## Choosing the Level
+
+The usual image is a **pyramid**: many unit tests at the base, fewer integration tests in the middle, and a few end-to-end tests, which use the whole system as a person would, at the top. A known text from Google suggests, as a first guess, 70%, 20%, and 10%, and adds that the exact mix is different for each team ([Google Testing Blog, 2015](https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html)).
+
+The pyramid is a good reminder of the cost. It is not a good goal. An application that mostly moves data between a page and a database has little logic to isolate, and most of its errors are in the connections.
+
+A more useful question is: **where could this error happen?** The calculation of a discount can be wrong inside one class, and unit tests can try fifty values in a second. The search depends on the database. The payment depends on an external service. When we choose by the risk, the percentages are a consequence.
+
+An assistant does not ask this question by itself. If you ask for "unit tests for ProductService", you will receive them, even if nothing important can go wrong there. Give it the approved cases and the level:
+
+```text
+Write JUnit 5 tests for the approved cases in the attached table,
+one test for each line.
+Use Mockito only for the repository.
+Do not add cases. If a case cannot be tested at this level, say why.
+```
+
+The last sentence is an opportunity for the assistant to disagree. For the integration level, the request changes: send HTTP requests, use a real database, do not replace the service or the repository, and, after each rejection, check that nothing was saved.
+
+## Regression Testing
+
+A **regression** is an error introduced by a change in something that used to work. **Regression testing** is not another kind of test. It is the execution of the existing tests, again, after each change. What makes it possible is automation, and what makes it valuable is discipline.
+
+AI makes it more important, for a simple reason. Changes are more frequent and larger, and part of them was not requested. An assistant that adds a field to a form may also "improve" a function nearby. The person who reviews may not notice. The test of that function will.
+
+The suite grows in a natural way when **every corrected error leaves a test**:
+
+1. The report arrives: "the cart accepted 0 units".
+2. We write a test that reproduces the error, and see it **fail**.
+3. We correct the code.
+4. The new test passes, and so do all the others.
+
+The second step is often skipped, and it is the most important. A test that has never failed has not shown that it can. An assistant is helpful here: "Write a test that reproduces this report. Do not change the code". If the test passes, either the report was not understood, or the error is somewhere else. Both are good to know before changing anything.
+
+As the suite grows, it is not necessary to execute everything at every moment. While programming, the tests of the part being changed are enough. In each pull request, execute everything that is not extremely slow. An assistant can suggest which tests are related to a change. Use the suggestion to run them **first**, and not to skip the others.
+
+## Understanding a Failure
+
+When a test fails, the temptation is to paste the message and write "fix it". There are two ways to obey this request. One is to correct the code. The other is to change the test. Both make the message disappear.
+
+Separate the diagnosis from the correction:
+
+```text
+This test failed after the attached change. I attach the test,
+the message, and the difference in the code.
+List two or three possible causes. For each one, say how I can
+confirm or discard it.
+Do not change any file yet.
+```
+
+The first explanation is usually convincing, and this is the reason to ask for more than one. The way to confirm transforms an explanation into something that can be executed. Only after the cause is known does it make sense to discuss who should change: the code, the test, or the requirement.
+
+## Reviewing Generated Tests by Level
+
+In **unit tests**, look at the lines that prepare the doubles. If the test tells the double to return a product and then checks that the product was returned, it verified the library of doubles. Look also for tests that check the order of the internal calls. They will break in the first refactoring, without any error.
+
+In **integration tests**, look for the failures. For each operation, assistants usually generate the success, and forget the identifier that does not exist, the invalid field, and the person without permission. Check also whether the tests share data. A test that passes only when executed after another one will create confusion on the least convenient day.
+
+In both, ask the question of Section 7.4: which error would make this test fail?
+
+::: {.callout-important title="Key takeaways"}
+- **Choose the level by the place where the error can happen,** and not by a percentage.
+- **A test double knows only what we told it.** It repeats our mistakes about the real one.
+- **Approve the cases first, and then ask for the code of the tests.**
+- **Every corrected error leaves a test that has already failed once.**
+- **Ask for the causes of a failure before you ask for the correction.**
+:::
+
+## Reflection: Looking at the Right Place
+
+1. For three risks of your project, say at which level you would test and why.
+2. Find a generated test that uses doubles. What does it really verify?
+3. Think of the last error that you corrected. Is there a test for it? Would it have failed before the correction?
+4. Your suite takes 40 minutes. What would you do before deleting tests?

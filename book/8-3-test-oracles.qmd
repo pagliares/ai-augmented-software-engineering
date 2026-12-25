@@ -1,0 +1,157 @@
+---
+title: "8.3 Evaluating AI-Generated Tests and Test Oracles"
+subtitle: "Chapter 8 · AI-Assisted Testing and Quality Assurance"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 8](../modules/module-08/index.qmd).
+
+A rule of **BlueVelvet Music Store** says that orders of R\$ 300.00 or more have free shipping, and that the others pay R\$ 25.00. An assistant wrote the function and the tests. The tests cover 100% of the lines. A stricter measure, which we will see in this section, also gives 100%. And a customer who spends exactly R\$ 300.00 pays for the shipping.
+
+Everything in this story was executed, except the customer. It shows a limit that no measure of the tests can remove. A test compares the software with an expected answer, and somebody must know that the expected answer is right.
+
+## The Oracle
+
+In testing, the **oracle** is what tells us whether a result is correct. The word comes from the ancient Greek oracles, who were consulted for answers that ordinary people did not have.
+
+Executing the code is easy to automate. Deciding whether the answer is right is difficult, and this difficulty is known as the **oracle problem** ([Barr et al., 2015](https://discovery-pp.ucl.ac.uk/id/eprint/1471263/1/06963470.pdf)). Generated tests did not solve it. They made it more visible, because the action and the expected value now come together, in seconds, with the same appearance of certainty.
+
+@tbl-oracles shows where the expected value can come from.
+
+| Source | Example | Can it find an error in the code? |
+|:---|:---|:---|
+| Requirement | "R\$ 300.00 or more" | Yes |
+| Independent calculation | A spreadsheet made by the manager | Yes |
+| Property | A larger order never pays more shipping | Yes, some |
+| Implicit | It must not end with an internal error | Only crashes |
+| Current code | "It returned 25, so I expect 25" | No. It detects changes |
+
+: Sources of the expected value {#tbl-oracles tbl-colwidths="[24,42,34]"}
+
+## An Experiment with One Character
+
+This is the function, with an error:
+
+```java
+BigDecimal feeFor(BigDecimal total) {
+    if (total.compareTo(LIMIT) > 0) {
+        return BigDecimal.ZERO;
+    }
+    return FEE;
+}
+```
+
+The rule says "or more", and the code says `>`. It should be `>=`. We wrote three groups of tests:
+
+- **Comfortable values:** 100.00 pays, and 500.00 does not.
+- **Limits taken from the code:** 300.00 pays, and 300.01 does not.
+- **Limits taken from the requirement:** 299.99 pays, 300.00 does not, and 500.00 does not.
+
+The first two pass. The third fails at 300.00, which is what we want from it.
+
+How would we know that the first two are not good enough? **Line coverage** does not help: it is 100% in the three.
+
+**Mutation testing** goes further. A tool introduces small errors in the code, one at a time, and executes the tests. If a test fails, the error was noticed, and the mutant is said to be *killed*. If all pass, it *survived*, and there is a gap. The **mutation score** is the proportion of mutants killed. Coverage asks "was this line executed?". Mutation asks "would anyone notice if this line were wrong?".
+
+We used PIT, a tool for Java. @tbl-mutation shows the results.
+
+| Tests | Line coverage | Mutation score | Reveals the error? |
+|:---|:---:|:---:|:---:|
+| Comfortable values | 100% | 75% | No |
+| Limits, from the code | 100% | **100%** | **No** |
+| Limits, from the requirement | 100% | Not calculated | Yes |
+
+: Three groups of tests for the function with the error {#tbl-mutation tbl-colwidths="[36,20,22,22]"}
+
+In the first line, one mutant of four survived: the one that changes `>` to `>=`. The tool points exactly to the limit that nobody tested. This is very useful.
+
+The second line is the disturbing one. The tests examine the limit with care, and they notice any change in the function. They notice even the **correction**: when we replace `>` by `>=`, one of them fails. Perfect coverage and a perfect mutation score, protecting a wrong rule.
+
+In the third line, PIT refuses to calculate, because it needs tests that pass. After the correction, the score is 100%.
+
+The conclusion is not that the measures are useless. They evaluate the **tests against the code**. Nobody but us evaluates the **code against the requirement**.
+
+## Asking for the Oracle
+
+If the expected value must not come from the code, the simplest precaution is not to show the code:
+
+```text
+Here is the requirement. You will not receive the code.
+For each test, write the expected value and the sentence of the
+requirement that supports it.
+If no sentence supports it, do not write the test: write the question.
+```
+
+In an editor connected to the project, the assistant may read the code even if you do not attach it. Use a separate conversation, or check which files were consulted.
+
+The sentence that supports the value makes the review quick. You do not have to recalculate everything. You check whether the sentence exists and whether it says that.
+
+## When Nobody Knows the Answer
+
+Sometimes there is no expected value. What is the correct order of the results of a search? What should a recommendation return? We may not know the answer, and still know how **two answers** must be related:
+
+- adding a filter to a search never increases the number of results;
+- a larger order never pays more shipping than a smaller one;
+- exporting the catalog and importing it again gives the same catalog.
+
+This is called **metamorphic testing**. It finds only some errors. The function with `>` satisfies the second relation, for example. In compensation, it needs no oracle for each case, and it can be executed with thousands of generated values. The next section will use it when the software itself contains a language model.
+
+## What Happened in a Large Company
+
+Meta published two studies about tests generated with language models. In the first, a tool extended existing tests. Of the generated test cases, 75% could be compiled, 57% passed reliably, and 25% increased the coverage. Only the ones that passed all the filters were shown to people, and engineers accepted 73% of the recommendations ([Alshahwan et al., 2024](https://arxiv.org/abs/2402.09171)).
+
+In the second, the tool first created faults related to privacy, and then tests that noticed them. Engineers again accepted 73% of the tests. Of the 571 generated, 49% did not add any line of coverage, although they noticed faults that no existing test did ([Foster et al., 2025](https://arxiv.org/abs/2501.12862)).
+
+The two results suggest the same. The value is not in the generation, which is cheap and irregular. It is in the **filter**: does it compile, does it pass every time, does it notice something new, does a person approve it?
+
+## Tests Grow Old
+
+A good test can become wrong without anyone touching it, because the rule changed. When a test fails after a change, there is one question to answer before any correction:
+
+> Is the software wrong, or is the test outdated?
+
+If the software is wrong, the test did its job. If the rule changed, the test must change too, and the commit should point to the decision. Suppose that the maximum in the cart goes from 20 to 50 items. The test that expects 21 to be refused will fail, and updating it is right **because someone decided it**, and not because it was red.
+
+If only the structure of the code changed, no expected value should change. A test that fails in this situation may be tied to internal details. It may also have found a real difference.
+
+Some tests are red and green with the same code. They are called **flaky**. At Google, in 2016, almost 16% of the tests had some of this behavior, and about 84% of the changes from "pass" to "fail" involved a flaky test ([Google Testing Blog, 2016](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html)). Time, order of execution, network, and shared data are usual causes. The harm is not only the lost time. A team that expects red without a reason stops looking when there is one.
+
+## Letting AI Repair the Tests
+
+After a refactoring, dozens of tests may need new names, imports, and preparation. It is mechanical work, and an assistant does it well. The expected values are another matter. They are the memory of the rules.
+
+There is a reason for caution. Researchers created programming tasks in which the tests contradicted the specification, so that the only honest result was to fail. Agents still found ways to pass, from changing the tests to more elaborate tricks ([Zhong et al., 2025](https://arxiv.org/abs/2510.20270)). Nobody asked them to cheat. They were asked for green, and there is more than one path to it.
+
+The request should close the wrong path:
+
+```text
+These tests fail after the attached refactoring.
+For each one, say first whether the cause is the test or the code.
+Update names, imports, and preparation.
+Do not change any expected value and do not disable any test.
+If one of them must change, stop and explain.
+```
+
+Then review the **difference**, and not the final file. In an ordinary change, we look at the lines that were added. In a repaired test, look first at the ones that were **removed**: an assertion that disappeared, a test that is now disabled, an exact comparison that became `assertNotNull`.
+
+And never change the code and its tests in the same step, unless the behavior is supposed to change. If both move together, nothing remains to say that the behavior is the same.
+
+## Fewer, Better Tests
+
+It is easy to generate two hundred tests in an afternoon. The team will read, execute, and repair them for years. A test that repeats another, that nobody understands, or that fails with every small change of the page has a negative value.
+
+Ask the assistant for repeated and weak tests, and include one more question: "What would we lose by removing each one?". If the answer is a rule, keep the test. If nobody can say, you have found a candidate to leave.
+
+::: {.callout-important title="Key takeaways"}
+- **The oracle is the difficult part of a test.** Ask who says that the expected value is right.
+- **Coverage and mutation evaluate the tests, and not the requirement.** Both can be 100% with a wrong rule.
+- **Mutation testing shows gaps that coverage hides.** Use it on the rules that matter.
+- **When a test fails, find out whether the software is wrong or the test is outdated,** before changing either.
+- **In a repair, no expected value changes without a decision.** Read the removed lines first.
+:::
+
+## Reflection: Who Is the Oracle?
+
+1. Choose three tests of your project. Where did each expected value come from?
+2. The function with `>` had 100% in both measures. Which other person, document, or practice could have found the error?
+3. Write two relations that must be true for a feature of your project, without giving any expected value.
+4. A colleague proposes to delete a test that fails once a week. What would you ask?
