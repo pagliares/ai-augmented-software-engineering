@@ -1,0 +1,949 @@
+---
+pagetitle: "Module 11 · Lesson 11.1 · Workflows Versus Agents"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-11-1.pdf) · [Course website](../../index.html)
+:::
+
+## Workflows<br>Versus Agents {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-11-1/team-monitors.jpg){alt="Team in front of several monitors"}
+:::
+
+Who decides the next step: the code, or the model? The answer changes the cost, the tests, and the control.
+
+## From Agents<br>to Complete Workflows {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-1/flow-screen.jpg){alt="Screen with a network and a flow diagram"}
+:::
+
+In Module 10, we opened **one** agent:
+
+::::: {.cards}
+
+::: {.card .outline}
+### Components
+Model, instructions, state, tools, environment
+:::
+
+::: {.card .outline}
+### Tools
+The model asks, and the program decides
+:::
+
+::: {.card .outline}
+### Architectures
+Reactive, planning, one or several agents
+:::
+:::::
+
+::: {.info}
+Now we look from further away. How do agents, ordinary code, and people work together until a feature is delivered?
+:::
+
+## What Is a Workflow? {.dense}
+
+A set of coordinated activities, organized to reach a goal.
+
+::::: {.icons .three}
+
+::: {.item}
+![](images/icons/list-ol.svg)
+
+### Tasks
+What has to be done
+:::
+
+::: {.item}
+![](images/icons/arrow-repeat.svg)
+
+### Order
+What comes first
+:::
+
+::: {.item}
+![](images/icons/share.svg)
+
+### Dependencies
+What each task needs from the others
+:::
+
+::: {.item}
+![](images/icons/signpost-split.svg)
+
+### Decision Points
+Which path to follow, and when
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Completion Criteria
+How we know that it is ready
+:::
+:::::
+
+::: {.note}
+The idea is older than AI, and older than the computer. A recipe is a workflow.
+:::
+
+## An Everyday Workflow {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-1/takeout-order.jpg){alt="Food boxes and a phone with an order"}
+:::
+
+Ordering food:
+
+::::: {.steps}
+
+::: {.item}
+### Choose the restaurant
+:::
+
+::: {.item}
+### Place the order
+:::
+
+::: {.item}
+### Pay
+If the card is refused, return to this step
+:::
+
+::: {.item}
+### Prepare
+Only after the payment
+:::
+
+::: {.item}
+### Deliver
+It is finished when the food arrives
+:::
+:::::
+
+::: {.note}
+The process exists whether a step is done by a person, by a program, or by an agent.
+:::
+
+## And What Is an Agent? {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-11-1/robot-servers.jpg){alt="Robot in a corridor of servers"}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .bar}
+### A goal
+And not only a question
+:::
+
+::: {.card .bar}
+### Actions
+With an effect outside the conversation
+:::
+
+::: {.card .bar}
+### A loop
+The result of each action influences the next
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+Section 10.1: an agent is a system in which a language model works toward a goal by **choosing** actions and **observing** their results.
+:::
+
+## Workflow Versus Agent {.dense}
+
+|  | Workflow | Agent |
+|---|---|---|
+| Who chooses the next step | The code | The model |
+| Is the path known before? | Yes, with its branches | No |
+| Cost and time | Easy to estimate | Vary at each execution |
+| How we test it | Each path | Many executions, and a proportion of success |
+| Typical failure | A situation that nobody foresaw | A bad choice that nobody noticed |
+
+::: {.note}
+The two are not rivals. An agent can be **one step** of a workflow, and this is the most useful combination of the module.
+:::
+
+## [EXAMPLE]{.tag}<br>"The Build Failed" {.dense}
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+**As a workflow**
+
+::::: {.steps}
+
+::: {.item}
+### Read the log
+:::
+
+::: {.item}
+### Ask a model for a summary
+:::
+
+::: {.item}
+### Send it to the author of the commit
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+**As an agent**
+
+::::: {.steps}
+
+::: {.item}
+### Read the log
+:::
+
+::: {.item}
+### "It is a version conflict." Read the `pom.xml`
+:::
+
+::: {.item}
+### "It changed yesterday." Read the commit
+:::
+
+::: {.item}
+### Propose a correction, or say that it does not know
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+On the left, a model is used, and it is still a workflow: the three steps are always the same. On the right, each step depends on what the previous one found.
+:::
+
+## One Workflow, Several Agents
+
+::::: {.process .four}
+
+::: {.item}
+### Requirements
+Agent 1, and a person
+:::
+
+::: {.item}
+### Design
+Agent 2, and a person
+:::
+
+::: {.item}
+### Code
+Agent 3
+:::
+
+::: {.item}
+### Tests
+Ordinary program
+:::
+:::::
+
+The workflow delivers to each one what it needs, and collects the result.
+
+::: {.warn}
+Not every box needs an agent. Running the tests is a command. It is faster, cheaper, and always does the same thing.
+:::
+
+## One Agent, Several Steps
+
+::::: {.process .four}
+
+::: {.item}
+### Understand
+What was asked?
+:::
+
+::: {.item}
+### Plan
+What comes first?
+:::
+
+::: {.item}
+### Act
+With the tools
+:::
+
+::: {.item}
+### Check
+Is it ready?
+:::
+:::::
+
+Inside a box, the agent organizes its own work. The order above is only a possibility: the agent may return, repeat, or skip.
+
+::: {.note}
+From the outside, the workflow does not need to know. It needs to know what entered, what came out, and whether the result was verified.
+:::
+
+## Deterministic Workflows {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-1/control-room.jpg){alt="Control room with many screens"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Fixed sequence
+The same steps, in the same order
+:::
+
+::: {.card .outline}
+### Predictable
+We know all the paths before the execution
+:::
+
+::: {.card .outline}
+### Repeatable
+With the same input, the same path
+:::
+:::::
+
+**Examples:** compilation, continuous integration, deployment, backup.
+
+::: {.success}
+When the steps are known, this is the best choice. There is nothing old-fashioned about it.
+:::
+
+## A Fixed Path, With a Model Inside {.dense}
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+**What is deterministic**
+
+::::: {.arrows}
+
+::: {.item}
+### The order of the steps
+:::
+
+::: {.item}
+### Which data each step receives
+:::
+
+::: {.item}
+### What happens when a check fails
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+**What is not**
+
+::::: {.arrows}
+
+::: {.item}
+### The text that the model writes
+:::
+
+::: {.item}
+### The code that it generates
+:::
+
+::: {.item}
+### Its classification of a doubtful message
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+"Deterministic" describes the **path**, and not the content. The same request may produce another code tomorrow. For this reason, a check comes after each step that uses a model.
+:::
+
+## Adaptive Workflows {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Conditions
+Some steps happen only in certain cases
+:::
+
+::: {.item}
+### Repetition
+Return until a check passes, up to a limit
+:::
+
+::: {.item}
+### Choice by a model
+The text of a message decides the path
+:::
+
+::: {.item}
+### A step that is an agent
+Free inside, and limited outside
+:::
+:::::
+
+::::::
+
+![](images/lesson-11-1/flow-diagram.jpg){alt="Screen with a luminous flow diagram"}
+
+:::::::
+
+::: {.note}
+The path depends on what happens during the execution. The **possible** paths continue to be written in the code.
+:::
+
+## Five Common Forms {.dense .tight}
+
+| Form | How it works | Example |
+|---|---|---|
+| Chain | Each step uses the result of the previous one, with checks between them | Criteria, then tests, then code |
+| Routing | A classification chooses the path | Defect, question, or new feature |
+| Parallel | Independent parts, or several attempts, at the same time | Review security and clarity separately |
+| Coordinator and workers | A model divides the task, and delegates | A change in files that nobody knows yet |
+| Generator and evaluator | One produces, another criticizes, and the cycle repeats | Code and tests |
+
+The names vary. The list follows [Anthropic (2024)](https://www.anthropic.com/research/building-effective-agents), which calls the five of them workflows.
+
+::: {.info}
+In the fourth, a model decides which subtasks exist. It is the closest one to an agent.
+:::
+
+## How the Work Changes {.dense}
+
+| Stage | Traditional | With agents |
+|---|---|---|
+| Plan | The developer | An agent proposes, and the developer corrects |
+| Implement | The developer | An agent, in a branch |
+| Test | The developer, and the CI | The CI, at each attempt of the agent |
+| Review | Another developer | Another developer |
+| Deliver | The team | The team |
+
+::: {.note}
+The last two lines did not change. The first ones became a conversation, and the developer now spends more time on **describing** and **judging**.
+:::
+
+## In Sequence {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-1/robot-line.jpg){alt="Assembly line with robot arms"}
+:::
+
+Requirements, architecture, code, tests: each stage waits for the previous one.
+
+::::: {.cards}
+
+::: {.card .bar}
+### Good when
+A stage really needs the result of the other
+:::
+
+::: {.card .bar}
+### Advantage
+Easy to understand, and to interrupt
+:::
+
+::: {.card .bar}
+### Price
+The slowest stage delays everything, and an early error crosses all of them
+:::
+:::::
+
+## In Parallel {.dense}
+
+::::::: {.split .wide-photo}
+
+:::::: {.item}
+
+Independent tasks, at the same time:
+
+::::: {.cards}
+
+::: {.card .outline}
+### Service
+:::
+
+::: {.card .outline}
+### Page
+:::
+
+::: {.card .outline}
+### Documentation
+:::
+:::::
+
+It works only if the interface between them was agreed **before**.
+
+::::::
+
+![](images/lesson-11-1/parallel-belts.jpg){alt="Parallel conveyor belts with boxes"}
+
+:::::::
+
+::: {.warn}
+Two agents that change the same file are not in parallel. They are in a dispute, and somebody will resolve the conflict later.
+:::
+
+## Decision Points {.dense}
+
+At each fork, somebody evaluates a condition. Who?
+
+| Question | Who decides | Why |
+|---|---|---|
+| Did the tests pass? | The code | The answer is exact |
+| Is this message a complaint? | A model | It depends on interpreting a text |
+| Is this rule right for the store? | A person | Nobody else can answer for it |
+
+::: {.success}
+Use the first line that solves the problem. A model that is asked "did the tests pass?" may be wrong. The exit code of the command is not.
+:::
+
+## Human Approval {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-1/pull-request.jpg){alt="Developer in front of a pull request"}
+:::
+
+Some points should wait for a person:
+
+::::: {.cards}
+
+::: {.card .bar}
+### Requirements
+Is this what we want?
+:::
+
+::: {.card .bar}
+### Architecture
+Can we live with this decision?
+:::
+
+::: {.card .bar}
+### Merge
+Do we answer for this code?
+:::
+
+::: {.card .bar}
+### Production
+Is this the right moment?
+:::
+:::::
+
+::: {.note}
+Lesson 11.3 discusses what makes these four real, and not only four clicks.
+:::
+
+## [BLUEVELVET]{.tag}<br>Product Reviews {.dense .tight}
+
+The store wants its customers to evaluate the products that they bought.
+
+| Step | Who executes | What it delivers |
+|---|---|---|
+| 1. Criteria | Agent | A draft, with questions |
+| 2. Answer and approve | **Person**: the manager | The criteria |
+| 3. Design | Agent, and a **person** approves | The change in the modules |
+| 4. Tests and code | Two agents | A branch |
+| 5. Verify | **Program** | The result of the tests |
+| 6. Review and merge | **Person**: a developer | The feature |
+
+::: {.info}
+The sequence is in the code. Agents work inside steps 1, 3, and 4. If the fifth fails, the workflow returns to the fourth, at most three times.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>A Safe Refactoring {.dense}
+
+::::: {.process}
+
+::: {.item}
+### Understand
+Agent, only reading
+:::
+
+::: {.item}
+### Characterize
+Agent, only in the tests
+:::
+
+::: {.item}
+### Approve
+Person
+:::
+
+::: {.item}
+### Refactor
+Agent, only in the code
+:::
+
+::: {.item}
+### Compare
+Program: the same tests
+:::
+:::::
+
+The workflow is different because the question is different. In a system that exists, the first obligation is that nothing changes.
+
+::: {.note}
+In Lesson 11.4, we execute this workflow with the real code of the hostel, and something unexpected happens in the fifth step.
+:::
+
+## Where Do the Tools Fit? {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### Workflow
+Organizes the steps, the limits, and the approvals
+:::
+
+::: {.item}
+### Agent
+Chooses, inside one step, what to do next
+:::
+
+::: {.item}
+### Tool
+Executes one action: read, search, test
+:::
+
+::: {.item}
+### System
+Files, repository, database
+:::
+:::::
+
+Each layer only knows the next one.
+
+::: {.info}
+The workflow can also call a tool **directly**. "Run the tests" does not need an agent in the middle.
+:::
+
+## Why Not One<br>Giant Agent? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-1/tangled-racks.jpg){alt="Racks full of cables"}
+:::
+
+"Here is the repository. Implement the feature, test it, and publish it."
+
+::::: {.cards}
+
+::: {.card .outline}
+### Difficult to interrupt
+There is no natural moment to look
+:::
+
+::: {.card .outline}
+### Difficult to diagnose
+In which of the 80 steps did it go wrong?
+:::
+
+::: {.card .outline}
+### Too much permission
+It needs, all the time, everything that it will need once
+:::
+
+::: {.card .outline}
+### Difficult to improve
+Changing one instruction affects everything
+:::
+:::::
+
+## One Agent Is Still a Good Start {.dense}
+
+Section 10.4 recommended beginning with **one** agent. Is this a contradiction?
+
+|  | Giant agent | One agent, inside a workflow |
+|---|---|---|
+| Goal | The whole feature | One step at a time |
+| Verification | What it says at the end | A program, after each step |
+| Permission | All, always | The ones of the step |
+| Approval | At the end, if somebody asks | Between the steps |
+
+::: {.success}
+The same agent can execute several steps. What we divide first is the **process**. We divide the agent later, and only if there is a reason.
+:::
+
+## You Already Know This {.dense}
+
+Separation of concerns, as in the systems that you write:
+
+| In a web application | In an agentic workflow |
+|---|---|
+| The controller receives the request and calls the service | The workflow starts each step and chooses the next one |
+| The service contains the rules | The approved criteria and the checks contain the rules |
+| The repository hides the database | The tools hide the external systems |
+
+::: {.note}
+The analogy is not perfect: a service does the same thing every day. It is good for one question, however: "why does this part know so much about the other?".
+:::
+
+## Choosing the Approach {.dense}
+
+| Question | If the answer is yes |
+|---|---|
+| Can an ordinary program do it? | Write the program |
+| Is one call to a model enough? | One call, and a check |
+| Are the steps known? | A workflow |
+| Do the steps depend on what is found? | An agent, inside a workflow |
+| Is an error serious, and impossible to detect? | A person does it, with help |
+
+::: {.info}
+Stop at the first "yes", except for the last line, which has priority over the others.
+:::
+
+## Following an Execution {.dense}
+
+::::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/clock-history.svg)
+
+### Time
+Of each step, and of waiting for people
+:::
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Success
+Executions that reached the end
+:::
+
+::: {.card}
+![](images/icons/x-circle.svg)
+
+### Failed Steps
+Which one, and why
+:::
+
+::: {.card}
+![](images/icons/person-check.svg)
+
+### Interventions
+How often a person had to correct
+:::
+
+::: {.card}
+![](images/icons/tools.svg)
+
+### Failures of Tools
+Separated from the errors of the model
+:::
+:::::
+
+::: {.note}
+Time of waiting is usually the largest number, and it does not appear when we only measure the agents.
+:::
+
+## When Something Goes Wrong {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-11-1/storm-bridge.jpg){alt="Bridge in a storm"}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### A tool does not answer
+Try again, with a limit
+:::
+
+::: {.item}
+### The input is invalid
+Refuse at the beginning
+:::
+
+::: {.item}
+### Information is missing
+Ask, and wait
+:::
+
+::: {.item}
+### A person rejects
+Return, with the reason
+:::
+
+::: {.item}
+### Something else
+Stop, and keep what was done
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.success}
+In a workflow, these answers can be written **before** the first execution. This is one of its great advantages over the free agent.
+:::
+
+## Human Responsibilities {.dense}
+
+::::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/diagram-3.svg)
+
+### The Structure
+Which steps exist
+:::
+
+::: {.card}
+![](images/icons/signpost-split.svg)
+
+### The Decisions
+What is of the code, of the model, and of people
+:::
+
+::: {.card}
+![](images/icons/people.svg)
+
+### The Participants
+Which agent does what
+:::
+
+::: {.card}
+![](images/icons/tools.svg)
+
+### The Tools
+And the permission of each step
+:::
+
+::: {.card}
+![](images/icons/bullseye.svg)
+
+### The Criteria
+When it is ready
+:::
+:::::
+
+::: {.note}
+Designing the workflow is software engineering. An agent can help to write it, and the team answers for it.
+:::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### In a **workflow**, the code chooses the path. In an **agent**, the model does
+:::
+
+::: {.item}
+### They combine: an agent can be **one step** of a workflow
+:::
+
+::: {.item}
+### "Deterministic" is the path, and not the text of the model
+:::
+
+::: {.item}
+### Let the **code** decide what is exact, and a **person** decide what is a responsibility
+:::
+
+::: {.item}
+### Write the process first. Divide the agents later
+:::
+:::::
+
+## Agents Need<br>a Structure {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-1/city-window.jpg){alt="Person looking at a city beside a luminous figure"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### The agent contributes
+With interpretation, and with paths that nobody wrote
+:::
+
+::: {.card .bar}
+### The workflow contributes
+With order, limits, and moments to look
+:::
+
+::: {.card .bar}
+### People contribute
+With the goal, and with the responsibility
+:::
+:::::
+
+::: {.info}
+Next: how to divide a goal into tasks, and how to control their execution.
+:::
+
+## Open Floor Discussion {.dense}
+
+::::: {.cards .two}
+
+::: {.card .outline}
+### Your process
+Which activity of your team is already a workflow, even if nobody calls it that?
+:::
+
+::: {.card .outline}
+### The border
+In "the build failed", when would you change the workflow for the agent?
+:::
+
+::: {.card .outline}
+### The decision
+Give an example of a decision that people usually leave to a model, and that the code could make.
+:::
+
+::: {.card .outline}
+### The approval
+Where would you put the only approval, if you could have only one?
+:::
+:::::

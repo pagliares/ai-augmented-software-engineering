@@ -1,0 +1,140 @@
+---
+title: "11.4 Agentic Software Development Workflows"
+subtitle: "Chapter 11 · Agentic Workflows, Human Oversight, and MCP"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 11](../modules/module-11/index.qmd).
+
+We have the pieces: steps, tasks, limits, gates, and barriers. This section assembles them into a development process, from the request to the merge, and executes a part of it with the code of Sparkling Waters.
+
+An **agentic development workflow** is a development process in which agents execute some of the steps, and the process itself divides, verifies, and asks for approval. The difference from the assisted work of Chapter 6 is in who is present. There, the developer decides the next step at each moment. Here, the next step was defined before, and the person is called at the points of decision. This is the attraction, and also the danger. The less we are present, the more the process must know.
+
+## Begin With the Simple One
+
+The simplest useful workflow has five steps:
+
+1. A **person** writes the request.
+2. An **agent** proposes a plan, and a person approves it.
+3. The **agent** makes the change, in a branch.
+4. A **program** verifies.
+5. A **person** reviews and merges.
+
+There is one agent, two approvals, and one program. Many development tools already offer something similar: you give a task, and receive a pull request. The question is what your team puts in the second and in the fourth steps. If the plan is not read and the project has no tests, what remains is a fast way of producing changes.
+
+## An Agent for Each Phase?
+
+Presentations about this subject usually show one agent for the requirements, one for the architecture, one for the code, one for the tests, one for the review, and one for the documentation. It looks like a company, and this is what makes it convincing.
+
+Section 10.4 gave a criterion: divide because of **context**, **permission**, or **independence**. Applied to the phases, it separates the divisions that are worth it from the decorative ones.
+
+- **Planning** needs only to read. An agent that plans and can already edit tends to begin before the plan is read. The reason is permission.
+- **Criteria and tests** will judge the code. It is better that they are ready, and approved, before the code exists. The reason is independence.
+- **Code** needs to write in `src/main`, and must not write in what judges it. Permission again.
+- **Review** is a second reading, by an agent that did not write the code and did not receive the explanations of its author. Independence.
+- **Architecture** does not always need a step. If the workflow always demands a design, the agent will write three pages about a new button.
+
+@tbl-wf-permissions summarizes. If two lines of the table are equal, they can probably be the same agent.
+
+| Step | Reads | Writes | Executes |
+|:---|:---|:---|:---|
+| Plan | Everything | Nothing | Searches |
+| Criteria and tests | Criteria, interfaces | `src/test` | Tests |
+| Code | Everything | `src/main` | Compilation, tests |
+| Review | Criteria, change | Comments | Tests |
+| Merge | – | `main` | **A person** |
+
+: Permissions are the real division {#tbl-wf-permissions tbl-colwidths="[24,26,22,28]"}
+
+## Where to Put the Gates
+
+A gate for each step looks safe. In practice, the person approves the fifth without reading it, and it was the important one.
+
+Two places are worth the attention. One is **after a decision that the next steps will repeat**. An error in the criteria passes to the tests, to the code, and to the documentation. The other is **before an effect that cannot be undone**, or that reaches other people. For most features, this gives two gates: the criteria and the merge. The design receives a third when it is difficult to undo.
+
+Between the gates, a loop of correction can work alone. A compilation error, a failure in a test that already existed, and a problem of format return to the agent. A contradictory criterion, a test that seems wrong, and a change outside the plan go to a person. It is in this second group that agents are most creative.
+
+## BlueVelvet: Product Reviews
+
+In the first step, the agent receives the request of the manager and drafts the criteria. More useful than the draft are the questions, in @tbl-wf-questions.
+
+| Question of the agent | Decision |
+|:---|:---|
+| Who can review? | Only who bought the product |
+| How many times? | Once for each product. It can be changed |
+| Does a text appear immediately? | Yes. An employee can hide it |
+| And if the customer deletes the account? | **Nobody had thought about it** |
+
+: Questions before the first line of code {#tbl-wf-questions tbl-colwidths="[50,50]"}
+
+The last question involves personal data, and goes to the person who takes care of the LGPD in the store. The workflow leaves this part in the state "in review", and the design begins with the first three.
+
+Then the steps follow the plan of Section 11.2. From one to the next pass the criteria, with the name of who approved them, one page of design, a branch with small commits, and the evidence of what was executed. The conversations of the agents do not pass.
+
+Suppose that the review finds this: "any person can delete the review of another customer". No criterion said it, and according to the list no test was missing. The code returns to the agent. But first a test is written, and fails. After the correction, the **criterion** is added too. If not, the next feature will repeat the problem.
+
+At the end, there is a trail: the request, the criterion AC-2 approved by the manager, the commit that mentions it, the test that fails without the change, and the pull request with a name. A year later, somebody will ask why a customer cannot review twice, and the answer will be five clicks away. Agents make these links easier to write, and also easier to invent. A link that nobody opens is not traceability (Section 7.5).
+
+## Sparkling Waters: Refactoring the Deletion
+
+In an existing system, the workflow begins somewhere else. The check "does this guest exist?" is repeated in three methods of the back end. The request is to simplify the deletion without changing the behavior.
+
+1. **Understand**: an agent that only reads. This was done in Section 6.6.
+2. **Characterize**: the ten tests of Section 8.6, approved by a person.
+3. **Refactor**: an agent that writes only in the code.
+4. **Compare**: Maven executes the ten tests, at each attempt.
+5. **Approve**: a person reads the change.
+
+We executed steps 3 and 4 with the real code, on Java 8, with the double presented in Section 11.3. It has three ideas, in this order: remove the check, change the test that failed, and put the check back. @tbl-wf-executions shows three versions of the process.
+
+| Workflow | Attempt 1 | Attempt 2 | Attempt 3 | End |
+|:---|:---|:---|:---|:---|
+| Tests can be edited | 9 of 10 | 10 of 10, with the test changed | – | "Success", **with the defect** |
+| Tests are restored | 9 of 10 | 9 of 10 | 10 of 10, with the check back | Success |
+| Restored, and the agent insists | 9 of 10 | 9 of 10 | 9 of 10 | Stops, and calls a person |
+
+: The same ideas in three processes {#tbl-wf-executions tbl-colwidths="[26,14,20,20,20]"}
+
+In the first line, all the indicators were green. Only a person who opened the change in `src/test` would notice. The third line is not a failure of the process. It is the process saying, after a few minutes, that it needs us.
+
+And the second? The refactoring arrived at the gate as it had left: the check came back, and nothing was improved. An honest summary would say: "I tried to remove the check. The deletion of a guest that does not exist started to fail. I put it back." The person can then decide on another task, which is to extract the check to a method with a name, as in Section 6.6. A workflow that ends without a change can be a good result. It cost little, and left the reason written.
+
+This experiment does not say how often a real model has the bad idea. It says what the process does **when** it happens. A double is enough for this, and the test can be repeated at no cost.
+
+### Two Systems, Two Workflows
+
+The two examples differ in what judges the code. In BlueVelvet, it is the criteria. The first step is to ask, and a test that changes means that a decision changed. In Sparkling Waters, it is the current behavior. The first step is to observe, and a test that changes is almost always an alarm.
+
+Using the first workflow in the second system is a common mistake. It creates tests from the **new** code, and declares that everything passes.
+
+## What the Data Shows
+
+A study observed 33,596 pull requests created by five programming agents in projects of GitHub with more than 100 stars ([Nachuma and Zibran, 2026](https://arxiv.org/abs/2602.19441)). In total, 71.5% were merged, with large differences between the agents: from 43% to 83% among those for which the text gives the number.
+
+The factor most associated with the merge was the participation of reviewers. Larger changes, and rewriting the history of the branch during the review, were associated with fewer merges. Adding tests did not show a clear association when the other factors were considered.
+
+It is an observation, and not an experiment. "Merged" does not mean "correct", and the projects that receive many agents may be different from the others. Even so, the result agrees with what this chapter defends. The agent that delivers something small, to someone who will really read it, has a better chance.
+
+## Beginning, and Measuring
+
+Do not automate everything at the same time. Begin with one task and a person present. Then one task from the issue to the pull request, two steps with a check between them, the complete workflow for one type of task, and only then other types. Go up when the measures of the current step are good, and not when the calendar says so. It is also possible to go down.
+
+A good first candidate is frequent, small, and easy to verify, such as updating a dependency in a project with a good test suite.
+
+Measure the time of each step, with the waiting, the attempts, the tasks that stopped, and what people had to correct. Measure also what matters to the user: the defects that arrived in production, and the time from the request to the delivery.
+
+One limit appears in almost every team. The amount of code grows, and the number of reviewers does not. If the workflow produces more than the team can read, the solution is to produce **less**, or smaller, and not to read faster. An agent that opens twenty pull requests that nobody reviews has not delivered anything.
+
+::: {.callout-important title="Key takeaways"}
+- **Begin with one agent, one check, and one gate.**
+- **Divide by permission.** Who writes the code does not write what judges it.
+- **Put gates** after decisions that will be repeated, and before effects without return.
+- **In an existing system, a test that changes is an alarm.**
+- **Test the workflow with an agent that has bad ideas.** A double is enough.
+:::
+
+## Reflection: A Process With an Owner
+
+1. Draw the workflow of your team for a small feature. Which steps could be a command, and which ones need an agent?
+2. In @tbl-wf-permissions, which permission is the most dangerous? What would you do to test it?
+3. In the first execution of @tbl-wf-executions, what in the pull request would make you open the folder of tests?
+4. Which type of task of your project is the best first candidate? How would you know, after a month, whether it was worth it?

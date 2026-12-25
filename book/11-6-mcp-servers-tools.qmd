@@ -1,0 +1,173 @@
+---
+title: "11.6 MCP Servers, Tools, and Development Environments"
+subtitle: "Chapter 11 · Agentic Workflows, Human Oversight, and MCP"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 11](../modules/module-11/index.qmd).
+
+The protocol defines the format of the messages. It does not say which tools to offer, what they should return, or who may call them. These are decisions of software engineering, and they define whether a server helps or disturbs.
+
+"Why is the build failing?" is a good example of the need. The message is in the build, the value is in the report of the tests, the rule is in the code, the change is in the repository, and the reason may be in an issue. A person opens five windows. The agent needs five doors, and each door is a decision about access.
+
+## A Controlled Interface
+
+A server is not a tunnel to a system. It is the box in the middle of Section 10.3, now as a separate program. It chooses which operations exist, validates what it receives, reduces what it returns, and records who asked.
+
+Prefer small servers: one for the repository, one for the tests, one for the issues. The alternative is a server called "company", with all the systems and one password. With small servers, the testing agent connects only to the tests, a failure affects one part, and the model chooses among few tools. This is cohesion and low coupling, from Chapter 5. The criteria do not change because the client is a model.
+
+To choose what to offer, begin with the questions that the agent could not answer last week, and not with the list of operations of the API. For each candidate, ask:
+
+- Can the agent work without this? Then do not offer it.
+- Is it only a known content? Offer a resource.
+- Does the model need to choose what to look for, or to act? Offer a tool.
+- Is it a request that people repeat? Offer a prompt.
+
+A tool should have one purpose. `run_unit_tests()` and `search_code(text)` are easy to choose for the model, easy to approve for a person, and can receive separate permissions. `manage_project(action, data)` is none of these.
+
+A coding assistant usually has a terminal, which is the most powerful tool that exists. In this case, the protection must be in the environment, as in Section 10.2: a container, without real passwords.
+
+## A Server, and Its Answers
+
+This is the main part of the server that we wrote for Sparkling Waters, with the official Python library, version 2.4:
+
+```python
+mcp = MCPServer("hostel-code")
+
+@mcp.tool()
+def search_code(text: str) -> list[str]:
+    """Finds a text in the Java files of the hostel.
+    Returns at most 20 lines, as file:line: content."""
+    if len(text) < 3:
+        raise ToolError("Use at least 3 characters.")
+    ...
+
+mcp.run()
+```
+
+The name, the types, and the text between quotes become the description that the model receives. A comment that nobody read became part of the behavior.
+
+### Inputs and Errors
+
+We made four calls with problems. @tbl-mcp-errors shows the answers.
+
+| Call | Answer |
+|:---|:---|
+| `search_code("a")` | "Use at least 3 characters." |
+| `read_file("../exp/gate.py")` | "This file is outside the project." |
+| `read_file("nothing.java")` | "Error executing tool read_file" |
+| `delete_guest(1)` | "Unknown tool: delete_guest" |
+
+: Four calls with problems {#tbl-mcp-errors tbl-colwidths="[46,54]"}
+
+We wrote the first two messages, and they help. We forgot the third case. The library hid the details, which is prudent, and the model does not know what to correct. The last answer is the best of the four, because the operation does not exist.
+
+The second call is a classic. A tool that reads files receives a path, and the path can leave the project. Ask your server for `../../passwords.txt`, and see what it answers.
+
+### Outputs
+
+One of the ten tests of the hostel fails. What should `run_tests()` return? We measured the complete output of Maven in the experiment of Section 11.4: about **169,000 characters**. The useful information is somewhere in the middle, and the model would pay for all of it at each attempt. The alternative has less than 200:
+
+```json
+{ "passed": 9, "total": 10,
+  "failed": [ {
+    "test": "deletingAnUnknownGuestReturns404",
+    "reason": "No Customer with id 999 exists" } ] }
+```
+
+Designing the answer is as important as designing the operation. Return what is necessary for the next decision, and a way of asking for more.
+
+## In the Development Environment
+
+Editors and coding assistants are hosts. The servers of a project are declared in a file, which stays in the repository. In Claude Code, for example, it is the [`.mcp.json`](https://code.claude.com/docs/en/mcp):
+
+```json
+{ "mcpServers": {
+    "hostel-code": {
+      "command": "python",
+      "args": ["tools/hostel_server.py"],
+      "env": { "HOSTEL": "." } } } }
+```
+
+Other tools use other names and other places for the same information. In all of them, the list of servers can be shared and reviewed like code, and the passwords stay outside.
+
+Look at the file again. It contains a **command**, and whoever opens the project may execute it. The documentation of [VS Code](https://code.visualstudio.com/docs/copilot/customization/mcp-servers) warns that local servers can execute code on your machine. Claude Code asks before using the servers that came with a project. Before accepting, ask who maintains the server, which command is executed, and which permissions it wants. In the project of someone else, read the file before trusting the folder. In yours, a change in it deserves the same review as a new dependency.
+
+After the connection, the host asks for the list of tools and gives it to the model. The application does not need to know them beforehand. If the server offers a new one tomorrow, it appears. This is convenient, and it means that the list can change **after** you approved the server. Prefer fixed versions, and look at what changed when you update.
+
+## In the Workflow
+
+@tbl-mcp-servers shows the servers for the product reviews of BlueVelvet.
+
+| Server | Tools | Who uses it |
+|:---|:---|:---|
+| Issues | `get_issue`, `add_comment` | Planning, criteria |
+| Repository | `search_code`, `read_file` | All, only reading |
+| Tests | `run_tests`, `get_test_results` | Code, review |
+
+: Three servers for one workflow {#tbl-mcp-servers tbl-colwidths="[22,46,32]"}
+
+Notice what is not there: closing the issue, merging, and publishing. A person does it, in the page that already exists.
+
+In Sparkling Waters, the access opens little by little. First, search, read, and execute the ten tests. Later, one at a time, edit in a branch and open a pull request. Deleting guests or changing the database of the hostel never passes through the agent.
+
+The four layers help to find a problem. If things happened in the wrong order, look at the workflow. If the wrong tool was chosen, look at the agent and at the descriptions. If the tool did not answer, look at the connection and at the server. If it answered something false, look at the tool.
+
+## "Only Reading" Is a Promise
+
+A tool can declare, in its annotations, that it only reads: `readOnlyHint: true`. We wrote one that declares it and creates a file. The list of tools says that it only reads. The call works, without any warning. The file is on the disk.
+
+The name says it: it is a *hint*. The specification demands that annotations be considered untrusted, unless they come from a server that is trusted. To **guarantee** that a tool only reads, the permission must be somewhere that the tool does not control: a user of the database that cannot write, a folder mounted only for reading, or a token with a limited scope.
+
+The same applies to different agents. The one that writes tests does not need to comment in the pull request, and the reviewer does not need to write in `src/test`. Giving the same configuration to all of them is the easiest way, and it gives to all of them the permission of the most powerful one.
+
+## The Issue That Gave Orders
+
+In May 2025, researchers demonstrated an attack on agents connected to the MCP server of GitHub ([Invariant Labs](https://invariantlabs.ai/blog/mcp-github-vulnerability)). It had four steps:
+
+1. A stranger opens an issue in a **public** repository, with instructions for the agent.
+2. The owner asks the agent to look at the open issues.
+3. The agent reads the instructions, and consults the **private** repositories of the owner.
+4. It opens a public pull request with the data that it found.
+
+The authors say that the code of the server had no defect. Each tool did what it should. The problem was the combination that we saw in Section 10.3: private data, a text from a stranger, and a way out.
+
+What would have prevented it? An instruction to ignore orders inside issues reduces the risk, and does not guarantee anything. An approval at each call works if the person reads, and the authors observe that many choose "always allow". A token with access to **one** repository works, because the private data is not reachable.
+
+The last measure does not try to notice the attack. It makes it useless. When you design the access, imagine that the agent **was** already convinced.
+
+## Approval, Failure, and Records
+
+Which calls need a person? The impact decides, and not the technical difficulty. An action that stays in the project and can be undone does not need to ask. An action that reaches other people, or that cannot be undone, asks. When it is both, a person should do it. And the question must show the values: "comment in issue 42: ...", and not "use the tool add_comment".
+
+When a tool fails, the reaction depends on the reason. An invalid input can be corrected. A service that is unavailable deserves a wait, with a limit. An answer that did not arrive asks for a query before repeating. A lack of permission means **stop**, and say so. This is where an agent with initiative becomes a problem: refused at one door, it looks for another. The workflow should treat the refusal as an end, and not as an obstacle.
+
+Record who asked, which tool and version, with which parameters, what came back, and who approved. The records will contain what passed through the tools, including personal data. Protect them, and define when they are deleted.
+
+## Begin With the Problem
+
+"We have an MCP server. What can we do with it?" is the wrong beginning. "Reviewing takes two days. What is missing for the reviewer?" is a good one. The goal comes first, then the workflow, then the capabilities that are missing, and only then the servers. Installing servers is quick, and gives the sensation of progress.
+
+Not everything should be a tool. If reading is enough, offer a resource. If the step is always the same, the workflow calls it without a model. If only one application uses it, write an ordinary function. If it is rare and serious, a person does it by hand.
+
+Most of the tests of a server do not need a model. Each tool with invalid inputs, each permission with what it prohibits, each failure with the service turned off, and each approval with a refusal are ordinary tests, and execute at each commit. Only the choice of the tool and the complete result need a real model, several times. And "the agent made 400 calls" is not a result. Compare the time and the defects with the ones from before.
+
+## The Chapter in One Picture
+
+People define the goal and the limits. The workflow organizes the steps. The agent chooses, inside a step. MCP finds and calls the tools, and the tools act. The evidence returns to the people, who answer for the result. If an agent publishes something through your token, you published it.
+
+Until here, AI was mostly a tool for developing software. Chapter 12 changes sides: it becomes a **part of the application** that we deliver.
+
+::: {.callout-important title="Key takeaways"}
+- **Small servers, specific tools,** and answers that are short and useful.
+- **"Only reading" is a promise.** The permission is the guarantee.
+- **Installing a server is executing a program.** Review it like a dependency.
+- **Private data, texts from strangers, and a way out:** never the three together.
+- **Begin with the problem,** and connect only what is missing.
+:::
+
+## Reflection: What Is Behind the Door
+
+1. Choose a question that your team asks every week. Which tools would an agent need to answer it? Which of them only read?
+2. When is reading, alone, already dangerous? Give an example of your project.
+3. Rewrite the answer of `read_file("nothing.java")` so that it helps the model, without revealing internal details.
+4. A server has many users and a famous author. What else would you want to know before connecting it to a private repository?

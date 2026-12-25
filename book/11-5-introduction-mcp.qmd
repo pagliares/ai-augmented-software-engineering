@@ -1,0 +1,127 @@
+---
+title: "11.5 Introduction to the Model Context Protocol (MCP)"
+subtitle: "Chapter 11 · Agentic Workflows, Human Oversight, and MCP"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 11](../modules/module-11/index.qmd).
+
+A language model, alone, only has the text that it receives. To help in a project, it needs the source code, the documentation, the issues, the database, and the result of the tests. Each of them lives in a different system, with its own way of being consulted.
+
+Section 10.3 showed how a program offers a tool to a model. We wrote that program. The tool belonged to it, and worked only in it. This section is about what happens when there are many applications and many systems.
+
+## Many With Many
+
+A team writes a tool to consult its issues in one coding assistant. A colleague uses another assistant, and the tool must be written again. With 4 applications and 6 systems, there are 4 × 6 = 24 possible integrations.
+
+If there is a common way of talking, each application learns it once, and each system offers it once. There are 4 + 6 = 10 pieces. The number grows with the sum, and not with the product. Ten is not zero. Somebody still writes the ten and maintains them. The gain is that they are reused.
+
+The **Model Context Protocol** (MCP) is an open protocol that connects AI applications to external systems. Anthropic [published it](https://www.anthropic.com/news/model-context-protocol) in November 2024. In December 2025, it was [donated](https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/) to a foundation of the Linux Foundation, created together with other companies, including competitors.
+
+A frequent analogy is the USB-C connector: one format, and many devices. It is good, and its limit is also instructive. The connector fits, and this does not mean that the device is good, or that it is safe to connect it to your computer.
+
+There is an analogy closer to us, mentioned in the specification itself. Before the **Language Server Protocol**, each editor needed its own support for each programming language. Today, who knows the language writes one server, and the editors use it. If your editor understands Java and Python in the same way, you already depend on this idea.
+
+## Host, Client, and Server
+
+@fig-mcp-architecture shows the parts.
+
+![The architecture of MCP](figures/mcp-architecture.svg){#fig-mcp-architecture width="100%" fig-alt="Diagram. Inside the host are the language model, a control box for permission, approval, and record, and three clients. The model asks the control for a tool, and the control uses the clients. Each client talks by MCP to exactly one server: issues, code, and tests. Each server talks to its external system: the issue tracker, the repository, and Maven."}
+
+The **host** is the application that the person uses: a coding assistant, an editor, a chat, or your own workflow. It contains the model, decides which tools may be used, and asks for approval.
+
+The **client** is a component inside the host. There is one for each server. It asks which capabilities exist, sends the calls, and receives the results. You will rarely write one, because the libraries offer it. The name confuses many people, since the client is neither the person nor the whole application.
+
+The **server** is a program that offers some capabilities of a system in the format of the protocol. It is not necessarily a machine in a data center. It is often a small program that the host starts on your own computer.
+
+The model does not speak MCP. It continues to do only one thing, which is to ask. The program around it finds the server and makes the call.
+
+The specification adds a rule of isolation: a server does not see the whole conversation, and does not see the other servers ([architecture](https://modelcontextprotocol.io/specification/2026-07-28/architecture)). There is a detail to remember, however. The **model** sees all the results. A text that came from one server may influence a call to another. Section 11.6 shows a case.
+
+## Resources, Tools, and Prompts
+
+A server can offer three types of capability. @tbl-mcp-capabilities distinguishes them by who usually decides to use each one.
+
+| | Question | Who decides | Example |
+|:---|:---|:---|:---|
+| **Resources** | What can be read? | The application | The map of the repository |
+| **Tools** | What can be done? | The model | Search in the code |
+| **Prompts** | Which requests are ready? | The person | "Investigate a behavior" |
+
+: The three capabilities of a server {#tbl-mcp-capabilities tbl-colwidths="[18,30,22,30]"}
+
+A **resource** is a content with an address, such as `hostel://map`. The application decides when to place it in the context.
+
+A **tool** is a function that the model can ask for, with a name, a description, and the format of its input, as in Section 10.3. The specification says that there **should** always be a person with the possibility of denying a call. It is a recommendation to who writes the application. The protocol does not verify it.
+
+A **prompt** is a request that is ready, with parameters, which the person chooses in a menu or with a command. It is a way of sharing in a team the good prompts of Chapter 3.
+
+The border between the first two is not rigid. Many servers offer reading as a tool, because the model can then ask for it alone.
+
+## A Conversation in MCP
+
+We wrote a small server for the code of Sparkling Waters, with a tool that searches a text in the Java files. This is a request to it, abbreviated:
+
+```json
+{ "method": "tools/call",
+  "params": {
+    "name": "search_code",
+    "arguments": { "text": "Customer not found with id" } } }
+```
+
+And this is the answer, also abbreviated:
+
+```json
+{ "result": { "isError": false, "content": [
+  { "type": "text",
+    "text": "CustomerServicesController.java:49: throw new ..." },
+  { "type": "text",
+    "text": "CustomerServicesController.java:56: throw new ..." },
+  { "type": "text",
+    "text": "CustomerServicesController.java:68: throw new ..." }
+] } }
+```
+
+It is text, in JSON. These are the three places where the check of the guest is repeated, which we met in Section 6.6. There is nothing of AI in the messages. We sent them with an ordinary program, without any model, and this is also how a server is tested.
+
+## What MCP Is Not
+
+**It does not replace function calling.** They are on different sides of the application. Function calling is between the model and the host: the model asks. MCP is between the host and the server: the host finds and calls. In the middle, the host decides.
+
+**It is not a framework for agents.** It has no loop, no plan, and no decision. The workflow answers "in which order, and with which approvals?". The agent answers "what do I do now?". MCP answers "how do I reach this system?". When someone says "let us solve this with MCP", ask which of the questions was open.
+
+**It does not replace the API.** The server is in front of an API or a database that continues to exist. And a REST API with 80 operations does not need to become 80 tools. A person who programs reads the documentation once. A model receives the descriptions again, and chooses among all of them.
+
+**It does not guarantee security.** A standard defines the messages, and not the intentions of who wrote the server. The specification is explicit: the protocol cannot enforce its security principles, and who writes the applications must do it. Who can connect, what each tool can do, which data can leave, and what needs a person continue to be our decisions.
+
+## Local and Remote
+
+A **local** server is started by the host, and they talk through the standard input and output of the program, a mode called **stdio**. A **remote** server is a service with an address, reached through HTTP, and may be used by several people.
+
+The care is different. A local server is a program that executes **with your permissions**, on your computer. A remote one demands authentication, and attention to what leaves your network.
+
+## A Protocol That Changes
+
+At the time of writing, the current version of the specification is from July 28, 2026, and it is quite different from the previous ones ([changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog)). Before, an initial exchange of messages opened a session. Now each message is complete, and there is no session. Before, the server could send requests to the client. Now it answers that it needs more information, and the client repeats the call. Some features, such as sampling, are discouraged and will be removed.
+
+Many tutorials still describe the previous form, and so does the code that a model generates from memory. Look at the date of the material, and at the version of the library. The concepts of this section, the three participants and the three capabilities, are valid in both.
+
+## Do You Need It?
+
+For BlueVelvet, the workflow of the reviews can use three servers: one for the issues, one for the repository, and one for the tests. For the first two, there are probably servers ready, and it is better to look for the one maintained by the supplier of the system. For Sparkling Waters, a server that only reads helps to understand an old system. Ours has about fifty lines, and cannot damage the hostel, because it has no operation that writes.
+
+There are also good reasons not to use it. If the tool belongs only to your application, a function in the code is simpler. If the agent already has a terminal, it knows how to use `git` and `mvn`. If the steps are fixed, the workflow can call the API directly. MCP pays off when **several** applications need the same system, or when we want a controlled door in front of it.
+
+::: {.callout-important title="Key takeaways"}
+- **MCP connects applications to systems** with one protocol, and the integrations are reused.
+- **Host, client, and server.** The person uses only the first, and the model only asks.
+- **Resources are read, tools act, and prompts begin.** The application, the model, and the person decide on them.
+- **MCP does not choose, organize, or protect.** The agent, the workflow, and we do.
+- **The protocol changes.** Check the version before following a tutorial.
+:::
+
+## Reflection: Before Connecting
+
+1. Which system of your project would you connect first? Which question would the agent be able to answer then?
+2. How would you offer the ADRs of BlueVelvet: as a resource or as a tool? What changes?
+3. Think of an integration that would be simpler without MCP. Why?
+4. What would you verify before installing a server written by a stranger?
