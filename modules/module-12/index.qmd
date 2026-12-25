@@ -38,6 +38,8 @@ Durations are recording estimates.
 - **Lesson 12.5, part 1, AI-Assisted UI/UX Design:** [slides](slides-12-5-part-1.qmd) · [PDF](slides-12-5-part-1.pdf){download="ai-augmented-se-lesson-12-5-part-1-slides.pdf"}
 - **Lesson 12.5, part 2, Rapid Prototyping:** [slides](slides-12-5-part-2.qmd) · [PDF](slides-12-5-part-2.pdf){download="ai-augmented-se-lesson-12-5-part-2-slides.pdf"}
 - **Lesson 12.6:** [slides](slides-12-6.qmd) · [PDF](slides-12-6.pdf){download="ai-augmented-se-lesson-12-6-slides.pdf"}
+- **Exercise 12.9:** [Developing AI-Augmented Greenfield Applications](../../exercises/module-12-greenfield.qmd)
+- **Exercise 12.10:** [Integrating AI Capabilities into Brownfield Applications](../../exercises/module-12-brownfield.qmd)
 - **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones

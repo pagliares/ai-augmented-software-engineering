@@ -1,0 +1,97 @@
+---
+title: "Integrating AI Capabilities into Brownfield Applications"
+subtitle: "Module 12 · Home exercise 12.10"
+---
+
+Find the place where an AI feature would enter your existing system, add a prototype that respects the house, and prove that the system survives when the provider does not answer. The prototype and its record are part of Milestone 3, AI-Augmented Evolution, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 29 minutes. **Work:** individually or with your project team. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), running on your computer, Node or Python, and an AI assistant. A free one is enough. You do **not** need a paid API or a key.
+
+If you chose Sparkling Waters, do not use the assistant of the house manual, which was used in the demonstration. You could draft a message of welcome for a guest, or explain an error of the form.
+
+## Steps
+
+### 1. Look for the place, without AI (6 min)
+
+Create `brownfield/ai-integration.md` and answer in one or two lines each:
+
+- Which problem of a real user would the feature solve, and what is the solution without AI?
+- Which data does it need? Find them in the code or in the database, and write **where they are**. If they do not exist, choose another feature.
+- Which existing page or class will be the example to copy?
+- What must **not** change?
+- What will the user see when the AI does not answer?
+
+Commit the file before you use AI.
+
+### 2. Find the calls that can wait forever (5 min)
+
+Search the code for one call that leaves the system, such as HTTP, a database, or e-mail. Write the file, the line, and its **time limit**. If the code does not say, look for the default in the documentation of the library, and note the link.
+
+If your system has no external call, write this. The one that you will add will be the first.
+
+### 3. Add the prototype (8 min)
+
+Work in a branch. Ask your assistant for the feature, and keep the request in `prompts/ai-integration.md`. The request must have:
+
+- the page or class to use as an example, and what must not change;
+- the versions of your language and framework, and **no new packages**;
+- the address of the provider in the configuration, and never in the code;
+- one class that calls the provider, by HTTP. Do not ask for a time limit yet.
+
+Read the difference. Remove every change that you did not ask for.
+
+### 4. Take the provider away (7 min)
+
+Save one of these files outside your project. It is a provider that accepts every request and never answers.
+
+```javascript
+// silent.mjs, run with: node silent.mjs
+import { createServer } from 'node:http';
+createServer(() => {}).listen(9009);
+```
+
+```python
+# silent.py, run with: python3 silent.py
+import socket
+s = socket.create_server(("127.0.0.1", 9009))
+waiting = []
+while True:
+    waiting.append(s.accept())
+```
+
+Point your configuration to `http://localhost:9009`, and use the feature. Wait 30 seconds, at most. Then add a time limit and the path without AI, and try again.
+
+| | Before | After |
+|---|---|---|
+| What the user of the feature sees, and after how many seconds | | |
+| Does another page answer in the meantime? | | |
+| What happens with the provider turned off | | |
+
+If your assistant had already put a time limit, write this, and verify if the number makes sense for a model that takes some seconds.
+
+### 5. Record the activity (3 min)
+
+At the end of `prompts/ai-integration.md`, note the date, the tool, the model if shown, and one change that you removed.
+
+Then create `portfolio/12-brownfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say if the feature should enter the system, stay in the branch, or be thrown away.
+
+## Before you finish
+
+- [ ] The data of the feature exist, and you wrote where they are.
+- [ ] The time limit of an existing call was found, or its absence was recorded.
+- [ ] The prototype is in a branch, without new packages.
+- [ ] The system was used with a provider that does not answer, before and after the correction.
+- [ ] There is no key, password, or personal data in the repository.
+
+The feature does not need to receive a good answer from a model. What matters here is that the system continues to work without one.
+
+::: {.callout-note}
+## If eight minutes are not enough for the prototype
+Create only the class that calls the provider and one button or command that uses it. The test of step 4 is the same.
+:::
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential code to the assistant. Use only your local copy, and never a system that other people are using.
+:::
+
+[Module 12](../modules/module-12/index.qmd) · [Greenfield exercise](module-12-greenfield.qmd) · [All exercises](index.qmd)

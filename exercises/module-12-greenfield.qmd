@@ -1,0 +1,86 @@
+---
+title: "Developing AI-Augmented Greenfield Applications"
+subtitle: "Module 12 · Home exercise 12.9"
+---
+
+Decide if a feature of your new system deserves a language model, build the smallest version of it, and make the model fail before a customer does it for you. The prototype and its record are part of Milestone 3, AI-Augmented Evolution, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 29 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, and an AI assistant. A free one is enough. You do **not** need a paid API or a key.
+
+If your project is BlueVelvet, do not use the search of records by meaning, which was used in the demonstration, or the draft of the description and the search with filters, which are in the book.
+
+## Steps
+
+### 1. Begin with the problem, without AI (6 min)
+
+Create `greenfield/ai-feature.md` with **one** feature of your project that a model could help, and answer in one line each:
+
+| Question | Answer |
+|---|---|
+| What takes time, or goes wrong, today? | |
+| What is the best solution without AI? | |
+| What would the model add to it? | |
+| Who reads the answer first? | |
+| What is the damage of a wrong answer, and can it be undone? | |
+| What does the page show when the model does not answer? | |
+
+Commit the file before you use AI.
+
+### 2. Write the cases before the program (5 min)
+
+In the same file, write **four cases**: the input, what a good answer must have, and what it can never have. One case must be a question that your data **cannot** answer.
+
+Then list the data that the model will receive, and one field that will never be sent.
+
+### 3. Build the call, with a double (10 min)
+
+Ask your assistant for the smallest version, and keep the request in `prompts/ai-feature.md`. A service with tests is enough, and a page is not necessary. The request must ask for:
+
+- an interface with one method, such as `complete(instructions, input)`, and a double that returns a text written by you;
+- a check of the answer, which refuses at least one thing that your cases prohibit;
+- a normal result for *there is no answer*;
+- **no** call to a real provider, and no key in the code.
+
+Read the code. Then execute it with three answers of the double: a good one, one with **invented** data, and a failure, such as an exception.
+
+### 4. Try one real answer (5 min)
+
+Paste the instructions and the input of one of your cases in a chat, in a new conversation. Copy the answer, without corrections, to the double, and execute again.
+
+Write in `greenfield/ai-feature.md`:
+
+| Answer | What the program did | Was this right? |
+|---|---|---|
+| Good, written by me | | |
+| Invented, written by me | | |
+| Failure | | |
+| Real, from the chat | | |
+
+Below the table, write one wrong answer that your check would **accept**, and your decision: **continue, change, or use the solution without AI**, with the reason.
+
+### 5. Record the activity (3 min)
+
+At the end of `prompts/ai-feature.md`, note the date, the tool, the model if shown, and one limitation of the request.
+
+Then create `portfolio/12-greenfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say who would notice first that the feature became worse, and how.
+
+## Before you finish
+
+- [ ] The table and the four cases were written before any use of AI.
+- [ ] The solution without AI was considered seriously.
+- [ ] The program refused an invented answer and survived a failure.
+- [ ] One real answer passed through the same program.
+- [ ] There is no key, password, or personal data in the repository.
+
+You may conclude that your project does not need a language model. In that case, keep the table, the cases, and the tests, write the reason, and the exercise is complete.
+
+::: {.callout-note}
+## If you already use a local model or an API with a free plan
+You can add a real adapter behind the same interface. Keep the key in an environment variable, and put a time limit in the call. It is optional, and Module 13 presents local models.
+:::
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential information to the assistant or to the chat.
+:::
+
+[Module 12](../modules/module-12/index.qmd) · [Brownfield exercise](module-12-brownfield.qmd) · [All exercises](index.qmd)
