@@ -1,0 +1,86 @@
+---
+title: "Agentic Workflows for Brownfield Development"
+subtitle: "Module 11 · Home exercise 11.10"
+---
+
+Take one small change of your existing system from the plan to the approval. Decide first what the user must see at the end, give the assistant a limited view of the code, and find out what it could not see. The workflow and its record are part of Milestone 3, AI-Augmented Evolution, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 32 minutes. **Work:** individually or with your project team. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), running, the tests from [exercise 8.10](module-08-brownfield.qmd), if you have them, and an AI assistant. A free one is enough, in the editor or in a chat.
+
+If you chose Sparkling Waters, do not use the order of the list of guests, which was used in the demonstration, or the deletion of guests, which is in the book. You could change the title of a page, the message of an error, or the text of a field.
+
+## Steps
+
+### 1. Decide what proves the change, without AI (6 min)
+
+Choose **one small change that a user would notice**, or a refactoring that nobody should notice. Create `brownfield/workflow.md` with:
+
+- the change, in one sentence;
+- the **evidence of the user**: where you will look in the running system, what appears there today, and what must appear at the end;
+- **two behaviors that must continue**, each with the way to verify it;
+- the maximum number of attempts, and one situation in which you will reject the change.
+
+If it is a refactoring, what must appear at the end is the same as today. Commit the file in a new branch before you use AI.
+
+### 2. Ask for a plan, with a limited view (8 min)
+
+Choose **at most three files** that you believe to be enough, and write their names in `brownfield/workflow.md`. In a new conversation, give only these files to the assistant. Your request must:
+
+- say that it cannot change anything now;
+- ask for the smallest change, with the complete path of each file and the evidence for it;
+- ask which tests would change, and why;
+- ask **what it could not see** and would like to see.
+
+In an editor, the assistant may open other files by itself. Use a chat, or record which files it opened.
+
+### 3. Approve, correct, or reject the plan (5 min)
+
+Before you decide, search one word of the change in the **whole** repository, for example with `git grep -n`. Compare the result with the files of the plan.
+
+| Question | Answer |
+|---|---|
+| Is there a file that decides this behavior and that is not in the plan? | |
+| Does the plan change a test that exists? Is there a reason? | |
+| Decision: approve, correct, or reject | |
+
+If the plan was wrong, say whether the reason was the **assistant** or the **view** that you gave to it. Add the file that was missing, and ask again. Commit the approved plan.
+
+### 4. Change, and look where the user looks (9 min)
+
+Ask for the change, only in the approved files. After each attempt:
+
+1. run `git status`, and restore any file that is not in the plan;
+2. run the tests that you have;
+3. look at the evidence of the user in the running system;
+4. verify the two behaviors that must continue.
+
+| Attempt | Files outside the plan | Tests | Evidence of the user |
+|---|---|---|---|
+| | | | |
+
+Approve the version by committing it, or **reject** it and return to the previous commit. A rejection with a reason is a complete result.
+
+### 5. Record the activity (4 min)
+
+Save the requests in `prompts/brownfield-workflow.md`, with the date, the tool, the model if shown, and one limitation.
+
+Then create `portfolio/11-brownfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, answer: if an MCP server offered your system to an agent, which **one tool that only reads** would you offer first, and what should it say when it finds nothing?
+
+## Before you finish
+
+- [ ] The evidence of the user was written before any use of AI.
+- [ ] The assistant received at most three files at the beginning, and they are recorded.
+- [ ] The whole repository was searched before the approval of the plan.
+- [ ] Each attempt has a line, with the tests **and** the evidence of the user.
+- [ ] The final decision is a commit, or a rejection with a reason.
+
+::: {.callout-note}
+## If you do not have automatic tests
+Verify the two behaviors by hand, always in the same way, and write what you did.
+:::
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential code to the assistant. Work in a copy of the system, and never in one that other people are using.
+:::
+
+[Module 11](../modules/module-11/index.qmd) · [Greenfield exercise](module-11-greenfield.qmd) · [All exercises](index.qmd)
