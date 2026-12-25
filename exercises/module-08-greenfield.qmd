@@ -5,7 +5,7 @@ subtitle: "Module 8 · Home exercise 8.9"
 
 Write a one-page test strategy for one feature of your new system, generate tests from its criteria, and find out which of them deserve to stay. The strategy and the tests are the last part of Milestone 2, Implementation and Quality Assurance, of your [greenfield project](../projects/index.qmd).
 
-**Time:** about 34 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, with a feature that has criteria and code, such as the one from exercise 6.9, and an AI assistant. A free one is enough, in the editor or in a chat.
+**Time:** about 34 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, with a feature that has criteria and code, such as the one from [exercise 6.9](module-06-greenfield.qmd), and an AI assistant. A free one is enough, in the editor or in a chat.
 
 If your project is BlueVelvet, do not use the discount coupon, which was used in the demonstration, or the registration of products and the shipping rule, which are in the book.
 

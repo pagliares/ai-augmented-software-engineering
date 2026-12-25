@@ -1,0 +1,74 @@
+---
+title: "AI-Assisted Brownfield Software Maintenance"
+subtitle: "Module 6 · Home exercise 6.10"
+---
+
+Make one small improvement in your existing system with an AI assistant. Protect the current behavior with tests, change one thing, and document only what you can confirm. The change and the tests are the first part of Milestone 2, Implementation and Quality Assurance, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 32 minutes. **Work:** individually or with your project team. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), running, and an AI assistant. A free one is enough, in the editor or in a chat.
+
+## Steps
+
+### 1. Choose one method and one kind of change without AI (5 min)
+
+Choose **one method, function, or page** with fewer than about 40 lines, and only **one** of these changes:
+
+- **Refactoring:** improve the structure and keep the behavior. For example, extract a repeated block or divide a method.
+- **Correction:** change a behavior that is wrong. You must be able to reproduce the error.
+
+Create `brownfield/maintenance.md` with the file and the lines, the kind of change, the problem that it solves, who calls this method, and **what must not change**.
+
+If you chose Sparkling Waters, do not use the repeated check in the back-end controller, which is in the book, or the class `CustomerService`, which was used in the demonstration. You could make the system accept states with more than 12 characters, or hide the link **Add New Customer** from the receptionist.
+
+Commit the file before you use AI, and create a branch for the change.
+
+### 2. Protect the current behavior (9 min)
+
+Create `prompts/maintain-code.md`. Ask for **three tests** that record what the method does today, without changing it. At least one must use a case that fails or an unusual value, such as an item that does not exist or an empty text.
+
+Run the tests on the **original** code. For this step, all of them must pass. If one fails, the test is wrong about what the system does today. Correct the test, not the system.
+
+If you cannot write automated tests for this method, write three manual checks with the exact input and the observed result, and explain why.
+
+Commit the tests.
+
+### 3. Make one change (7 min)
+
+Add a prompt that names the change and the place, and says what must not change. Read the difference and look for what **disappeared**: a condition, a message, or a call that seemed useless.
+
+- **In a refactoring,** run the same tests without modifications.
+- **In a correction,** first change or add the test that describes the right behavior, and see it fail. Then ask for the correction. The other tests must not change.
+
+If a test fails and you do not know why, return to the last commit. Commit the change separately from the tests.
+
+### 4. Document and check two promises (6 min)
+
+Ask for a short comment for the method that you changed. The prompt must say not to repeat the names and types, and to write `TODO` with a question where the reason is not in the code.
+
+Add this table to `brownfield/maintenance.md`, with **two statements** from the generated text.
+
+| Statement | Evidence: a test, a line, or an execution | Decision |
+|---|---|---|
+| | | Keep, correct, or remove |
+
+### 5. Record the activity (5 min)
+
+At the end of `prompts/maintain-code.md`, note the date, the tool, the model if shown, and one limitation of the prompts.
+
+Then create `portfolio/06-brownfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, describe one suggestion that you rejected, or one that you would have accepted without the tests.
+
+## Before you finish
+
+- [ ] The method and what must not change were committed before any use of AI.
+- [ ] The three tests passed on the original code, or the manual checks were recorded.
+- [ ] There is only one kind of change, in its own commit.
+- [ ] Two statements of the documentation have evidence or were removed.
+- [ ] You can explain every changed line without the assistant.
+
+You may discover that the change is not worth making. If the tests or the callers show why, keep the tests, record the reason, and the exercise is complete.
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential code to the assistant. Work in a branch or in a copy, and never test on a system that other people are using.
+:::
+
+[Module 6](../modules/module-06/index.qmd) · [Greenfield exercise](module-06-greenfield.qmd) · [All exercises](index.qmd)
