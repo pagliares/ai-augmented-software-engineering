@@ -20,7 +20,7 @@ Each module has two home exercises, one greenfield and one brownfield. They let 
 | 9 | [Evaluating Human–AI Collaboration in Greenfield Development](module-09-greenfield.qmd) | [Evaluating Human–AI Collaboration in Brownfield Development](module-09-brownfield.qmd) | [Published]{.status .status-published} |
 | 10 | [Configuring AI Agents for Greenfield Development](module-10-greenfield.qmd) | [Configuring AI Agents for Brownfield Development](module-10-brownfield.qmd) | [Published]{.status .status-published} |
 | 11 | Agentic Workflows for Greenfield Development | Agentic Workflows for Brownfield Development | [Coming soon]{.status .status-soon} |
-| 12 | Developing AI-Augmented Greenfield Applications | Integrating AI Capabilities into Brownfield Applications | [Coming soon]{.status .status-soon} |
+| 12 | [Developing AI-Augmented Greenfield Applications](module-12-greenfield.qmd) | [Integrating AI Capabilities into Brownfield Applications](module-12-brownfield.qmd) | [Published]{.status .status-published} |
 | 13 | Evaluating Local Models for Greenfield Development | Evaluating Local Models for Brownfield Development | [Coming soon]{.status .status-soon} |
 | 14 | AI-Assisted DevOps for Greenfield Development | AI-Assisted DevOps for Brownfield Development | [Coming soon]{.status .status-soon} |
 | 15 | Responsible AI-Augmented Greenfield Development | Responsible AI-Augmented Brownfield Development | [Coming soon]{.status .status-soon} |
