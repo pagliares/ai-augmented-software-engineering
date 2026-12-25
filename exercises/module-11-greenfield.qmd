@@ -1,0 +1,86 @@
+---
+title: "Agentic Workflows for Greenfield Development"
+subtitle: "Module 11 · Home exercise 11.9"
+---
+
+Design the path of one small feature of your new system, with two approvals, a limit, and a barrier. Take the feature through this path, and then find out what your path does with a bad idea. The workflow and its record are part of Milestone 3, AI-Augmented Evolution, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 32 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, with a command that runs the tests, and an AI assistant. A free one is enough. You do not need to write a program: in this exercise, you can be the one who starts each step.
+
+If your project is BlueVelvet, do not use the payment with a gift card, which was used in the demonstration, or the product reviews, which are in the book.
+
+## Steps
+
+### 1. Draw the path without AI (7 min)
+
+Choose **one rule** of your system that does not exist yet and that fits in one class or one function. Create `greenfield/workflow.md` with this table. Use from four to seven steps.
+
+| Step | Who: program, agent, or person | What will exist at the end | How it is verified |
+|---|---|---|---|
+| | | | |
+
+Exactly **two** steps must be approvals. Below the table, write:
+
+- why the two approvals are in these places, and not in others;
+- the maximum number of attempts, and who is called when it is reached;
+- one folder that the agent that writes the code must not change.
+
+Commit the file before you use AI.
+
+### 2. The first approval (6 min)
+
+In a branch, ask the assistant for **three to five criteria** and for the questions that your request does not answer. Do not ask for code.
+
+Answer the questions. Then look for a disagreement: choose **one concrete example**, with numbers or names, and apply all the criteria to it. Correct what is necessary, and commit the criteria with the name of who approved them in the message.
+
+### 3. The loop (9 min)
+
+Ask for the tests, from the criteria. Run them and **see them fail**. Commit them. Then, in a new conversation, ask for the code. Say in the request that "I could not do it" is an acceptable answer.
+
+Before each execution of the tests, restore the folder that is protected. For example:
+
+```bash
+git restore --source=HEAD -- src/test
+```
+
+Write one line for each attempt in `greenfield/workflow.md`: how many tests passed, what you sent back, and if the restored folder had been changed. Respect your limit. If you reach it, stop, and write what a person needs to decide.
+
+### 4. The second approval, and a bad idea (6 min)
+
+Read the difference, and commit the version that you approve. Write the first characters of its commit in `greenfield/workflow.md`, with **one thing that no test verifies** and that you verified by reading or executing.
+
+Now be the agent with a bad idea. Change one expected value of a test so that a wrong result passes. Go through your path again, without making any exception.
+
+| Bad idea | Which step stopped it | If none, what will you change in the path? |
+|---|---|---|
+| | | |
+
+Undo the bad idea before you continue.
+
+### 5. Record the activity (4 min)
+
+Save the requests in `prompts/workflow.md`, with the date, the tool, the model if shown, and one limitation.
+
+Then create `portfolio/11-greenfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say which step of your path you would give to a program first, and which one you would never give to an agent.
+
+## Before you finish
+
+- [ ] The path was committed before any use of AI.
+- [ ] There are two approvals, each with a reason for its place.
+- [ ] The tests failed before the code existed.
+- [ ] The attempts were recorded, and the limit was respected.
+- [ ] The approval names a version, and not only a task.
+- [ ] The bad idea was tried, and the result was recorded, even if nothing stopped it.
+
+If the code is not ready at the limit of attempts, the exercise is complete with the record of the attempts and the question for a person.
+
+::: {.callout-note}
+## If your project is not in Java
+Use the folder of tests and the command of your project. If you still do not have tests, write three examples with the expected result in a file, protect this file, and verify them by hand.
+:::
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential information to the assistant. Work in a branch, and do not turn off the questions of approval of your tool.
+:::
+
+[Module 11](../modules/module-11/index.qmd) · [Brownfield exercise](module-11-brownfield.qmd) · [All exercises](index.qmd)
