@@ -35,6 +35,8 @@ Durations are recording estimates.
 - **Lesson 13.2:** [slides](slides-13-2.qmd) · [PDF](slides-13-2.pdf){download="ai-augmented-se-lesson-13-2-slides.pdf"}
 - **Lesson 13.3:** [slides](slides-13-3.qmd) · [PDF](slides-13-3.pdf){download="ai-augmented-se-lesson-13-3-slides.pdf"}
 - **Lesson 13.4:** [slides](slides-13-4.qmd) · [PDF](slides-13-4.pdf){download="ai-augmented-se-lesson-13-4-slides.pdf"}
+- **Exercise 13.7:** [Evaluating Local Models for Greenfield Development](../../exercises/module-13-greenfield.qmd)
+- **Exercise 13.8:** [Evaluating Local Models for Brownfield Development](../../exercises/module-13-brownfield.qmd)
 - **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones

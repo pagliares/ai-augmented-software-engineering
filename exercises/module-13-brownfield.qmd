@@ -1,0 +1,137 @@
+---
+title: "Evaluating Local Models for Brownfield Development"
+subtitle: "Module 13 · Home exercise 13.8"
+---
+
+Find out what your existing system has that should not leave your computer, ask a local model about the code, and compare its answers with answers that you verified yourself. The result is part of Milestone 4, Final Delivery and Demonstration, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 29 minutes, without the download. **Work:** individually or with your project team. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), running on your computer, [Ollama](https://ollama.com/download), and Node or Python. You do **not** need a video card, an account, or a key.
+
+If you chose Sparkling Waters, do not use the questions of the demonstration about the data of the guests. You could ask about the sign-in, the roles, or the configuration.
+
+## Before you start
+
+Download the model before the exercise, because it depends on your internet connection. It needs about 4 GB of free memory.
+
+```bash
+ollama pull gemma3:4b
+```
+
+If it does not fit, use `gemma3:1b`. If your computer runs neither, do steps 1 and 2, and run step 3 on the computer of a colleague **only if** the license of the code and the data allow it.
+
+## Steps
+
+### 1. What should not leave? (6 min)
+
+Create `brownfield/local-analysis.md`. Search your repository for passwords, keys, e-mail addresses, phone numbers, and names of people, also in the examples, in the SQL files, and in the README. **Do not copy the values** to the file.
+
+| File | What it has | Does the model need it to answer about the code? |
+| --- | --- | --- |
+|  |  |  |
+
+If you find a real password or real personal data, tell whoever is responsible for the system. The history of Git keeps it even after the file is erased.
+
+### 2. Questions with answers that you know (8 min)
+
+Choose **two or three source files** that are related, with less than 20,000 characters in total. Do not use the files of step 1.
+
+Write four questions that can be answered with *yes*, *no*, or *not in the files*. Before you ask the model, answer them yourself, and write the line of the code that proves each answer.
+
+- One answer must need **two files**.
+- One answer must be **not in the files**.
+
+### 3. Ask the model (7 min)
+
+Create the folder `local-model`. Put the text of the files in `local-model/code.txt`, with the name of each file above its text. For each question, create a file, such as `local-model/1.md`: first the code, and then this request.
+
+```text
+Answer the question about the files above.
+Begin with yes, no, or not in the files.
+Then copy, without changes, the line that proves the answer.
+
+Question: ...
+```
+
+Save one of these programs in the same folder, and run it for each question. In Windows, use `python` in the place of `python3`.
+
+```javascript
+// ask.mjs — run: node ask.mjs gemma3:1b 1.md
+import { readFileSync } from 'node:fs';
+const [model, file] = process.argv.slice(2);
+const content = readFileSync(file, 'utf8');
+const start = Date.now();
+const response = await fetch('http://localhost:11434/api/chat', {
+  method: 'POST',
+  body: JSON.stringify({
+    model, stream: false, messages: [{ role: 'user', content }],
+    options: { temperature: 0, num_ctx: 8192, num_predict: 1000 },
+  }),
+});
+const body = await response.json();
+if (!response.ok) throw new Error(body.error);
+console.log(body.message.content);
+console.log(`\n--- ${model} | ${((Date.now() - start) / 1000).toFixed(0)} s | ` +
+  `characters sent: ${content.length} | tokens read: ${body.prompt_eval_count} | end: ${body.done_reason}`);
+```
+
+```python
+# ask.py — run: python3 ask.py gemma3:1b 1.md
+import json, sys, time, urllib.request
+model, file = sys.argv[1:3]
+content = open(file, encoding="utf-8").read()
+start = time.time()
+request = urllib.request.Request("http://localhost:11434/api/chat", json.dumps({
+    "model": model, "stream": False, "messages": [{"role": "user", "content": content}],
+    "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 1000},
+}).encode())
+body = json.load(urllib.request.urlopen(request))
+print(body["message"]["content"])
+print(f"\n--- {model} | {time.time() - start:.0f} s | characters sent: {len(content)}"
+      f" | tokens read: {body['prompt_eval_count']} | end: {body['done_reason']}")
+```
+
+```bash
+node ask.mjs gemma3:4b 1.md > 1-answer.txt
+```
+
+In the first answer, look at the last line. In code, one token is usually from three to five characters. If the number of tokens read is much smaller than this, a part of your files was discarded, without an error message. Use fewer files.
+
+### 4. Compare (5 min)
+
+| Question | Your answer | The model | Does the copied line exist, and does it prove the answer? |
+| --- | --- | --- | --- |
+| 1 |  |  |  |
+| 2 |  |  |  |
+| 3 |  |  |  |
+| 4 |  |  |  |
+
+When you disagree, do not decide by reading only. **Run the system** and see who is right. It can be the model.
+
+Below the table, write your decision for this type of analysis: **local model, a model of a provider with less data, or no AI**, with the reason.
+
+### 5. Record the activity (3 min)
+
+In the same file, note the date, the exact name of the model, the version of Ollama (`ollama --version`), the slowest answer, and when the decision must be reviewed.
+
+Then create `portfolio/13-brownfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, name one copy of the code or of the data that this exercise created on your computer, and who can read it.
+
+## Before you finish
+
+- [ ] The files with passwords and personal data were not sent to the model, and their values are not in your notes.
+- [ ] Your four answers were written before the answers of the model.
+- [ ] You compared the characters sent with the tokens read.
+- [ ] At least one answer was verified by running the system.
+- [ ] The folder `local-model` has nothing that cannot be in the repository.
+
+It is not a problem if the model is wrong in most of the questions. It is a problem if you did not notice.
+
+::: {.callout-note}
+## With yes and no questions, someone who guesses is right about half of the time
+For this reason, look at the line that the model copied, and not only at the first word.
+:::
+
+::: {.callout-important}
+A local model closes the path to the provider. The files that you create, the backup, and the history of the terminal continue to exist.
+:::
+
+[Module 13](../modules/module-13/index.qmd) · [Greenfield exercise](module-13-greenfield.qmd) · [All exercises](index.qmd)
