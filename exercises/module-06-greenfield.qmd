@@ -5,7 +5,7 @@ subtitle: "Module 6 · Home exercise 6.9"
 
 Implement one small story of your new system with an AI assistant, test its criteria, and find out what the code accepts that it should not. The code and the tests are the first part of Milestone 2, Implementation and Quality Assurance, of your [greenfield project](../projects/index.qmd).
 
-**Time:** about 32 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, with the stories from [exercise 4.9](module-04-greenfield.qmd) and the decision from exercise 5.9, and an AI assistant. A free one is enough, in the editor or in a chat.
+**Time:** about 32 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, with the stories from [exercise 4.9](module-04-greenfield.qmd) and the decision from [exercise 5.9](module-05-greenfield.qmd), and an AI assistant. A free one is enough, in the editor or in a chat.
 
 If your project has no code yet, use a simple program without a web page or a database. One function that applies the rule of the story, and the tests that call it, are enough for this exercise.
 

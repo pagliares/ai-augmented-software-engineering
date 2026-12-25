@@ -13,7 +13,7 @@ Each module has two home exercises, one greenfield and one brownfield. They let 
 | 2 | [Investigating LLM Behavior in Greenfield Development](module-02-greenfield.qmd) | [Investigating LLM Behavior in Brownfield Development](module-02-brownfield.qmd) | [Published]{.status .status-published} |
 | 3 | [Prompt and Context Engineering for Greenfield Development](module-03-greenfield.qmd) | [Prompt and Context Engineering for Brownfield Development](module-03-brownfield.qmd) | [Published]{.status .status-published} |
 | 4 | [AI-Assisted Greenfield Requirements Engineering](module-04-greenfield.qmd) | [AI-Assisted Brownfield Requirements Engineering](module-04-brownfield.qmd) | [Published]{.status .status-published} |
-| 5 | AI-Assisted Greenfield Architecture and Design | AI-Assisted Brownfield Architecture and Design | [Coming soon]{.status .status-soon} |
+| 5 | [AI-Assisted Greenfield Architecture and Design](module-05-greenfield.qmd) | [AI-Assisted Brownfield Architecture and Design](module-05-brownfield.qmd) | [Published]{.status .status-published} |
 | 6 | [AI-Assisted Greenfield Software Implementation](module-06-greenfield.qmd) | [AI-Assisted Brownfield Software Maintenance](module-06-brownfield.qmd) | [Published]{.status .status-published} |
 | 7 | [Evaluating AI-Generated Greenfield Artifacts](module-07-greenfield.qmd) | [Evaluating AI-Generated Brownfield Artifacts](module-07-brownfield.qmd) | [Published]{.status .status-published} |
 | 8 | [AI-Assisted Testing for Greenfield Development](module-08-greenfield.qmd) | [AI-Assisted Testing for Brownfield Development](module-08-brownfield.qmd) | [Published]{.status .status-published} |
