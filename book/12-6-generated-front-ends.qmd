@@ -1,0 +1,166 @@
+---
+title: "12.6 Generating and Evaluating Front-End Applications with AI"
+subtitle: "Chapter 12 · Building AI-Augmented Applications"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 12](../modules/module-12/index.qmd).
+
+"Create a modern page for a record store." In one minute there is a page, with covers, a search, and a cart. It is probably beautiful. The previous section would use it for an afternoon and erase it. In this one, the page will **stay**: it will have customers, real data, and somebody who maintains it. The appearance is the first thing to be ready, and it says very little about the rest.
+
+## What Was Decided Without Us
+
+The vague request left many decisions to the tool: which products, in which currency, what the search looks for, what appears when there is no result, who can use the page. Each answer is probable, and none of them is ours.
+
+Here is a request that decides:
+
+```text
+Create the catalog page in React, for customers on the phone and on the computer.
+Data: GET /products returns id, name, artist, genre, format, price, cover.
+Search: by name or artist. Filters: genre and format. They work TOGETHER.
+States: waiting, no result (with "clear filters"), and error (with "try again").
+Accessibility: real buttons, labels on the fields, everything by keyboard.
+Text of the product: always as text, never as HTML.
+Width: from 360 px. Prices in reais.
+Do not include: login, cart, payment, new packages. Do not invent endpoints.
+```
+
+Each line can be verified later. A good request is also the list of checks, written before the answer.
+
+The page does not have to arrive all at once. First the structure, with fixed data. Then one component, then the states, and then our API, with a commit in each step. "Now the filters" produces a difference that a person can read. "Now everything" produces 900 lines that nobody will.
+
+## Where the Page Ends
+
+The generated page enters a system that already has rules. @tbl-frontend-limits separates what it can do from what belongs to the back end.
+
+| | Page | Back end |
+|:---|:---:|:---:|
+| Show the price | Yes | |
+| **Decide** the price | | Yes |
+| Hide the administrator's button | Yes | |
+| **Prevent** the action | | Yes |
+| Warn about an empty field | Yes | Yes |
+| Keep the key of a provider | **Never** | Yes |
+
+: Responsibilities of the page and of the back end {#tbl-frontend-limits tbl-colwidths="[50,25,25]"}
+
+Everything in the page can be read and changed by whoever opened it. A check there helps the person who fills in the form. It does not protect the store.
+
+Two inventions are common at this border. The first is an endpoint that does not exist, because the page needed it. The second is a "fallback" that shows example products when the API fails. The page never looks broken, and customers see records that nobody sells. Before publishing, look for the example products in the code.
+
+In an existing system, the temptation is greater. Asked for one page for Sparkling Waters, a tool may well propose a new React application, with its own login and style. The hostel has Thymeleaf, Bootstrap, DataTables, and a session that works. The best request mentions one page as a model ("copy the structure of the page of guests"), the same menu, the same roles, and no new package. If it goes well, nobody will notice that the page was generated.
+
+## An Experiment: Which Check Finds What?
+
+We **wrote** a catalog page in React with defects that are common in this type of code. No tool generated it, because we wanted to know exactly where each defect was. Then we looked for them in four ways: by looking at the page, with an automatic tool (axe-core), with the keyboard only, and by doing some ordinary tasks.
+
+On the computer screen, the page looked fine. The automatic tool approved 31 rules and found four problems: three texts with little contrast, and one image without a description. With three colors and one sentence, its report would be clean.
+
+@tbl-frontend-found has what was **not** in the report.
+
+| What we did | What happened |
+|:---|:---|
+| Pressed Tab until the end | "Add to cart" cannot be reached |
+| Looked at the descriptions of the covers | All of them are "image" |
+| Chose Vinyl, and wrote "davis" | Led Zeppelin also appeared |
+| Opened it at 360 px, as on a phone | The page is 432 px wide |
+| Put a script in a product description | The script was executed |
+| Searched for the key in the published file | One search found it |
+
+: Problems that the automatic tool did not report {#tbl-frontend-found tbl-colwidths="[52,48]"}
+
+A person who does not use a mouse cannot buy anything in this store, and the report does not say so.
+
+### The Button That Is Not One
+
+"Add to cart" was written like this:
+
+```jsx
+<div className="add" onClick={() => add(p)}>Add to cart</div>        // before
+<button className="add" onClick={() => add(p)}>Add to cart</button>  // after
+```
+
+With a mouse, the two are equal. For the keyboard and for a screen reader, the first is only a text. The tool did not complain because a `div` with a text breaks no rule. It has no way of knowing that somebody **meant** it to be a button. The covers with the description "image" are a similar case: the description exists, and says nothing.
+
+Automatic tools find what contradicts a rule, and not what contradicts an intention. In a study by Deque, the company that maintains axe, they found 57% of the problems in more than 2,000 audits ([Deque, 2021](https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues)). It is a lot for something that costs a few seconds, and it is not everything.
+
+Five more minutes make a difference: go through the page with the keyboard only, enlarge it to 200%, try one task with a screen reader, and verify whether any message depends only on color.
+
+### Two Correct Things That Are Wrong Together
+
+The search worked. The filter worked. In a demonstration, each would be shown once, and everyone would approve. This is the code:
+
+```jsx
+const shown = products.filter(p =>
+  format !== "All" ? p.format === format   // with a format, the text is forgotten
+                   : matches(p, text));
+```
+
+When a format is chosen, the text of the search has no effect, and nothing on the page says so. Defects like this appear in the **combinations**: search and filter, filter and return, error and new attempt. The word TOGETHER in the request was there for this reason.
+
+### A Description That Executes
+
+React shows text as text, which protects the page by default. The protection is turned off with one property, and its name is a warning:
+
+```jsx
+<p dangerouslySetInnerHTML={{ __html: p.description }} />   // before
+<p>{p.description}</p>                                      // after
+```
+
+In the first form, the script that we placed in the description was executed in the browser of whoever opened the catalog. The description may have come from a supplier, from a customer, or from the model of Section 12.1. For the page, all are strangers. When there is a real need to show formatted text, the content must be sanitized first ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/React_Security_Cheat_Sheet.html)).
+
+### After the Correction
+
+We corrected the page and repeated everything. The result is in @tbl-frontend-after.
+
+| | Before | After |
+|:---|:---:|:---:|
+| Problems found by axe | 4 | 0 |
+| "Add to cart" by keyboard | No | Yes |
+| Records for "davis" and Vinyl | 2 | 1 |
+| Width on a screen of 360 px | 432 px | 360 px |
+| Script in the description | Executed | Shown as text |
+| Key in the published file | Yes | **Yes** |
+
+: The page before and after the correction {#tbl-frontend-after tbl-colwidths="[52,24,24]"}
+
+The last line did not change. No adjustment of the page removes the key, because the problem is not in the page. The call has to leave the browser and go to the back end, as in Section 12.1. If the key was already published, it has to be cancelled as well. Without the list, five corrections would look like "everything corrected".
+
+## Is It Different with Real Tools?
+
+Our defects were chosen by us, so the experiment does not say how frequently a tool commits them. Other studies do.
+
+An analysis of 90 sites created with AI, in 2026, found none fully accessible. All of them failed in contrast, while 80 had a perfect score in the functions ([arXiv 2611.29822](https://arxiv.org/abs/2611.29822)). The same study tried giving the tool detailed instructions about accessibility. The average score of accessibility rose from 88.06 to 92.13, and that of correct functions **fell** from 97.44 to 78.43. An instruction is never only an addition. After each change, everything is tested again.
+
+It would be unfair to blame the machines alone. In the 2026 analysis of one million home pages by WebAIM, 95.9% had detectable errors, with an average of 56 per page ([WebAIM](https://webaim.org/projects/million/)). Another study found that the code of the models had fewer errors of contrast than that written by people, and had more difficulty with the less common attributes ([arXiv 2503.15885](https://arxiv.org/abs/2503.15885)). The models write as we do, and faster.
+
+## Keeping the Page
+
+What was found once should not have to be found again. Each problem of @tbl-frontend-found can become a test: reach the button by keyboard, search **and** filter, compare the width of the content with that of the window, look for the key in the final file. The tests are written from the criteria of the request. If the tool looks at its own page to write them, they will confirm what the page does, including the errors.
+
+New packages deserve a question each. A date does not need a library. Some names suggested by assistants do not even exist, as Section 6.2 showed.
+
+And there is the second page. Without guidance, it arrives with another blue and another way of making the same button. The components that exist, the names of the colors, and one page as an example should be in the instruction file of the project, so that nobody has to remember them in each request.
+
+The generation works very well for forms, lists, panels, and pages similar to others that exist. It requires more care in payments, permissions, and unusual interactions. The difference has little to do with how difficult they are to write. It depends on how much an error costs if nobody notices it.
+
+## The Chapter in a Few Lines
+
+The model is an external service, and its answer is an input. The search decides what the model knows, and it can be measured without the model. The feature begins with a problem and competes with the solution without AI. Each call has a time limit, and each page has a path for the day when the AI stops. And the final test of an interface is whether the person notices when it is wrong.
+
+In all the experiments of this chapter, no language model was called. The defects were in the search, in the time limit, in the button, and in the place of the key. Most of an AI-augmented application is still software.
+
+::: {.callout-important title="Key takeaways"}
+- **A request with criteria is also the list of checks.** Say what to leave out.
+- **The page helps, and the back end protects.** Nothing in the page is secret.
+- **A clean report is not an accessible page.** Use the keyboard for five minutes.
+- **Test the combinations.** The demonstration shows one thing at a time.
+- **Text from outside is shown as text,** also when a model wrote it.
+- **Each problem found becomes a test,** and the next page begins with it.
+:::
+
+## Reflection: It Looks Ready
+
+1. Open a page that you made and put the mouse aside. How far can you go?
+2. Write, for a page of your project, a request with eight lines that can be verified. Which one had you never thought about?
+3. In the experiment, the key survived all the corrections. Which problem of your project cannot be solved in the file where it appears?
+4. The instructions about accessibility improved one measure and made another worse. How would you discover this in your project?

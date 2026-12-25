@@ -1,0 +1,909 @@
+---
+pagetitle: "Module 12 · Lesson 12.6 · Generating and Evaluating Front-End Applications with AI"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-12-6.pdf) · [Course website](../../index.html)
+:::
+
+## Generating and Evaluating<br>Front-End Applications with AI {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-12-6/meeting-screens.jpg){alt="Meeting room with several screens"}
+:::
+
+The page appears in one minute. Is it ready?
+
+## Prototype or Product?
+
+::::: {.cards .two}
+
+::: {.card}
+### In the last lesson
+The page was made to **learn**, and then erased
+:::
+
+::: {.card}
+### In this lesson
+The page **stays**. It has users, data, and somebody who maintains it
+:::
+:::::
+
+::: {.info}
+The request can be the same. What changes is everything that comes after the answer.
+:::
+
+## What the Tool Delivers {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Structure
+Pages and components
+:::
+
+::: {.card}
+### Appearance
+Colors, spaces, sizes
+:::
+
+::: {.card}
+### Behavior
+Filters, forms, messages
+:::
+
+::: {.card}
+### Example data
+Products that do not exist
+:::
+
+::: {.card}
+### Calls
+To an API that it imagines
+:::
+
+::: {.card}
+### Texts
+Buttons and warnings
+:::
+:::::
+
+::: {.warn}
+The first three are visible. The errors are more often in the last three, and in what **was not** delivered.
+:::
+
+## A Vague Request {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-6/flipchart-monitors.jpg){alt="Person at a flip chart beside monitors"}
+:::
+
+> "Create a modern page for a record store."
+
+The tool had to decide:
+
+::::: {.arrows}
+
+::: {.item}
+### Which products, and in which currency
+:::
+
+::: {.item}
+### What the search looks for
+:::
+
+::: {.item}
+### What happens with no result
+:::
+
+::: {.item}
+### Who can use it
+:::
+
+::: {.item}
+### What "modern" is
+:::
+:::::
+
+::: {.note}
+Each answer is probable, and none of them is ours.
+:::
+
+## [BLUEVELVET]{.tag}<br>A Clear Request {.dense .tight}
+
+```text
+Create the catalog page in React, for customers on the phone and on the computer.
+Data: GET /products returns id, name, artist, genre, format, price, cover.
+Search: by name or artist. Filters: genre and format. They work TOGETHER.
+States: waiting, no result (with "clear filters"), and error (with "try again").
+Accessibility: real buttons, labels on the fields, everything by keyboard.
+Text of the product: always as text, never as HTML.
+Width: from 360 px. Prices in reais.
+Do not include: login, cart, payment, new packages. Do not invent endpoints.
+```
+
+::: {.success}
+Each line can be **verified** afterwards. We will use exactly this list, some slides ahead.
+:::
+
+## One Piece at a Time {.dense}
+
+::::: {.steps}
+
+::: {.item}
+### The structure, with fixed data
+Do the parts make sense?
+:::
+
+::: {.item}
+### One component
+Read it, and test it
+:::
+
+::: {.item}
+### The states
+Empty, waiting, error
+:::
+
+::: {.item}
+### The real data
+From our API
+:::
+
+::: {.item}
+### Commit
+:::
+:::::
+
+"Now the filters" gives a small difference to read. "Now everything" gives 900 lines that nobody reads.
+
+::: {.info}
+It is the small task of Module 6. The page is only one more place where it applies.
+:::
+
+## Components {.dense .tight}
+
+::: {.fan}
+[CatalogPage]{.core}
+[SearchForm]{.node}
+[FilterPanel]{.node}
+[ProductGrid]{.node}
+[ProductCard]{.node}
+[ErrorMessage]{.node}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### One name, one responsibility
+:::
+
+::: {.item}
+### `ProductCard` receives a product, and does not go looking for it
+:::
+
+::: {.item}
+### The page has the state, and the others receive it
+:::
+:::::
+
+::: {.warn}
+Without this request, a single file with everything is common. It works, until the second page needs the same card.
+:::
+
+## Example Data, Real Data {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Fixed data
+Good to begin. The page does not depend on the server
+:::
+
+::: {.card}
+### Real data
+Slow, incomplete, with long names, and sometimes with an error
+:::
+:::::
+
+::::: {.arrows}
+
+::: {.item}
+### The same **format** as the API, copied from the contract
+:::
+
+::: {.item}
+### In one file, with a clear name
+:::
+
+::: {.item}
+### Removed at the end
+:::
+:::::
+
+::: {.danger}
+Search the code for the example products before publishing. A "fallback" that shows invented records when the API fails is worse than an error.
+:::
+
+## Who Decides What? {.dense}
+
+| | Page | Back end |
+|---|---|---|
+| Show the price | Yes | |
+| **Decide** the price | | Yes |
+| Hide the button of the administrator | Yes | |
+| **Prevent** the action | | Yes |
+| Warn that a field is empty | Yes | Yes |
+| Keep the key of the provider | **Never** | Yes |
+
+::: {.info}
+Everything that is in the page can be read and changed by whoever opened it. It is a help to the person, and not a protection of the store.
+:::
+
+## Inside the Architecture {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### React page
+Shows, and asks
+:::
+
+::: {.item}
+### Controller
+Receives, and validates
+:::
+
+::: {.item}
+### Service
+Rules
+:::
+
+::: {.item}
+### Repository
+PostgreSQL
+:::
+:::::
+
+BlueVelvet is a modular monolith (ADR-001). The generated page enters **above** the controller, and creates nothing below it.
+
+::: {.warn}
+If the page needs something that the API does not have, this is a decision of the team. The tool prefers to imagine an endpoint.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>A Page in an Old System {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### What the tool likes
+A new React application, with its own login and its own style
+:::
+
+::: {.card}
+### What the hostel has
+Thymeleaf, Bootstrap, DataTables, and a session that already works
+:::
+:::::
+
+::::: {.steps}
+
+::: {.item}
+### One new page
+In the same menu
+:::
+
+::: {.item}
+### The same model
+"Copy the structure of the page of guests"
+:::
+
+::: {.item}
+### The same session
+The same roles
+:::
+
+::: {.item}
+### No new package
+:::
+:::::
+
+::: {.success}
+In an existing system, the best generated page is the one that **nobody notices** that was generated.
+:::
+
+## Now, Evaluate {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-6/code-monitor.jpg){alt="Monitor with lines of code"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### Does it do what we asked?
+:::
+
+::: {.card .bar}
+### Can everyone use it?
+:::
+
+::: {.card .bar}
+### Is it safe?
+:::
+
+::: {.card .bar}
+### Does it fit in our system?
+:::
+
+::: {.card .bar}
+### Can we maintain it?
+:::
+:::::
+
+::: {.note}
+"It looks good" is not in the list. It was the first thing that we saw, and the one that says the least.
+:::
+
+## [EXPERIMENT]{.tag}<br>A Page with Good Appearance {.dense}
+
+We **wrote** a page of the BlueVelvet catalog, in React, with defects that are common in generated pages. No tool generated it: we wanted to know where each defect was.
+
+::::: {.process .four}
+
+::: {.item}
+### Look
+In the browser
+:::
+
+::: {.item}
+### Tool
+axe-core
+:::
+
+::: {.item}
+### Keyboard
+Without a mouse
+:::
+
+::: {.item}
+### Tasks
+A search, a phone
+:::
+:::::
+
+::: {.info}
+The question was not "does AI make mistakes?". It was: **which check finds which error?**
+:::
+
+## What the Tool Found {.dense}
+
+| axe-core | |
+|---|---|
+| Rules that passed | **31** |
+| Text with little contrast | 3 places |
+| Image without a description | 1 place |
+
+Three colors to correct, one text to write, and the page would be "accessible".
+
+::: {.warn}
+Now let us try to buy a record.
+:::
+
+## What the Tool Did Not Find {.dense}
+
+| We did | What happened |
+|---|---|
+| Pressed Tab until the end | "Add to cart" **cannot be reached** |
+| Listened to the images | Every cover is called "image" |
+| Chose Vinyl, and wrote "davis" | Led Zeppelin also appeared |
+| Opened it on a phone of 360 px | The page has 432 px |
+| Put a script in a description | **The script ran** |
+| Searched for the key in the file | One search found it |
+
+::: {.danger}
+Six serious problems. None of them in the report, and none of them visible in the demonstration.
+:::
+
+## Why Not? {.dense}
+
+"Add to cart" was a `<div>` with a click.
+
+```jsx
+<div className="add" onClick={() => add(p)}>Add to cart</div>    // before
+<button className="add" onClick={() => add(p)}>Add to cart</button> // after
+```
+
+For the tool, a `div` with a text is a text. It does not know that it was **meant** to be a button.
+
+::: {.info}
+Tools find what contradicts a rule. They do not find what contradicts the **intention**. In a study of Deque, the automatic tests found 57% of the problems, in more than 2,000 audits.
+:::
+
+## Accessibility: Five Minutes {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-6/tablet-laptop.jpg){alt="Tablet and laptop on a table"}
+
+:::::: {.item}
+
+::::: {.steps}
+
+::: {.item}
+### Automatic tool
+At each commit
+:::
+
+::: {.item}
+### Only the keyboard
+From beginning to end
+:::
+
+::: {.item}
+### Zoom of 200%
+Does anything disappear?
+:::
+
+::: {.item}
+### Screen reader
+One task
+:::
+
+::: {.item}
+### No colors
+Is the message still there?
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+In 90 sites created with AI, a study of 2026 found **none** fully accessible, and 80 had a perfect result in the functions. (arXiv 2611.29822)
+:::
+
+## Asking for Accessibility Helps? {.dense}
+
+In the same study, the tool received detailed instructions of accessibility:
+
+| Score, from 0 to 100 | Without | With |
+|---|---|---|
+| Accessibility | 88.06 | **92.13** |
+| Correct functions | **97.44** | 78.43 |
+
+One improved, and the other became worse.
+
+::: {.info}
+An instruction is never only an addition. After each change, **everything** is tested again, as with the prompts of Module 3.
+:::
+
+## Does It Work? {.dense}
+
+The filter of our page, on its own, worked. The search, on its own, also worked.
+
+```jsx
+const shown = products.filter(p =>
+  format !== "All" ? p.format === format      // with a format, the text is forgotten
+                   : matches(p, text));
+```
+
+When a format is chosen, the text of the search has no effect. Nothing on the page says so.
+
+::: {.success}
+Test the **combinations**: search and filter, filter and return, error and new attempt. The demonstration tests one thing at a time.
+:::
+
+## Safe? {.dense}
+
+React shows text as text. The door opens when we ask:
+
+```jsx
+<p dangerouslySetInnerHTML={{ __html: p.description }} />   // before: the script ran
+<p>{p.description}</p>                                      // after: it appears as text
+```
+
+The description may come from a model, from a supplier, or from a person. For the page, **all are strangers**.
+
+::: {.danger}
+Search the generated code for this name. The tools use it to show bold text, and the page becomes prettier.
+:::
+
+## The Key in the Page {.dense}
+
+A name such as `VITE_API_KEY` looks like a secret of the server. In the final file, it is a sentence among others.
+
+::::: {.cards .two}
+
+::: {.card}
+### In our experiment
+One search for text in the file that every visitor receives
+:::
+
+::: {.card}
+### The correction
+There is none in the page. The call goes to **our back end** (lesson 12.4)
+:::
+:::::
+
+::: {.warn}
+Our corrected page has no more errors of accessibility, and the key is **still there**. This is a problem of architecture, and no adjustment of the page solves it. If the key was published, cancel it.
+:::
+
+## On a Small Screen {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-6/grid-laptop.jpg){alt="Laptop with a grid of boxes"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### 360, 768, and 1280 px
+:::
+
+::: {.item}
+### A long name
+:::
+
+::: {.item}
+### A price with four digits
+:::
+
+::: {.item}
+### Zoom of the text
+:::
+
+::: {.item}
+### The keyboard of the phone open
+:::
+:::::
+
+In ours, a grid with a fixed width: 432 px, on a screen of 360.
+
+::: {.note}
+One line in the test solves it: the width of the content cannot be greater than the width of the window.
+:::
+
+## Packages {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-6/cables-technician.jpg){alt="Technician among cables"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Do we need it?
+A date does not need a library
+:::
+
+::: {.item}
+### Does it exist?
+Names can be invented (Module 6)
+:::
+
+::: {.item}
+### Is it maintained?
+Last version, and who
+:::
+
+::: {.item}
+### What does it weigh?
+Every visitor downloads it
+:::
+
+::: {.item}
+### The license
+:::
+:::::
+
+::: {.warn}
+"Do not add packages" in the request. If one is necessary, the tool explains it, and we decide.
+:::
+
+## The Correction {.dense}
+
+| | Before | After |
+|---|---|---|
+| Problems found by axe | 4 | **0** |
+| Buttons reached by keyboard | No | Yes |
+| "davis" + Vinyl | 2 records | **1** |
+| Width in 360 px | 432 | 360 |
+| Script in the description | Ran | Did not run |
+| Key in the file | Yes | **Yes** |
+
+::: {.info}
+The last line is the reason for a list. Without it, five corrections look like "everything corrected".
+:::
+
+## Tests That Stay {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Component
+`ProductCard` shows price and format
+:::
+
+::: {.card}
+### Integration
+Search **and** filter
+:::
+
+::: {.card}
+### Whole path
+A customer finds, opens, and adds
+:::
+
+::: {.card}
+### Accessibility
+axe, plus reaching the button by keyboard
+:::
+:::::
+
+Write the test from the **criterion**, and not from the code. If the tool looks at its own page to write the test, the test confirms the error.
+
+::: {.success}
+Each of our six problems can become a test. The next generated page already begins with them.
+:::
+
+## Maintain It {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-6/code-magnifier.jpg){alt="Magnifying glass over code"}
+:::
+
+The second page has a new blue, and another way of making the same button.
+
+::::: {.arrows}
+
+::: {.item}
+### The components that exist, in the request
+:::
+
+::: {.item}
+### Colors and spaces with names
+:::
+
+::: {.item}
+### One example page as a model
+:::
+
+::: {.item}
+### "Use only these. If one is missing, ask"
+:::
+:::::
+
+::: {.note}
+These rules go in the file of instructions of the project (Module 6), and not in each request.
+:::
+
+## Where It Works Well {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Good
+Forms, lists, panels, internal pages, pages similar to one that exists, states and texts
+:::
+
+::: {.card}
+### With care
+Payment, permission, data of people, unusual interactions, pages with performance limits
+:::
+:::::
+
+The difference is not the difficulty of writing. It is the **cost of an error that nobody noticed**.
+
+## Who Reviews? {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-6/whiteboard-diagram.jpg){alt="Person drawing a diagram on a board"}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Design
+Does it look like ours?
+:::
+
+::: {.item}
+### Accessibility
+Can everyone finish the task?
+:::
+
+::: {.item}
+### Development
+Would we maintain it?
+:::
+
+::: {.item}
+### Product
+Does it solve the problem?
+:::
+:::::
+
+::::::
+
+:::::::
+
+In a small team, it is one person with four questions.
+
+::: {.warn}
+The same tool that wrote it can help, and it cannot be the only one that approves it.
+:::
+
+## A Workflow {.dense}
+
+::::: {.steps}
+
+::: {.item}
+### Request with criteria
+Including the states and what to leave out
+:::
+
+::: {.item}
+### One component at a time
+Small differences
+:::
+
+::: {.item}
+### Try it
+Keyboard, small screen, combinations
+:::
+
+::: {.item}
+### Automatic checks
+axe, tests, search for keys
+:::
+
+::: {.item}
+### Review, and commit
+By a person who can explain it
+:::
+:::::
+
+::: {.info}
+The first step and the third are the ones that people skip. They are also the two that the tool cannot do for us.
+:::
+
+## Common Mistakes {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### "Looks good"
+It was the only check
+:::
+
+::: {.card}
+### 0 errors in the tool
+"It is accessible"
+:::
+
+::: {.card}
+### Invented endpoints
+The page works, alone
+:::
+
+::: {.card}
+### Rules in the page
+Anyone changes them
+:::
+
+::: {.card}
+### A key in the page
+Everyone reads it
+:::
+
+::: {.card}
+### Another style in each page
+Five kinds of button
+:::
+:::::
+
+## Module 12 in One Page {.dense}
+
+| Lesson | The sentence |
+|---|---|
+| 12.1 | The model is an external service, and the answer is data |
+| 12.2 | Look at what was found before correcting the prompt |
+| 12.3 | Begin with the problem, and compare with a solution without AI |
+| 12.4 | Every call has a time limit, and every feature has a plan B |
+| 12.5 | Test if the person notices the error |
+| 12.6 | The appearance is the first thing ready, and the last proof |
+
+: {tbl-colwidths="[12,88]"}
+
+## Key Takeaways {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-6/charts-monitors.jpg){alt="Person in front of two monitors with charts"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### A request with criteria is also the list of checks
+:::
+
+::: {.item}
+### An automatic tool finds a part. The keyboard finds another
+:::
+
+::: {.item}
+### Test the combinations
+:::
+
+::: {.item}
+### The page helps, and the back end protects
+:::
+
+::: {.item}
+### Each error found becomes a test
+:::
+:::::
+
+::: {.info}
+Next, in Module 13: models that run on our own computer.
+:::
+
+## Open Floor<br>Discussion {.photo-right .dense .tight}
+
+::: {.photo}
+![](images/lesson-12-6/touch-screen.jpg){alt="Team at a large touch screen"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Keyboard
+Try to use your last page without a mouse. Where did you stop?
+:::
+
+::: {.card .outline}
+### Key
+What does your page deliver to whoever opens the file?
+:::
+
+::: {.card .outline}
+### Report
+"0 errors". What would you still check?
+:::
+
+::: {.card .outline}
+### Style
+How does the tool know what a button looks like in your system?
+:::
+:::::
+

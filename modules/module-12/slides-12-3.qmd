@@ -1,0 +1,879 @@
+---
+pagetitle: "Module 12 · Lesson 12.3 · Designing AI Features in Software Products"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-12-3.pdf) · [Course website](../../index.html)
+:::
+
+## Designing AI Features<br>in Software Products {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-12-3/team-brains.jpg){alt="Team around a table with screens"}
+:::
+
+From "it is possible" to "it is useful, and someone uses it".
+
+## Where We Are
+
+::::: {.cards .three}
+
+::: {.card}
+### 12.1
+How to call a model
+:::
+
+::: {.card}
+### 12.2
+How to give it our knowledge
+:::
+
+::: {.card}
+### 12.3
+**What is worth building?**
+:::
+:::::
+
+::: {.info}
+The first two are engineering of software. This one is engineering of **product**, and it decides whether the others were necessary.
+:::
+
+## Technology Is Not the Product {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-3/window-developer.jpg){alt="Person with a laptop beside a window"}
+:::
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Nobody Asks For
+
+::::: {.arrows}
+
+::: {.item}
+### Embeddings
+:::
+
+::: {.item}
+### A larger model
+:::
+
+::: {.item}
+### An agent
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### People Ask For
+
+::::: {.arrows}
+
+::: {.item}
+### Less typing
+:::
+
+::: {.item}
+### Finding it
+:::
+
+::: {.item}
+### Not making a mistake
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.note}
+If the page says "powered by AI" and does not say **what it does**, the product is showing the wrong thing.
+:::
+
+## Start with the Problem {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-3/sticky-wall.jpg){alt="Person organizing notes on a board"}
+
+:::::: {.item}
+
+### Avoid
+
+> "We have a model. Where can we use it?"
+
+### Prefer
+
+> "What takes time, or goes wrong, every day?"
+
+::::::
+
+:::::::
+
+::: {.info}
+The first question always finds an answer, because a model can do a little of everything. This is its danger.
+:::
+
+## The Same Problem, Without AI {.dense}
+
+Before choosing a model, ask for the simplest solution.
+
+| Problem | Perhaps it is enough |
+|---|---|
+| Customers do not find the record | Tolerance to spelling mistakes (ADR-002) |
+| Many equal questions | A good page of answers |
+| Forms with errors | Validation, and a better text beside the field |
+| Repeated descriptions | A template with the fields |
+
+::: {.success}
+The solution without AI is also the **comparison**. If the AI is not better than it, we know what to do.
+:::
+
+## What AI Does Well in a Product {.dense}
+
+::::: {.cards .three .with-icons}
+
+::: {.card}
+![](images/icons/pencil.svg)
+
+### Generate
+A first version of a text
+:::
+
+::: {.card}
+![](images/icons/arrows-angle-contract.svg)
+
+### Summarize
+The essential of a long text
+:::
+
+::: {.card}
+![](images/icons/list-ol.svg)
+
+### Extract
+Fields from a free text
+:::
+
+::: {.card}
+![](images/icons/tag.svg)
+
+### Classify
+A label, among the ones that exist
+:::
+
+::: {.card}
+![](images/icons/search.svg)
+
+### Search
+By meaning
+:::
+
+::: {.card}
+![](images/icons/stars.svg)
+
+### Recommend
+Items for a situation
+:::
+:::::
+
+::: {.note}
+Conversation is not in the list. It is a **form of interaction**, and any of the six can exist without it.
+:::
+
+## Generate {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-3/night-writing.jpg){alt="Person writing on a laptop at night"}
+
+:::::: {.item}
+
+Descriptions, messages, and reports.
+
+::::: {.arrows}
+
+::: {.item}
+### Gain
+It is easier to correct than to begin
+:::
+
+::: {.item}
+### Risk
+A plausible detail that nobody informed
+:::
+
+::: {.item}
+### Protection
+A person reads before publishing
+:::
+:::::
+
+::::::
+
+:::::::
+
+[BLUEVELVET]{.tag} The description of lesson 12.1. The administrator sees a draft, and the customer sees only what was saved.
+
+## Summarize {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-3/paper-summary.jpg){alt="Pile of papers beside a single sheet"}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Gain
+Read 10 lines, and not 200
+:::
+
+::: {.item}
+### Risk
+What was **omitted** is invisible
+:::
+
+::: {.item}
+### Protection
+A link to the original, and a list of what can never be missing
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+A summary with an error can be corrected. A summary without the allergy of the guest looks perfect.
+:::
+
+## Extract {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Text That Arrives
+
+> "Good evening! I am Jay, I arrive on the 12th with my wife, and she is allergic to nuts. My phone is still the same."
+
+::::::
+
+:::::: {.item}
+
+### Fields
+
+```
+{ "name": "Jay",
+  "arrival": "12, month not informed",
+  "people": 2,
+  "attention": "allergy to nuts",
+  "phone": null }
+```
+
+::::::
+
+:::::::
+
+::: {.info}
+A good extraction says what is **missing**. The form opens filled in, with the empty fields marked, and a person confirms.
+:::
+
+(The hostel does not manage reservations. This would be a **new** function.)
+
+## Classify {.dense}
+
+The messages that arrive at BlueVelvet: order, exchange, question about a product, or other.
+
+::::: {.arrows}
+
+::: {.item}
+### Gain
+Each message reaches the right person
+:::
+
+::: {.item}
+### Risk
+A complaint classified as "other" is forgotten
+:::
+
+::: {.item}
+### Protection
+The option "I am not sure", and a person who looks at it
+:::
+:::::
+
+::: {.note}
+If the categories are few and there are old examples, a traditional classifier can be cheaper and faster (Module 2). Compare the two.
+:::
+
+## Search and Recommend {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-3/tablet-products.jpg){alt="Tablet with a grid of products"}
+:::
+
+> "Something calm to study, on vinyl, up to 150 reais"
+
+::::: {.steps}
+
+::: {.item}
+### The model transforms the sentence into a filter
+:::
+
+::: {.item}
+### The database searches
+With the price and the stock of now
+:::
+
+::: {.item}
+### The page shows the filter
+"Calm · Vinyl · up to 150", and each part can be removed
+:::
+:::::
+
+::: {.success}
+The customer sees what the system understood, and corrects it with one touch. The error becomes visible and cheap.
+:::
+
+## Conversation {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-3/phone-chat.jpg){alt="Hand with a telephone showing a conversation"}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Good for
+Open questions, several steps, and people who do not know the name of what they want
+:::
+
+::: {.item}
+### Bad for
+Choosing among five options, filling in three fields, and comparing items
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+A conversation hides what the system can do. The person needs to guess, and to type.
+:::
+
+## Not Every AI Feature Is a Chatbot {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### A button
+*Suggest description*, beside the field
+:::
+
+::: {.card}
+### A search field
+The same as always, that understands more
+:::
+
+::: {.card}
+### A summary
+At the top of the page
+:::
+
+::: {.card}
+### A filled-in field
+With a suggested category
+:::
+
+::: {.card}
+### A list
+"Similar to this one"
+:::
+
+::: {.card}
+### Nothing visible
+The message arrives in the right box
+:::
+:::::
+
+::: {.info}
+In all of them, the person continues doing what they were doing. They did not come to the store to talk to an AI.
+:::
+
+## Embedded or Separate? {.dense}
+
+| | Embedded in the page | Separate assistant |
+|---|---|---|
+| Context | Already known: this product | The person must explain |
+| Scope | One task | Anything they ask |
+| Evaluation | A set of cases for the task | Very difficult to cover |
+| Error | In one field | In any subject |
+
+::: {.success}
+Begin embedded. Several good features can join an assistant later. The opposite path is more difficult.
+:::
+
+## A Case: the Chatbot of an Airline {.dense}
+
+In 2022, the assistant on the website of Air Canada told a customer that a discount for mourning could be requested **after** the trip. The rule of the company said the opposite, on another page of the same website.
+
+The company argued that the chatbot was responsible for its own actions. In 2024, the tribunal did not accept it: the company answers for **all** the information on its website.
+
+::: {.danger}
+For the customer, and for the judge, there is no "the AI said". There is "the store said".
+:::
+
+Source: *Moffatt v. Air Canada*, Civil Resolution Tribunal, 2024.
+
+## Who Acts? {.dense}
+
+::::: {.steps}
+
+::: {.item}
+### AI suggests
+The person writes
+:::
+
+::: {.item}
+### AI prepares
+The person approves the text
+:::
+
+::: {.item}
+### AI acts after a confirmation
+The person sees what will happen
+:::
+
+::: {.item}
+### AI acts alone
+The person can look later
+:::
+:::::
+
+| | Easy to undo | Difficult to undo |
+|---|---|---|
+| **Low impact** | It can act alone | Confirm |
+| **High impact** | Confirm | Only suggest |
+
+## The Person in Control {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-3/airplane-cabin.jpg){alt="Pilot in the cabin of an airplane"}
+:::
+
+A *copilot* helps, and does not command.
+
+::::: {.cards}
+
+::: {.card}
+### The person starts it
+:::
+
+::: {.card}
+### The suggestion is separated from what is saved
+:::
+
+::: {.card}
+### Refusing costs one touch
+:::
+
+::: {.card}
+### The responsibility has a name
+:::
+:::::
+
+::: {.warn}
+In Module 9, we saw the other side: who only approves, all day, stops reading. Ask for approval where it **matters**.
+:::
+
+## When to Automate {.dense}
+
+> Move a message to the box of exchanges, without asking.
+
+::::: {.cards .three}
+
+::: {.card}
+### Measured
+The error rate is known, with real cases
+:::
+
+::: {.card}
+### Watched
+Someone notices when it changes
+:::
+
+::: {.card}
+### Reversible
+There is a way out, and it was tested
+:::
+:::::
+
+::: {.note}
+Automation is the **last** step. First suggest, and measure how many suggestions were accepted without change. The data of this phase decide the next.
+:::
+
+## The Simplest Architecture {.dense}
+
+| The feature needs | Architecture |
+|---|---|
+| To transform a text | One call |
+| To know our documents | Search + one call |
+| To choose among actions | Agent with tools |
+| Fixed steps, some with AI | Workflow |
+
+::: {.info}
+Read from top to bottom, and stop at the first line that solves the problem.
+:::
+
+## The Rules Continue Where They Are {.dense}
+
+::::: {.cards .five}
+
+::: {.card}
+### Price
+:::
+
+::: {.card}
+### Stock
+:::
+
+::: {.card}
+### Payment
+:::
+
+::: {.card}
+### Permission
+:::
+
+::: {.card}
+### Refund
+:::
+:::::
+
+None of them is decided by the model.
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Wrong
+
+"You are a polite assistant. You can give up to 10% of discount."
+
+::::::
+
+:::::: {.item}
+
+### Right
+
+The service calculates the discount. The model receives the value, and writes the sentence.
+
+::::::
+
+:::::::
+
+::: {.danger}
+If a customer can obtain a discount by **insisting**, it was not a rule.
+:::
+
+## Design for the Error
+
+A form fails from time to time. An AI feature fails **as part of its normal operation**.
+
+::::: {.cards .five}
+
+::: {.card}
+### Edit
+:::
+
+::: {.card}
+### Ask again
+:::
+
+::: {.card}
+### Undo
+:::
+
+::: {.card}
+### See the source
+:::
+
+::: {.card}
+### Do it without AI
+:::
+:::::
+
+::: {.warn}
+If the page works only when the answer is good, it works only in the demonstration.
+:::
+
+## Say That It Is AI {.dense}
+
+::::: {.cards .two .numbered-cards}
+
+::: {.card}
+### What was generated
+"Draft suggested by AI"
+:::
+
+::: {.card}
+### With which information
+"Based on the manual, section Pets"
+:::
+
+::: {.card}
+### What must be checked
+"Verify the dates"
+:::
+
+::: {.card}
+### What was done
+"Nothing was saved yet"
+:::
+:::::
+
+::: {.info}
+In the European Union, since August 2026, people must be informed when they talk to an AI system, unless it is obvious (AI Act, article 50). Even where no law demands it, the person decides better when they know.
+:::
+
+## Is It Worth It? {.dense}
+
+::::: {.steps}
+
+::: {.item}
+### Is the problem real?
+Who complained, and how many times?
+:::
+
+::: {.item}
+### Does it save effort?
+Count the time of **checking** too
+:::
+
+::: {.item}
+### Is it right often enough?
+For this task
+:::
+
+::: {.item}
+### Can the error be noticed?
+And corrected?
+:::
+
+::: {.item}
+### Does it pay for itself?
+Requests × cost, against the time saved
+:::
+:::::
+
+::: {.note}
+One "no" is enough to return to the simple solution.
+:::
+
+## The Time of Checking {.dense}
+
+An invented example, with 40 descriptions per week:
+
+| | Without AI | With AI |
+|---|:-:|:-:|
+| Write | 5 min | 0 |
+| Read and correct | 1 min | 2 min |
+| Rewrite the bad ones (1 in 4) | 0 | 1.5 min on average |
+| **Each description** | **6 min** | **3.5 min** |
+| **In a week** | **4 h** | **2 h 20 min** |
+
+::: {.info}
+If the bad ones were 3 in 4, it would be 6.5 minutes, and the AI would be **slower** (6 minutes for each one that is rewritten). The quality decides, and not the speed of the model.
+:::
+
+## Measure Results {.dense}
+
+| Measure | Question |
+|---|---|
+| Use | Who tried it, and who **returned**? |
+| Acceptance | How many suggestions were saved? |
+| Correction | How much was changed before? |
+| Time | Until the task is finished, with the checking |
+| Errors found later | Did they reach the customer? |
+
+::: {.warn}
+A high acceptance can mean "excellent" or "nobody reads". Compare it with the errors found later.
+:::
+
+## [BLUEVELVET]{.tag}<br>Candidates {.dense}
+
+::::: {.thumbs}
+
+::: {.item}
+![](images/lesson-12-3/cafe-search.jpg){alt="Person searching on a laptop in a café"}
+
+### Search in Natural Language
+Useful, with an error that the customer sees
+:::
+
+::: {.item}
+![](images/lesson-12-3/records-corridor.jpg){alt="Corridor of a record store"}
+
+### Description
+Small, reviewed, and measurable
+:::
+
+::: {.item}
+![](images/lesson-12-3/star-cards.jpg){alt="Cards with reviews"}
+
+### Summary of Reviews
+There are no reviews in the first version
+:::
+
+::: {.item}
+![](images/lesson-12-3/tablet-recommendations.jpg){alt="Tablet with recommended products"}
+
+### Recommendation
+It needs a history that a new store does not have
+:::
+:::::
+
+::: {.success}
+First the description. The search comes next. The other two wait for data, and not for a better model.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>Candidates {.dense}
+
+| Idea | Is there a base for it? | Decision |
+|---|---|---|
+| Questions about the manual | Yes, after someone writes it | **First** |
+| Drafts of messages to guests | Yes, with name and language only | Second |
+| Summary of the reservation | The system has no reservations | No |
+| Report of the occupation | It does not register arrivals | No |
+
+::: {.note}
+The two refused ideas are the most common in lists for hotels. An existing system is not the average hotel.
+:::
+
+## Common Mistakes {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### AI because it is fashion
+The problem comes later, or never
+:::
+
+::: {.card}
+### Everything is a chat
+The person types what was one touch
+:::
+
+::: {.card}
+### Hiding the doubt
+The mistake looks like information
+:::
+
+::: {.card}
+### Automating early
+Before knowing the error rate
+:::
+
+::: {.card}
+### Rules in the prompt
+The customer negotiates with them
+:::
+
+::: {.card}
+### Counting requests
+It measures the use of the model, and not the help
+:::
+:::::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### Begin with a **problem**, and compare with a solution without AI
+:::
+
+::: {.item}
+### Most of the good features are not a conversation
+:::
+
+::: {.item}
+### The one who answers for the text is the **company**
+:::
+
+::: {.item}
+### The autonomy depends on the impact, and on how easy it is to undo
+:::
+
+::: {.item}
+### Count the time of **checking**
+:::
+:::::
+
+::: {.info}
+Next: how to connect these features to the system, so that it continues to work when they fail.
+:::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-3/meeting-table.jpg){alt="Team in a meeting around a table"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Value
+Which feature would help your project most? What is the solution without AI?
+:::
+
+::: {.card .outline}
+### Risk
+Which one could cause damage before anyone notices?
+:::
+
+::: {.card .outline}
+### Interface
+Think of a chatbot that you used. Would a button be better?
+:::
+
+::: {.card .outline}
+### Proof
+What would you measure in the first month?
+:::
+:::::
+

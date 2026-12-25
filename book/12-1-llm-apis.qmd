@@ -1,0 +1,172 @@
+---
+title: "12.1 LLM APIs and Application Integration"
+subtitle: "Chapter 12 · Building AI-Augmented Applications"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 12](../modules/module-12/index.qmd).
+
+So far in this book, a person has always been the first to read what the model wrote. In a chat, it was you. In a coding assistant, it was the developer, who could accept the change or refuse it. When the answer was bad, somebody noticed.
+
+In this chapter the reader changes. The application calls the model, receives the answer, and does something with it. The person sees the result, often without knowing that a model took part. Everything that the chat did for us becomes our work: the instructions, the context, the errors, the waiting time, the cost, and the decision about what to do when the answer is wrong.
+
+## What Arrives and What Returns
+
+An **LLM API** is a service on the network. The program sends an ordinary HTTP request, and the service executes the model and returns the result. This is a request in the format of one provider, OpenAI:
+
+```json
+{
+  "model": "<name of the model>",
+  "instructions": "Write a description of at most 300 characters.
+    Use only the data provided.",
+  "input": "Name: Kind of Blue\nArtist: Miles Davis\nFormat: Vinyl",
+  "max_output_tokens": 300
+}
+```
+
+(The line break in the instructions is only for the page.) The answer has the text, a status, and the number of tokens used:
+
+```json
+{
+  "status": "completed",
+  "output": [ { "type": "message", "content": [
+      { "type": "output_text",
+        "text": "A classic of jazz by Miles Davis, on vinyl." } ] } ],
+  "usage": { "input_tokens": 52, "output_tokens": 14 }
+}
+```
+
+The numbers are illustrative, and some fields were left out. The complete list is in the [reference of the API](https://developers.openai.com/api/reference/python/resources/responses/methods/create). Other providers use other names for the same ideas.
+
+Three details deserve attention. The name of the model is only a text, and these names change several times a year, so it belongs in the configuration and not in the code. The `status` says whether the model finished: an answer can arrive with the code 200 and be cut in the middle. And there is no conversation on the other side. In the basic form of the API, each request brings everything that the model needs to know.
+
+## Who Writes the Prompt
+
+In a chat, the person writes the prompt. In an application, the person presses a button.
+
+The request has two parts with different origins. The **instructions** are written by the team, and they are the same for every request. The **input** comes from the data of the application, and it changes each time. The first is part of the program: it goes to the repository, receives a review, and has a version. Without the version, nobody will be able to explain in March why the descriptions of February were better.
+
+The application also has to provide what the person considers obvious. A customer opens the page of an album and asks, "Is this good for a beginner?". The word "this" means nothing to the model. The program knows which page is open, and must send the product. If it does not, the model may speak about another album with the same confidence.
+
+## A First Feature for BlueVelvet
+
+When the administrator registers a record, somebody has to write a description. The first AI feature of the store is a button beside this field, *Suggest description*. It takes the name, the artist, and the format, and places a draft in the field. The administrator corrects the draft and saves, or erases it and writes another.
+
+It is a good first feature for reasons that have little to do with AI. The task is small. A person reads the result before any customer does. And if the button stops working, the form continues to be the form that it always was.
+
+@fig-llm-path shows where the feature enters the monolith.
+
+![The path of a suggestion in BlueVelvet](figures/llm-path.svg){#fig-llm-path width="100%" fig-alt="Five boxes from left to right. The browser shows the form and has no key. The controller checks the role. The description service has the instructions and the validation. The TextModel interface is implemented by an adapter, which has the key, the time limit, and the errors. The adapter calls the provider, which is outside the application. A test double can take the place of the adapter."}
+
+The browser never speaks with the provider. A key in the JavaScript of a page is public, and hiding it in a compressed file does not help: in the experiment of Section 12.6, one search for text found it. Whoever finds the key uses the model, and the store pays.
+
+The service depends on an interface with one method, and only the adapter knows which provider is behind it:
+
+```java
+interface TextModel {
+    String complete(String instructions, String input);
+}
+
+Optional<String> draft(Product p) {
+    try {
+        String text = model.complete(INSTRUCTIONS, p.data());
+        return check(text, p);
+    } catch (ModelUnavailable e) {
+        return Optional.empty();
+    }
+}
+```
+
+The return type carries the most important decision. `Optional.empty()` means "there is no draft", and it is a normal result. The page shows an empty field, and the administrator writes the description, as before the feature existed.
+
+Would the interface be worth it only to exchange one provider for another one day? Probably not. That day may never come, and another model needs another evaluation, not only another adapter. The interface pays for itself in the tests, where a double takes the place of the model.
+
+## The Answer Is an Input
+
+The output of the model is an **input** of the application. It deserves the same distrust as the text of a form.
+
+A schema helps. Several providers accept the description of a format and guarantee that the answer will follow it. As Section 3.3 showed, they guarantee the form and say nothing about the content. A price of `29.90` can be a perfectly formatted wrong price.
+
+The method `check` verifies what the program is able to verify:
+
+```java
+Optional<String> check(String text, Product p) {
+    if (text.isBlank() || text.length() > 300)
+        return Optional.empty();
+    Matcher n = Pattern.compile("\\d+").matcher(text);
+    while (n.find())
+        if (!p.data().contains(n.group()))
+            return Optional.empty();   // a number that we did not send
+    return Optional.of(text);
+}
+```
+
+With this rule, "Recorded in 1959, a classic of jazz" is refused. The year is correct. It is refused because it did not come from our data, and the program has no way to know that it is correct. The next year that the model writes may not be.
+
+The check is also incomplete. An invented musician has no digits, and passes. This is why the administrator remains in the path, and why the draft appears in an editable field.
+
+## When the Provider Fails
+
+We wrote this feature and put a false provider in the place of the real one: a small server on our own machine that behaved badly in several ways. No model was called. @tbl-llmapi-false has the result.
+
+| What the provider did | Calls | Time | Result |
+|:---|:---:|:---:|:---|
+| Answered well | 1 | 0.1 s | Draft |
+| Was busy (429), and then answered | 2 | 0.6 s | Draft |
+| Was out of service (503) | 2 | 0.5 s | No draft |
+| Did not answer | 1 | 2.0 s | No draft |
+| Refused the key (401) | 1 | 0.0 s | No draft |
+| Returned a page in HTML | 1 | 0.0 s | No draft |
+| Cut the answer | 1 | 0.0 s | No draft |
+| Wrote "Recorded in 1959" | 1 | 0.0 s | No draft |
+| Wrote more than 300 characters | 1 | 0.0 s | No draft |
+
+: The same feature, with a provider that misbehaves {#tbl-llmapi-false tbl-colwidths="[46,12,14,28]"}
+
+The program tries again only when the problem may be temporary. A key that is invalid now will be invalid in half a second. The 2.0 seconds of the fourth line are the time limit that we chose for the demonstration. A real one has to consider how long the model normally takes, and Section 12.4 returns to this.
+
+A test like this costs an hour, and it can be executed at each commit without paying anything. It says nothing about the **quality** of the descriptions. For that, the instrument is the evaluation of Section 8.4, with real products, criteria, and a proportion.
+
+## What It Costs
+
+Providers charge for tokens, and usually more for the output than for the input. Suppose 1 real per million tokens of input and 5 reais per million of output. These prices are invented, and the current ones are in the table of each provider.
+
+| The request | Input | Output | 100,000 requests |
+|:---|:---:|:---:|:---:|
+| Data of one product | 200 | 80 | 60 reais |
+| The complete catalog, "to give context" | 60,000 | 80 | **6,040 reais** |
+
+: The same feature, with two amounts of context {#tbl-llmapi-cost tbl-colwidths="[46,16,14,24]"}
+
+Both lines of @tbl-llmapi-cost produce a description of 80 tokens. The second costs a hundred times more, takes longer, and probably writes a worse one, with other artists in the way. The calculation takes two minutes, and it should be done before the feature exists.
+
+The time is the other cost. A query to the database usually takes milliseconds, and a generated text usually takes seconds. The page needs a sign that something is happening and a way to give up. **Streaming**, in which the words appear as they are generated, shortens the wait for the first word and not the total. It has a consequence that is easy to forget: the person reads the text before the program has validated it. For a draft this is acceptable. For an instruction of safety, it is not.
+
+## What Leaves the House
+
+Each request sends data to another company. Before the first one, four questions need an answer. Does the task need this data? Does the data identify a person, so that the LGPD applies? What does the provider keep, and for how long? Who, in the organization, authorized it?
+
+The third one is answered by the documentation and the contract. In December 2026, OpenAI stated that the data sent to its API are not used for training by default, and that the records kept against abuse last up to 30 days ([OpenAI](https://developers.openai.com/api/docs/guides/your-data)). The same page describes other states that last longer, depending on the options of the request. Another product of the same company may have other rules.
+
+For the description of a record, the answers are easy. The request takes three public fields, and the cost price stays at home.
+
+## And at the Hostel?
+
+For Sparkling Waters, almost every list of ideas begins with "summarize the reservation of the guest". The system has no reservations. It registers guests, and the reservations live somewhere else, perhaps in a notebook.
+
+What does exist is a team at the reception, with questions about the rules of the house: what to do with a lost card, or with a guest who arrives after midnight. An assistant that answers from the manual changes no current page and touches no data of guests. It has one requirement that the description of a record did not have. The model does not know the manual. The next section is about how to give it.
+
+::: {.callout-important title="Key takeaways"}
+- **When a program reads the answer, the program must notice the error.** The person may never see that there was a model.
+- **The call stays in the back end.** The browser does not have the key.
+- **The answer is an input.** Validate the form, and what you can of the content.
+- **"There is no answer" is a normal result.** The feature disappears, and the page continues.
+- **Calculate the cost before building,** with the volume and the context of the real use.
+- **Test the failures with a false provider,** and the quality with an evaluation.
+:::
+
+## Reflection: The First Call
+
+1. Choose an application that you use every day. Which part of it could be a call to a model? Who would read the answer first?
+2. The method `check` refuses a correct year. Is this a good decision? What would you lose by accepting it?
+3. Which field of your project should never leave for a provider? Which code guarantees this today?
+4. Calculate the monthly cost of a feature of your project, with an invented price and a realistic volume. Which number surprised you?

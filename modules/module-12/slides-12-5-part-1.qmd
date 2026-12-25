@@ -1,0 +1,810 @@
+---
+pagetitle: "Module 12 · Lesson 12.5, part 1 · AI-Assisted UI/UX Design"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-12-5-part-1.pdf) · [Course website](../../index.html)
+:::
+
+## AI-Assisted<br>UI/UX Design {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-12-5-part-1/hologram-table.jpg){alt="Team around a table with a projected image"}
+:::
+
+AI helps us to design. And we have to design for AI.
+
+## Two Subjects in One Name
+
+::::: {.cards .two}
+
+::: {.card}
+### AI for design
+It helps the team to understand, to propose, and to review. The product may have no AI at all
+:::
+
+::: {.card}
+### Design for AI
+The interface of a feature whose answer changes, takes time, and is sometimes wrong
+:::
+:::::
+
+::: {.info}
+The first half of this lesson is about the **work**. The second is about the **page**.
+:::
+
+## What Changes in the Work {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-5-part-1/drafting-table.jpg){alt="Half drafting table, half monitor"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Cheaper
+To produce a first version, and a fifth
+:::
+
+::: {.item}
+### Equal
+To know if it is the right page
+:::
+
+::: {.item}
+### More expensive
+To choose, because there is more to look at
+:::
+:::::
+
+::: {.note}
+A page that looks finished receives less criticism. Nobody wants to say that the pretty one solves the wrong problem.
+:::
+
+## The Path of a Design {.dense}
+
+::::: {.process .four}
+
+::: {.item}
+### Understand
+Who, and in what situation
+:::
+
+::: {.item}
+### Propose
+Several forms of solving
+:::
+
+::: {.item}
+### Try
+With people
+:::
+
+::: {.item}
+### Correct
+What they showed us
+:::
+:::::
+
+AI enters in the four steps. In the third, it **prepares**, and it does not take the place of the person.
+
+::: {.warn}
+The common shortcut is to go directly to the second step, because it is where the tool is most impressive.
+:::
+
+## Organizing Research {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-5-part-1/note-wall.jpg){alt="Person in front of a wall of notes"}
+
+:::::: {.item}
+
+### Ask For
+
+::::: {.arrows}
+
+::: {.item}
+### Themes that repeat
+:::
+
+::: {.item}
+### Statements that disagree
+:::
+
+::: {.item}
+### The original sentence of each theme
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.success}
+A theme without a sentence that supports it does not enter in the report. It is the rule of the sources from lesson 12.2, applied to interviews.
+:::
+
+Before sending: did the people interviewed agree with this use? Remove names and contacts.
+
+## Personas {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-5-part-1/persona-cards.jpg){alt="Cards with faces and notes on a table"}
+:::
+
+> "Create three personas for a record store."
+
+The answer has names, ages, and hobbies. It has no information **about our customers**.
+
+::::: {.arrows}
+
+::: {.item}
+### From real interviews
+A summary of what we know
+:::
+
+::: {.item}
+### From nothing
+A guess, with a photograph
+:::
+:::::
+
+::: {.danger}
+Mark the second one as a **hypothesis**. In two weeks, nobody remembers where it came from.
+:::
+
+## Can the Model Be the User? {.dense}
+
+A study of 2026 compared answers of a model with those of 3,431 people, in 12 tests of "where would you click first?".
+
+| Comparison | Result |
+|---|---|
+| Tasks with a different distribution of clicks | **53%** |
+| Tasks in which the most clicked place was the same | 71% |
+| Places clicked, on average | 5.4 by the model, 9.0 by the people |
+
+::: {.warn}
+It finds the most probable path. The test with people exists to find the **others**.
+:::
+
+[Source: Kuric and others, arXiv 2605.18302. The model was GPT-4.1.]{.small}
+
+## Asking for Alternatives {.dense}
+
+Search in the BlueVelvet store, three forms:
+
+::::: {.cards .three}
+
+::: {.card}
+### Filters
+Artist, genre, format, and price, always visible
+:::
+
+::: {.card}
+### One field
+"Jazz on vinyl up to 60 reais"
+:::
+
+::: {.card}
+### By mood
+"Calm", "party", "to study"
+:::
+:::::
+
+| | Filters | One field | By mood |
+|---|---|---|---|
+| Who knows what they want | Good | Good | Bad |
+| Who does not know | Average | Bad | Good |
+| Works without AI | Yes | Partially | Needs a new field |
+
+::: {.info}
+Ask for alternatives that differ in the **idea**, and not in the color. And ask for the disadvantage of each one.
+:::
+
+## Wireframes {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-5-part-1/wireframe-desk.jpg){alt="Laptop, phone, and drawings of pages on a desk"}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### What appears first
+:::
+
+::: {.item}
+### What is grouped
+:::
+
+::: {.item}
+### What the person can do
+:::
+
+::: {.item}
+### What happens afterwards
+:::
+:::::
+
+::::::
+
+:::::::
+
+A wireframe has no colors, on purpose. The conversation is about the **order** of things.
+
+::: {.note}
+To ask for a wireframe, say "boxes and text only, no color". Without this, the tool decorates.
+:::
+
+## A Request for a Page {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### User
+Who, and with what experience
+:::
+
+::: {.card}
+### Objective
+One sentence
+:::
+
+::: {.card}
+### Content
+The real fields
+:::
+
+::: {.card}
+### Actions
+What can be done
+:::
+
+::: {.card}
+### Situation
+Device, place, hurry
+:::
+
+::: {.card}
+### States
+Empty, waiting, error
+:::
+:::::
+
+::: {.warn}
+The last one is what is most often missing in the request, and therefore in the answer.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>An Example {.dense}
+
+```text
+User: receptionist, at the counter, with a guest waiting.
+Objective: find the answer in the house manual in a few seconds.
+Content: question, answer, section of the manual, date of the version.
+Actions: ask, open the section, say that the answer is wrong.
+Situation: old desktop computer, Bootstrap, same menu as the other pages.
+States: waiting; answer found; "the manual does not say"; service stopped.
+Do not include: conversation history, robot, greeting.
+```
+
+::: {.info}
+"Do not include" avoids half of the corrections. The tools like robots, and the receptionist has no time to greet one.
+:::
+
+## The Words of the Page {.dense}
+
+| Before | After |
+|---|---|
+| Submit | Save the product |
+| An error occurred | The price must be greater than zero |
+| No data | No guest with this name. Register? |
+| AI-powered insights | Suggestion based on the product data |
+| Are you sure? | Delete "Kind of Blue"? This cannot be undone |
+
+AI writes this well when it knows **what happened**. Send the rule and the situation, and not only the sentence.
+
+::: {.note}
+Ask for a maximum of words. The button has a size.
+:::
+
+## Accessibility {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-5-part-1/window-monitor.jpg){alt="Person working at a monitor beside a window"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Contrast
+The text can be read
+:::
+
+::: {.item}
+### Keyboard
+Everything works without a mouse
+:::
+
+::: {.item}
+### Names
+Each field and image says what it is
+:::
+
+::: {.item}
+### Focus
+We see where we are
+:::
+
+::: {.item}
+### Movement
+Nothing essential depends on it
+:::
+:::::
+
+::: {.warn}
+Home pages with detectable errors in 2026: **95.9%**, among one million (WebAIM). Models probably learned from pages like these.
+:::
+
+## Reviewing with AI {.dense}
+
+> "Look at this page as a receptionist in a hurry. What is not clear? Say **where** each problem is."
+
+::::: {.cards .two}
+
+::: {.card}
+### It finds well
+Inconsistent names, missing states, long texts, a missing label
+:::
+
+::: {.card}
+### It does not find
+If the person trusts it, if the work became faster, if anyone needs it
+:::
+:::::
+
+::: {.info}
+Use it **before** the test with people, to not spend their time with what is obvious. And confirm each item, because it also invents problems.
+:::
+
+## [PART TWO OF THE LESSON]{.tag}<br>Now, the Page of an AI Feature {.photo-left}
+
+::: {.photo}
+![](images/lesson-12-5-part-1/answer-box.jpg){alt="Dark monitor with a box of an answer"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Ordinary page
+The same action, the same result
+:::
+
+::: {.card .outline}
+### AI page
+The same action, another result, after some seconds, and perhaps wrong
+:::
+:::::
+
+## Say What It Does {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### It hides
+"Ask me anything!"
+:::
+
+::: {.card}
+### It says
+"Ask about the house manual: times, rules, and services"
+:::
+:::::
+
+The second one is less impressive, and it receives fewer impossible questions.
+
+Microsoft condensed more than 150 recommendations into 18 guidelines for interaction with AI. The first two:
+
+::::: {.steps}
+
+::: {.item}
+### Make clear what the system can do
+:::
+
+::: {.item}
+### Make clear how well it can do it
+:::
+:::::
+
+[Source: Amershi and others, 2019.]{.small}
+
+## The Empty Box {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-5-part-1/phone-assistant.jpg){alt="Phone with an assistant"}
+:::
+
+A field with nothing around it asks the person to guess.
+
+::::: {.arrows}
+
+::: {.item}
+### Examples that work
+"Can the guest bring a dog?"
+:::
+
+::: {.item}
+### A button, where one is enough
+"Suggest a description"
+:::
+
+::: {.item}
+### What is outside
+"I do not see reservations"
+:::
+:::::
+
+::: {.success}
+The examples are a promise. Put them in the set of tests of lesson 12.2.
+:::
+
+## Inside the Work {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-5-part-1/laptop-form.jpg){alt="Laptop with a form on the screen"}
+
+:::::: {.item}
+
+The administrator is registering a record.
+
+::::: {.steps}
+
+::: {.item}
+### The button is beside the field
+:::
+
+::: {.item}
+### It uses what was already written
+:::
+
+::: {.item}
+### The suggestion appears in the field
+:::
+
+::: {.item}
+### "Save" continues to be the same button
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+Nothing had to be explained, copied, or pasted. The best page of AI is frequently the page that already existed.
+:::
+
+## While It Thinks {.dense}
+
+| Time | What the person feels | What to show |
+|---|---|---|
+| 0.1 s | Immediate | Nothing |
+| 1 s | A delay, without losing the line of thought | Little |
+| 10 s | The limit of attention | Progress, and "cancel" |
+
+[Source: Nielsen, limits of response time.]{.small}
+
+::::: {.cards .two}
+
+::: {.card}
+### Good
+"Searching in the manual…", and the page continues to work
+:::
+
+::: {.card}
+### Bad
+A page that is blocked, and a circle that never ends
+:::
+:::::
+
+::: {.note}
+It says what the system **is doing**. "Thinking deeply…" is not information.
+:::
+
+## Showing the Answer {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-5-part-1/highlighted-text.jpg){alt="Monitor with a marked text"}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### The answer first
+One or two sentences
+:::
+
+::: {.item}
+### The source
+A link to the section
+:::
+
+::: {.item}
+### The date
+Version of the manual
+:::
+
+::: {.item}
+### The origin
+"Written by AI"
+:::
+
+::: {.item}
+### What to do
+Copy, edit, refuse
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+The source is only useful if it opens in **one touch**, in the right paragraph.
+:::
+
+## When It Is Not Sure {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Does not help
+"Confidence: 87%"
+:::
+
+::: {.card}
+### Helps
+"The manual speaks about pets, but not about birds. Ask Florentino"
+:::
+:::::
+
+The percentage that a model writes about itself is text, like the rest. Show what the **program** knows:
+
+::::: {.arrows}
+
+::: {.item}
+### Nothing was found
+:::
+
+::: {.item}
+### Two sections say different things
+:::
+
+::: {.item}
+### The price came from the database, and the opinion did not
+:::
+:::::
+
+::: {.danger}
+A warning in every answer ("AI can make mistakes") is read once. Save the warning for when there is a reason.
+:::
+
+## When It Goes Wrong {.dense}
+
+| What happened | What to offer |
+|---|---|
+| Wrong answer | Edit, and say what is wrong |
+| Misunderstood question | Show what was understood, and correct one part |
+| Action not desired | Undo |
+| Service stopped | The path without AI |
+| It does not know | A person, by name |
+
+::: {.success}
+The filter of BlueVelvet shows "Jazz · Vinyl · up to 60". To correct the interpretation, the customer removes one item, and does not write everything again.
+:::
+
+## Feedback {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-5-part-1/bright-screens.jpg){alt="Team in front of luminous screens"}
+:::
+
+A thumb up or down is easy, and it says little.
+
+::::: {.arrows}
+
+::: {.item}
+### Better
+"Wrong", "incomplete", "outdated"
+:::
+
+::: {.item}
+### Better still
+What the person **did**: saved, corrected, erased
+:::
+:::::
+
+::: {.warn}
+Ask only if somebody will read. And say if the text of the person will be kept.
+:::
+
+## The Person Decides {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Begin
+It does not start alone
+:::
+
+::: {.card}
+### Stop
+In the middle, too
+:::
+
+::: {.card}
+### Edit
+Before saving
+:::
+
+::: {.card}
+### Refuse
+With one touch, and no guilt
+:::
+
+::: {.card}
+### Undo
+After saving
+:::
+
+::: {.card}
+### Turn off
+And continue to work
+:::
+:::::
+
+::: {.danger}
+Patterns to avoid: a large "accept" with a small and grey "no thanks"; a feature that turns on again; a robot that pretends to be a person.
+:::
+
+## Does the Page Work? {.dense}
+
+| Question | How to see it |
+|---|---|
+| Do they know what it does? | Ask before they use it |
+| Do they notice a wrong answer? | **Put one there**, and watch |
+| Do they find the source? | Count who opens it |
+| Do they manage without AI? | Turn it off during the test |
+| Is it faster? | Time to the finished task |
+
+::: {.info}
+The second one is the most important of this lesson. A page in which nobody notices the error is more dangerous than a page without AI.
+:::
+
+## Common Mistakes {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Invented personas
+Decorated guesses
+:::
+
+::: {.card}
+### A chat for everything
+An empty box
+:::
+
+::: {.card}
+### Only the happy case
+No waiting, no error
+:::
+
+::: {.card}
+### Certainty in every answer
+The error looks like a fact
+:::
+
+::: {.card}
+### Robots and stars
+The page speaks about itself
+:::
+
+::: {.card}
+### No test with people
+"The AI reviewed it"
+:::
+:::::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### AI makes proposals cheap. Knowing which one is right costs the same
+:::
+
+::: {.item}
+### A persona without research is a hypothesis
+:::
+
+::: {.item}
+### Ask for the states: empty, waiting, error, and "I do not know"
+:::
+
+::: {.item}
+### Say what the feature does, and what it does not do
+:::
+
+::: {.item}
+### Show the source, and not a percentage
+:::
+
+::: {.item}
+### Test if the person **notices the error**
+:::
+:::::
+
+::: {.info}
+Next, in part 2: to put an idea in front of a person in one afternoon.
+:::
+
+## Open Floor<br>Discussion {.photo-right .dense .tight}
+
+::: {.photo}
+![](images/lesson-12-5-part-1/laptops-table.jpg){alt="Team at a table with laptops"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Persona
+Where did the personas of your last project come from?
+:::
+
+::: {.card .outline}
+### Empty box
+Which product left you without knowing what to ask?
+:::
+
+::: {.card .outline}
+### Doubt
+How would you show "I am not sure" on one of your pages?
+:::
+
+::: {.card .outline}
+### Error
+Would your user notice a wrong answer? How do you know?
+:::
+:::::
+

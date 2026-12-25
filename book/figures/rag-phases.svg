@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" font-family="Tomorrow, Helvetica, Arial, sans-serif">
+<text x="2" y="16" font-size="14" font-weight="bold" fill="#3b3b39">Before the questions, and when a document changes</text>
+<text x="2" y="162" font-size="14" font-weight="bold" fill="#3b3b39">At each question</text>
+<rect x="2" y="28" width="200" height="70" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="102.0" y="54" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Documents</text>
+<text x="102.0" y="76" text-anchor="middle" font-size="12.5" fill="#3b3b39">the manual, by version</text>
+<rect x="232" y="28" width="200" height="70" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="332.0" y="54" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Passages</text>
+<text x="332.0" y="76" text-anchor="middle" font-size="12.5" fill="#3b3b39">one for each section</text>
+<rect x="462" y="28" width="200" height="70" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="562.0" y="54" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Vectors</text>
+<text x="562.0" y="76" text-anchor="middle" font-size="12.5" fill="#3b3b39">one for each passage</text>
+<rect x="692" y="28" width="200" height="70" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="792.0" y="54" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Index</text>
+<text x="792.0" y="76" text-anchor="middle" font-size="12.5" fill="#3b3b39">text, vector, and origin</text>
+<rect x="2" y="174" width="200" height="70" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="102.0" y="200" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Answer</text>
+<text x="102.0" y="222" text-anchor="middle" font-size="12.5" fill="#3b3b39">with the sources</text>
+<rect x="232" y="174" width="200" height="70" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="332.0" y="200" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Request</text>
+<text x="332.0" y="222" text-anchor="middle" font-size="12.5" fill="#3b3b39">instructions, passages, question</text>
+<rect x="462" y="174" width="200" height="70" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="562.0" y="200" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Search</text>
+<text x="562.0" y="222" text-anchor="middle" font-size="12.5" fill="#3b3b39">closest, and permitted</text>
+<rect x="692" y="174" width="200" height="70" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="792.0" y="200" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Question</text>
+<text x="792.0" y="222" text-anchor="middle" font-size="12.5" fill="#3b3b39">from the receptionist</text>
+<path d="M204 63 L230 63" fill="none" stroke="#1d1d1b" stroke-width="2"/><path d="M224 57 l6 6 l-6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<path d="M434 63 L460 63" fill="none" stroke="#1d1d1b" stroke-width="2"/><path d="M454 57 l6 6 l-6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<path d="M664 63 L690 63" fill="none" stroke="#1d1d1b" stroke-width="2"/><path d="M684 57 l6 6 l-6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<path d="M230 209 H206 M212 203 l-6 6 l6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<path d="M460 209 H436 M442 203 l-6 6 l6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<path d="M690 209 H666 M672 203 l-6 6 l6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<path d="M792 100 V128 H562 V170 M556 164 l6 6 l6 -6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<text x="332" y="262" text-anchor="middle" font-size="12.5" fill="#3b3b39">the model writes the answer from this request</text>
+</svg>

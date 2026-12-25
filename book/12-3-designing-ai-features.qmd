@@ -1,0 +1,124 @@
+---
+title: "12.3 Designing AI Features in Software Products"
+subtitle: "Chapter 12 · Building AI-Augmented Applications"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 12](../modules/module-12/index.qmd).
+
+The previous sections answered how to call a model and how to give it our documents. Neither asked whether we should.
+
+In a meeting, the question usually arrives in the wrong order: "We have a model. Where can we use it?". It always finds an answer, because a model can do a little of everything, and the result is a robot in the corner of the page that nobody asked for. The useful question comes from the other side. What takes time, or goes wrong, every day?
+
+## The Solution Without AI
+
+Customers of BlueVelvet write "Miles Daves" and find nothing. A model would understand them. So would the search of PostgreSQL, which has tolerated spelling mistakes since ADR-002, in milliseconds and without paying for each request.
+
+Before choosing a model, it is worth looking for the simplest solution. Many repeated questions may ask for one good page of answers. Forms filled in wrongly may need a better sentence beside the field. If the simple solution is enough, the work is finished. If it is not, it remains useful as the **term of comparison**: the AI feature will have to be better than it, and we know what to measure.
+
+## What a Model Does Well
+
+When the simple solution is not enough, six kinds of tasks appear again and again in real products. @tbl-feature-kinds has the gain of each one and the way in which it usually fails.
+
+| Task | In our systems | How it fails |
+|:---|:---|:---|
+| Generate | The draft of a description | A plausible detail that nobody informed |
+| Summarize | Forty reviews in five lines | What was left out is invisible |
+| Extract | Fields from a message of a guest | A value that was not in the text |
+| Classify | The box of each customer message | A complaint in "other", forgotten |
+| Search | "Something calm to study" | It understands something else |
+| Recommend | Similar records | Always the same ones |
+
+: Six tasks, and their failures {#tbl-feature-kinds tbl-colwidths="[16,40,44]"}
+
+The third column guides the design. An error in a generated text is on the page, and a careful reader finds it. An error in a summary is an **absence**. If the summary of a guest's messages omits the allergy to nuts, it still looks perfect. The protection has to be of another kind: a link to the original, and a list of what can never be missing.
+
+For extraction, a good result says what it did not find. Consider this message: "Good evening! I am Jay, I arrive on the 12th with my wife, and she is allergic to nuts. My phone is still the same." The form opens with the name filled in, the month and the telephone marked as missing, and a person confirms. (The hostel does not manage reservations, so this would be a new function, and not an improvement of an existing one.)
+
+For classification with a few stable categories and old examples, a traditional classifier may be cheaper and faster. It is worth comparing the two.
+
+## A Chat Is a Choice
+
+Conversation is not in the table. It is a **form of interaction**, and any of the six tasks can exist without it.
+
+It works for open questions that take several steps, and for people who do not know the name of what they want. It works badly for choosing among five options or filling in three fields. A blank box also hides what the system can do, and leaves the person to guess.
+
+The same capacity can be a button, a field that arrives filled in, a list, or nothing visible at all, as when a message simply arrives in the right box. In these forms, the person continues what they were already doing. The page knows which product is open, so nobody has to explain it. The team can evaluate one task with a set of cases, while an assistant that accepts any subject is very difficult to cover.
+
+It is easier to begin embedded and join several good features in an assistant later than to follow the opposite path.
+
+## Who Acts?
+
+Section 9.2 discussed how much a developer delegates to an assistant. The user of a product deserves the same discussion. There are at least four levels: the AI suggests and the person writes; the AI prepares and the person approves; the AI acts after a confirmation; the AI acts alone and the person can look later.
+
+Two questions choose the level: how much damage an error causes, and how easy it is to undo. @tbl-feature-autonomy crosses them.
+
+| | Easy to undo | Difficult to undo |
+|:---|:---|:---|
+| **Low impact** | It can act alone | Confirm |
+| **High impact** | Confirm | Only suggest |
+
+: A first choice of autonomy {#tbl-feature-autonomy tbl-colwidths="[24,38,38]"}
+
+Putting a message in the wrong box is a small error, corrected with one movement. Refunding a purchase is not.
+
+Asking for confirmation in everything does not solve the problem. A person who approves two hundred drafts per day stops reading at some point, and the approval becomes a formality with a signature. The confirmation is for the place where it matters.
+
+Automation is the last step, and it is earned. While the feature suggests, the system records how many suggestions were accepted without a change. After some weeks, this number, separated by type of case, is the argument for or against removing the person.
+
+## The Rules Continue Where They Are
+
+Suppose that the store allows discounts of up to 10%. It is tempting to write this in the instructions: "You are a polite assistant. You can give up to 10% of discount."
+
+The sentence is a request to a component that can be convinced. Sooner or later, a customer will insist, invent a manager, or write in another language, and will obtain 30%. A rule that can be negotiated with patience is not a rule. The service calculates the discount, and the model receives the value and writes the sentence. The same is true for the price, the stock, the payment, the permission, and the refund.
+
+There is also a legal side. The case of Air Canada, in Section 7.5, ended with a company paying for what its chatbot had said. For the customer, there is no "the AI said". There is "the store said".
+
+## Designing for the Error
+
+An ordinary form fails from time to time. An AI feature fails as part of its normal operation, and the team should be able to say how often. The page needs exits that the person can see: to edit, to ask again, to undo, to open the source, and to do the task without AI.
+
+The search in natural language of BlueVelvet, in Section 8.4, is a good example. The customer writes "something calm to study, on vinyl, up to 150 reais". The model does not return records. It returns a **filter**, and the page shows it: *Calm · Vinyl · up to 150*. If the model understood something else, the customer sees it and removes one item. The error became visible and cheap, and the result comes from the database.
+
+The person should also know what they are reading: what was generated, from which information, what still has to be verified, and whether something was already saved. "Draft suggested by AI. Verify the dates" does this in one line. In the European Union, since August 2026, people must be informed when they interact with an AI system, unless this is obvious from the context ([AI Act, article 50](https://artificialintelligenceact.eu/transparency-rules-article-50/)).
+
+## Is It Worth It?
+
+The demonstration shows the time of generating. The work includes the time of **checking**. @tbl-feature-time has an invented example, with 40 descriptions per week.
+
+| | Without AI | With AI |
+|:---|:---:|:---:|
+| Write | 5 min | 0 |
+| Read and correct | 1 min | 2 min |
+| Rewrite the bad ones (1 in 4), on average | 0 | 1.5 min |
+| **Each description** | **6 min** | **3.5 min** |
+| **In a week** | **4 h** | **2 h 20 min** |
+
+: The time of a task, with the checking included {#tbl-feature-time tbl-colwidths="[52,24,24]"}
+
+Rewriting a bad one takes the 6 minutes of the original work. If the bad ones were three in four, each description would take 6.5 minutes, and the feature would make the work **slower**, while still looking impressive in the meeting. The quality of the answers decides the result, much more than the speed of the model.
+
+After the launch, the number of requests says little. It is more useful to know who came back in the second week, how many suggestions were saved, and how much was changed before saving. A high rate of acceptance is ambiguous: it can mean that the drafts are excellent, or that nobody reads them. Compare it with the errors found later.
+
+## Choosing for Our Two Systems
+
+For BlueVelvet, the description comes first, because it is small, reviewed, and measurable. The search in natural language comes next. A summary of reviews has to wait for the reviews, which the first version of the store does not have. Recommendations have to wait for a history of purchases. Neither of these two depends on a better model.
+
+For Sparkling Waters, the ideas that appear in every article about hotels, to summarize reservations and to predict the occupation, need data that the system does not register. The questions about the manual of the house can be answered as soon as somebody writes the manual. Drafts of messages to guests are possible, using the name and the language.
+
+It is a less impressive list than the one in the articles. An existing system has its own data and its own gaps, and the choice begins with them.
+
+::: {.callout-important title="Key takeaways"}
+- **Begin with the problem.** The solution without AI is the first candidate, and then the term of comparison.
+- **Know how each task fails.** The error of a summary is what is missing.
+- **A chat is one form among several.** A button beside the field frequently serves better.
+- **Autonomy depends on the damage and on how easy it is to undo.** It is earned with data.
+- **A rule in the prompt is a request.** Prices, permissions, and refunds stay in the code.
+- **Count the time of checking.** The quality decides whether there was a gain.
+:::
+
+## Reflection: What Is Worth Building?
+
+1. Choose a repetitive task of your day. What is the best solution without AI? What would a model add to it?
+2. Think of a chatbot that you used recently. Which form would have served you better?
+3. In @tbl-feature-time, with how many bad descriptions in four does the gain disappear? What does this say about what to measure first?
+4. Which feature of your project would you never allow to act alone? Is it because of the damage, or because it cannot be undone?
