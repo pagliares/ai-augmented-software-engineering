@@ -1,0 +1,1115 @@
+---
+pagetitle: "Module 15 · Lesson 15.3 · Governance, Ethics, and Responsible Professional Practice"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-15-3.pdf) · [Course website](../../index.html)
+:::
+
+
+## Governance, Ethics,<br>and Responsible<br>Professional Practice {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-15-3/team-meeting.jpg){alt="Team around a table, with one person standing"}
+:::
+
+Who decides, who answers, and what happens when it goes wrong.
+
+## Good People Are Not Enough {.dense}
+
+On the same Friday, in the same team:
+
+::::: {.cards .three}
+
+::: {.card}
+### Ana
+Asks before sending the code of a client
+:::
+
+::: {.card}
+### Bruno
+Sends it, because the tool is "the one of the company"
+:::
+
+::: {.card}
+### Carla
+Does not use AI, because she does not know if she may
+:::
+:::::
+
+::: {.warn}
+The three are careful professionals. They are giving three different answers to a question that the organization **did not answer**.
+:::
+
+::: {.info}
+Governance is to decide beforehand: who approves, what must be verified, and which controls exist. In Section 7.5, it fitted in five lines.
+:::
+
+## More Than Complying {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Compliance Asks
+
+::::: {.arrows}
+
+::: {.item}
+### Does the law allow it?
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### Governance Also Asks
+
+::::: {.arrows}
+
+::: {.item}
+### Should we use AI here?
+:::
+
+::: {.item}
+### Who decides?
+:::
+
+::: {.item}
+### Which risk do we accept?
+:::
+
+::: {.item}
+### Which evidence do we want?
+:::
+
+::: {.item}
+### What do we do if it fails?
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.note}
+Something can be legal and a bad idea. An automatic answer to a customer in mourning violates no law.
+:::
+
+## Four Verbs {.dense}
+
+The framework of NIST, an American agency, organizes the management of risks of AI in four functions.
+
+::::: {.cards .two}
+
+::: {.card}
+### **Govern**
+Rules, roles, and culture. It is present in the other three
+:::
+
+::: {.card}
+### **Map**
+What is it for, who is affected, what can go wrong?
+:::
+
+::: {.card}
+### **Measure**
+How often does it go wrong, and with whom?
+:::
+
+::: {.card}
+### **Manage**
+What do we do about it?
+:::
+:::::
+
+::: {.info}
+It is voluntary, and it is free. For a small team, it works well as four questions, in this order.
+:::
+
+(NIST AI Risk Management Framework 1.0, 2023.)
+
+## [BLUEVELVET]{.tag}<br>The Four Verbs in a Feature {.dense}
+
+The store wants to hide offensive reviews **automatically**.
+
+| Verb | In this case |
+|---|---|
+| **Map** | Customers who write, artists who are criticized, customers who decide by the reviews |
+| **Measure** | 200 real reviews, classified by two people. How many good ones were hidden? |
+| **Manage** | Hide only the obvious ones. The doubtful ones go to a person. Whoever was hidden can complain |
+| **Govern** | The manager of the store defines "offensive", and looks at the numbers every month |
+
+: {tbl-colwidths="[16,84]"}
+
+::: {.note}
+"Offensive" was the difficult word. The model did not solve it. Somebody had to **write** what it means.
+:::
+
+## Not Deploying Is an Answer {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Accept
+The risk is small, and somebody signs
+:::
+
+::: {.card}
+### Reduce
+A person reviews, the scope is smaller
+:::
+
+::: {.card}
+### Transfer
+To a specialized service, with a contract
+:::
+
+::: {.card}
+### Avoid
+We do not do it
+:::
+
+::: {.card}
+### Observe
+We do it, with a date to decide again
+:::
+:::::
+
+::: {.success}
+A process in which nobody ever said "no" is not evaluating. It is stamping.
+:::
+
+## A Policy on One Page {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-15-3/policy-table.jpg){alt="Meeting table with a printed document and a laptop"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Which tools, and for which use
+:::
+
+::: {.item}
+### Which data, with the traffic light of the previous lesson
+:::
+
+::: {.item}
+### What always needs a person
+:::
+
+::: {.item}
+### What we record, and what we declare
+:::
+
+::: {.item}
+### Whom to ask, and in how much time they answer
+:::
+:::::
+
+::: {.warn}
+The last item decides if the others will work. If the answer takes three weeks, people will not ask.
+:::
+
+## "The Tool Is Approved" {.dense}
+
+The same coding assistant, on the same day:
+
+| Use | Authorized? |
+|---|:-:|
+| To explain a public library | Yes |
+| To create tests for our code | Yes, in the plan of the company |
+| To read the code of a client | Ask. It depends on the contract |
+| To analyze a log with e-mails | No, before removing them |
+| To receive the password of production | No |
+
+::: {.info}
+We approve a **use**, with its data and its permissions. The name of the tool is only one part.
+:::
+
+## The Control Follows the Risk {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### Low
+To suggest names of tests. An ordinary review is enough
+:::
+
+::: {.item}
+### Medium
+To change a rule of business. Tests, and the use is recorded
+:::
+
+::: {.item}
+### High
+To act in production, or to decide about people. Evaluation, approval, and monitoring
+:::
+:::::
+
+Two questions locate a case: **what is the worst that can happen**, and **can we undo it?**
+
+::: {.danger}
+If everything needs a committee, people will hide what they do. The control that nobody follows does not reduce any risk.
+:::
+
+## Who Does What? {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Whoever develops
+Verifies, and can explain
+:::
+
+::: {.card}
+### Whoever reviews
+Can refuse
+:::
+
+::: {.card}
+### Whoever decides the product
+Answers for the purpose
+:::
+
+::: {.card}
+### Security and data
+Are consulted **before**
+:::
+
+::: {.card}
+### The owner of the feature
+Follows it after the delivery
+:::
+
+::: {.card}
+### The organization
+Gives time and tools for all this
+:::
+:::::
+
+::: {.note}
+In a team of three students, one person has several roles. The roles continue to exist. Write names beside them.
+:::
+
+The one most often forgotten is the owner after the delivery.
+
+## Who Answers for the Defect? {.dense}
+
+A generated defect reached the customers.
+
+::::: {.process}
+
+::: {.item}
+### Provider
+Of the model
+:::
+
+::: {.item}
+### Developer
+Requested and accepted
+:::
+
+::: {.item}
+### Reviewer
+Approved
+:::
+
+::: {.item}
+### Team
+Had no test for it
+:::
+
+::: {.item}
+### Organization
+Gave two days
+:::
+:::::
+
+::: {.warn}
+Asking "who is guilty?" gives one name. Asking "what allowed it?" gives a correction in each box.
+:::
+
+::: {.info}
+The model is not in any of the answers. It cannot explain itself, correct what it did, or compensate anyone. Air Canada tried this argument, and lost (Section 7.5).
+:::
+
+## "The AI Generated It" {.dense}
+
+This sentence explains how the code was born. It does not justify:
+
+::::: {.cards .three-two}
+
+::: {.card}
+### A password in the code
+:::
+
+::: {.card}
+### A wrong requirement
+:::
+
+::: {.card}
+### An exposed customer
+:::
+
+::: {.card}
+### A person treated unfairly
+:::
+
+::: {.card}
+### A publication without tests
+:::
+:::::
+
+::: {.success}
+"I requested it, I read it, I tested it this way, and I approved it." It takes more work to say, and it is the sentence of a professional.
+:::
+
+## Human in the Loop? {.dense}
+
+::::: {.process .four}
+
+::: {.item}
+### AI proposes
+:::
+
+::: {.item}
+### Person reviews
+:::
+
+::: {.item}
+### Person decides
+:::
+
+::: {.item}
+### System acts
+:::
+:::::
+
+It appears in every presentation. And there is a question that is almost never asked:
+
+> In the last month, how many times did the person say **no**?
+
+::: {.warn}
+If the answer is "never", there are two possibilities: the AI is perfect, or nobody is looking.
+:::
+
+## The Button of Decoration {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### 300 approvals in a day
+With 480 minutes, there is 1.6 minute for each one
+:::
+
+::: {.card}
+### The box says "Approve action?"
+Which action?
+:::
+
+::: {.card}
+### To refuse, one has to justify. To approve, only click
+The easy way is chosen
+:::
+
+::: {.card}
+### Whoever refuses delays the delivery
+And hears about it
+:::
+:::::
+
+::: {.danger}
+In all four, there is a person in the loop, and there is no **control**.
+:::
+
+::: {.info}
+To reduce the number of approvals is a security measure. Ten that are read are worth more than 300 that are clicked.
+:::
+
+## What a Real Reviewer Has {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Time
+Reserved, and not "between two meetings"
+:::
+
+::: {.card}
+### Knowledge
+About the subject
+:::
+
+::: {.card}
+### Evidence
+The change, the tests, the source
+:::
+
+::: {.card}
+### Authority
+To refuse, without asking permission
+:::
+
+::: {.card}
+### Alternatives
+To correct, to ask, to stop
+:::
+
+::: {.card}
+### Protection
+For having stopped
+:::
+:::::
+
+::: {.success}
+Test the control: put a known error among the proposals, with everyone knowing that this happens sometimes. Was it noticed?
+:::
+
+## Why Do We Trust Too Much? {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-15-3/confident-developer.jpg){alt="Calm person in front of a monitor"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### It answers quickly
+:::
+
+::: {.item}
+### It writes well
+:::
+
+::: {.item}
+### It does not hesitate
+:::
+
+::: {.item}
+### It was right the last twenty times
+:::
+:::::
+
+::: {.warn}
+The last one is the strongest. The better the tool becomes, the **rarer** the errors, and the less we look. This is **automation bias**.
+:::
+
+::: {.note}
+Looking for something rare is tiring for anyone. It is not a lack of character, and "pay more attention" does not solve it. Smaller batches and automatic checks help.
+:::
+
+## Is It Possible? Is It Right? {.dense}
+
+Engineering answers the first. Ethics begins with others:
+
+::::: {.cards .three}
+
+::: {.card}
+### Who gains?
+:::
+
+::: {.card}
+### Who can be harmed?
+:::
+
+::: {.card}
+### Do these people know?
+:::
+
+::: {.card}
+### Can they complain?
+:::
+
+::: {.card}
+### Is there a less invasive way?
+:::
+
+::: {.card}
+### Would we accept it for ourselves?
+:::
+:::::
+
+::: {.info}
+They are not questions for the end of the project. Answered at the beginning, they change the **requirements**, and cost little.
+:::
+
+## The Codes of the Profession {.dense}
+
+The ACM published its code in 2018. The code of the Brazilian Computer Society (SBC), of 2024, comes from it.
+
+::::: {.cards .two}
+
+::: {.card}
+### Avoid harm
+And undo it, when it happens
+:::
+
+::: {.card}
+### Be honest
+Also about the limits of what we deliver
+:::
+
+::: {.card}
+### Respect privacy
+The minimum of data, for a defined time
+:::
+
+::: {.card}
+### Know your limits
+Say when the task is beyond your competence
+:::
+:::::
+
+::: {.note}
+Both ask for "**extraordinary care**" with the risks of systems that learn from data. It was written before the assistants that we use.
+:::
+
+They do not have a chapter for AI because they did not need one: they talk about what **we** do.
+
+## When the Data Remembers {.dense}
+
+Amazon tried to create a program to classify résumés. It learned from ten years of applications received by the company, most of them from men.
+
+::::: {.cards .two}
+
+::: {.card}
+### What it learned
+To reduce the score of résumés with the word "women's"
+:::
+
+::: {.card}
+### What was corrected
+These words. And nobody could guarantee that there were no others
+:::
+:::::
+
+::: {.danger}
+The project was abandoned. Nobody had written a rule against women. The rule was in the **history**, and the program found it.
+:::
+
+(Reported by Reuters in October 2018.)
+
+## Bias Has Many Entrances {.dense}
+
+::::: {.process}
+
+::: {.item}
+### Data
+Who is missing?
+:::
+
+::: {.item}
+### Model
+In which language does it work better?
+:::
+
+::: {.item}
+### Request
+What did we assume?
+:::
+
+::: {.item}
+### Program
+What do we do with a doubt?
+:::
+
+::: {.item}
+### Person
+Whom do we believe?
+:::
+:::::
+
+::: {.info}
+"The model has bias" may be true, and it is only one of the five. The two in the middle are written by **us**.
+:::
+
+::: {.note}
+An average hides this. "95% correct" may be 98% for one group and 70% for another. Measure **by group**, beginning with those who have the most to lose.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>For Whom Does It Fail? {.dense}
+
+The assistant for the staff manual was tested with 24 questions, all well written, in one language.
+
+::::: {.cards .two}
+
+::: {.card}
+### The receptionist who writes in a hurry
+"dog 30kg can??"
+:::
+
+::: {.card}
+### The employee from another country
+Mixes two languages
+:::
+
+::: {.card}
+### The one who uses a screen reader
+Does the page announce that the answer arrived?
+:::
+
+::: {.card}
+### The one who asks out loud
+Is there another way, without typing?
+:::
+:::::
+
+::: {.success}
+Four lines more in the test set. Fairness and accessibility begin like any other quality: with **cases**.
+:::
+
+## Say That It Is AI {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### That there is an AI
+"Automatic assistant"
+:::
+
+::: {.card}
+### What it does
+"Suggests. The team decides"
+:::
+
+::: {.card}
+### What it does not know
+"Does not see your order"
+:::
+
+::: {.card}
+### How to talk to a person
+In one click
+:::
+:::::
+
+::: {.info}
+In the European Union, the first one is an obligation since August 2026, when it is not obvious. In Brazil, whoever is affected by a decision that is **only** automatic can ask for a review of it (LGPD, article 20).
+:::
+
+::: {.note}
+More important consequence, more explanation. A suggestion of a record needs one line. The refusal of a refund needs a reason.
+:::
+
+## Explaining Without Opening the Model {.dense}
+
+Nobody can say exactly why the model chose each word. The team **can** say:
+
+::::::: {.split}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Which data entered
+:::
+
+::: {.item}
+### Which rule was applied
+:::
+
+::: {.item}
+### Which version was used
+:::
+
+::: {.item}
+### Which documents were found
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Who approved
+:::
+
+::: {.item}
+### What the known limits are
+:::
+
+::: {.item}
+### How the evaluation was
+:::
+
+::: {.item}
+### How to contest
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.success}
+"Your review was hidden because it contains a telephone number. You can edit it, or ask a person to look." This is an explanation, and the model did not need to give it.
+:::
+
+## The Identity Card of a Feature {.dense}
+
+| Field | Example |
+|---|---|
+| What it does | Suggests a description for a record |
+| Why with AI | 300 records without text. Compared with a template |
+| Data it receives | Name, artist, format |
+| Evaluated | 60 records, March 3. 52 used without a serious error |
+| Known limits | Invents musicians when the record is rare |
+| Who approves | The administrator, one by one |
+| Who takes care | Ana. Reviewed again every 3 months |
+| How to turn off | Option `AI_DESCRIPTION=false` |
+
+: {tbl-colwidths="[24,76]"}
+
+::: {.note}
+One page, beside the code. The last line is the one that will be read in a hurry. (Fictional numbers.)
+:::
+
+## It Was Good in March {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### The model changed
+A new version, or the old one was retired
+:::
+
+::: {.card}
+### The price changed
+:::
+
+::: {.card}
+### The use changed
+Customers found another purpose
+:::
+
+::: {.card}
+### The data changed
+New products, a new language
+:::
+
+::: {.card}
+### The rules changed
+Of the provider, or of the law
+:::
+
+::: {.card}
+### We changed
+The instructions, "only one word"
+:::
+:::::
+
+::: {.warn}
+The approval was for **that** system. After any of these, it is another one.
+:::
+
+## Exchanging the Model Is a Change {.dense}
+
+::::: {.process}
+
+::: {.item}
+### Version
+Fixed, and written
+:::
+
+::: {.item}
+### Evaluation
+The same cases as before
+:::
+
+::: {.item}
+### Comparison
+What became **worse**?
+:::
+
+::: {.item}
+### Small part
+Of the users first
+:::
+
+::: {.item}
+### Decision
+Continue, or return
+:::
+:::::
+
+::: {.info}
+The average went from 88 to 91, and three cases that worked now fail. Look at the three before celebrating.
+:::
+
+::: {.note}
+When a version has a date to be retired, the change will happen with us or without us. Put the date in the calendar.
+:::
+
+## When It Goes Wrong {.dense}
+
+An incident with AI can be a leak, an action without authorization, a text that offends or deceives, or a sudden loss of quality.
+
+::::: {.steps}
+
+::: {.item}
+### Stop
+Turn off the feature. Is there an option for this?
+:::
+
+::: {.item}
+### Help
+Those who were affected, first
+:::
+
+::: {.item}
+### Understand
+With the records
+:::
+
+::: {.item}
+### Change
+What allowed it, and create a test
+:::
+:::::
+
+::: {.note}
+It is the usual process for incidents. The new part is to recognize that "the text was strange" can also be one.
+:::
+
+## Knowing When Not to Decide {.dense}
+
+Take it to someone else when:
+
+::::: {.cards .two}
+
+::: {.card}
+### You cannot evaluate the risk
+:::
+
+::: {.card}
+### Two requirements are contradictory
+:::
+
+::: {.card}
+### There are sensitive data
+:::
+
+::: {.card}
+### Nobody has the evidence that you asked for
+:::
+
+::: {.card}
+### The law is not clear
+:::
+
+::: {.card}
+### They ask you not to record it
+:::
+:::::
+
+::: {.success}
+"I do not know, and I am not going to approve without knowing" is an answer of a competent person.
+:::
+
+::: {.info}
+The organization has a part: there must be **someone** to receive the question, and it cannot be bad to have asked.
+:::
+
+## [BLUEVELVET]{.tag}<br>Three Features, Three Controls {.dense}
+
+| | Description | Moderation of reviews | Assistance to customers |
+|---|---|---|---|
+| Who feels the error? | The store | The person who wrote | The customer, with money |
+| Before it acts | A person approves | Only the obvious cases | Informs, and does not promise |
+| Never | Publishes alone | Hides without saying | Sees a card, or gives a refund |
+| If it fails | Empty field | Everything waits for a person | A person answers |
+
+: {tbl-colwidths="[19,23,30,28]"}
+
+::: {.note}
+The model is the same. What changes the control is **who pays** for the error.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>An Agent in the Old Code {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Starts only reading
+:::
+
+::: {.card}
+### Writes in a branch
+Never in the main one
+:::
+
+::: {.card}
+### No password of production
+:::
+
+::: {.card}
+### The ten tests execute at each change
+:::
+
+::: {.card}
+### A person reviews and merges
+:::
+
+::: {.card}
+### Every action is recorded
+:::
+:::::
+
+::: {.info}
+Why more control than in BlueVelvet? The hostel has few tests, and rules that are only in the code. When nobody knows what is right, an error does not look like an error.
+:::
+
+The permissions grow with the **evidence**, and not with the enthusiasm.
+
+## Exercise: Is There Control? {.dense}
+
+> The agent of the hostel proposes changes. Bruno approves them. He receives about 40 per day, with the title and a green mark of the tests. In two months, he approved all of them.
+
+::::: {.cards .two}
+
+::: {.card}
+### What does Bruno see?
+What is missing?
+:::
+
+::: {.card}
+### What can he do?
+Besides approving
+:::
+
+::: {.card}
+### How would he know that one was wrong?
+:::
+
+::: {.card}
+### What would you change first?
+:::
+:::::
+
+::: {.note}
+There is a person in the loop, with name and surname. If a defect passes, it will be "Bruno's fault". Who designed the process?
+:::
+
+## The Usual Failures {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### "Each one uses what they prefer"
+:::
+
+::: {.card}
+### "The tool is approved", and nothing else
+:::
+
+::: {.card}
+### "The AI is responsible"
+:::
+
+::: {.card}
+### Approval of decoration
+:::
+
+::: {.card}
+### Published without evaluation
+:::
+
+::: {.card}
+### Ethics left for the legal department
+:::
+:::::
+
+::: {.warn}
+And the seventh: a policy of 40 pages that nobody read. It protects the organization in an audit, and nobody else.
+:::
+
+## Key Takeaways {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-15-3/regulation-desk.jpg){alt="Printed regulation and a tablet on a desk"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Decide the rules before the problem
+:::
+
+::: {.item}
+### Approve uses, and not tools
+:::
+
+::: {.item}
+### The control follows the risk
+:::
+
+::: {.item}
+### A person in the loop needs time, evidence, and the power to refuse
+:::
+
+::: {.item}
+### The responsibility cannot be delegated
+:::
+:::::
+
+::: {.info}
+Next, the last lesson: the work and the education of who will do all this.
+:::
+
+## Open Floor<br>Discussion {.dense}
+
+::::: {.cards .two}
+
+::: {.card .outline}
+### The strongest control
+Which feature of BlueVelvet deserves it? Would the customers agree?
+:::
+
+::: {.card .outline}
+### The stamp
+When did you last approve something without reading? What would have helped?
+:::
+
+::: {.card .outline}
+### The defect
+It was generated, reviewed by you, and reached a customer. What do you say to them?
+:::
+
+::: {.card .outline}
+### Refusing
+You disagree with a use of AI in your team. To whom do you take it?
+:::
+:::::

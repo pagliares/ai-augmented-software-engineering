@@ -1,0 +1,128 @@
+---
+title: "15.4 The Future of Software Engineering Work and Education"
+subtitle: "Chapter 15 · Responsible AI-Augmented Software Engineering and Future Trends"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 15](../modules/module-15/index.qmd).
+
+Imagine a team that delivers ten changes per week and can review twelve. Everything that is written is reviewed, and there is still some time on Friday. The team adopts agents, and begins to write 25 changes per week. The review continues to be done by the same people. @tbl-future-queue shows the first week.
+
+| | Before | With AI |
+|:---|:-:|:-:|
+| Changes written | 10 | 25 |
+| Capacity of review | 12 | 12 |
+| Delivered | 10 | 12 |
+| Waiting at the end of the week | 0 | 13 |
+
+: The queue changed place (invented numbers) {#tbl-future-queue tbl-colwidths="[52,24,24]"}
+
+To write 2.5 times faster delivered 20% more. At the end of the second week, 26 changes are waiting, and somebody will suggest reviewing faster.
+
+The team is invented, and the reasoning is old: a process moves at the speed of its narrowest point. This section is about what happens to the work, and to those who are learning it, when writing code is no longer that point.
+
+## How to Read a Prediction
+
+Sentences about the future come in three types. Some report what was **measured**: in this study, with these people, this happened. Others say what is **probable** if a tendency continues. And many are **opinion**. They usually arrive in the same voice.
+
+We will try to separate them. This text was written in 2026, for classes that will begin in 2028. Some paragraphs will be old when you read them, and discovering which is a good exercise.
+
+## What We Know About the Use
+
+In 2025, 84% of those who answered the survey of Stack Overflow used AI tools or intended to use them, and half of the professionals used them every day ([2025](https://survey.stackoverflow.co/2025/ai)). In 2026, only 17% said that they did not use any ([2026](https://survey.stackoverflow.co/2026)). Those who answer are not a sample of all developers, but the direction is clear.
+
+Trust did not follow the use. In 2025, 46% distrusted the accuracy of the answers, and 33% trusted it. In 2026 the question was different, so the numbers cannot be compared. The most common answer is interesting: 48% trust **when they can easily verify**. Only 6.6% trust for important decisions. It is almost a summary of this course.
+
+And the productivity? Section 9.4 presented the study in which experienced developers expected to be faster, believed that they had been, and were 19% slower by the clock. In a repetition with newer tools, the estimates pointed to a gain, with an uncertainty that includes zero. The report of [DORA](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf) of 2025 describes AI as an **amplifier**: it increases what the organization already has, good or bad. What does the amplifying is changing quickly. What is amplified can be learned.
+
+## Where the Work Goes
+
+Assistants began by completing a line. Then they generated a function, talked about the code, and executed a task with files and tests. At each step, we ask for more with fewer words, and there is more to review at the end. The same person uses all these forms in one day, as in the levels of Section 9.1.
+
+What takes less time is typing what we already know, writing the first version of a test, and looking for the syntax. What takes more is saying what we want, dividing the work, choosing between alternatives, reading, testing, and deciding what **not** to do. The second list is not new. It was always the difficult part, hidden behind the typing.
+
+This changes the value of some activities:
+
+- **Requirements.** A hundred different systems satisfy "create a page of reviews", and the AI will choose one. When writing the code is cheap, the expensive mistakes are in what to write.
+- **Tests.** For a person, a test such as `receptionistCannotRegisterGuest` explains a rule. For an agent, it is a limit that does not depend on interpretation. If the same agent changes the code and also the test, the limit disappears.
+- **Architecture.** An agent produces a good component in ten minutes. A hundred good components are not a system. What we give up, who owns the data, and who will operate it at three in the morning depend on people, money, and history that are not in the repository.
+- **Maintenance.** Most systems already exist, with rules that nobody wrote. AI explores them without getting tired. A wrong explanation of old code is also very convincing, and noticing it is where experience counts.
+
+Think of "modernize Sparkling Waters". An agent can receive this order and begin. Somebody must first say what cannot change, such as the rule that only the administrator registers guests, which tests show this, in which order the changes will happen, and who approves each one. The four answers fit on one page. Writing them is the work.
+
+And in BlueVelvet, the agents can compare structures, write the parts, and produce the tests. None will ask whether the store **should** exist.
+
+## Why Learn to Program?
+
+It is the question that students ask most, and it is fair. Section 15.1 has an answer. The hostel had a line that turned off a protection. The system worked, and nothing on the screen indicated a problem. Only someone who reads code would ask about it.
+
+We program in order to verify, to discover why something failed, to notice what is missing, and to change what nobody understands. The engineer is often compared to a conductor, who does not play all the instruments. The comparison is good if we complete it. A conductor hears a wrong note among eighty musicians, and learned this by playing.
+
+It is not necessary to keep everything. We delegated memory to the compiler and syntax to the editor, and almost nobody regrets it. A question helps to decide:
+
+> If the AI made a mistake here, would I notice?
+
+What gives an immediate error when it is wrong can go. What we need in order to **notice** the error must stay. An answer of "no" is not a prohibition. It indicates what to study, or whom to ask.
+
+### Agency
+
+To have agency is to be able to understand, choose, disagree, change direction, refuse, and do without. None of the six requires doing everything by hand. All of them require **being able to**.
+
+It is not lost in one day. It is given up in small and comfortable pieces: a change that I accepted and cannot explain, an error that I paste before reading, a morning without internet in which I do not begin. One of these on a bad day is normal. Several, every week, are a sign. The correction is also small. Think alone for ten minutes before asking, and do one task per week without AI.
+
+## And the Jobs?
+
+Researchers at Stanford follow the payroll of millions of workers in the United States. In the update of August 2026, they did not see a wide loss of jobs because of AI. They saw something more specific. Among people from 22 to 25 years old, in the occupations most exposed to AI, employment was about 19% below what would be expected. The difference comes mainly from fewer hirings, and there is nothing similar for the experienced ones ([Stanford Digital Economy Lab, 2026](https://digitaleconomy.stanford.edu/news/canariesaug26/)).
+
+It is one country, and the authors say that the result is a description, and not a proof of the cause. It would be dishonest to hide it from a class of this age, and also to present it as a destiny.
+
+What can be done with this information? Show how you think, and not only what you delivered. Go beyond the first version, because maintaining is what most people do. Know an area besides computing, such as health, agriculture, or music. Read the code of others. Learn to explain and to disagree. This part is our opinion, and it is based on where the work seems to be going.
+
+There is also a question for companies. If nobody hires beginners, where will the experienced people of 2035 come from?
+
+## Two Wrong Schools
+
+A school can prohibit AI. It will prepare for a work that no longer exists, and the students will use it in secret. Another can teach only AI. Its students will know how to ask, and not how to judge the answer.
+
+We defend a third one, with fundamentals **and** responsible use. Programming, algorithms, data, requirements, architecture, tests, security, and maintenance remain. How models work and fail, context, agents, evaluation, privacy, and licenses enter, inside the subjects and not instead of them.
+
+The assignments change more than the content. "Create an application for a library" became a task of ten minutes. A better version would be: generate it with AI, find three errors, show the test that proves each one, correct them, and explain what you would not accept. In the first, the grade is for the product. In the second, it is for the **judgment**. For this reason, this course has projects with evidence of the use of AI, a demonstration in which each person explains, and written examinations.
+
+The way of asking also matters. In the experiment of Section 9.4, students with an ordinary assistant had better grades in the practice and 17% lower ones in the exam. With an assistant that gave hints instead of answers, most of the loss disappeared. "Write the method" and "do not write code, tell me what is wrong with my idea" use the same tool, and are different lessons.
+
+## What Expires and What Remains
+
+@tbl-future-lasts separates two types of knowledge that you received in this course.
+
+| Expires quickly | Lasts |
+|:---|:---|
+| The name of the best tool | How to compare two of them |
+| The command, the button, the file | What an agent may do alone |
+| The limit of the context | Which information the task needs |
+| The price | How to calculate whether it is worth it |
+| The current text of the law | To ask whose data this is |
+
+: Two types of knowledge {#tbl-future-lasts tbl-colwidths="[45,55]"}
+
+To learn a new tool, an afternoon and a real problem are enough. Compare it with what you already use, write down what you concluded, and repeat in six months.
+
+Some things probably do not change. People do not know exactly what they want. There is never time for everything. Old systems continue to work. Two good qualities are in conflict, and somebody answers for the result. All this existed before AI, and before the web.
+
+"AI will replace everyone" and "it is only a fashion" have something in common: both dispense us from thinking about the next decision.
+
+::: {.callout-important title="Key takeaways"}
+- **Separate** what was measured, what is probable, and what is opinion.
+- **The narrow point moved** from writing to deciding and verifying.
+- **Learn to program in order to judge,** and not only to produce.
+- **Would I notice the error?** The answer indicates what to study.
+- **Fundamentals and responsible use,** in this order.
+- **Tools expire.** Good questions last longer.
+:::
+
+## Reflection: Before Closing the Course
+
+1. Which part of this section is already old? What did you find in its place?
+2. What do you delegate today that you could not verify?
+3. Open your first commit of this course. What would you ask, accept, and refuse differently today?
+4. Write three sentences about AI in software engineering: one that was measured, one that is probable, and one that is your opinion.
+
+Chapter 1 began with a principle: what AI generates is a proposal, and requires evaluation. After fifteen chapters, it seems even more useful than at the beginning. The machine can propose a solution. To know whether it solves the right problem, whether it can be trusted, and who may be harmed by it continues to be our work. Do it well, and take someone with you.

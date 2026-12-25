@@ -1,0 +1,144 @@
+---
+title: "15.3 Governance, Ethics, and Responsible Professional Practice"
+subtitle: "Chapter 15 · Responsible AI-Augmented Software Engineering and Future Trends"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 15](../modules/module-15/index.qmd).
+
+On the same Friday, three people of an invented team receive the same task: to understand a module written by a client. Ana sends a message asking if she may give the code to the assistant. Bruno gives it, because the tool is "the one of the company". Carla reads everything alone, because she does not know if AI is allowed.
+
+The three are careful. They gave three answers to a question that the organization did not answer. On Monday, if the client complains, the conversation will be about Bruno. It should be about the question.
+
+**Governance** is to decide beforehand: who approves, what must be verified, which controls exist. Section 7.5 wrote a small version of it in five lines. Here we look at how it works when there are more people, more features, and more to lose.
+
+## More Than Complying
+
+Compliance asks whether the law allows something. It is necessary, and it ends early. An automatic answer to a customer in mourning violates no law, and may still be a bad idea. Governance also asks whether we **should** use AI here, who decides, which risk we accept, and which evidence we want.
+
+NIST, an American agency, organized this work into four functions ([AI Risk Management Framework, 2023](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)). **Map** is to understand what the system is for and who is affected. **Measure** is to discover how often it goes wrong, and with whom. **Manage** is to decide what to do about it. **Govern** is the set of rules, roles, and habits that sustains the other three. It is voluntary, and even a team of three people can use it as a list of questions.
+
+BlueVelvet wants to hide offensive reviews automatically. @tbl-gov-nist applies the four functions.
+
+| Function | In this feature |
+|:---|:---|
+| Map | Customers who write, artists who are criticized, customers who decide by the reviews |
+| Measure | 200 reviews, classified by two people. How many good ones were hidden? |
+| Manage | Hide only the obvious cases. The doubtful ones go to a person, and whoever was hidden can complain |
+| Govern | The manager defines "offensive", and looks at the numbers every month |
+
+: Four functions in one feature {#tbl-gov-nist tbl-colwidths="[16,84]"}
+
+The difficult word was "offensive". The two people will disagree about some of the 200 reviews, and this is the most useful result of the exercise. If two employees of the store do not agree, the model is not going to discover the right answer. Somebody has to write it.
+
+After mapping and measuring, we can accept the risk, reduce it, transfer it to a specialized service, or **not do it**. A process in which nobody ever answered "no" is not evaluating anything.
+
+## Approving a Use
+
+"This tool is approved" is the most common rule, and it says little. The same assistant can explain a public library, read the code of a client, or receive the password of production. We approve a **use**, with its data and its permissions.
+
+A policy for this fits on one page: which tools and for which use, which data, what always needs a person, what we record, and whom to ask. The last item usually decides whether the others will work. If the answer takes three weeks, people will stop asking, and the organization will know less than before.
+
+Not everything needs the same control. Two questions help to locate a case: what is the worst that can happen, and can we undo it? To suggest names of tests, an ordinary review is enough. To change a business rule, we want tests and a record. To act in production, or to decide about people, we want evaluation, approval, and monitoring. When everything goes through a committee, people hide what they do.
+
+## Who Answers?
+
+A generated defect reached the customers. The model came from a provider. A developer requested the code and accepted it. A reviewer approved. The team had no test for the case. The organization gave two days for a task of five.
+
+"Who is guilty?" produces one name, usually that of the developer. "What allowed it?" produces an improvement in each of these places. The two questions are not in conflict, because people continue to answer for what they accept. "The AI generated it" explains how the code was born. It does not justify a password in the code, or a publication without tests. A professional can say: "I requested it, I read it, I tested it in this way, and I approved it."
+
+The model is not on the list. It cannot explain itself, repair a damage, or compensate anyone. As we saw in Section 7.5, a company that tried to separate itself from the answers of its own chatbot [lost the case](https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot).
+
+One role is frequently missing: the person who follows the feature **after** the delivery. In a project of three students, one person will have several roles. Write the names beside them anyway.
+
+## The Button of Decoration
+
+"There is a human in the loop" appears in every presentation about responsible AI. It is worth asking one question: in the last month, how many times did this person say **no**?
+
+Imagine an agent that produces 300 approvals per day for one employee. With eight hours and no pause, there is a little more than a minute and a half for each. The screen says "Approve action?", without showing which. To refuse, it is necessary to write a justification. To approve, one click is enough. Whoever refuses delays the delivery, and hears about it. There is a person in the process, and there is no control. If a defect passes, there will be a signature below it.
+
+A real reviewer has time, knowledge of the subject, evidence to look at, authority to refuse, and protection for having refused. When one of these is missing, the person is there to receive the blame. To reduce the number of approvals is, therefore, a security measure. Ten that are read are worth more than 300 that are clicked.
+
+There is also a difficulty that is not in the process, but in us. A tool that answers quickly, writes well, and was right the last twenty times gains our confidence. This tendency is called **automation bias**. It has an uncomfortable consequence: the better the tool becomes, the rarer the errors, and the less we look. "Pay more attention" is not a solution, because looking for something rare is tiring for anyone. Smaller batches, automatic checks, and an occasional known error among the proposals, with everyone knowing that this happens, work better.
+
+## Is It Right?
+
+Engineering asks if something is possible. Ethics begins with other questions. Who gains? Who can be harmed? Do they know? Can they complain? Would we accept it for ourselves? Answered at the beginning, they change the requirements and cost little. Answered after the delivery, they become an apology.
+
+We are not the first to ask. The [code of the ACM](https://www.acm.org/code-of-ethics), of 2018, and the [code of the Brazilian Computer Society](https://www.sbc.org.br/wp-content/uploads/2024/07/C-digo-de-tica-e-Conduta-Profissional_Resolucao_002-2024.pdf), of 2024, which comes from it, ask professionals to avoid harm, to be honest about the limits of what they deliver, to respect privacy, and to accept only the work for which they are competent. Both ask for extraordinary care with systems that learn from data. They were not written for coding assistants, and they apply without difficulty, because they speak about what **we** do.
+
+### When the Data Remembers
+
+Amazon tried to create a program that classified résumés. It learned from ten years of applications, most of them from men. The program began to reduce the score of résumés that contained the word "women's". The team corrected the terms that it found, but there was no guarantee that others did not exist, and the project was abandoned ([MIT Technology Review, 2018](https://www.technologyreview.com/2018/10/10/139858/)).
+
+Nobody had written a rule against women. The rule was in the history, and the program found it.
+
+Bias can also enter by the request, when we assume something about the user, and by our program, when it decides what to do with a doubt. These two parts are ours. An average hides the problem: "95% correct" may be 98% for one group and 70% for another. For this reason, we measure by group.
+
+This is less abstract than it seems. In Section 12.2, we tested the search in the staff manual of Sparkling Waters with 24 questions, all of them well written and in one language. What about the receptionist who writes "dog 30kg can??" in a hurry? And the employee who mixes two languages, or the one who uses a screen reader? They are four more lines in the test set. Fairness and accessibility begin like any other quality, with **cases**.
+
+### Telling People
+
+People deserve to know that there is an AI, what it does, what it does not know, and how to reach a person. In the European Union, the first item has been an obligation since August 2026, when it is not obvious. In Brazil, someone affected by a decision taken **only** by automatic means can ask for a review of it ([LGPD, article 20](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)).
+
+"But nobody can explain what happens inside the model." It is true that we cannot say why each word was chosen. We can say which data entered, which rule was applied, who approved, and how to contest. "Your review was hidden because it contains a telephone number. You can edit it, or ask a person to look" is an explanation. The model was not necessary to give it.
+
+## The Identity Card of a Feature
+
+A page beside the code gathers what we decided. The numbers in @tbl-gov-card are invented.
+
+| Field | Example |
+|:---|:---|
+| What it does | Suggests a description for a record |
+| Why with AI | 300 records without text. We compared it with a template |
+| Data it receives | Name, artist, format |
+| Evaluated | 60 records, March 3. 52 used without a serious error |
+| Known limits | Invents musicians when the record is rare |
+| Who approves | The administrator, one by one |
+| Who takes care | Ana. Reviewed again every three months |
+| How to turn off | Option `AI_DESCRIPTION=false` |
+
+: The identity card of a feature {#tbl-gov-card tbl-colwidths="[24,76]"}
+
+The card describes the system of March. If the provider changes the model, if the products change, or if somebody adds "only one word" to the instructions, it is another system. Exchanging the model is a change like any other: fix the version, execute the same cases, look at what became **worse**, and begin with a small part of the users. An average that goes from 88 to 91 can hide three cases that worked and now fail.
+
+And when it goes wrong? We stop the feature, help the affected people, understand what happened from the records, and change what allowed it. It is the usual process for incidents. What is new is to recognize that "the text was strange" can also be one.
+
+## Three Features, Three Controls
+
+@tbl-gov-three compares three uses of AI in BlueVelvet.
+
+| | Description | Moderation | Assistance |
+|:---|:---|:---|:---|
+| Who feels the error? | The store | Whoever wrote the review | The customer, with money |
+| Before it acts | A person approves | Only the obvious cases | Informs, and does not promise |
+| Never | Publishes alone | Hides without saying | Sees a card, or gives a refund |
+| If it fails | Empty field | Everything waits for a person | A person answers |
+
+: The control follows the consequence {#tbl-gov-three tbl-colwidths="[19,23,29,29]"}
+
+The model can be the same in the three. What changes the control is who pays for the error.
+
+In Sparkling Waters, an agent that modifies the code begins only reading. Then it writes in a branch, without the password of production, with the tests executed at each change and a person who merges. Why so much, if the hostel is smaller? It has few tests, and many of its rules exist only in the code. Where nobody knows what is right, an error does not look like an error. The permissions grow with the evidence.
+
+## Saying "I Do Not Know"
+
+Sometimes the correct decision is to take it to another person. This is the case when we cannot evaluate the risk, when two requirements contradict each other, when nobody has the evidence that we asked for, or when someone asks us **not to record** something. "I do not know, and I am not going to approve it without knowing" is the answer of a competent person.
+
+The organization has its part. There must be someone to receive the question, and it cannot be bad to have asked. This was missing on the Friday of Ana, Bruno, and Carla.
+
+::: {.callout-important title="Key takeaways"}
+- **Decide the rules before the problem.** One page that people read is better than forty that they do not.
+- **Approve uses, and not tools.**
+- **The control follows the risk:** what is the worst, and can we undo it?
+- **A person in the loop needs** time, evidence, and the power to refuse.
+- **Measure by group,** and tell people that there is an AI.
+- **An approval expires** when the system changes.
+- **The responsibility cannot be delegated** to a model.
+:::
+
+## Reflection: Is There Control?
+
+1. The agent of the hostel proposes 40 changes per day. Bruno sees the title and a green mark of the tests, and in two months he approved all of them. What would you change first?
+2. Write the identity card of an AI feature that you use every day. Which fields can you not complete?
+3. When did you last approve something without reading it? What would have helped you?
+4. You disagree with a use of AI in your team. To whom do you take it, and with which evidence?
