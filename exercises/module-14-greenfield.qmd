@@ -1,0 +1,94 @@
+---
+title: "AI-Assisted DevOps for Greenfield Development"
+subtitle: "Module 14 · Home exercise 14.7"
+---
+
+Create the first pipeline of your new system with an assistant, and break the system on purpose to find out what the pipeline does not see. The pipeline and its record are part of Milestone 4, Final Delivery and Demonstration, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 41 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository in GitHub, with at least three tests, and an AI assistant. A free one is enough. You do **not** need to publish your system.
+
+If your project is BlueVelvet, do not use the reviews or the unknown product, which were used in the demonstration. Choose rules of another feature.
+
+## Steps
+
+### 1. Write what it must guarantee, without AI (7 min)
+
+Run all your tests on your computer. Create `greenfield/pipeline.md` with:
+
+- the versions of the language and of the build tool, and the command that you used;
+- **how many tests were executed**;
+- three or four promises, such as *if a test fails, the check is red*;
+- **two rules** of your system that have a test, if possible in different files or of different kinds;
+- what the pipeline must **not** do.
+
+Commit the file before you use AI.
+
+### 2. Ask for one job (8 min)
+
+Ask your assistant for the file, and keep the request in `prompts/pipeline.md`. The request must have:
+
+- your versions, your command, and when it should run;
+- **one job**, which checks and keeps the package, or the result of the build;
+- permission only to read, and a maximum time;
+- *do not deploy*.
+
+Read the answer. Choose the **three lines** that you understand least, and write what would happen without each one. If you cannot find the answer, ask, and verify in the [documentation](https://docs.github.com/en/actions).
+
+### 3. See the green, and count (6 min)
+
+Put the file in a branch, and open a pull request. When it finishes, open the log:
+
+- How many tests were executed? Is it the number of step 1?
+- Was the package kept? Download it, and look inside.
+
+If the check is red, give the assistant the **first** error, the versions, and the command, and ask for three possible causes. Repeating, ignoring, and deleting a test are not accepted.
+
+### 4. Break it twice, on purpose (13 min)
+
+In the same branch, break the first rule in the code of the system, and not in the test. Commit, push, and wait. Undo it, and do the same with the second.
+
+| What I broke | What I expected | Check | Tests executed |
+| --- | --- | --- | --- |
+|  | Red |  |  |
+|  | Red |  |  |
+
+If one of them was green, find the reason and correct the pipeline or the configuration of the tests. If both were red, look for a rule of your system whose break would be green, and write which test is missing.
+
+### 5. Give a consequence to the red (3 min)
+
+With a broken version in the pull request, can you still merge? If your repository is public, create the [rule](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository) that requires the check. If it is private and your plan does not have this option, write in the `README.md` who can merge, and when.
+
+Then repair the system, see the green, and decide on the merge.
+
+### 6. Record the activity (4 min)
+
+At the end of `prompts/pipeline.md`, note the date, the tool, the model if shown, and one line that you changed in the answer.
+
+Then create `portfolio/14-greenfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). As evidence, include the links of one green and one red execution. In the reflection, say which defect could still arrive at your users with everything green.
+
+## Before you finish
+
+- [ ] The promises and the number of tests were written before any use of AI.
+- [ ] You can explain each line of the file.
+- [ ] The pipeline was seen red, because of a broken rule.
+- [ ] The number of tests in the log is the number on your computer.
+- [ ] The system was repaired, and the last execution is green.
+- [ ] There is no key, password, or personal data in the repository or in the log.
+
+A pipeline with one job and two honest breaks is enough. A pipeline with six jobs that was never red is not.
+
+::: {.callout-note}
+## If you do not have three tests
+Use the ones that exist, and write the missing one for the first rule of step 1. If your project still has no code, use a small program with one rule and two tests.
+:::
+
+::: {.callout-note}
+## If you use GitLab or another platform
+The steps are the same, with the file of your platform. If you have none, put the commands in a file `check.sh`, run it in a new copy of the repository, and look at the result with `echo $?`.
+:::
+
+::: {.callout-important}
+Do not put passwords or access keys in the pipeline, and do not send them to the assistant. This exercise needs none.
+:::
+
+[Module 14](../modules/module-14/index.qmd) · [Brownfield exercise](module-14-brownfield.qmd) · [All exercises](index.qmd)

@@ -1,0 +1,111 @@
+---
+title: "AI-Assisted DevOps for Brownfield Development"
+subtitle: "Module 14 · Home exercise 14.8"
+---
+
+Add one check to your existing system, prove that it can say no, and rehearse the return to the previous version before you need it. The check, the plan, and their record are part of Milestone 4, Final Delivery and Demonstration, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 41 minutes. **Work:** individually or with your project team. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), running on your computer, two versions of it in Git, and an AI assistant. A free one is enough. You do **not** need a server.
+
+If you chose Sparkling Waters, do not use the vulnerabilities of the libraries or the language of the guest, which were used in the demonstration. You could check the front end, and deliver the change that you made in [exercise 11.10](module-11-brownfield.qmd).
+
+## Steps
+
+### 1. Look before you change, without AI (7 min)
+
+Create `brownfield/release.md` and answer in one or two lines each:
+
+- Which commands build, test, and start the system, and with which versions? Run them.
+- **Where do the data live when the process ends?** Look in the configuration, and write the file and the line.
+- Which are the two versions? Use the last change that you made as the new one, and the commit before it as the old one.
+- What does this change do to the data, the configuration, or the files that the system writes? It may be nothing.
+
+Commit the file before you use AI.
+
+### 2. Add one check, and give it something bad (10 min)
+
+Choose **one**: the tests that you already have, the format of the code, a search for passwords, or the size of the package. Ask your assistant for a command or a small program that ends with an error when the check fails. Keep the request in `prompts/check.md`.
+
+If the system already has problems, record how many exist today, and block only what is **new**.
+
+Then execute it three times:
+
+| What I gave to the check | Result | Was this right? |
+| --- | --- | --- |
+| The system of today |  |  |
+| Something that must be refused |  |  |
+| Nothing: an empty folder, or a file that does not exist |  |  |
+
+If the third one passed, correct the check. It must say how many items it examined.
+
+If you have time, put it in a pipeline. Do not improve anything else in the same change.
+
+### 3. Ask for the plan (5 min)
+
+In a new conversation, describe the change in two sentences, and ask for a release plan of one page, with the return to the previous version. Do **not** say where the data live. Save the answer in `brownfield/plan.md`.
+
+Mark each sentence that would serve for any system in the world.
+
+### 4. Rehearse the return (10 min)
+
+Work with a **copy** of the data. The command below puts the old version in another folder.
+
+```bash
+git worktree add ../previous-version <commit>
+```
+
+Execute, and take note of the time:
+
+1. Start the old version, and register something.
+2. Stop it, start the new one, and register something else.
+3. Stop it, and start the old one again, **with the same data**.
+4. Look for the two records. Then register a third.
+
+| After the return | Result |
+| --- | --- |
+| Does the first record exist? |  |
+| Does the second one exist, and is it complete? |  |
+| Can you register a third? |  |
+| How long was the system stopped? |  |
+
+### 5. Correct the plan (5 min)
+
+Change `brownfield/plan.md` with what you found. At the end, it must have:
+
+- a check that **writes** something, and does not only open a page;
+- one number that means *return now*, and in how much time;
+- the commands of the return, as you executed them;
+- what the return does **not** undo;
+- the name of who decides.
+
+### 6. Record the activity (4 min)
+
+At the end of `prompts/check.md`, note the date, the tool, the model if shown, and one sentence of the plan that the rehearsal proved wrong, or incomplete.
+
+Then create `portfolio/14-brownfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say what would have happened if you had discovered it with real users.
+
+## Before you finish
+
+- [ ] You know where the data live, and wrote the file and the line.
+- [ ] The check refused something bad, and did not approve *nothing*.
+- [ ] The rehearsal used a copy of the data, and the return was executed.
+- [ ] The plan has a number, a name, and the commands that you used.
+- [ ] There is no key, password, or personal data in the repository.
+
+If the return failed, the exercise went well. Write what is missing for it to work, and do not correct everything now.
+
+::: {.callout-note}
+## If your system does not keep data
+Use what it writes or reads, such as a file, a setting, or a result. If there is nothing, rehearse the return of the configuration.
+:::
+
+::: {.callout-note}
+## If you have only one version
+Make a very small change, such as the text of a page, and use it as the new one. In the plan, write which future change would make the return difficult.
+:::
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential code to the assistant. Rehearse only on your computer, and never in a system that other people are using.
+:::
+
+[Module 14](../modules/module-14/index.qmd) · [Greenfield exercise](module-14-greenfield.qmd) · [All exercises](index.qmd)
