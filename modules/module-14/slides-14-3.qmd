@@ -1,0 +1,947 @@
+---
+pagetitle: "Module 14 · Lesson 14.3 · Quality Gates, Security Checks, and Release Readiness"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-14-3.pdf) · [Course website](../../index.html)
+:::
+
+## Quality Gates,<br>Security Checks, and<br>Release Readiness {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-14-3/desk-pair.jpg){alt="Two people working at a desk with several screens"}
+:::
+
+The pipeline is green. What does this allow us to conclude?
+
+## Green Is Not Ready {.dense}
+
+The pipeline of lesson 14.2 answers one question: does this version do what the tests ask?
+
+::::: {.cards .three}
+
+::: {.card}
+### Does it have a known vulnerability?
+:::
+
+::: {.card}
+### Did anyone review the change of the database?
+:::
+
+::: {.card}
+### Is there a way back?
+:::
+
+::: {.card}
+### Does someone know how to operate it?
+:::
+
+::: {.card}
+### Are the notes of the version true?
+:::
+
+::: {.card}
+### Who authorized it?
+:::
+:::::
+
+::: {.info}
+**Release readiness** is having enough evidence to answer all of them. The pipeline is one of the sources.
+:::
+
+## What Is a Gate? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-14-3/checkpoint-door.jpg){alt="Illuminated door at the end of a corridor"}
+:::
+
+A point where the work only continues if a criterion was satisfied.
+
+::::: {.arrows}
+
+::: {.item}
+### Pass
+:::
+
+::: {.item}
+### Block
+:::
+
+::: {.item}
+### Warn, and continue
+:::
+
+::: {.item}
+### Call a person
+:::
+
+::: {.item}
+### Accept an **exception**, with a name and a date
+:::
+:::::
+
+::: {.warn}
+A gate that never blocked anything is a decoration, or the team is perfect. The first is more common.
+:::
+
+## A Good Criterion {.dense}
+
+| Weak | Good |
+|---|---|
+| "The code must have quality" | "The analysis has no new error" |
+| "Good test coverage" | "The changed lines are executed by some test" |
+| "No security problems" | "No new critical vulnerability without a decision" |
+| "The AI considered it safe" | – |
+
+::::: {.steps}
+
+::: {.item}
+### Explicit
+Written in the repository, and not in the head of someone
+:::
+
+::: {.item}
+### Repeatable
+The same version, the same answer
+:::
+
+::: {.item}
+### With an owner
+Who changes the limit?
+:::
+:::::
+
+## The Rule Decides, the AI Explains {.dense}
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### Right
+
+::::: {.layers}
+
+::: {.item}
+### Programs verify
+:::
+
+::: {.item}
+### The rule blocks, or not
+:::
+
+::: {.item}
+### The AI explains and groups
+:::
+
+::: {.item}
+### A person decides the doubtful ones
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### Wrong
+
+::::: {.layers}
+
+::: {.item}
+### The AI reads everything
+:::
+
+::: {.item}
+### "It looks safe"
+:::
+
+::: {.item}
+### Production
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.danger}
+A model can answer differently to the same question, and be convinced by a comment in the code. A gate must not have these two characteristics.
+:::
+
+## Tests, Seen From the Gate {.dense}
+
+A test that passes says: **this** behavior, in **these** conditions, with **this** verification.
+
+| Suites of Section 8.6 | Lines executed | Errors noticed |
+|---|:-:|---|
+| Verifies only the status | 100% | 1 of 4 |
+| Ten characterization tests | 100% | 3 of 4 |
+
+::: {.info}
+A coverage gate treats both suites as equal. It is useful to find what was **never executed**, and it says nothing about the rest.
+:::
+
+::: {.warn}
+A target of coverage and an assistant that writes tests are a dangerous combination: the number will be reached.
+:::
+
+## Five Kinds of Security Check {.dense}
+
+| Check | Looks at | Finds, for example |
+|---|---|---|
+| Static analysis (SAST) | Our code | A query made by joining texts |
+| Composition analysis (SCA) | The libraries | A version with a known vulnerability |
+| Secret scanning | Files and history | A key of a cloud service |
+| Configuration | Containers and pipelines | Everything open, and everything permitted |
+| Dynamic (DAST) | The running application | A page without protection |
+
+::: {.info}
+Most of the code of an application was written by others. The second line usually finds the most.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>A Clean Report {.dense}
+
+We asked OSV-Scanner, an open tool that uses a public database of vulnerabilities, to look at the `pom.xml` of the back end, offline and without resolving the dependencies:
+
+```{.text code-line-numbers="false"}
+Scanned .../Hostel_App_Back_End_API/pom.xml file and found 5 packages
+Filtered 5 local/unscannable package/s from the scan.
+No issues found
+```
+
+The result of the command was 0: **success**. In a pipeline, a green sign.
+
+::: {.warn}
+The system uses Spring Boot 2.0.0, of 2018. Do you believe this report?
+:::
+
+## The Same System, Again {.dense}
+
+This time, we first generated the complete list of what goes inside the package, and gave **this list** to the same tool.
+
+| | From the `pom.xml` | From the complete list |
+|---|:-:|:-:|
+| Libraries examined | 0 of 5 | 62 |
+| Known vulnerabilities | "No issues" | **216** |
+| Of them, critical | – | 42 |
+
+::: {.danger}
+The tool did not lie. The second line of its answer says that it did not examine anything. Nobody reads the second line of a green result.
+:::
+
+(Offline, with the database of December 25, 2026. The numbers change every day.)
+
+## Why? {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-14-3/dependency-graph.jpg){alt="Monitor with a graph of connected points"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### The file names 5 libraries, **without versions**
+The versions come from Spring Boot
+:::
+
+::: {.item}
+### Each library brings others
+5 became 62
+:::
+
+::: {.item}
+### We worked offline
+With a connection, the same tool can look for the versions itself
+:::
+:::::
+
+::: {.info}
+The list of everything that is inside a software has a name, **SBOM**, software bill of materials. For Maven, one command creates it.
+:::
+
+::: {.success}
+To test a security gate: give it something that you **know** to be vulnerable. If it approves, the problem is the gate.
+:::
+
+## 216 Problems. Now What? {.dense}
+
+| Severity | Vulnerabilities |
+|---|:-:|
+| Critical (9.0 to 10) | 42 |
+| High (7.0 to 8.9) | 104 |
+| Medium | 58 |
+| Low, or without a score | 12 |
+
+::::: {.cards .three}
+
+::: {.card}
+### Block everything
+The hostel never delivers again
+:::
+
+::: {.card}
+### Ignore everything
+The number becomes part of the landscape
+:::
+
+::: {.card}
+### Decide
+Which of them can really happen **here**?
+:::
+:::::
+
+## Severity Is Not Risk {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-14-3/risk-monitors.jpg){alt="Person in front of monitors with a map of colors"}
+:::
+
+The severity describes the vulnerability, in general. The risk depends on **our** system.
+
+::::: {.arrows}
+
+::: {.item}
+### Is this part used?
+:::
+
+::: {.item}
+### Can someone from outside arrive there?
+:::
+
+::: {.item}
+### Which data are behind it?
+:::
+
+::: {.item}
+### What already protects it?
+:::
+
+::: {.item}
+### Is someone exploiting it now?
+:::
+:::::
+
+::: {.note}
+A study compared four systems of scores, with 600 vulnerabilities. They hardly agreed with each other. The order of the list depends on who made the list. (arXiv 2508.13644)
+:::
+
+## A Critical One, With 9.8 {.dense}
+
+**CVE-2022-22965**, known as Spring4Shell. It allows a stranger to execute code in the server. The report includes it. The authors of Spring say what was necessary for the known attack:
+
+| The attack requires | The hostel has |
+|---|---|
+| Java 9 or later | Java **8** |
+| Tomcat with a WAR file | An executable **JAR** |
+| Spring MVC | Yes |
+
+::: {.success}
+Today, in this configuration, it is not the first in the line.
+:::
+
+::: {.danger}
+And if someone updates the Java to 21, one of the two protections disappears, without any alert. The reason must be **written**.
+:::
+
+(spring.io/security/cve-2022-22965)
+
+## Many Alerts, One Question {.dense}
+
+One library, `jackson-databind`, has 71 of the vulnerabilities.
+
+In 58 of them, the description mentions the same mechanism: the program lets the received data choose **which class** will be created.
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### The Question
+
+Does the hostel turn this on?
+
+::::::
+
+:::::: {.item}
+
+### The Evidence
+
+A search in the code: `DefaultTyping` and `JsonTypeInfo`, **0 results**.
+
+::::::
+
+:::::::
+
+::: {.info}
+This is a good task for an assistant: read 71 descriptions and group them by the condition that they need. The answer about **our** code comes from the search, and not from its opinion.
+:::
+
+::: {.warn}
+A search in our code does not see what a library turns on. It lowers the priority, and it does not close the subject.
+:::
+
+## An Order for the Work {.dense}
+
+::::: {.steps}
+
+::: {.item}
+### Is there an update without other changes?
+Do it. It costs less than the discussion
+:::
+
+::: {.item}
+### Is it exploited, and reachable from outside?
+Today
+:::
+
+::: {.item}
+### Is it reachable, with a condition?
+Verify the condition, and record it
+:::
+
+::: {.item}
+### Is it not reachable?
+Record why, and when to look again
+:::
+:::::
+
+::: {.note}
+The AI prepares the first version of this list in minutes. The mistake to look for is a confident "not exploitable", without the line of code that proves it.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>Two Updates {.dense .tight}
+
+The ten characterization tests, and one that starts the application, judged each version on Java 8:
+
+| Spring Boot | Vulnerabilities | Critical | Tests |
+|---|:-:|:-:|---|
+| 2.0.0, today | 216 | 42 | 11 of 11 |
+| 2.0.9, one number | 191 | 31 | 11 of 11 |
+| 2.7.18, seven versions later | 114 | 15 | They do not compile |
+| 2.7.18, with one more library for the tests | 114 | 15 | **11 of 11** |
+
+::: {.info}
+Without the tests of Module 8, nobody would dare to make the third line. With them, it took minutes.
+:::
+
+::: {.warn}
+114 is not zero. The next step requires a newer Java, and it is a project, and not a patch.
+:::
+
+## "The Tests Do Not Compile" {.dense}
+
+The old tests use JUnit 4, which the new version of Spring Boot does not bring anymore.
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### Bad Exit
+
+"The tests are obsolete. I removed them, and the build passes."
+
+::::::
+
+:::::: {.item}
+
+### Good Exit
+
+Add the library that executes old tests, `junit-vintage-engine`, and change **nothing** in them.
+
+::::::
+
+:::::::
+
+::: {.danger}
+Both exits give a green pipeline. Only one of them still knows what the hostel did yesterday. In an existing system, a test that changes is an alarm (Section 11.4).
+:::
+
+## Passwords in the Repository {.dense}
+
+We passed a secret scanner, gitleaks, through the complete history of this course's repository. "No leaks found."
+
+But the README of the hostel says, for everyone:
+
+```{.text code-line-numbers="false"}
+User: florentino     Password: password
+User: fermina        Password: foobar
+```
+
+::: {.info}
+Scanners look for **formats**: the keys of cloud services have a known beginning and length. A password invented by a person looks like a word.
+:::
+
+::: {.note}
+For a teaching example, these passwords are acceptable. In a real hostel, they would be the first problem of the list, ahead of the 216.
+:::
+
+## If a Secret Leaked {.dense}
+
+::::: {.process .four}
+
+::: {.item}
+### Revoke
+The key stops working
+:::
+
+::: {.item}
+### Replace
+A new one, in the protected place
+:::
+
+::: {.item}
+### Investigate
+Was it used?
+:::
+
+::: {.item}
+### Prevent
+A check before the commit
+:::
+:::::
+
+::: {.danger}
+The order matters. Deleting the line, or rewriting the history, comes after. Someone may have copied it in the first minute, and robots look for them all the time.
+:::
+
+## What No Scanner Finds {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-14-3/whiteboard.jpg){alt="Person drawing a diagram on a whiteboard"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### A receptionist who can do what only the administrator should
+:::
+
+::: {.item}
+### A customer who sees the order of another, by changing the number in the address
+:::
+
+::: {.item}
+### A review of a product that the person never bought
+:::
+
+::: {.item}
+### A discount applied twice
+:::
+:::::
+
+::: {.info}
+They are errors of **business rules**. The code is perfectly normal. Only a requirement, and a test that tries to break it, can find them.
+:::
+
+::: {.warn}
+"0 vulnerabilities" means: none of the **known** ones, in what was **examined**.
+:::
+
+## A Policy {.dense}
+
+| Finding | Response |
+|---|---|
+| **New** critical or high, with a correction available | Block |
+| New critical, without a correction | A person decides, today |
+| New medium | Warn, and enter the list of the month |
+| Low, and style | Record |
+| What already existed | The number **cannot increase** |
+
+::: {.success}
+The last line allows a brownfield system to begin **now**. 216 is not good. It is a baseline: tomorrow, 217 blocks, and 215 becomes the new limit.
+:::
+
+(An example, to be adapted.)
+
+## Block or Warn? {.dense}
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### Block
+
+::::: {.arrows}
+
+::: {.item}
+### The error is serious
+:::
+
+::: {.item}
+### The check is reliable
+:::
+
+::: {.item}
+### There is something to do about it
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### Warn
+
+::::: {.arrows}
+
+::: {.item}
+### The check has many false alarms
+:::
+
+::: {.item}
+### It is a tendency, and not a defect
+:::
+
+::: {.item}
+### We are still learning the right limit
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+A gate that blocks without a reason teaches the team to go around it. After that, it will also be gone around when it is right.
+:::
+
+## Exceptions Have an End {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-14-3/exception-meeting.jpg){alt="Meeting around a table with documents"}
+:::
+
+```{.text code-line-numbers="false"}
+Finding: CVE-2022-22965
+Why accept: the known attack requires Java 9+ and WAR. We use Java 8 and JAR
+Protection: Java version fixed in the pipeline
+Approved by: Ana, December 25, 2026
+Expires: March 25, 2027, or if Java or the package change
+```
+
+::: {.danger}
+Without a date, an exception is a decision to forget. The AI writes the text. The name is of a person.
+:::
+
+## Is It Ready? {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Tests and gates passed
+With the link to the execution
+:::
+
+::: {.card}
+### Findings decided
+Corrected, or with an exception
+:::
+
+::: {.card}
+### Database
+The change was reviewed, and tested with a copy
+:::
+
+::: {.card}
+### Monitoring
+Someone will know if it fails
+:::
+
+::: {.card}
+### Way back
+Written, and tried
+:::
+
+::: {.card}
+### Notes
+Compared with what really enters
+:::
+
+::: {.card}
+### People
+Support knows what changes
+:::
+
+::: {.card}
+### Approval
+With a name
+:::
+:::::
+
+::: {.info}
+For a correction of a text, three of them are enough. The list serves the risk, and not the opposite.
+:::
+
+## [BLUEVELVET]{.tag}<br>Reviews of Products {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-14-3/release-table.jpg){alt="Team around a table with a screen"}
+:::
+
+| Risk of this feature | Evidence |
+|---|---|
+| Review without a purchase | Test: status 403 |
+| Two reviews of the same product | Test, and a restriction in the database |
+| `<script>` in the text | Test: it appears as text |
+| Offensive text | An employee can hide it |
+| Name of the customer | Approved by who takes care of the LGPD |
+
+::: {.warn}
+None of these lines is in a standard pipeline. They came from the **criteria** of the feature (Section 11.4).
+:::
+
+## Build Once {.dense}
+
+We created the package of the hostel twice, on the same computer, with the same code:
+
+| | Size | SHA-256 |
+|---|:-:|---|
+| First | 32,073,960 bytes | `fe1c3489…` |
+| Second | 32,073,960 bytes | `b91a21d4…` |
+
+The same size, and **two different files**. The package stores, among other things, the time when it was made.
+
+::: {.danger}
+If we test one and build another for production, what was tested never went to production. Here, the difference is harmless. With a library that changed in the meantime, it would not be.
+:::
+
+## The Same File, Until the End {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### Build
+Once, from a known commit
+:::
+
+::: {.item}
+### Verify
+The gates examine **this** file
+:::
+
+::: {.item}
+### Approve
+The decision mentions its SHA-256
+:::
+
+::: {.item}
+### Deploy
+The same file, with the configuration of each environment
+:::
+:::::
+
+::: {.note}
+Platforms such as GitHub can sign where a file came from: which repository, which commit, and which pipeline. It is called **provenance**. It proves the origin, and not that the file is good.
+:::
+
+## Who Approves? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-14-3/approver.jpg){alt="Person standing beside a desk with a screen"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Not only who wrote the change
+:::
+
+::: {.item}
+### Someone with time, knowledge, and the **authority to say no** (Section 7.5)
+:::
+
+::: {.item}
+### With the evidence in view, and not only a summary
+:::
+:::::
+
+Ask for a person especially when:
+
+::::: {.arrows}
+
+::: {.item}
+### There is an exception, or a change of data
+:::
+
+::: {.item}
+### The evidence is incomplete
+:::
+
+::: {.item}
+### The AI says one thing, and a check says another
+:::
+:::::
+
+::: {.info}
+In a team of two, "who did not write it" is already a separation of duties.
+:::
+
+## The Summary of the Release {.dense}
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### The AI Can
+
+::::: {.arrows}
+
+::: {.item}
+### Join pull requests, tests, and findings
+:::
+
+::: {.item}
+### Separate what the customer notices
+:::
+
+::: {.item}
+### Point to what deserves attention
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### Verify
+
+::::: {.arrows}
+
+::: {.item}
+### Everything listed is in the package
+:::
+
+::: {.item}
+### Everything in the package is listed
+:::
+
+::: {.item}
+### "No known risks" has a source
+:::
+:::::
+
+::::::
+
+:::::::
+
+```{.bash code-line-numbers="false"}
+git log --oneline v1.4.0..v1.5.0
+```
+
+::: {.success}
+The list of commits between two versions is the reference. It takes one line, and finds the invented and the forgotten.
+:::
+
+## Common Mistakes {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Green means ready
+:::
+
+::: {.card}
+### A clean report, without looking at how many items were examined
+:::
+
+::: {.card}
+### The order of the scores as the order of the work
+:::
+
+::: {.card}
+### Blocking for style, and warning for a password
+:::
+
+::: {.card}
+### An exception without a date
+:::
+
+::: {.card}
+### Building again for production
+:::
+:::::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### A gate has an explicit and repeatable criterion, and an owner
+:::
+
+::: {.item}
+### Look at what was **examined**, before what was found
+:::
+
+::: {.item}
+### Severity is of the vulnerability. Risk is of **our** system
+:::
+
+::: {.item}
+### In an existing system, begin with the baseline: it cannot get worse
+:::
+
+::: {.item}
+### Build once, and verify, approve, and deploy the **same file**
+:::
+
+::: {.item}
+### The AI groups and explains. The rule blocks, and a person answers
+:::
+:::::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-14-3/long-table.jpg){alt="Several people around a long table, at night"}
+:::
+
+::::: {.cards}
+
+::: {.card}
+### Block
+Which finding should always stop BlueVelvet?
+:::
+
+::: {.card}
+### Exception
+When is it acceptable? Who signs?
+:::
+
+::: {.card}
+### Trust
+How would you test your vulnerability scanner?
+:::
+
+::: {.card}
+### Evidence
+What would convince you that the hostel can be updated?
+:::
+:::::
+
+::: {.info}
+Next: the file is approved. How does it reach people, and how does it come back?
+:::

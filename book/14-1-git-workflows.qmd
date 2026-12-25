@@ -1,0 +1,133 @@
+---
+title: "14.1 AI in Git Workflows, Issues, and Pull Requests"
+subtitle: "Chapter 14 · AI-Assisted DevOps, Software Delivery, and Operational Reliability"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 14](../modules/module-14/index.qmd).
+
+Two developers work on the back end of Sparkling Waters. One stores the e-mails of the guests in lowercase letters. The other adds a search by e-mail. Both write a clear message, make a small change, and add a test. All the tests pass in the two branches. Git joins them without complaining, and the search stops finding guests.
+
+We executed this story, and its details are in the middle of the section. It shows where the work of this chapter is: not in the code of each person, but in the path that takes the code to who will use it.
+
+## A Path With Five Stops
+
+A change usually begins as an **issue**, which says what is needed and why. It becomes a **branch**, a separate place to work, with **commits**, small steps with a message. A **pull request** opens the discussion, and the **merge** puts the result in the main branch. @fig-delivery-path shows how the path continues in the next sections.
+
+![The path of this chapter, and its two ways back](figures/delivery-path.svg){#fig-delivery-path fig-alt="Five boxes in sequence: change, pipeline, gate, deployment, and release. An arrow returns from the release to the deployment, with the text turn off or roll back. Another returns from the deployment to the change, with the text correct, with a new check."}
+
+An assistant can be useful at every stop, as @tbl-git-help shows. In all of them, it produces a text or a suggestion. Git continues to be the record of what changed, when, and in whose name. If a generated summary and the history disagree, the history is right.
+
+| Moment | Useful help | What can go wrong |
+|:---|:---|:---|
+| Issue | Questions about what is missing | Requirements that nobody asked for |
+| Commit | A draft of the message | A reason that was invented |
+| Pull request | A description, and a guide for the reader | "Tested", without a test |
+| Review | A second reading | False alarms, and silence |
+| Conflict | An explanation of the two sides | A choice that loses one of them |
+
+: Help and risk in each stop {#tbl-git-help tbl-colwidths="[18,42,40]"}
+
+## Issues: Ask Before Answering
+
+"The reviews are weird. Please fix." An assistant receives this sentence and is capable of producing a complete solution for a problem that it imagined. It is better to ask it for the opposite: "Which information is missing for a developer to begin?" The answer is usually a good list: which page, what the person did, what they expected, what happened, and how we will know that it is finished.
+
+It also helps with quantity. In a project with hundreds of open issues, it can group the similar ones and find those that nobody answered. Ask for the sentence that justifies each group, because a link can be opened, and a percentage of confidence cannot. And do not let it close issues alone.
+
+There is one more precaution. In a public repository, an issue is a **text written by a stranger**. If an agent reads it, the text enters its instructions, and Section 11.3 showed what may follow. In 2026, Microsoft described how an instruction hidden in this kind of content could lead an agent, executed inside GitHub Actions, to read a key of the workflow and publish it. The defect was corrected in May ([Microsoft, 2026](https://microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case)). The type of problem was not. Section 14.2 has a rule for it.
+
+## Small Changes
+
+BlueVelvet wants reviews of products. Asked for the feature, an agent tends to deliver one change with everything: table, service, API, and page. The team asks for a plan with four pull requests instead. The table and the entity enter first, and nobody uses them yet. Then come the service with its rules, the API with its permissions, and finally the page. After each merge, the system works, and each part is small enough to be read.
+
+The same applies inside a branch. Agents easily "improve" what they find on the way. Forty files with a new format hide the six lines that matter. A good question before the commit is: "Which of these changes are **not** necessary for the task?"
+
+## The Message Comes Last
+
+The order protects the reader. Change, test, read the complete difference, select what belongs, and only then describe. If the message is generated before the reading, it becomes the reason not to read.
+
+There is a technical detail behind many wrong messages. A folder may have five changed files, of which you selected two. `git diff` shows what was **not** selected, and `git diff --staged` shows what will enter the commit. If the tool looks at the first, it describes another commit. It is worth testing yours once, with one selected file of two.
+
+Compare two messages for the same change:
+
+```text
+Update CustomerModel.java
+
+Changed setEmailAddress to use toLowerCase and added a null check.
+```
+
+```text
+feat: store guest e-mails in lowercase
+
+The reception could not find guests who typed capital letters.
+E-mails already stored do not change.
+```
+
+The first one repeats the difference, which is one click away. The second has two pieces of information that are not in it: the reason, and a consequence that a reader could miss. An assistant that receives only the difference must guess the reason. It will write a plausible one. Give it the issue, or write this line yourself.
+
+The word `feat` belongs to a convention that many projects adopt, Conventional Commits ([specification](https://www.conventionalcommits.org/en/v1.0.0/)). `fix` is a correction, `feat` is a new capacity, and an exclamation mark indicates that the change breaks who already uses the system. Some projects calculate the number of the next version from these labels. There, a `refactor` that changes an answer of the API is more than a wrong word, because it publishes a wrong version.
+
+## A Description for Who Will Read
+
+The pull request is where a change asks for permission. Its description should answer six questions: what it solves, what changed, what was executed and with which result, what can break, what was **not** verified, and where to begin the reading. An assistant writes the second one well. The programs know the third. The fifth, only the author knows, and it is the one that is usually missing.
+
+The verification record of Section 7.5 has this format, and it can be copied to the description without changes. One warning: "all tests pass", written by an assistant, is a sentence. The link to the execution is evidence.
+
+## The Second Reader
+
+A summary answers "what changed?", and a review answers "is it correct?". The first describes and the second doubts. The danger of a good summary is that, after it, the difference looks familiar, and we feel that we have already read it.
+
+Tools that review, and do not only summarize, are now common. What happens to what they say? A study of 278,790 review conversations, in 300 open-source projects, compared the suggestions of code made by people and by AI agents. The projects adopted 56.5% of the first and 16.6% of the second. In a sample of 383 suggestions of AI that were not adopted, the most common reason was that the suggestion was incorrect, with 28.7% ([arXiv 2603.15911](https://arxiv.org/abs/2603.15911)). It is an observation: the agents comment much more, and perhaps on different things. Even so, five of every six suggestions had to be read, and changed nothing.
+
+This suggests how to use them. Read the change first, and then compare. Ask for few comments, only about defects, each one with the line and an input that fails. Reproduce the failure before changing the code. And remember that the absence of comments means only that there were no comments.
+
+Who approves is another question. By default, the review of Copilot on GitHub is a comment, and does not count as a required approval. The same documentation says that it can be configured to approve ([GitHub](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review)). With this option, a rule such as "one approval is necessary" could be satisfied without any person. Before turning it on, ask whose name will be in the record when the change causes damage.
+
+## Two Correct Changes
+
+Now the story of the beginning. In a copy of the back end of the hostel, with the ten characterization tests of Section 8.6, we created two branches from the same commit.
+
+- **Branch A** stores e-mails in lowercase. "Ana@Example.com" becomes "ana@example.com". It has a new test.
+- **Branch B** adds a search by e-mail, which looks for exactly what was typed. Its test registers a guest with "Ana@Example.com" and searches for the same text.
+
+@tbl-git-merge has the results.
+
+| Step | Result |
+|:---|:---|
+| Tests of branch A | 12 of 12 |
+| Tests of branch B | 12 of 12 |
+| Merge of the two | No conflict |
+| Compilation | No error |
+| Tests of the result | 12 of 13. The search finds nobody |
+
+: Two good branches, and their sum {#tbl-git-merge tbl-colwidths="[40,60]"}
+
+Git compares lines, and the two branches changed different files. The problem is in the **meaning**: one changed how the e-mail is stored, and the other trusted how it was. No review would find it, because the defect is in neither of the two differences. It is called a semantic conflict, and it becomes more frequent with the number of branches open at the same time. Agents open many.
+
+The protection is to test **what will exist** after the merge. GitHub has the option "require branches to be up to date before merging". With it, after A enters, B must receive the current main branch and execute the tests again, and in our case they fail. A merge queue does the same automatically. The documentation warns that, without this requirement, checks may fail after the merge if there are incompatible changes ([GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)).
+
+Notice also which test noticed. It goes through the registration and the search, as a guest would. A test of the class that searches, alone, would continue to pass.
+
+### When Git Complains
+
+When two branches change the same lines, Git stops, and this is the easy case. An assistant explains very well what each side wanted. Its solution, however, was written without knowing which intention matters more. Decide first if one side wins, if both remain, or if a third version is necessary. After resolving, test the **two** behaviors. "It compiles" is where the verification begins.
+
+## What Stays in the Record
+
+At the end, the version in production leads to a commit, the commit to a pull request, and the pull request to an issue with the reason. An assistant writes these links easily, and invents them with the same ease: "closes #48", when 48 is about another subject. Opening them takes one minute.
+
+Some things should never enter this trail. What was committed remains in the history, even if the next commit deletes it. A key that was published must be **changed**, and not only removed. The same applies to what we paste in a request: logs and screenshots often have the names of customers.
+
+::: {.callout-important title="Key takeaways"}
+- **Git is the record, and the AI interprets it.** When they disagree, believe the record.
+- **An issue is an input written by anyone.** An agent that reads it should not have keys.
+- **The message explains why.** Generate it after reading what will be recorded.
+- **A summary is not a review,** and the silence of a tool is not an approval.
+- **Two correct changes can be wrong together.** Test the result of the merge.
+:::
+
+## Reflection: The Trail You Leave
+
+1. Open the last ten commits of your project. How many explain why? Choose one and rewrite it.
+2. Which two features, in development at the same time, could break each other without a conflict?
+3. A tool made twelve comments about your change, and two of them are useful. How would you change the request to receive only these?
+4. Would you let an AI approve a correction of a text on a page? And of a dependency? Where is the limit, and who defines it?

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" font-family="Tomorrow, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b3b39"/></marker></defs>
+<rect x="2" y="14" width="200" height="82" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="102.0" y="40" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">1. Expand</text>
+<text x="102.0" y="62" text-anchor="middle" font-size="12.5" fill="#3b3b39">add comment,</text>
+<text x="102.0" y="79" text-anchor="middle" font-size="12.5" fill="#3b3b39">keep body</text>
+<path d="M202 55H230" fill="none" stroke="#3b3b39" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="232" y="14" width="200" height="82" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="332.0" y="40" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">2. Live together</text>
+<text x="332.0" y="62" text-anchor="middle" font-size="12.5" fill="#3b3b39">write in both,</text>
+<text x="332.0" y="79" text-anchor="middle" font-size="12.5" fill="#3b3b39">copy the old texts</text>
+<path d="M432 55H460" fill="none" stroke="#3b3b39" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="462" y="14" width="200" height="82" rx="6" fill="#f2f2ec" stroke="#8a8a82"/>
+<text x="562.0" y="40" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">3. Change</text>
+<text x="562.0" y="62" text-anchor="middle" font-size="12.5" fill="#3b3b39">the new version</text>
+<text x="562.0" y="79" text-anchor="middle" font-size="12.5" fill="#3b3b39">uses comment</text>
+<path d="M662 55H690" fill="none" stroke="#3b3b39" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="692" y="14" width="200" height="82" rx="6" fill="#e9d9cc" stroke="#8a8a82"/>
+<text x="792.0" y="40" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">4. Contract</text>
+<text x="792.0" y="62" text-anchor="middle" font-size="12.5" fill="#3b3b39">days later,</text>
+<text x="792.0" y="79" text-anchor="middle" font-size="12.5" fill="#3b3b39">remove body</text>
+<path d="M2 120V130H662V120" fill="none" stroke="#3b3b39" stroke-width="1.6"/><text x="332" y="154" text-anchor="middle" font-size="13.5" fill="#3b3b39">the previous version still works: it is possible to return</text>
+<path d="M692 120V130H892V120" fill="none" stroke="#3b3b39" stroke-width="1.6"/><text x="792" y="154" text-anchor="middle" font-size="13.5" fill="#3b3b39">it does not work anymore</text>
+</svg>

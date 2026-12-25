@@ -155,6 +155,12 @@ website:
             - book/13-2-ollama.qmd
             - book/13-3-lm-studio.qmd
             - book/13-4-deployment-trade-offs.qmd
+        - section: "Chapter 14 · AI-Assisted DevOps, Software Delivery, and Operational Reliability"
+          contents:
+            - book/14-1-git-workflows.qmd
+            - book/14-2-cicd-pipelines.qmd
+            - book/14-3-quality-gates.qmd
+            - book/14-4-deployment-rollback.qmd
         - section: "Chapter 15 · Responsible AI-Augmented Software Engineering and Future Trends"
           contents:
             - book/15-1-security-risks.qmd

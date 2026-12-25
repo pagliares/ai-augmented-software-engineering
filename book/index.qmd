@@ -32,7 +32,7 @@ The contents show the status of each chapter:
 | 11 | Agentic Workflows, Human Oversight, and MCP | [In progress]{.status .status-draft} |
 | 12 | Building AI-Augmented Applications | [In progress]{.status .status-draft} |
 | 13 | Local and Open Models | [In progress]{.status .status-draft} |
-| 14 | AI-Assisted DevOps, Software Delivery, and Operational Reliability | [Coming soon]{.status .status-soon} |
+| 14 | AI-Assisted DevOps, Software Delivery, and Operational Reliability | [In progress]{.status .status-draft} |
 | 15 | Responsible AI-Augmented Software Engineering and Future Trends | [In progress]{.status .status-draft} |
 
 : {tbl-colwidths="[12,64,24]"}
@@ -145,6 +145,13 @@ The contents show the status of each chapter:
 - [13.2 Running and Managing Local Models with Ollama](13-2-ollama.qmd)
 - [13.3 Exploring and Serving Local Models with LM Studio](13-3-lm-studio.qmd)
 - [13.4 Model Selection and Deployment Trade-Offs](13-4-deployment-trade-offs.qmd)
+
+### Chapter 14 sections
+
+- [14.1 AI in Git Workflows, Issues, and Pull Requests](14-1-git-workflows.qmd)
+- [14.2 AI-Assisted CI/CD Pipeline Development and Maintenance](14-2-cicd-pipelines.qmd)
+- [14.3 Quality Gates, Security Checks, and Release Readiness](14-3-quality-gates.qmd)
+- [14.4 Deployment, Release Management, Monitoring, and Rollback](14-4-deployment-rollback.qmd)
 
 ### Chapter 15 sections
 
