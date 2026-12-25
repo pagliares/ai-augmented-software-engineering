@@ -316,7 +316,7 @@ The test of Section 10.3: could an intern use it correctly, only with the descri
 A coding assistant usually has a terminal, which is the most powerful tool that exists. In this case, the protection must be in the **environment**: a container, without real passwords (Section 10.2).
 :::
 
-## A Server in a Few Lines {.dense}
+## A Server in a Few Lines {.dense .tight}
 
 Part of the server of the hostel, with the official Python library, version 2.4:
 
