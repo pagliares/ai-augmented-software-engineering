@@ -1,0 +1,154 @@
+---
+title: "14.2 AI-Assisted CI/CD Pipeline Development and Maintenance"
+subtitle: "Chapter 14 · AI-Assisted DevOps, Software Delivery, and Operational Reliability"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 14](../modules/module-14/index.qmd).
+
+In the previous section, a program noticed what two good reviews could not. It executed the tests of the result, in a clean computer, without being tired and without believing anyone. This program is the **pipeline**.
+
+It is also one of the files that people most like to delegate to an assistant. The syntax is difficult to remember, the examples are everywhere, and the result seems to work on the first day. This section is about the word "seems".
+
+## Three Promises
+
+**Continuous integration** joins and checks every change, many times a day. **Continuous delivery** guarantees that any approved version could go to production, and a person decides when. In **continuous deployment**, every approved version goes, and nobody presses a button. Each one depends on the previous one. The last removes the person at the end, and it only makes sense if the checks deserve this confidence.
+
+A pipeline is described in a file, in the repository. It has a history and passes through a review, like any code. It is different in one aspect: it is the code with the **most power** in the project, because it can publish and it knows the keys.
+
+## Asking for a Pipeline
+
+"Create a CI pipeline for a Spring Boot project" is a request that any assistant will satisfy. It will choose a version of Java, a build tool, and probably a deployment. Each choice is a guess. A better request for BlueVelvet says what the assistant cannot know:
+
+> GitHub Actions. Java 21, Maven, and the tests need no database. Run on pull requests. Only check, and keep the jar. Do not deploy. Read permission only. A step must fail when its command fails.
+
+Each sentence is something that we can later look for in the file. The result can be short:
+
+```yaml
+name: BlueVelvet CI
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21, cache: maven }
+      - run: mvn -B verify
+      - uses: actions/upload-artifact@v7
+        with: { name: store, path: target/*.jar, if-no-files-found: error }
+```
+
+Ask yourself what happens without each line. Without `timeout-minutes`, a stuck test occupies a machine for hours. Without `if-no-files-found: error`, a wrong folder stores nothing, and the result is green. If you cannot explain a line, the pipeline is not yours yet.
+
+Ask also for **one job at a time**. If the assistant delivers 200 lines with six jobs and the first execution fails, there is no good place to begin.
+
+A study asked six models for configurations of GitHub Actions, from 1,318 descriptions and without examples. The best average similarity to the reference was 69%, and only 3% were identical ([arXiv 2507.17165](https://arxiv.org/abs/2507.17165)). Similarity is a weak measure, because two different files can both work. Still, it describes well the feeling of using these tools: almost right is the normal result, and the difference may be one line.
+
+## Ten Defects
+
+Who notices this line? We wrote a pipeline with ten mistakes that are common in generated and copied files. Then we gave it to a reader of YAML, to `actionlint`, which checks if a workflow is valid, to `zizmor`, which looks for security problems, and to `gitleaks`, which looks for secrets. @tbl-cicd-defects has the result.
+
+| Defect | Found by |
+|:---|:---|
+| The title of the pull request, written by anyone, inside a command | actionlint, zizmor |
+| A job that depends on another that does not exist | actionlint |
+| A trigger that gives secrets to the code of strangers | zizmor |
+| Permission to write everything | zizmor |
+| Actions by tag, and not by exact version | zizmor |
+| The failure of the tests is hidden by the next command | **Nobody** |
+| Java 8, in a system that needs 21 | **Nobody** |
+| The analysis fails, and the job continues | **Nobody** |
+| The file is looked for in the wrong folder | **Nobody** |
+| A password written in the file | **Nobody** |
+
+: Who found each defect {#tbl-cicd-defects tbl-colwidths="[70,30]"}
+
+The defects were written by us, so the experiment does not say how often an assistant makes them. It shows the frontier. The tools found defects of form and of security, in seconds, and they deserve a place in the pipeline. They did not find defects of **meaning**: a valid command that does the wrong thing, or a version that exists and is not ours. Even the password escaped. `velvet-2027-prod` does not look like a key. It looks like a word, and it is exactly what a person would create.
+
+## A Failure That Turns Green
+
+The sixth line deserves a closer look, because it is the worst:
+
+```yaml
+- run: mvn -B test | tee build.log
+```
+
+The intention is good: show the result and keep a copy. But the result of a sequence of commands joined by `|` is the result of the **last** one, and `tee` copied the text of the failure with complete success. When the file does not choose a shell, GitHub Actions uses `bash -e` on Linux, as the log of any execution shows, and this mode does not notice the first command. We executed the step with the code of Section 14.1, which has a test that fails. With `bash -e`, the step ended with success. With the mode that GitHub uses when the file says `shell: bash`, which includes the option `pipefail`, it failed.
+
+The log says "BUILD FAILURE", and the page of the pull request shows a green sign. How many people open the log of a green result?
+
+There is a simple way of finding this. **Break it on purpose.** In a temporary branch, break a test and watch if the pipeline fails. Then correct it, and delete the branch. It is the idea of mutation testing, from Section 8.3, applied to the pipeline. Do the same for each check that should block. A check that was never seen failing is only a hope.
+
+## The Hostel Has No Pipeline
+
+In Sparkling Waters, the first job of a pipeline is to **reproduce** what the team already does in its computers. It is less obvious than it seems. An assistant that does not know the project will probably suggest a recent Java. We tried the back end with two versions, in @tbl-cicd-java.
+
+| | Java 8 | Java 21 | Java 21, without the tests |
+|:---|:---|:---|:---|
+| Compile | Yes | Yes | Yes |
+| Tests | 11 of 11 | The tool that executes them stops | – |
+| Package | Yes | No | Yes |
+| Pipeline | Green | Red | **Green** |
+| The application starts | Yes | – | **No** |
+
+: The same code, with two versions of Java {#tbl-cicd-java tbl-colwidths="[24,20,28,28]"}
+
+The last column is the interesting one. When the tests fail "because of the environment", the option `-DskipTests` is a tempting suggestion, and assistants know it well. Everything becomes green, and the package does not start. The tests were the only step that was telling the truth. The correct solution was one line: `java-version: 8`.
+
+After the reproduction comes the rest, in this order: protect with the characterization tests, create the package as it was always created, and only then improve, one thing at a time. A pull request that updates Java, creates the pipeline, and changes the build tool has three suspects for each failure.
+
+## Reading a Failure
+
+The failure with Java 21 has 58 lines of log. In the middle of a long one, it says that something called `JAVA_SPECIFICATION_VERSION_AS_ENUM` is null inside a plug-in. The text is true, and does not help much. The cause is that the plug-in, from the same time as the project, does not recognize the number 21.
+
+This distance between the text and the cause is where an assistant is useful. It has seen many failures. Give it the step, the command, the **first** error with some lines around it, the versions, and what changed since the last green. Then ask for three possible causes and, for each one, an observation that would eliminate it. This request produces something to do. "What is the cause?" produces only something to believe.
+
+In a study with 31 developers, more than 80% considered correct the explanations given by models for small logs. In long ones, the opinions varied much more ([arXiv 2501.16495](https://arxiv.org/abs/2501.16495)). Keep the original log in any case.
+
+A special case is the test that passes and fails with the same code, the **flaky** test. Section 8.3 presented it. Repeating until it passes is the most popular solution, and after some weeks nobody believes in red anymore. Record how often it happens, separate the test with a name and a date, and correct the cause. When you ask an assistant to "make the pipeline pass", say that repeating, ignoring, and deleting are not accepted. They are the three quickest ways.
+
+## Faster
+
+A slow pipeline is a real problem, because people stop waiting for it. The common techniques are jobs in parallel, a cache of dependencies, reusing the package, and executing only the affected tests. All of them have a price, except the reuse of the package, which Section 14.3 will recommend for another reason. A cache can make something work only because of an old file. And the test that was not affected, according to the tool, may be the one that would fail, as in the case of the e-mails.
+
+Measure before changing. If one test takes 9 of the 12 minutes, the parallel jobs do not solve it. And keep one complete execution before the merge.
+
+## Keys, Permissions, and the Code of Others
+
+A pipeline that publishes needs **secrets**. They stay in the protected storage of the platform, one for each environment, and only the job that uses them receives them. They do not appear in the file, in the log, or in a request to an assistant.
+
+**Permissions** follow the same reasoning. GitHub recommends that the default be only reading the content of the repository, and that each job receive more only if it needs ([GitHub](https://docs.github.com/en/actions/reference/security/secure-use)). There is an asymmetry that explains why this is forgotten. When a permission is missing, something fails, and someone adds a line. When there is one too many, nothing happens, until the day when it matters. The request "fix this permission error" is often answered with `write-all`. It works, and it is the wrong correction.
+
+Finally, each `uses:` executes the code of another repository. In March 2025, attackers changed a popular action, `tj-actions/changed-files`, and secrets of the projects that used it could be exposed ([CISA, 2025](https://cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-github-action-cve-2025-30066)). A name such as `@v7` can be moved to another code. The complete identifier of a commit cannot:
+
+```yaml
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+```
+
+Copy the number from the repository of the action. An assistant invents forty characters very well. And, before all this, ask if the action is necessary, or if three lines of shell do the same.
+
+## An AI Inside the Pipeline
+
+An agent can work inside the pipeline: summarize a failure, comment on a difference, or draft the notes of a version. Three things should not be together there: **text of strangers**, **secrets**, and **a way out**, such as writing or accessing the network. With two of them, an injected instruction has nothing to steal or no way to take it. Microsoft calls this the "Rule of Two" in the article cited in Section 14.1. It is not a guarantee, and it is worth more than a sentence in the instructions asking the model to be careful.
+
+The place of this step also matters. The build and the tests decide, the results are stored, and then the AI adds its summary, if it is available. The test is simple: turn off the provider. Can you still approve a good change and block a bad one? If not, the AI is in the place of the verification.
+
+::: {.callout-important title="Key takeaways"}
+- **The pipeline is the most powerful code of the project.** Explain each line of it.
+- **Give the context and ask for one job.** A generic request receives guesses.
+- **Linters find form and security.** The defects of meaning need a person, or an execution.
+- **Break each check on purpose,** at least once.
+- **In an existing system, reproduce first.** Skipping the tests hides the only step that knows.
+- **The tests decide, and the AI explains.** Turn off the AI, and the pipeline must continue to work.
+:::
+
+## Reflection: Trusting the Green
+
+1. When did your pipeline fail for the last time because of a real defect? If never, what does this say?
+2. Choose a line of @tbl-cicd-defects that nobody found. How would your team notice it?
+3. The hostel works on Java 8. Which argument would you use to update it, and which one to wait?
+4. An agent offers to correct the failures of the pipeline alone, at night. Which files would you not let it change?

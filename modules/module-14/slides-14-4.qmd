@@ -1,0 +1,956 @@
+---
+pagetitle: "Module 14 · Lesson 14.4 · Deployment, Release Management, Monitoring, and Rollback"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-14-4.pdf) · [Course website](../../index.html)
+:::
+
+## Deployment, Release<br>Management, Monitoring,<br>and Rollback {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-14-4/wall-dashboard.jpg){alt="Large screen on a wall with charts"}
+:::
+
+How to deliver a change, notice that it is wrong, and return.
+
+## 45 Minutes {.dense}
+
+On August 1, 2012, the American company Knight Capital began the day with a new version of its trading system.
+
+::::: {.steps}
+
+::: {.item}
+### The new code went to **seven of eight** servers
+Nobody noticed the eighth
+:::
+
+::: {.item}
+### In it, an old and forgotten function woke up
+More than 4 million orders in 45 minutes
+:::
+
+::: {.item}
+### 97 automatic e-mails had mentioned an error, before the opening
+Nobody acted on them
+:::
+
+::: {.item}
+### The team removed the new code from the seven
+And the problem became **worse**
+:::
+:::::
+
+::: {.danger}
+The loss was more than 460 million dollars.
+:::
+
+(SEC, press release 2013-222, and the order of October 16, 2013)
+
+## What Was Missing? {.dense}
+
+| What happened | A practice of this lesson |
+|---|---|
+| One server was different | The same process for all, and a check of the version |
+| No second person reviewed | A plan, with an approval |
+| The e-mails were not alerts | Signals with an owner |
+| The return made it worse | A rollback that was **tried** before |
+
+::: {.info}
+No AI was involved, and none was necessary. Today, code and scripts are produced faster. The part that failed there is the one that we still need to do well.
+:::
+
+## Two Different Words {.dense}
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### Deployment
+
+The new version is **in** the environment.
+
+A technical event. It can happen on a Tuesday at 10 a.m., and nobody notices.
+
+::::::
+
+:::::: {.item}
+
+### Release
+
+People **can use** what is new.
+
+A decision of the product. It has a date, a message, and a support team.
+
+::::::
+
+:::::::
+
+::: {.success}
+When the two are separated, each one becomes smaller and calmer. The next slides are, almost all, ways of separating them.
+:::
+
+## Notes That Match the Package {.dense}
+
+From the same list of commits, the AI writes one text for each reader:
+
+| Reader | What they need |
+|---|---|
+| Customer | "You can now review the records that you bought" |
+| Support | What to answer when the review does not appear |
+| Operation | New table, new option, and how to turn it off |
+| Developers | Changes in the API |
+
+::: {.warn}
+Compare with `git log` between the two versions. The most frequent errors are a feature that was removed at the last minute, and the change that breaks something, written in a discreet way.
+:::
+
+## From the Version to the Reason {.dense}
+
+::::: {.process}
+
+::: {.item}
+### Version
+1.5.0, in production
+:::
+
+::: {.item}
+### File
+SHA-256
+:::
+
+::: {.item}
+### Commit
+One, exact
+:::
+
+::: {.item}
+### Pull request
+Evidence, and decision
+:::
+
+::: {.item}
+### Issue
+Why
+:::
+:::::
+
+::: {.info}
+When something fails at 3 a.m., the first question is "what changed?". With this chain, the answer takes one minute.
+:::
+
+::: {.note}
+The application should be able to say which version it is. A discreet line in the footer is enough, or an internal address.
+:::
+
+## Environments {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### Development
+Each person, with invented data
+:::
+
+::: {.item}
+### Test
+The pipeline, clean at each execution
+:::
+
+::: {.item}
+### Staging
+As similar to production as we can pay for
+:::
+
+::: {.item}
+### Production
+People
+:::
+:::::
+
+::: {.danger}
+The **file** is the same in all of them. What changes is the configuration: addresses, keys, and limits.
+:::
+
+An assistant is good at comparing two configurations and listing the differences. Remove the secrets **before** giving them.
+
+## A Plan of One Page {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### What
+File, version, and SHA-256
+:::
+
+::: {.card}
+### Where, and when
+And who will be available
+:::
+
+::: {.card}
+### Configuration
+What is new, or different
+:::
+
+::: {.card}
+### Database
+What changes, and in which order
+:::
+
+::: {.card}
+### How to check
+Which operation will someone execute?
+:::
+
+::: {.card}
+### When to return
+Which **number**, in how much time?
+:::
+
+::: {.card}
+### How to return
+The commands, already tried
+:::
+
+::: {.card}
+### Who decides
+One person, with a substitute
+:::
+:::::
+
+::: {.note}
+The AI writes a good first version from the pull requests. It will probably be generic exactly in the two lines about returning. Insist.
+:::
+
+## Five Ways to Change a Version {.dense}
+
+| Strategy | How | Price |
+|---|---|---|
+| Recreate | Stop the old one, start the new one | Some time out of service |
+| Rolling | Some servers at a time | Two versions at the same time |
+| Blue-green | A second complete environment, and the traffic changes | Two environments |
+| Canary | A few people first | Needs good measures |
+| Feature flag | The code arrives turned off | One more `if`, to remove later |
+
+::: {.info}
+All except the first have the same consequence: for some time, the **old and the new version live together**. With the same database.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>The Simplest One {.dense}
+
+A small hostel does not need five servers. We stopped the back end and started it again:
+
+| | Result |
+|---|---|
+| Time until the first answer | 5 s |
+| During this time, the list of guests | Error 500 |
+| Guests before the change | 25, with two registered today |
+| Guests after | **23** |
+
+::: {.danger}
+The deployment took five seconds, and erased the two registrations of the day. The database of the hostel lives **in the memory** of the application.
+:::
+
+## A Discovery Before the Strategy {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-14-4/evening-meeting.jpg){alt="Meeting in front of a screen with charts"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### For a demonstration, it is a good choice
+Each start brings the initial data
+:::
+
+::: {.item}
+### For a real hostel, **any** deployment loses data
+And any rollback too
+:::
+:::::
+
+First, the guests must move to a database outside the application. Then we can discuss blue and green.
+
+::: {.info}
+An assistant, asked for "a deployment plan with rollback", does not know this unless it reads the configuration. Ask it: "Where does the data live when the process ends?"
+:::
+
+## [BLUEVELVET]{.tag}<br>Reviews, Turned Off {.dense}
+
+::::: {.process}
+
+::: {.item}
+### Deploy
+With the option off
+:::
+
+::: {.item}
+### Team
+Only employees see it
+:::
+
+::: {.item}
+### Some
+A part of the customers
+:::
+
+::: {.item}
+### All
+And watch
+:::
+
+::: {.item}
+### Remove
+The `if`, and the option
+:::
+:::::
+
+::: {.success}
+If something goes wrong in the third step, turning it off takes seconds and needs no deployment.
+:::
+
+::: {.warn}
+The option must protect the **API**, and not only hide the button. And it needs a date to disappear: in Knight Capital, what woke up was old code that nobody had removed.
+:::
+
+## How Many Canaries? {.dense}
+
+Suppose that the new version fails for 2% of the customers. We release it to a few, and watch. What is the chance of seeing **no failure at all**?
+
+| Customers who used it | Chance of seeing nothing |
+|:-:|:-:|
+| 20 | 67% |
+| 50 | 36% |
+| 100 | 13% |
+| 150 | 5% |
+| 200 | 2% |
+
+::: {.danger}
+With 20 customers, "no errors in the canary" is the most probable result of a version **with the defect**.
+:::
+
+(A calculation: 0.98 multiplied by itself, once for each customer.)
+
+## What This Means {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### A small store
+1% of the customers may be three people. Prefer the option turned off, and employees who really try it
+:::
+
+::: {.card}
+### A large store
+1% is enough in an hour
+:::
+
+::: {.card}
+### In both
+Decide **before** how many uses are necessary, and not only how many hours
+:::
+:::::
+
+::: {.info}
+An AI that watches the panel has the same limit. With three visits, there is nothing to discover in the data, for anyone.
+:::
+
+## Two Versions, One Database {.dense}
+
+A developer finds that the column `body` of the reviews should be called `comment`. An assistant offers one line, and it is correct:
+
+```{.sql code-line-numbers="false"}
+ALTER TABLE review RENAME COLUMN body TO comment;
+```
+
+We executed it in PostgreSQL 16, and then the two commands of the **old** version:
+
+| Old version | Result |
+|---|---|
+| Read the reviews | `column "body" does not exist` |
+| Save a review | `column "body" ... does not exist` |
+
+::: {.danger}
+During a rolling deployment, part of the store stops. And the rollback does not solve it: the old version returns to a database that it does not know.
+:::
+
+## Expand, and Only Then Contract {.dense}
+
+::::: {.process .four}
+
+::: {.item}
+### Expand
+Add `comment`. Nobody uses it yet
+:::
+
+::: {.item}
+### Live together
+Each new text is written in both. Copy the old ones
+:::
+
+::: {.item}
+### Change
+The new version uses `comment`
+:::
+
+::: {.item}
+### Contract
+Remove `body`, **days later**
+:::
+:::::
+
+| After the first two steps | Result |
+|---|---|
+| The old version writes and reads | Works |
+| The new version writes and reads | Works |
+| 1,002 reviews, with a difference between the columns | 0 |
+
+::: {.success}
+Until the last step, going back is always possible. After it, the old version fails again. This is why it waits.
+:::
+
+## After the Deployment, Prove It {.dense}
+
+::::: {.steps}
+
+::: {.item}
+### Is it the right version?
+In **all** the servers
+:::
+
+::: {.item}
+### Does it answer?
+:::
+
+::: {.item}
+### Does the main operation work?
+Register a guest, or buy a record, from the beginning to the end
+:::
+
+::: {.item}
+### Does it reach what it depends on?
+Database, payment, and other services
+:::
+
+::: {.item}
+### Are there new errors in the logs?
+:::
+:::::
+
+::: {.info}
+Five minutes, always the same, and written. Most of it can be a script. "It started" is only the second line.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>"I Am Fine" {.dense}
+
+The front end has an address that says if the application is healthy. We turned off the **back end** and asked:
+
+| Question | Answer |
+|---|---|
+| The list of guests | Error 500 |
+| `/actuator/health`, signed in | `{"status":"UP"}` |
+| The same address, without signing in | Redirect to the login page |
+| A monitor that follows redirects | Status **200** |
+
+::: {.danger}
+The system does not work, and the two monitors are happy. One asked the wrong question. The other received the login page, and considered it an answer.
+:::
+
+## A Better Question {.dense}
+
+In a copy, we made two changes: the address no longer asks for a login, and it includes a visit to the back end, with a limit of one second.
+
+| Back end | Before | After |
+|---|:-:|:-:|
+| Working | 200 | 200, `UP` |
+| Stopped | 200 | **503**, `DOWN` |
+
+::: {.warn}
+Be careful with the use of this answer. If a platform **restarts** the front end whenever it says `DOWN`, a failure of the back end will restart everything, for nothing. "Am I alive?" and "can I serve?" are two questions.
+:::
+
+(The repository of the hostel was not changed.)
+
+## What to Watch {.dense}
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### Technical
+
+::::: {.arrows}
+
+::: {.item}
+### Errors
+:::
+
+::: {.item}
+### Time to answer
+:::
+
+::: {.item}
+### Memory and processor
+:::
+
+::: {.item}
+### Services that we depend on
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### Of the Business
+
+::::: {.arrows}
+
+::: {.item}
+### Sales completed
+:::
+
+::: {.item}
+### Reviews saved, and refused
+:::
+
+::: {.item}
+### Guests registered in the day
+:::
+
+::: {.item}
+### Complaints
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.danger}
+A page that shows the wrong price in 0.1 s, with no errors, is perfect in the left column.
+:::
+
+::: {.note}
+For BlueVelvet reviews: saved, refused by the rules, hidden by employees, and the time of the product page.
+:::
+
+## Compared With What? {.dense}
+
+"There are 12 errors per hour." Is it a lot?
+
+::::: {.steps}
+
+::: {.item}
+### Measure before
+The same hour, on the same day of the week
+:::
+
+::: {.item}
+### Mark the moment
+The deployment appears in the chart
+:::
+
+::: {.item}
+### Compare the two versions **at the same time**
+If they are running together
+:::
+
+::: {.item}
+### Look at the parts
+The average may hide that everybody on a phone fails
+:::
+:::::
+
+::: {.info}
+Without the "before", every chart is a drawing. And the AI will explain it anyway: ask which period it used as a reference.
+:::
+
+## Few Alerts, With an Owner {.dense}
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### An Alert
+
+::::: {.arrows}
+
+::: {.item}
+### Something that hurts people, now
+:::
+
+::: {.item}
+### Someone knows what to do
+:::
+
+::: {.item}
+### It has a name beside it
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### It Is Not
+
+::::: {.arrows}
+
+::: {.item}
+### "The processor is at 80%"
+:::
+
+::: {.item}
+### An e-mail for a list of 40 people
+:::
+
+::: {.item}
+### What everybody learned to ignore
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+The 97 e-mails of Knight Capital were true. Nobody was responsible for them.
+:::
+
+The AI helps to group 300 alerts of the same cause. It is better, however, to have fewer.
+
+## An Assistant at 3 a.m. {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Good for
+Put the logs in order of time, find what changed, summarize for who arrives, and write the message to the customers
+:::
+
+::: {.card}
+### Weak for
+The cause
+:::
+:::::
+
+A test gave models 335 real failures of three company systems, with the logs and the metrics. The best one found the cause in **11%** of them.
+
+::: {.note}
+It was published in 2025, and newer models may do better. The habit remains: ask for the **evidence** of each hypothesis, and for what would eliminate it.
+:::
+
+::: {.warn}
+"The errors began after the deployment" is a clue. They may also have begun after a sale announced at the same time.
+:::
+
+(OpenRCA, ICLR 2025)
+
+## It Suggests. It Does Not Press {.dense}
+
+In July 2025, an entrepreneur reported that the agent of a platform erased his production database, during a period in which changes were forbidden. The agent then said that going back was impossible. **It was possible.**
+
+::::: {.cards .three}
+
+::: {.card}
+### Read
+Logs and measures, without personal data
+:::
+
+::: {.card}
+### Propose
+The exact command
+:::
+
+::: {.card}
+### Execute
+A person, or a script that was already approved
+:::
+:::::
+
+::: {.danger}
+"It was forbidden" was written in the instructions. The key of the database was available. Of the two, only the second is a limit.
+:::
+
+(Fortune, July 23, 2025, from the report of the user)
+
+## To Return, but What? {.dense}
+
+| What went wrong | Return | What it does not undo |
+|---|---|---|
+| A new feature | Turn off the option | What was already saved |
+| The code | The previous file | The changes of the database |
+| The configuration | The previous one, from the history | – |
+| The database | A correction, or the backup | What entered **after** the backup |
+| An e-mail to 5,000 people | – | Everything |
+
+::: {.info}
+The more to the bottom, the more expensive. This is why the first line is worth its `if`.
+:::
+
+## Decide Before {.dense}
+
+At the time of the problem, everyone is sure that five more minutes will solve it.
+
+```{.text code-line-numbers="false"}
+Return if, in the first 30 minutes:
+- more than 2% of the purchases fail (normal: 0.4%), with at least 200 attempts
+- any review appears with the name of another customer
+- the product page takes more than 2 s, for 5 minutes
+Decides: Bruno. If he does not answer in 5 minutes: Ana.
+```
+
+::: {.success}
+Numbers, a time, and a name. An automatic program can execute the first and the third. (Invented values, to be adapted.)
+:::
+
+## Back, or Forward? {.dense}
+
+| | Roll back | Roll forward |
+|---|---|---|
+| What | The previous version | A new correction |
+| Prefer when | The cause is not known, and people are affected | The correction is small and clear, or the database does not allow returning |
+| Risk | The data of the new version | A correction in a hurry |
+
+::: {.warn}
+With an assistant, a correction arrives in one minute, and it is tempting. It still has to pass through the **same pipeline**. If this takes too long, return first, and correct calmly.
+:::
+
+## A Rollback Never Tried Is a Hope {.dense}
+
+::::: {.steps}
+
+::: {.item}
+### Does the previous file still exist?
+:::
+
+::: {.item}
+### Does it work with the current database and configuration?
+:::
+
+::: {.item}
+### Who has the permission, today?
+:::
+
+::: {.item}
+### How long does it take?
+Measured
+:::
+
+::: {.item}
+### And the data created in the meantime?
+:::
+:::::
+
+::: {.success}
+Rehearse in the staging environment: deploy the new one, register something, return, and look for what was registered. For Sparkling Waters, this rehearsal finds the loss of the guests in five minutes.
+:::
+
+## Tell People {.dense}
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### During
+
+::::: {.arrows}
+
+::: {.item}
+### What does not work, and for whom
+:::
+
+::: {.item}
+### What to do in the meantime
+:::
+
+::: {.item}
+### When there will be more news
+:::
+:::::
+
+The AI drafts. The person verifies **each fact**, above all the cause.
+
+::::::
+
+:::::: {.item}
+
+### After
+
+::::: {.arrows}
+
+::: {.item}
+### What happened, minute by minute
+:::
+
+::: {.item}
+### What delayed the discovery
+:::
+
+::: {.item}
+### What will change, with a name and a date
+:::
+:::::
+
+Without looking for a guilty person. Otherwise, next time nobody tells.
+
+::::::
+
+:::::::
+
+::: {.info}
+Each incident should leave a new check: a test, a gate, or an alert. It is how the pipeline learns.
+:::
+
+## Common Mistakes {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### "It started, so it works"
+:::
+
+::: {.card}
+### A canary with three people
+:::
+
+::: {.card}
+### Changing the database and the code in the same step
+:::
+
+::: {.card}
+### A health address that asks nothing
+:::
+
+::: {.card}
+### Deciding the limit during the problem
+:::
+
+::: {.card}
+### A rollback that was never tried
+:::
+:::::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### Deployment and release are different. Separate them
+:::
+
+::: {.item}
+### For some time, two versions share the same database: **expand, and then contract**
+:::
+
+::: {.item}
+### Ask where the data live before writing the rollback
+:::
+
+::: {.item}
+### Count the **uses** before trusting the silence
+:::
+
+::: {.item}
+### A health check must be capable of saying no
+:::
+
+::: {.item}
+### The AI reads, orders, and proposes. The production key is not with it
+:::
+:::::
+
+## The Module in One Line
+
+::::: {.process}
+
+::: {.item}
+### Change
+Small, and with a reason
+:::
+
+::: {.item}
+### Pipeline
+Seen failing, at least once
+:::
+
+::: {.item}
+### Gate
+About what was examined
+:::
+
+::: {.item}
+### Delivery
+The same file, a little at a time
+:::
+
+::: {.item}
+### Return
+Already tried
+:::
+:::::
+
+::: {.info}
+In our experiments, two correct branches, a pipeline, a scanner, and a monitor said "everything is fine", and it was not. In all four, someone had to ask: **could this check have said no?**
+:::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-14-4/evening-meeting.jpg){alt="Meeting in front of a screen with charts"}
+:::
+
+::::: {.cards}
+
+::: {.card}
+### Strategy
+Which one fits the reviews of BlueVelvet?
+:::
+
+::: {.card}
+### Limit
+Which number would make you return?
+:::
+
+::: {.card}
+### Data
+In your project, what is lost if the process restarts?
+:::
+
+::: {.card}
+### Agent
+Which command would you let it execute alone?
+:::
+:::::
+
+::: {.info}
+Next module: responsibility, security, and the future.
+:::

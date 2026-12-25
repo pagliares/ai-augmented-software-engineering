@@ -32,7 +32,7 @@ The contents show the status of each chapter:
 | 11 | Agentic Workflows, Human Oversight, and MCP | [In progress]{.status .status-draft} |
 | 12 | Building AI-Augmented Applications | [In progress]{.status .status-draft} |
 | 13 | Local and Open Models | [Coming soon]{.status .status-soon} |
-| 14 | AI-Assisted DevOps, Software Delivery, and Operational Reliability | [Coming soon]{.status .status-soon} |
+| 14 | AI-Assisted DevOps, Software Delivery, and Operational Reliability | [In progress]{.status .status-draft} |
 | 15 | Responsible AI-Augmented Software Engineering and Future Trends | [Coming soon]{.status .status-soon} |
 
 : {tbl-colwidths="[12,64,24]"}
@@ -138,3 +138,10 @@ The contents show the status of each chapter:
 - [12.4 Integration Patterns, Reliability, and Observability](12-4-integration-reliability-observability.qmd)
 - [12.5 AI-Assisted UI/UX Design and Rapid Prototyping](12-5-ui-ux-prototyping.qmd)
 - [12.6 Generating and Evaluating Front-End Applications with AI](12-6-generated-front-ends.qmd)
+
+### Chapter 14 sections
+
+- [14.1 AI in Git Workflows, Issues, and Pull Requests](14-1-git-workflows.qmd)
+- [14.2 AI-Assisted CI/CD Pipeline Development and Maintenance](14-2-cicd-pipelines.qmd)
+- [14.3 Quality Gates, Security Checks, and Release Readiness](14-3-quality-gates.qmd)
+- [14.4 Deployment, Release Management, Monitoring, and Rollback](14-4-deployment-rollback.qmd)

@@ -1,0 +1,170 @@
+---
+title: "14.3 Quality Gates, Security Checks, and Release Readiness"
+subtitle: "Chapter 14 · AI-Assisted DevOps, Software Delivery, and Operational Reliability"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 14](../modules/module-14/index.qmd).
+
+We asked a vulnerability scanner to look at the back end of Sparkling Waters, a system on Spring Boot 2.0.0, of 2018. It answered in less than one second: "No issues found". In a pipeline, this would be one more green sign.
+
+Then we asked again, in another way, and it found 216 known vulnerabilities, 42 of them critical. The system was the same. This section is about what a green sign allows us to conclude, and about what to do with 216 problems.
+
+## A Gate Is a Rule That Can Say No
+
+The pipeline of the previous section answers one question: does this version do what the tests ask? To deliver it, we need other answers. Does it have known vulnerabilities? Did anyone review the change of the database? Is there a way back? Who authorized it? **Release readiness** is having enough evidence for all of them.
+
+A **quality gate** is a point where the work only continues if a criterion was satisfied. It can let pass, block, warn, or call a person. A good criterion is explicit, because it is written in the repository and not in the head of someone. It is repeatable, because the same version receives the same answer. And it has an owner, who can change the limit. "The code must have quality" is a wish. "No new critical vulnerability without a decision" is a criterion.
+
+"The AI considered it safe" is not one. A model can give different answers to the same question, and it can be convinced by a comment in the code. The place of the AI is beside the gate: it explains what blocked, groups what is repeated, and suggests where to look. The programs verify, the rule blocks, and a person decides the doubtful cases.
+
+### Coverage, Again
+
+Many teams begin with coverage, because it is a number. Section 8.6 has two suites that execute 100% of the lines of the same controller. One noticed one error in four, and the other noticed three. For a coverage gate, they are equal. It is useful to discover what was **never** executed, and it says nothing about the rest. A target of coverage together with an assistant that writes tests is a dangerous combination, because the number will certainly be reached.
+
+## Five Places to Look
+
+Security checks differ in what they examine, as in @tbl-gate-checks.
+
+| Check | Looks at | Finds, for example |
+|:---|:---|:---|
+| Static analysis (SAST) | Our code | A query made by joining texts |
+| Composition analysis (SCA) | The libraries | A version with a known vulnerability |
+| Secret scanning | Files and history | A key of a cloud service |
+| Configuration | Containers and pipelines | A permission that is too wide |
+| Dynamic analysis (DAST) | The running application | A page without protection |
+
+: Kinds of security check {#tbl-gate-checks tbl-colwidths="[30,28,42]"}
+
+Most of the code of an application was written by other people, and the second line usually finds the most. It is the one that we executed.
+
+## The Clean Report
+
+This was the complete answer of the tool, OSV-Scanner, about the `pom.xml` of the back end. We executed it offline, with a copy of the public database, and without resolving the dependencies:
+
+```text
+Scanned .../Hostel_App_Back_End_API/pom.xml file and found 5 packages
+Filtered 5 local/unscannable package/s from the scan.
+No issues found
+```
+
+The second line says everything. The file names five libraries and does not say their versions, because these come from Spring Boot. Without a version there is nothing to compare, and the tool put all five aside. It examined **nothing**, and found nothing. With a connection, it can look for the versions itself. The important point is that the result was "success", and nobody reads the second line of a success.
+
+In the second attempt, a plug-in of Maven generated the complete list of what enters the package: 62 libraries. This list has a name, **SBOM**, software bill of materials. With it, the same tool, with the same database, produced @tbl-gate-found.
+
+| Severity | Vulnerabilities |
+|:---|:---:|
+| Critical (9.0 to 10) | 42 |
+| High (7.0 to 8.9) | 104 |
+| Medium (4.0 to 6.9) | 58 |
+| Low, or without a score | 12 |
+| **Total** | **216** |
+
+: Known vulnerabilities in the back end, on December 25, 2026 {#tbl-gate-found tbl-colwidths="[60,40]"}
+
+Section 14.2 recommended breaking the pipeline on purpose. Here, the equivalent is to give the scanner something that you **know** to be vulnerable. If it approves, the problem is the scanner. And in any report, look at how many items were examined before looking at how many problems were found.
+
+## Severity Is Not Risk
+
+To block everything means that the hostel will never deliver again. To ignore everything makes the number part of the landscape. The alternative is to ask which of the 216 can really happen **here**.
+
+The severity of a vulnerability describes it in general. The risk depends on the system: if the part is used, if someone from outside can reach it, which data are behind it, and if someone is exploiting it now. There are several systems of scores for this order. A study compared four of them, with 600 vulnerabilities, and found almost no agreement ([arXiv 2508.13644](https://arxiv.org/abs/2508.13644)). The top of the list depends on who made the list.
+
+Take one of the critical ones, CVE-2022-22965, known as Spring4Shell, with 9.8. According to its authors, the known attack requires Java 9 or later and an application packaged as WAR on Tomcat. An executable JAR, the default of Spring Boot, is not vulnerable to it ([Spring, 2022](https://spring.io/security/cve-2022-22965)). The hostel uses Java 8 and an executable JAR. It has the vulnerable library, and the known attack does not work.
+
+It would be a mistake to stop there. The day when someone updates the Java, one of the two protections disappears, and no alert will say it. For this reason, the conclusion is only complete with the reason **written**.
+
+### Seventy-One Alerts and One Question
+
+One library, `jackson-databind`, which converts JSON, has 71 of the vulnerabilities. In 58 of them, the description mentions the same mechanism: the program lets the received data choose which class will be created. We searched the code of the hostel for the two ways of turning this on, and found zero results.
+
+It is a good division of the work. Reading 71 descriptions and grouping them by the condition that they require is slow for a person and fast for an assistant. The answer about our code comes from a search that anyone can repeat, and not from the opinion of the model. The mistake to look for in a generated triage is a confident "not exploitable" without the line that proves it. And the search has its own limit, because it does not see what a library turns on. It lowers the priority, and does not close the subject.
+
+## Updating With a Net
+
+Before discussing each vulnerability, there is a cheaper question: is there an update? We tried two, on Java 8, and let the tests judge. There are eleven: the ten characterization tests, and the original one, which only starts the application.
+
+| Spring Boot | Vulnerabilities | Critical | Tests |
+|:---|:---:|:---:|:---|
+| 2.0.0, today | 216 | 42 | 11 of 11 |
+| 2.0.9 | 191 | 31 | 11 of 11 |
+| 2.7.18 | 114 | 15 | Do not compile |
+| 2.7.18, with one more library for the tests | 114 | 15 | 11 of 11 |
+
+: Two updates of the hostel {#tbl-gate-updates tbl-colwidths="[40,20,14,26]"}
+
+The first update changes one number and removes 25 vulnerabilities. The second removes almost half of the 216, and brings a surprise: the tests do not compile. They use JUnit 4, which the new version does not bring anymore.
+
+There are two ways out, and both become green. "The tests are obsolete, I removed them" is one of them. The other is to add `junit-vintage-engine`, the library that executes old tests, without touching any of them. Only with the second does the result "11 of 11" mean that the hostel continues to behave as yesterday. In an existing system, a test that changes is an alarm (Section 11.4), and a test that disappears is a louder one.
+
+The number 114 is not zero. The next step requires a newer version of Java, and it is a project, and not a patch. Even so, these two lines show the value of the afternoon spent on characterization tests in Chapter 8.
+
+## Begin Where You Are
+
+A policy says what to do with each type of finding. @tbl-gate-policy is an example to adapt.
+
+| Finding | Response |
+|:---|:---|
+| **New** critical or high, with a correction available | Block |
+| New critical, without a correction | A person decides, on the same day |
+| New medium | Warn, and enter the list of the month |
+| Low, and questions of style | Record |
+| What already existed | The number cannot increase |
+
+: A policy for the findings {#tbl-gate-policy tbl-colwidths="[56,44]"}
+
+The last line is what makes the policy possible in a brownfield system. If the gate demanded zero, it would be turned off on the first day. With a **baseline**, 216 is accepted today as a fact, 217 blocks tomorrow, and 215 becomes the new limit. The system can only improve.
+
+Block when the error is serious, the check is reliable, and there is something to do about it. In the other cases, warn. A gate that blocks without a good reason teaches the team to go around it, and it will also be gone around when it is right.
+
+### Exceptions With a Date
+
+Sometimes the team accepts a problem. The decision needs a record:
+
+```text
+Finding:     CVE-2022-22965
+Why accept:  the known attack requires Java 9+ and WAR.
+             We use Java 8 and an executable JAR
+Protection:  Java version fixed in the pipeline
+Approved by: Ana, December 25, 2026
+Expires:     March 25, 2027, or if Java or the package change
+```
+
+An assistant can write it. The name is of a person, and the date is what separates an exception from a decision to forget.
+
+## What the Scanners Do Not See
+
+We also passed a secret scanner through the history of the repository of this course. It found nothing. The README of the hostel, however, tells everyone that the password of the administrator is `password`. These scanners look for **formats**, and a password invented by a person looks like a word. For a teaching example, it is acceptable. In a real hostel, it would come before the 216.
+
+If a real secret leaks, the order is: revoke it, replace it, investigate if it was used, and prevent the next one. Deleting the line comes later, because someone may have copied it in the first minute.
+
+And there are the errors of **business rules**: the customer who sees the order of another by changing a number in the address, or the review of a record that the person never bought. The code is normal, and no list of known vulnerabilities has them. For the reviews of BlueVelvet, the evidence comes from the criteria of the feature: a test that tries to review without a purchase and receives 403, another that writes `<script>` and sees it displayed as text, and a restriction in the database against the second review. No standard pipeline has these lines.
+
+"Zero vulnerabilities" means: none of the **known** ones, in what was **examined**.
+
+## The Same File
+
+We created the package of the hostel twice, on the same computer, from the same code. Both have 32,073,960 bytes, and their SHA-256, the number that identifies the content, are different: one begins with `fe1c3489`, and the other with `b91a21d4`. The package stores, among other things, the time when it was created.
+
+This has a consequence. If the team tests one package and builds another for production, what was tested never went to production. In our case, the difference is harmless. If a library had changed between the two, it would not be. So we **build once**. The gates examine this file, the approval mentions its SHA-256, and the same file goes to each environment, only with another configuration. Platforms such as GitHub can also sign its **provenance**, which says from which repository, commit, and pipeline it came ([GitHub](https://docs.github.com/en/actions/concepts/security/artifact-attestations)). It proves the origin, and not the quality.
+
+## The Decision
+
+At the end, somebody looks at the evidence and answers. Not only the person who wrote the change, and with the conditions of Section 7.5: time, knowledge, and the authority to refuse. The moment asks for more attention when there is an exception, when data will be changed, when the evidence is incomplete, or when the AI says one thing and a check says another.
+
+An assistant can prepare the summary of the release, joining pull requests, tests, and findings. Verify it in both directions: everything listed is in the package, and everything in the package is listed. The reference is one line, `git log --oneline v1.4.0..v1.5.0`. And if the summary says "no known risks", ask who does not know them.
+
+::: {.callout-important title="Key takeaways"}
+- **A gate has an explicit and repeatable criterion, and an owner.** An opinion of a model is neither.
+- **Look at what was examined before what was found.** A clean report may be an empty one.
+- **Severity belongs to the vulnerability, and risk to your system.** Write the reason of each conclusion.
+- **Begin with a baseline.** In an existing system, the first goal is not to get worse.
+- **The tests are what make an update possible.** Do not remove them to do it.
+- **Build once,** and verify, approve, and deploy the same file.
+:::
+
+## Reflection: Before Saying Yes
+
+1. Execute a vulnerability scanner in a project of yours. How many items did it examine? How did you find out?
+2. Which three findings should always block a release of your project? Who can open an exception?
+3. A manager asks for "zero vulnerabilities before the release". What do you answer, with the numbers of the hostel?
+4. For a feature of your project, write a line of evidence that no scanner could produce.

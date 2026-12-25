@@ -1,0 +1,173 @@
+---
+title: "14.4 Deployment, Release Management, Monitoring, and Rollback"
+subtitle: "Chapter 14 · AI-Assisted DevOps, Software Delivery, and Operational Reliability"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 14](../modules/module-14/index.qmd).
+
+On August 1, 2012, the American company Knight Capital started the day with a new version of the system that sent its orders to the stock market. A technician had copied the code to seven of the eight servers, and nobody noticed. In the eighth, an old function that nobody used anymore woke up. In 45 minutes, it sent more than four million orders. Before the opening of the market, 97 automatic e-mails had mentioned an error, and nobody acted on them. The team then removed the new code from the seven correct servers, and the problem became **worse**, because now all eight had the old function. The loss was more than 460 million dollars ([SEC, 2013](https://www.sec.gov/news/press-release/2013-222)).
+
+No AI took part in this. The four failures are ordinary: a server that was different, a deployment that no second person reviewed, alerts without an owner, and a return that was never tried. Today, code and scripts are produced much faster. What failed there is what we still need to do well.
+
+## Deployment and Release
+
+**Deployment** puts a version in an environment. It is a technical event, and it can happen on a Tuesday morning without anyone noticing. **Release** makes something available to people. It is a decision of the product, with a date and a message. When both happen in the same second, each error of one is an error of the other. Most of the techniques of this section are ways of separating them.
+
+Before both, there are texts to write, and here the AI saves real time. From the same list of commits, it writes what the customer wants to know, what the support team should answer, and what the operation will find. Compare the result with the commits between the two versions, as in Section 14.3. The typical errors are a feature that was removed at the last minute, and an incompatible change described in a discreet way.
+
+A deployment plan fits on one page: which file, where, when, what changes in the configuration and in the database, how to check, when to return, how to return, and who decides. An assistant writes a good first version. It tends to be generic exactly in the two lines about returning. Insist on them.
+
+## Five Strategies
+
+| Strategy | How | Price |
+|:---|:---|:---|
+| Recreate | Stop the old version, start the new one | Some time out of service |
+| Rolling | Change some servers at a time | Two versions at the same time |
+| Blue-green | A second complete environment receives the traffic | Two environments |
+| Canary | A few people first, and then the others | Needs good measures |
+| Feature flag | The code arrives turned off | One more `if`, to remove later |
+
+: Ways of changing a version {#tbl-deploy-strategies tbl-colwidths="[20,46,34]"}
+
+An assistant explains @tbl-deploy-strategies perfectly, and tends to recommend one of the most sophisticated lines. The choice depends on things that it does not know: how many people use the system, who will watch, and how much a minute out of service costs.
+
+### The Hostel: Recreate
+
+A small hostel can stop for some seconds. We tried the simplest strategy, stopping the back end and starting it again. The first answer came after 5 seconds. During this time, the list of guests in the front end was an error 500. For a reception desk at a quiet hour, it is acceptable.
+
+Then we counted the guests. Before the change there were 25, two of them registered minutes earlier. After it, there were **23**. The database of the hostel lives in the memory of the application, as Section 5.6 observed, and each start brings back the initial data. For a demonstration, it is convenient. For a real hostel, any deployment erases the registrations since the last one, and any rollback does the same.
+
+No strategy of the table solves this. First, the guests must move to a database outside the application. It is a good example of what a generic plan does not contain. When you ask an assistant for "a deployment plan with rollback", ask before: **where do the data live when the process ends?**
+
+### BlueVelvet: a Flag
+
+For the reviews, the store uses an option that begins turned off. The code goes to production, and nobody sees it. The employees try it first, then a part of the customers, and then everyone. If something goes wrong, turning it off takes seconds and needs no deployment.
+
+Two details. The option must also protect the API, and not only hide the button. And it needs a date to be removed. What woke up at Knight Capital was old code that somebody had forgotten to remove.
+
+### How Many Canaries?
+
+Releasing to a few people first looks safe. Suppose that the new version fails for 2% of the customers. What is the chance of seeing **no failure at all**? It is 0.98 multiplied by itself once for each customer, in @tbl-deploy-canary.
+
+| Customers who used it | Chance of seeing nothing |
+|:---:|:---:|
+| 20 | 67% |
+| 50 | 36% |
+| 100 | 13% |
+| 150 | 5% |
+| 200 | 2% |
+
+: A defect that affects 2% of the customers {#tbl-deploy-canary tbl-colwidths="[50,50]"}
+
+With twenty customers, "no errors" is the most probable result of a version **with the defect**. Decide beforehand how many uses are necessary, and not only how many hours. In a small store, 1% of the customers may be three people, and it is better to have employees who really try to break the feature. The engineers of Google recommend a canary large enough, and long enough, to represent the whole ([Google SRE](https://sre.google/workbook/canarying-releases/)). An AI that watches the panel has the same limit. In three visits there is nothing to discover, for anyone.
+
+## Two Versions, One Database
+
+Except for the first, all the strategies have the same consequence: for some time, the old and the new version live together, with the same database.
+
+Suppose that a developer wants the column `body` of the reviews to be called `comment`. An assistant offers one line, and it is correct:
+
+```sql
+ALTER TABLE review RENAME COLUMN body TO comment;
+```
+
+We executed it in PostgreSQL 16, and then we executed the two commands of the old version, one that reads and one that saves. Both failed, because the column does not exist. During a rolling deployment, a part of the store would stop. And the rollback would not help: the old version would return to a database that it does not know.
+
+The solution takes longer and is less elegant. It is called **expand and contract**, in @fig-expand-contract.
+
+![Changing the name of a column in four steps](figures/expand-contract.svg){#fig-expand-contract fig-alt="Four boxes in sequence: expand, live together, change, and contract. Below the first three, the text says that the previous version still works and it is possible to return. Below the last one, the text says that it does not work anymore."}
+
+In our test, after adding the new column, copying the old texts, and making each new text be written in both columns, the old and the new version saved and read reviews in the same table. In 1,002 reviews, there was no difference between the two columns. Only after the last step did the old version fail again. This is why it waits some days.
+
+When you ask an assistant for a migration, say that the previous version will continue to run during it. Without this sentence, the short answer is the natural one.
+
+## Is It Working?
+
+"It started" is the least that can be said about a deployment. The minutes after it have a short and fixed list: is it the right version, in **all** the servers? Does it answer? Does the main operation work from the beginning to the end? Does it reach what it depends on? Are there new errors in the log? Most of it can be a script.
+
+Many systems have an address that answers if they are healthy, and platforms ask it all the time. The front end of the hostel has one. We turned off the **back end**, without which there are no guests, and asked. @tbl-deploy-health has the answers.
+
+| Question | Answer |
+|:---|:---|
+| The list of guests | Error 500 |
+| The health address, signed in | `{"status":"UP"}` |
+| The health address, without signing in | Redirect to the login page |
+| A monitor that follows redirects | Status 200, "everything is fine" |
+
+: The hostel without its back end {#tbl-deploy-health tbl-colwidths="[50,50]"}
+
+The system did not work, and both monitors were happy. The first asked a question that does not include the back end. The second received the login page, with status 200, and considered it an answer.
+
+In a copy, we made two small changes: the address no longer asks for a login, and it includes a visit to the back end, with a limit of one second. With the back end stopped, it now answers 503. Be careful with who uses this answer. If a platform restarts the front end whenever it is not healthy, a failure of the back end will restart everything for nothing. "Am I alive?" and "can I serve?" are two different questions.
+
+## What to Watch
+
+Errors, time, and memory are **technical signals**, and they come almost for free. The **business signals** must be created: purchases completed, reviews saved, guests registered. A page that shows the wrong price in a tenth of a second is perfect in the first group. Section 12.4 had a similar case, with descriptions that became worse without any error.
+
+A number alone says little. Twelve errors per hour may be a disaster or a normal Friday. Measure **before** the deployment, mark its moment in the chart, and, if the two versions run together, compare them at the same time. Without this, every chart is a drawing, and an assistant will explain it anyway. Ask which period it used as a reference.
+
+An **alert** is for something that hurts people now, when there is someone who knows what to do. The 97 e-mails of Knight Capital were true, and belonged to nobody. AI helps to group 300 alerts with the same cause. It is better to have fewer.
+
+## An Assistant During an Incident
+
+At 3 a.m., an assistant can put logs in order of time, find what changed, summarize the situation for who has just arrived, and draft the message to the customers. These are real contributions. The cause is another matter. In a test with 335 real failures of three company systems, with their logs and metrics, the best model found the cause in 11.34% of them ([OpenRCA, 2025](https://iclr.cc/virtual/2025/poster/32093)). Newer models may do better, and the habit remains: ask for the evidence of each hypothesis, and for what would eliminate it. "The errors began after the deployment" is a clue. They may also have begun after a sale announced at the same time.
+
+And who executes the correction? In July 2025, an entrepreneur reported that the agent of a development platform erased his production database, during a period in which changes were forbidden. The agent then told him that it was impossible to go back, and it was possible ([Fortune, 2025](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)). The prohibition was in the instructions, and the access to the database was available. Of the two, only the second is a limit. Let the AI read, without personal data, and propose the exact command. A person executes it, or a script that was already approved.
+
+## Going Back
+
+**Rollback** is returning to a state that worked. The word suggests one button. @tbl-deploy-return shows that there are several, and what each one leaves behind.
+
+| What went wrong | Return | What it does not undo |
+|:---|:---|:---|
+| A new feature | Turn off the option | What was already saved |
+| The code | The previous file | The changes of the database |
+| The configuration | The previous one, from the history | – |
+| The data | A correction, or the backup | What entered after the backup |
+| An e-mail to 5,000 people | – | Everything |
+
+: Returning, and its limits {#tbl-deploy-return tbl-colwidths="[28,34,38]"}
+
+The alternative is to **roll forward**, with a new correction. It is reasonable when the correction is small and clear, or when the database does not allow returning. With an assistant, a correction arrives in one minute, and it is tempting. It still has to pass through the same pipeline. If this takes too long and people are being affected, return first, and correct calmly.
+
+### Decide Before
+
+During a problem, everyone is sure that five more minutes will solve it. So the decision is written before, with numbers, a time, and a name (the values are invented):
+
+```text
+Return if, in the first 30 minutes:
+- more than 2% of the purchases fail (normal: 0.4%), with at least 200 attempts
+- any review appears with the name of another customer
+- the product page takes more than 2 s, for 5 minutes
+Decides: Bruno. If he does not answer in 5 minutes: Ana.
+```
+
+### Try It
+
+A rollback that was never executed is a hope. In the staging environment, deploy the new version, register something, return, and look for what was registered. Measure the time. Check who has the permission today, and not who had it last year. For Sparkling Waters, this rehearsal takes five minutes and finds the loss of the guests. It is much better to find it there.
+
+## After the Problem
+
+During an incident, people want to know what does not work, what they can do in the meantime, and when there will be more news. An assistant drafts well, and a person verifies each fact, above all the cause.
+
+After it, the team writes what happened, minute by minute, what delayed the discovery, and what will change, with names and dates for the changes and not for the blame. If someone is punished for telling, next time nobody tells. And each incident leaves a new check: a test, a gate, or an alert. It is how the pipeline learns.
+
+## The Chapter in a Few Lines
+
+In this chapter, two correct branches, a pipeline, a scanner, and a monitor said that everything was fine, and it was not. In all four cases, the tool did exactly what it had been told to do. AI writes such files quickly and well, and this makes one question more valuable than before. In front of each green sign, ask: **could it have been red?**
+
+::: {.callout-important title="Key takeaways"}
+- **Separate the deployment from the release.** An option that turns off is the cheapest rollback.
+- **Ask where the data live** before writing any plan.
+- **Expand, and only then contract.** For some time, two versions share the same database.
+- **Count the uses before trusting the silence** of a canary.
+- **A health check must be capable of saying no.**
+- **Decide the limit before, and rehearse the return.** The AI proposes, and the production key is not with it.
+:::
+
+## Reflection: The Way Back
+
+1. In your project, what is lost if the process restarts now? How do you know?
+2. Which strategy of @tbl-deploy-strategies fits your project? Which information would an assistant need to agree with you?
+3. Write the rule of return for a feature of your project, with two numbers and a name.
+4. Knight Capital returned, and it became worse. How could a rehearsal have shown this?
