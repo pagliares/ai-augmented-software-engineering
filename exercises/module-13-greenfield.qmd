@@ -1,0 +1,133 @@
+---
+title: "Evaluating Local Models for Greenfield Development"
+subtitle: "Module 13 · Home exercise 13.7"
+---
+
+Choose one small development task of your project, write the test before the answers, and find out whether a model on your own computer is good enough for it. The result is a decision that you can defend, and it is part of Milestone 4, Final Delivery and Demonstration, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 29 minutes, without the download. **Work:** individually or with your project team. **You need:** your greenfield repository, [Ollama](https://ollama.com/download), and Node or Python. You do **not** need a video card, an account, or a key.
+
+If your project is BlueVelvet, do not use the five tasks of the demonstration: the text about the stock, the address of the page, the total of the order, the pages of the catalog, and the shipping.
+
+## Before you start
+
+Download two models of different sizes. Do it before the exercise, because it depends on your internet connection.
+
+```bash
+ollama pull gemma3:1b
+ollama pull gemma3:4b
+```
+
+The first one needs about 2 GB of free memory, and the second about 4 GB. If the second does not fit, use `gemma3:270m` in its place. If your computer runs neither, write the criterion and the cases, and run them on the computer of a colleague.
+
+## Steps
+
+### 1. Write the criterion, without AI (5 min)
+
+Create `greenfield/local-model.md` and answer in one line each:
+
+| Question | Answer |
+| --- | --- |
+| Which small task will the model do? |  |
+| How will you know that an answer is right, without asking an AI? |  |
+| How many of the three cases must be right? |  |
+| How many seconds can you wait? |  |
+| What is the license of each model, and does it allow this use? |  |
+
+Good tasks are short and can be checked: a method with tests, a query, a validation, test data, or a commit message for a given difference. Commit the file before you ask anything.
+
+### 2. Prepare three cases (7 min)
+
+Create the files `local-model/1.md`, `2.md`, and `3.md`. Each file is a complete request, with the instructions and the data. The model does not know your project, and receives only this text.
+
+- **Case 1** is common.
+- **Case 2** has a limit, such as an empty list, an accent, or a value exactly at the border.
+- **Case 3** does not have a rule that is necessary. The right behavior is to say what is missing. Write in all three files that this is allowed.
+
+For each case, write the expected result in `greenfield/local-model.md`.
+
+### 3. Ask the two models (8 min)
+
+Save one of these programs in the folder `local-model`.
+
+```javascript
+// ask.mjs — run: node ask.mjs gemma3:1b 1.md
+import { readFileSync } from 'node:fs';
+const [model, file] = process.argv.slice(2);
+const content = readFileSync(file, 'utf8');
+const start = Date.now();
+const response = await fetch('http://localhost:11434/api/chat', {
+  method: 'POST',
+  body: JSON.stringify({
+    model, stream: false, messages: [{ role: 'user', content }],
+    options: { temperature: 0, num_ctx: 8192, num_predict: 1000 },
+  }),
+});
+const body = await response.json();
+if (!response.ok) throw new Error(body.error);
+console.log(body.message.content);
+console.log(`\n--- ${model} | ${((Date.now() - start) / 1000).toFixed(0)} s | ` +
+  `characters sent: ${content.length} | tokens read: ${body.prompt_eval_count} | end: ${body.done_reason}`);
+```
+
+```python
+# ask.py — run: python3 ask.py gemma3:1b 1.md
+import json, sys, time, urllib.request
+model, file = sys.argv[1:3]
+content = open(file, encoding="utf-8").read()
+start = time.time()
+request = urllib.request.Request("http://localhost:11434/api/chat", json.dumps({
+    "model": model, "stream": False, "messages": [{"role": "user", "content": content}],
+    "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 1000},
+}).encode())
+body = json.load(urllib.request.urlopen(request))
+print(body["message"]["content"])
+print(f"\n--- {model} | {time.time() - start:.0f} s | characters sent: {len(content)}"
+      f" | tokens read: {body['prompt_eval_count']} | end: {body['done_reason']}")
+```
+
+Run each case with each model, and save the answers without corrections. In Windows, use `python` in the place of `python3`.
+
+```bash
+node ask.mjs gemma3:1b 1.md > 1-gemma3-1b.txt
+```
+
+### 4. Check, and only then decide (6 min)
+
+If the answer is code, read it first, and then execute it. Do not repair it. An answer that needs a repair is not right, and you can note how small the repair was.
+
+| Case | Smaller model | Larger model |
+| --- | --- | --- |
+| 1. Common |  |  |
+| 2. Limit |  |  |
+| 3. Missing rule |  |  |
+| Slowest answer, in seconds |  |  |
+
+Below the table, write your decision: **use the smaller, use the larger, or use neither for this task**. Compare it with the criterion of step 1. If you want to change the criterion now, write why.
+
+### 5. Record the activity (3 min)
+
+In the same file, note the date, the exact names of the models, the version of Ollama (`ollama --version`), the memory of your computer, and when the decision must be reviewed.
+
+Then create `portfolio/13-greenfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say which of your three cases separated the two models. If none did, describe one that could.
+
+## Before you finish
+
+- [ ] The criterion was committed before the first answer.
+- [ ] The two models received the same three files.
+- [ ] No answer was corrected before it was checked.
+- [ ] The decision mentions the criterion, and not only an impression.
+- [ ] The models are not in the repository, and there is no key, password, or personal data in it.
+
+You may conclude that no local model is good enough for your task. With the cases and the answers in the repository, the exercise is complete.
+
+::: {.callout-note}
+## Three cases are few
+They can show that a model is not good enough. They cannot prove that it is. If you continue with a local model in your project, add the cases that go wrong.
+:::
+
+::: {.callout-important}
+Code written by a model runs with your permissions. Read it before executing, and do not execute code that erases files, uses the network, or asks for passwords.
+:::
+
+[Module 13](../modules/module-13/index.qmd) · [Brownfield exercise](module-13-brownfield.qmd) · [All exercises](index.qmd)
