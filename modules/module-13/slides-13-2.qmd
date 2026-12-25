@@ -1,0 +1,797 @@
+---
+pagetitle: "Module 13 · Lesson 13.2 · Running and Managing Local Models with Ollama"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-13-2.pdf) · [Course website](../../index.html)
+:::
+
+## Running and<br>Managing Local<br>Models with Ollama {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-13-2/purple-office.jpg){alt="Office with developers and monitors"}
+:::
+
+From a file with numbers to a service that our application can call.
+
+## What Is Missing? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-2/glowing-book.jpg){alt="Open book with luminous text"}
+:::
+
+In the previous lesson, we chose a file of 2.5 GB. A file does not answer questions.
+
+::::: {.arrows}
+
+::: {.item}
+### Someone must load it into the memory
+:::
+
+::: {.item}
+### Someone must turn text into tokens, and tokens into text
+:::
+
+::: {.item}
+### Someone must do the calculations, with or without a video card
+:::
+
+::: {.item}
+### Someone must receive the requests
+:::
+:::::
+
+::: {.info}
+**Ollama** does these four things, with one command for each.
+:::
+
+## What Is Ollama? {.dense}
+
+::::: {.cards .three-two}
+
+::: {.card}
+### Download
+Of models from a library
+:::
+
+::: {.card}
+### Run
+In the terminal or by API
+:::
+
+::: {.card}
+### Manage
+List, update, remove
+:::
+
+::: {.card}
+### Customize
+With a *Modelfile*
+:::
+
+::: {.card}
+### Serve
+On `localhost:11434`
+:::
+:::::
+
+Free, with open code (MIT license), for macOS, Windows, and Linux.
+
+::: {.note}
+The code of Ollama is open. The **models** that it downloads have their own licenses, one for each.
+:::
+
+## Where It Sits {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### Our application
+Sends an HTTP request
+:::
+
+::: {.item}
+### Ollama
+Loads, unloads, and organizes the queue
+:::
+
+::: {.item}
+### The model
+A file, in the memory while it is being used
+:::
+
+::: {.item}
+### The machine
+Processor, or video card, and memory
+:::
+:::::
+
+::: {.info}
+For the application, it is one more service on the network. All of Module 12 continues to apply: time limit, validation, and plan B.
+:::
+
+## The First Five Minutes {.dense}
+
+```{.bash code-line-numbers="false"}
+ollama pull gemma3:4b     # download
+ollama run gemma3:4b      # talk in the terminal
+ollama ls                 # which ones are on the disk
+ollama ps                 # which ones are in the memory
+ollama rm gemma3:4b       # remove from the disk
+```
+
+::::: {.cards .two}
+
+::: {.card}
+### `ls` and `ps`
+The difference between them is the difference between having a book on the shelf and having it open on the table
+:::
+
+::: {.card}
+### The name after the colon
+Says the size, and can say the quantization. Without it, Ollama chooses a standard version
+:::
+:::::
+
+::: {.warn}
+Write the complete name in the project. "gemma3" alone can be another file tomorrow.
+:::
+
+## Before the Download {.dense}
+
+| Question | Where to look |
+|---|---|
+| Does the license allow our use? | Page of the model, and `ollama show` |
+| Does it fit on the disk? | Size on the page |
+| Does it fit in the **memory**? | Size, plus the context |
+| Does it do what we need? | Capabilities: text, images, tools |
+
+::: {.danger}
+Some names of the library end in `cloud`. These models run on the **servers of Ollama**, and not on our machine. To guarantee that nothing leaves, turn it off with `OLLAMA_NO_CLOUD=1`.
+:::
+
+## The Terminal Is for Exploring {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-2/keyboard-night.jpg){alt="Hands on a keyboard at night"}
+:::
+
+::::: {.steps}
+
+::: {.item}
+### Write the prompt
+:::
+
+::: {.item}
+### Look at the answer
+:::
+
+::: {.item}
+### Change **one** thing
+:::
+
+::: {.item}
+### Look again
+:::
+:::::
+
+It is a good place to discover if the idea makes sense.
+
+::: {.note}
+When the third question is the same as the first, it is time to write a script. The memory of a person is a bad instrument of measurement.
+:::
+
+## On the Disk and in the Memory {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-2/server-rack.jpg){alt="Rack of servers"}
+:::
+
+| Model | Disk | Memory |
+|---|:-:|:-:|
+| Gemma 3 1B | 0.8 GB | 1.2 GB |
+| Gemma 3 4B | 3.3 GB | 3.5 GB |
+| Qwen3 4B | 2.5 GB | 3.6 GB |
+
+(4 bits, context of 4,096 tokens. The file of Gemma 3 4B includes the part that sees images.)
+
+::: {.warn}
+The memory is shared with the browser, the IDE, and Spring Boot. On a laptop with 8 GB, 3.5 GB is almost half.
+:::
+
+## The First Request Is Slow {.dense}
+
+Ollama loads the model at the first request, and removes it after **5 minutes** without use.
+
+| A request of one token, Gemma 3 4B | Time |
+|---|:-:|
+| The model was not in the memory | 3.2 s |
+| The model was already there | 0.4 s |
+
+::::: {.cards .two}
+
+::: {.card}
+### In the store
+The first administrator of the morning waits more
+:::
+
+::: {.card}
+### What can be done
+`keep_alive` changes the 5 minutes. The memory stays occupied
+:::
+:::::
+
+::: {.note}
+This disk is fast. On an older one, the first number can be much larger. The time limit of lesson 12.4 must consider the **first** request.
+:::
+
+## [CONTEXT]{.tag}<br>How Much Can It Read? {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-2/long-corridor.jpg){alt="Long corridor with lights"}
+:::
+
+The context is everything that the model sees at once: instructions, documents, question, and answer.
+
+::::: {.arrows}
+
+::: {.item}
+### Gemma 3 1B accepts
+32,768 tokens
+:::
+
+::: {.item}
+### Ollama reserved
+**4,096**
+:::
+:::::
+
+According to the documentation, the default depends on the memory of the video card. With less than 24 GB, or without a card, it is 4,096.
+
+::: {.info}
+The limit of the model and the limit of the configuration are different. The **smaller** one is the real one.
+:::
+
+## [EXPERIMENT]{.tag}<br>The Manual That Did Not Fit {.dense}
+
+We wrote a manual with 229 rules, with 7,611 tokens in total. The first rule has the code of the safe. The question was: "What is the code?"
+
+| Context | Tokens that the model read | Answer |
+|---|:-:|---|
+| Default (4,096) | **2,051** | "Manual does not have it." |
+| 8,192 | 7,611 | "7315" |
+
+::: {.danger}
+No error, no warning in the answer, code 200. More than 5,000 tokens were discarded, with the first rule among them, and the model answered with confidence.
+:::
+
+Gemma 3 1B, Ollama 0.40, `/api/chat`.
+
+## How to Notice {.dense .tight}
+
+The answer has a field with the number of tokens read:
+
+```{.json code-line-numbers="false"}
+{ "message": { "content": "Manual does not have it." },
+  "done_reason": "stop",
+  "prompt_eval_count": 2051 }
+```
+
+::::: {.steps}
+
+::: {.item}
+### Estimate
+How many tokens did we send? In English, about 4 characters for each
+:::
+
+::: {.item}
+### Compare
+With `prompt_eval_count`
+:::
+
+::: {.item}
+### Configure
+`num_ctx` in the request, or in the *Modelfile*
+:::
+
+::: {.item}
+### Test
+A question whose answer is at the **beginning**
+:::
+:::::
+
+::: {.success}
+It is a test of three lines, and it can be executed at each commit.
+:::
+
+## The Price of a Longer Context {.dense}
+
+| Context | Gemma 3 4B | Qwen3 4B |
+|:-:|:-:|:-:|
+| 4,096 | 3.5 GB | 3.6 GB |
+| 16,384 | 3.7 GB | 5.5 GB |
+| 32,768 | 3.7 GB | **7.9 GB** |
+
+Memory reported by `ollama ps`. The same number of parameters, and very different behavior, because the architectures are different.
+
+::: {.warn}
+And there is the time. Reading the complete manual took 60 seconds, without a video card. A second question about the same manual took 1 second, because Ollama reused what it had already read.
+:::
+
+## [API]{.tag}<br>The Same Thing, by HTTP {.dense}
+
+```{.bash code-line-numbers="false"}
+curl http://localhost:11434/api/chat -d '{
+  "model": "gemma3:4b",
+  "messages": [
+    {"role": "system", "content": "Use only the data provided."},
+    {"role": "user", "content": "Name: Kind of Blue. Format: Vinyl"}],
+  "stream": false,
+  "options": {"temperature": 0, "num_ctx": 8192}
+}'
+```
+
+::::: {.cards .three}
+
+::: {.card}
+### No key
+Whoever reaches the port can use it
+:::
+
+::: {.card}
+### No memory
+Each request brings the complete conversation
+:::
+
+::: {.card}
+### Streaming by default
+With `false`, one complete answer
+:::
+:::::
+
+## The Language of OpenAI {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-2/two-connectors.jpg){alt="Two cables that almost connect"}
+:::
+
+Ollama also answers in the format of the API of OpenAI, at `/v1`.
+
+::::: {.arrows}
+
+::: {.item}
+### A library made for OpenAI works
+We change the address and the model
+:::
+
+::: {.item}
+### The key is required by the library, and **ignored** by Ollama
+:::
+
+::: {.item}
+### Not everything exists
+For example, `tool_choice` is not supported
+:::
+
+::: {.item}
+### The size of the context
+Cannot be sent in this format. It goes in the *Modelfile*
+:::
+:::::
+
+::: {.warn}
+Similar is not equal. The last line, combined with the default of 4,096, is the manual that did not fit, once more.
+:::
+
+## Structured Outputs {.dense}
+
+Without a schema, we asked for "answer in JSON". With it, we sent the schema in the field `format`. The same 20 messages of lesson 13.1:
+
+| Model | Pure JSON, only asking | Pure JSON, with a schema | Correct, with a schema |
+|---|:-:|:-:|:-:|
+| Gemma 3 270M | 0 | **20** | 8 |
+| Gemma 3 1B | 2 | **20** | 14 |
+| Gemma 3 4B | 17 | **20** | 20 |
+| Qwen3 4B | 20 | **20** | 20 |
+
+::: {.info}
+The smallest put all its answers inside a block of Markdown. With the schema, the form became perfect, and the content continued **wrong in 12 of 20**.
+:::
+
+## A Schema for the Hostel {.dense}
+
+```{.json code-line-numbers="false"}
+"format": {
+  "type": "object",
+  "properties": {
+    "category": { "type": "string",
+      "enum": ["lost_item", "check_in", "complaint", "price"] }
+  },
+  "required": ["category"]
+}
+```
+
+::::: {.cards .two}
+
+::: {.card}
+### What it guarantees
+One of the four words, always
+:::
+
+::: {.card}
+### What it does not have
+A way to say "none of them"
+:::
+:::::
+
+::: {.warn}
+Without an option `other`, a message about the parking lot will be classified as something that it is not. The schema **forces** the error.
+:::
+
+## Embeddings and Tools {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-2/node-network.jpg){alt="Network of connected points"}
+:::
+
+::::: {.cards}
+
+::: {.card}
+### Embeddings
+`/api/embed` turns text into vectors. With it, the RAG of lesson 12.2 can happen entirely on our machine
+:::
+
+::: {.card}
+### Tools
+Some models can ask for a function, as in lesson 10.3. **Our** program decides if it will be executed
+:::
+:::::
+
+::: {.note}
+Two models, two places in the memory: one to search and one to write. Do the calculation before.
+:::
+
+::: {.danger}
+A small model chooses the wrong tool more easily. Test it before giving it anything that writes.
+:::
+
+## The Modelfile {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-2/drafting-table.jpg){alt="Drafting table with plans"}
+:::
+
+```{.text code-line-numbers="false"}
+FROM gemma3:4b
+SYSTEM You write product descriptions
+ for BlueVelvet, a music store.
+ Use only the data provided.
+PARAMETER temperature 0.3
+PARAMETER num_ctx 8192
+```
+
+```{.bash code-line-numbers="false"}
+ollama create bluevelvet-writer -f Modelfile
+```
+
+::: {.info}
+The model was not trained again. It is the **same file**, with a configuration that has a name.
+:::
+
+## Where Do the Instructions Live? {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### In the Modelfile
+Good for the context, and for sharing a configuration in the team
+:::
+
+::: {.card}
+### In the code of the application
+Good for the text of the instructions, which changes with the feature
+:::
+:::::
+
+::::: {.arrows}
+
+::: {.item}
+### In both cases, in the **repository**, with a version
+:::
+
+::: {.item}
+### In only one of them. Two places will be different one day
+:::
+:::::
+
+::: {.warn}
+A Modelfile that exists only on the machine of one person is a configuration that nobody else can reproduce.
+:::
+
+## Who Waits? {.dense}
+
+Five people ask for a description at the same time. Gemma 3 4B, without a video card:
+
+| Person | 1st | 2nd | 3rd | 4th | 5th |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Waits (s) | 11 | 21 | 31 | 42 | **52** |
+
+By default, Ollama answers **one** request at a time for each model, and the others wait in a queue.
+
+::::: {.arrows}
+
+::: {.item}
+### `OLLAMA_NUM_PARALLEL` allows more
+The memory for the context is multiplied
+:::
+
+::: {.item}
+### A queue in our application
+As in lesson 12.4, with a notice at the end
+:::
+:::::
+
+::: {.note}
+On the laptop of a developer, there is one person, and the problem does not appear. It appears on the day of the launch.
+:::
+
+## [BLUEVELVET]{.tag}<br>Only the Adapter Changes {.photo-right .dense .tight}
+
+::: {.photo}
+![](images/lesson-13-2/music-store.jpg){alt="Music store with instruments on the wall"}
+:::
+
+::::: {.layers}
+
+::: {.item}
+### ProductController
+:::
+
+::: {.item}
+### DescriptionService
+:::
+
+::: {.item}
+### TextModel
+Interface
+:::
+
+::: {.item}
+### **OllamaTextModel**
+New class
+:::
+
+::: {.item}
+### Ollama
+`localhost:11434`
+:::
+:::::
+
+::: {.warn}
+The validation and the tests continue the same. The **evaluation** does not: it is another model.
+:::
+
+## The Adapter {.dense .tight}
+
+```{.java code-line-numbers="false"}
+public String complete(String instructions, String input) {
+    var body = Map.of("model", model, "stream", false,
+        "options", Map.of("temperature", 0, "num_ctx", 8192),
+        "messages", List.of(
+            Map.of("role", "system", "content", instructions),
+            Map.of("role", "user", "content", input)));
+    try {
+        var r = rest.postForObject(url + "/api/chat", body, JsonNode.class);
+        return r.at("/message/content").asText();
+    } catch (RestClientException e) {
+        throw new ModelUnavailable(e);
+    }
+}
+```
+
+::: {.note}
+`rest` is a `RestTemplate` **with a time limit**. If Ollama is off, or if the model was not downloaded (404), the field stays empty and the administrator writes.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>Local, and Still Exposed {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-2/reception-lobby.jpg){alt="Reception of a hotel, with warm light"}
+:::
+
+In the terminal, we typed a complaint with the name and the document of an invented guest. Then we looked at the folder `~/.ollama`:
+
+> The guest Ana Example, document 000.000, complained of noise. Summarize.
+
+It was there, in the file `history`, in ordinary text.
+
+::: {.info}
+The log of the server did not have it. The data did not leave the machine, and even so there is a **new copy** that nobody planned.
+:::
+
+`/set nohistory` turns this off in a conversation.
+
+## One Setting Away from the Internet {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-2/padlock-rack.jpg){alt="Padlocks on a rack of servers"}
+:::
+
+By default, Ollama listens only on the machine itself. To use it from another one, many tutorials say:
+
+> OLLAMA_HOST=0.0.0.0
+
+::::: {.arrows}
+
+::: {.item}
+### There is no password in the local API
+:::
+
+::: {.item}
+### Anyone on the network can use it, and also **delete** models
+:::
+:::::
+
+::: {.danger}
+In January 2026, researchers reported 175,000 servers of Ollama open on the internet, in 130 countries ([SecurityWeek](https://www.securityweek.com/175000-exposed-ollama-hosts-could-enable-llm-abuse/)).
+:::
+
+## Sharing It Correctly {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### Browser
+:::
+
+::: {.item}
+### Our back end
+Session, role, limits, and records
+:::
+
+::: {.item}
+### Ollama
+Listens only to the back end
+:::
+:::::
+
+::::: {.arrows}
+
+::: {.item}
+### The same drawing as "the back end in the middle", from lesson 12.4
+:::
+
+::: {.item}
+### If it is on another machine, a private network and a proxy with authentication
+:::
+:::::
+
+::: {.success}
+The question does not change because the model is ours: **who** can ask, and how much?
+:::
+
+## What to Watch {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-2/dashboard-night.jpg){alt="Panels with graphs at night"}
+:::
+
+| Signal | Field of the answer |
+|---|---|
+| Time of loading | `load_duration` |
+| Tokens read | `prompt_eval_count` |
+| Tokens written | `eval_count` |
+| Speed | `eval_count` / `eval_duration` |
+| Was it cut? | `done_reason` |
+
+(The times are in **nano**seconds.)
+
+::: {.note}
+Also record the name and the identifier of the model, shown by `ollama ls`. "The descriptions got worse in March" may have a file as the explanation.
+:::
+
+## When Is It a Good Choice? {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Good
+Learning, prototypes, data that should not leave, work without internet, automatic tests with a real model
+:::
+
+::: {.card}
+### Think again
+Many users at the same time, tasks that only a large model does, a team without time to maintain it
+:::
+:::::
+
+::: {.info}
+For many users on a server with video cards, there are tools made for this, such as vLLM. Ollama is excellent on the machine of one person or of a small team.
+:::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### Ollama turns a file into a **service**, with a queue and a memory
+:::
+
+::: {.item}
+### A complete name for the model, with size and quantization
+:::
+
+::: {.item}
+### The default context is small, and the cut is **silent**. Compare the tokens
+:::
+
+::: {.item}
+### A schema guarantees the form, and never the content
+:::
+
+::: {.item}
+### In the application, only the adapter changes. The evaluation starts again
+:::
+
+::: {.item}
+### It listens to `localhost`. Keep it like this
+:::
+:::::
+
+## Open Floor<br>Discussion {.photo-right .dense .tight}
+
+::: {.photo}
+![](images/lesson-13-2/team-table.jpg){alt="Team around a table with laptops"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Context
+How would you discover, in production, that half of a document was not read?
+:::
+
+::: {.card .outline}
+### Schema
+In which case is a perfect format dangerous?
+:::
+
+::: {.card .outline}
+### Queue
+How many people would use your feature at the same time?
+:::
+
+::: {.card .outline}
+### Copy
+Which files with data exist today on your machine without you knowing?
+:::
+:::::
+
+::: {.info}
+Next: the same work, with windows and buttons.
+:::

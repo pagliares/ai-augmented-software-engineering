@@ -1,0 +1,149 @@
+---
+title: "13.4 Model Selection and Deployment Trade-Offs"
+subtitle: "Chapter 13 · Local and Open Models"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 13](../modules/module-13/index.qmd).
+
+"Let us use a local model, which is private and free." This sentence appears in many meetings, and it has two words that need to be examined. This section examines both, and then makes the decision for our two systems.
+
+## Where It Can Run
+
+There are more than two options. A model can run at a **provider**, behind an API. It can run on the **device** of the person, a laptop or a phone. It can run on a **server of the organization**, shared by many people. And it can run in a **rented cloud**, where the machine belongs to another company and the configuration is ours. It is also possible to combine them, and send each task to a different place.
+
+"Local" sometimes means the second, and sometimes the third. A model on the laptop of the receptionist works without a network and serves one person. A model on a server serves everyone, and needs somebody to take care of it. Before discussing advantages, it is worth asking which one we are talking about.
+
+| | API of a provider | Our server | Device of the person |
+|:---|:---:|:---:|:---:|
+| Machine | Provider | We | The person |
+| Update of the model | Provider | We | We |
+| Many people at the same time | Provider | We | Each one has their own |
+| Works without internet | No | In the internal network | Yes |
+| Security of the application | We | We | We |
+| Quality of the answers | We | We | We |
+
+: Who takes care of what {#tbl-local-responsibility tbl-colwidths="[31,23,23,23]"}
+
+The last two lines of @tbl-local-responsibility are the same in all the columns. No place of execution takes these responsibilities from us.
+
+## "It Is Private"
+
+A request to a provider carries more than the question of the person. It takes the instructions, the passages retrieved from our documents, the history of the conversation, and information about who asked and when. With a local model, all of this stays. For some data and some contracts, it is the decisive reason.
+
+But a local model closes **one** path, the one to the provider. In Section 13.2, we found the text of a guest in the history of the terminal. There are also the logs of the application, the backup that copies both, the laptop that can be stolen, and the colleague who has access and should not. These paths existed before, and continue to exist. For the LGPD, executing a model in the house is still processing personal data, with a purpose, a period, and a person responsible.
+
+Permissions do not change either. If the model can read everything because "it is ours", the receptionist will discover the salary of the manager with a well-made question. The application decides what each person can see, and the model receives only that.
+
+### Send Less
+
+The best protection does not depend on the place. Compare two versions of the same message:
+
+> Ana Souza, passport FX123456, room 7, arrived on the 3rd, complains that the shower has no hot water.
+
+> The shower has no hot water.
+
+For classifying, the second is enough. It can go to almost any place, because there is almost nothing in it to protect. Before discussing where the model runs, it is worth discussing what it needs to receive, and sometimes whether it needs to exist.
+
+## "It Is Free"
+
+An API costs nothing to begin, and then charges for each token. If the use doubles, the bill doubles. Our own machine costs a lot before the first request, and then almost the same with one request or one million. In its bill there are also electricity, space, and the hours of the people who will update it, monitor it, and wake up when it stops.
+
+Let us do the calculation for BlueVelvet, with the invented prices of Section 12.1: 1 real for each million tokens of input, and 5 for each million of output. A description uses 200 and 80 tokens, and costs 0.0006 real. Suppose that a machine costs 12,000 reais, without counting anything else. Dividing one by the other, it pays for itself after **20 million descriptions**.
+
+The store registers perhaps 300 records in a year. The API would cost 18 cents in this period. For small tasks, the price is rarely the reason to have a local model.
+
+### The Line That Is Usually Missing
+
+Suppose, even so, that there were 20 million descriptions to write. Would our machine be able to do it? In Section 13.2, each one took about 10 seconds. That gives 200 million seconds, or more than **six years**, day and night.
+
+So the machine that we used would never pay for itself. One with a good video card is much faster and much more expensive, and the calculation begins again with other numbers. A comparison of costs without the capacity is only half of a comparison.
+
+The conclusion can be the opposite in other situations: millions of tokens every day, very long texts in each request, a more expensive model on the other side, or a machine that already exists and is idle. Use the prices of the day and the volume that you measured. If a small change in one number inverts the conclusion, the honest answer is that we do not know yet.
+
+## Does It Fit, and How Long Does It Take?
+
+To know whether it fits, add four parts: the file, the context, the number of simultaneous people, and everything else that the machine executes. The second and the third are the ones that people forget. We saw a model go from 3.6 to 7.9 GB only because of the context.
+
+And is a local model faster, since nothing travels on the internet? The network usually costs a fraction of a second. The slow part is the calculation. On our machine, Gemma 3 4B produced 7 tokens per second, so a text of 80 tokens would take about 12 seconds. The one with 270 million would write it in about 1 second, and we already know what it writes. A provider with specialized hardware may be much faster, even on the other side of the ocean. What should be measured is the complete path, with the number of people that we expect.
+
+## When Something Goes Wrong
+
+A provider stops, limits the requests, and changes its models. We receive a notice, and we evaluate again. Our server runs out of memory, fills the disk, and breaks after an update, and the person who solves it is one of us, including at 3 a.m.
+
+On the other hand, nothing changes in our server without us. The file that passed the test in December is the same in June. This stability has another side: the security corrections do not arrive alone either. The routine is to keep the exact version, execute the evaluation before each update, and keep the previous file to be able to go back.
+
+For the person who uses the system, the cause of the failure makes no difference. The page needs the plan B of Section 12.4 in both cases.
+
+## Is the Smaller One Enough?
+
+The largest models usually run only in data centers. In a general comparison, they win. Our question is another: is the smaller one **enough** for this task? In the tests of this chapter, a model with four billion parameters classified 20 of 20 messages. In the description of records, one model of this size invented, and another did not.
+
+Classifying, extracting data, and rewriting short texts are good candidates for a small model. Long reasoning, or changes in many files of a repository, usually are not. Only the test decides, and it is the same test for the local model and for the API.
+
+## Two Paths in the Same System
+
+One solution is to combine. If the request has personal data, it goes to the local model. If it does not, and the small model is enough, it goes there too. The others go to the API, with the minimum of data.
+
+This architecture has a trap. One day the local model stops, and somebody has the idea of sending the requests to the API "only while it does not come back". The promise made to the guests was broken by a line in the error handling. For a request with personal data, plan B is the empty field, and not the other path. It is worth having a test that turns off the local model and verifies that **nothing** leaves.
+
+Two paths also mean two evaluations and two sets of problems. Combine only when the difference pays for this.
+
+## Deciding for the Two Systems
+
+@tbl-local-decision puts what we know side by side.
+
+| Criterion | BlueVelvet: descriptions | Sparkling Waters: messages of guests |
+|:---|:---|:---|
+| Data | Public: name, artist, format | Names, documents, complaints |
+| Volume | Some hundreds in a year | Some tens in a day |
+| Quality of a model with 4B | Gemma 3 did not invent a sound | 20 of 20, in invented messages |
+| Waiting | The administrator is looking at the page | It can take a minute |
+| Suggestion | API | Local, in a queue |
+
+: The same criteria, two decisions {#tbl-local-decision tbl-colwidths="[24,36,40]"}
+
+(The volumes are assumptions. The hostel does not receive messages in the system today, so this would be a new feature, and the first question is that of Section 12.3: is there a problem here?)
+
+In the store, there is nothing to hide, and the volume is tiny. An API is simpler. In this course we can prefer a local model for another reason: there is no key and no bill, and we can see everything that happens. It is a good reason, and it is about learning, not about the store.
+
+At the hostel, the data decides. Before the launch, the test has to be repeated with real messages, authorized and without the names, since ours were invented by the same person who wrote the categories. The questions about the manual, of Chapter 12, have no personal data, and could receive a different decision in the same system.
+
+### Writing It Down
+
+This is a decision for a record like the one in Section 5.4:
+
+> **Decision.** Classify the messages with Gemma 3 4B, Q4_K_M, on the server of the hostel.
+>
+> **Reason.** Personal data. 20 of 20 in the test of December.
+>
+> **Rejected.** API: it would require a contract about the data. Gemma 3 1B: 14 of 20.
+>
+> **Consequences.** Updates, backup, and memory are our responsibility.
+>
+> **Review when.** There are more than 200 messages a day, or the test falls below 18.
+>
+> **Responsible.** The name of a person.
+
+The most useful line is "Review when". Models, prices, and computers change every few months. The person who opens this file in two years will not need to guess whether the decision is still valid.
+
+## The Chapter in a Few Lines
+
+An open model gives us control, and the control comes with work. The license says what we can do with the file. The size says where it fits. The test says whether it is good enough, as long as it has a case that separates the candidates. The configuration can discard half of a document without telling anyone. And the data that did not leave still needs to be protected.
+
+In our experiments, the most serious errors came without an error message: the manual that was cut, the perfect JSON with the wrong category, the check that approved a store called Abbey Road. In a system with AI, "it executed" is still far from "it is right". The next chapter follows the software on its way to production, where nobody will be reading each answer.
+
+::: {.callout-important title="Key takeaways"}
+- **A local model closes the path to the provider.** The history, the logs, and the backup are still there.
+- **Send less data,** whatever the place.
+- **For small tasks, the price is rarely the reason.** Calculate the cost and the capacity.
+- **Whoever has the control has the maintenance.**
+- **Personal data does not take a detour.** If the local model stops, use plan B, and not the API.
+- **Decide by task, and write when to review the decision.**
+:::
+
+## Reflection: Who Takes Care of It?
+
+1. Look at @tbl-local-responsibility with your project in mind. Which line worries you the most?
+2. Do the calculation of this section with real prices and with the volume of your project. Then calculate the capacity. Did the conclusion change?
+3. How would you prove to a guest that the text of a complaint never left the hostel?
+4. Write the line "Review when" for a technical decision that you have already made. Has the moment passed?

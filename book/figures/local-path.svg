@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 258" font-family="Tomorrow, Helvetica, Arial, sans-serif">
+<rect x="172" y="8" width="556" height="240" rx="10" fill="none" stroke="#1d1d1b" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="186" y="30" text-anchor="start" font-size="13.5" font-weight="bold" fill="#1d1d1b">Our machine</text>
+<rect x="2" y="46" width="140" height="70" rx="6" fill="#f2f2ec" stroke="#8a8a82"/><text x="72.0" y="76" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Browser</text><text x="72.0" y="98" text-anchor="middle" font-size="12" fill="#3b3b39">the administrator</text>
+<path d="M144 81 h26 m-6 -6 l6 6 l-6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<rect x="186" y="46" width="166" height="70" rx="6" fill="#f2f2ec" stroke="#8a8a82"/><text x="269.0" y="76" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">BlueVelvet</text><text x="269.0" y="98" text-anchor="middle" font-size="12" fill="#3b3b39">instructions, validation</text>
+<path d="M354 81 h26 m-6 -6 l6 6 l-6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<rect x="382" y="46" width="158" height="70" rx="6" fill="#f2f2ec" stroke="#8a8a82"/><text x="461.0" y="76" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Ollama</text><text x="461.0" y="98" text-anchor="middle" font-size="12" fill="#3b3b39">port 11434, queue</text>
+<path d="M542 81 h26 m-6 -6 l6 6 l-6 6" fill="none" stroke="#1d1d1b" stroke-width="2"/>
+<rect x="570" y="46" width="146" height="70" rx="6" fill="#f2f2ec" stroke="#8a8a82"/><text x="643.0" y="76" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Model</text><text x="643.0" y="98" text-anchor="middle" font-size="12" fill="#3b3b39">a file of 2.5 GB</text>
+<rect x="752" y="46" width="146" height="70" rx="6" fill="#ffffff" stroke="#8a8a82" stroke-dasharray="4 4"/><text x="825.0" y="76" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1d1d1b">Provider</text><text x="825.0" y="98" text-anchor="middle" font-size="12" fill="#3b3b39">receives nothing</text>
+<text x="450" y="146" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d1d1b">The copies that also stay here</text>
+<rect x="186" y="162" width="170" height="44" rx="6" fill="#f6ead2" stroke="#a88a4a"/><text x="271" y="189" text-anchor="middle" font-size="13" fill="#1d1d1b">History of the terminal</text>
+<rect x="366" y="162" width="170" height="44" rx="6" fill="#f6ead2" stroke="#a88a4a"/><text x="451" y="189" text-anchor="middle" font-size="13" fill="#1d1d1b">Logs</text>
+<rect x="546" y="162" width="170" height="44" rx="6" fill="#f6ead2" stroke="#a88a4a"/><text x="631" y="189" text-anchor="middle" font-size="13" fill="#1d1d1b">Backup</text>
+<text x="450" y="232" text-anchor="middle" font-size="12" fill="#3b3b39">they need the same care as the database</text>
+</svg>

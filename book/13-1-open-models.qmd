@@ -1,0 +1,120 @@
+---
+title: "13.1 Open-Weight, Open-Source, and Proprietary Models"
+subtitle: "Chapter 13 · Local and Open Models"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 13](../modules/module-13/index.qmd).
+
+In Chapter 12, the model was always in the house of somebody else. We sent a request, paid for the tokens, and trusted the answer to the question "what do you do with our data?". The provider could change the price, the model, or the conditions, and our part was to read the e-mail about it.
+
+There is another possibility. Some models can be downloaded, as a file, and executed on our own computer. This chapter is about them: what we receive, how to execute it, how to choose, and when it is worth it. For the first time in this book, the experiments call real language models. All of them were executed on a modest machine, with four processor cores, 15 GB of memory, and no video card.
+
+## What Is in the File
+
+During its training, a model adjusts a large quantity of numbers, called **weights** or **parameters**. They transform the input into the output. When the training ends, the numbers are what remains. A model with four billion parameters can be a file of 2.5 GB, smaller than many games.
+
+The file does not contain a program or a list of facts. There is no line where it is written that *Kind of Blue* is by Miles Davis. There are numbers, and another program, such as the ones in Sections 13.2 and 13.3, needs to execute them.
+
+## Three Expressions
+
+A **proprietary** model stays with its owner. We use it through a product or an API. An **open-weight** model has its parameters published, and we can download them under the terms of a license. An **open-source** model gives us what is necessary to understand it and to rebuild it.
+
+The second and the third are often confused, including by the companies that publish the models. The difference is the same as in software. An executable that everyone can copy is free of charge, and is not open source, because we cannot see or change how it was made.
+
+In 2024, the Open Source Initiative published a definition for AI. The system must allow anyone to use it for any purpose, study it, modify it, and share it. To make this possible, three things must be available: detailed information about the training data, the complete code used to train and to execute, and the parameters ([OSI](https://opensource.org/ai/open-source-ai-definition)). @fig-openness compares the three cases.
+
+![What we receive in each case](figures/openness.svg){#fig-openness width="100%" fig-alt="Table with three columns: proprietary, open weight, and open source. All three allow use. The parameters are available in open weight and open source. The training code and the detailed information about the data are available only in open source, and usually not in open weight."}
+
+In the analysis of the organization itself, Pythia and OLMo passed. Llama 2, Grok, Phi-2, and Mixtral did not ([OSI](https://opensource.org/ai/faq)). This does not mean that the second group is bad. It means that "open source" is not the name of what it offers.
+
+Does the difference matter to someone who only wants to use the model? For most tasks, very little. It matters when somebody asks why the model treats some names worse than others. The weights show **what** the model does. Without information about the data, the explanation of **why** stops halfway.
+
+## The License Belongs to the Version
+
+To download is a technical possibility. To use is a permission, and it is in the license. @tbl-local-licenses has four examples, consulted in December 2026.
+
+| Model | License | What to observe |
+|:---|:---|:---|
+| Gemma 3 | Terms of Google | There is a list of forbidden uses, and it must be passed on to whoever receives the model |
+| Gemma 4 | Apache 2.0 | Use, change, and distribute, keeping the notices |
+| Qwen3 4B | Apache 2.0 | The same |
+| Llama 3.3 | License of Meta | Commercial use, with the conditions below |
+
+: The same word, "open", in four licenses {#tbl-local-licenses tbl-colwidths="[18,24,58]"}
+
+The first two lines are from the same family. The [terms of Gemma](https://ai.google.dev/gemma/terms) cover the versions up to 3, and version 4 has another license. Whoever remembers that "Gemma is like this" may be right about one version and wrong about the next.
+
+The [license of Llama 3.3](https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_3/LICENSE) asks a product that includes the model to display "Built with Llama". If the model, or its outputs, are used to create another model that will be distributed, the name of the new one must begin with "Llama". Companies with more than 700 million users per month need a separate authorization. For BlueVelvet, the last condition is a joke. The first one is a requirement, and it belongs in the backlog.
+
+An engineer does not need to interpret these texts alone. The engineer needs to know that they exist, bring the right questions to whoever can answer, and keep a copy of the license that was valid on the day of the download.
+
+## Before the Download
+
+The models are published in repositories, and the largest one is Hugging Face. Anyone can publish there. A "Gemma, improved" by an unknown user is a file from a stranger, and deserves the same care as a package that we have never seen. Some old formats, based on the *pickle* of Python, can even execute code when they are opened. Safetensors and GGUF, the formats that we use today, were made to store only data.
+
+A serious model comes with a **model card**, its README. It says what the model was made for, what it should not be used for, how it was evaluated, and which limitations are known. When the part about limitations is empty, this is information too.
+
+The name of the file already says a lot. In `gemma-3-4b-it-Q4_K_M.gguf`, there are four decisions:
+
+- **4b:** four billion parameters.
+- **it:** *instruction tuned*, trained again to follow instructions. A base model only continues the text, and may answer a question with another question. For an application, we almost always want the first type.
+- **Q4_K_M:** the precision of the numbers, about four bits for each.
+- **gguf:** the format, which must be compatible with the program that will execute it.
+
+## Rounding the Numbers
+
+The third decision deserves its own explanation. The weights are normally published with 16 bits each. **Quantization** stores them with fewer. It is similar to rounding prices: 29.87 becomes 30, and the total is still almost correct.
+
+What is lost? We took one model, Gemma 3 with one billion parameters, in four versions. Each one received 20 messages that we wrote as if they were from guests of a hostel, ten in English and ten in Portuguese. The model had to choose one of four categories: lost object, arrival, complaint, or price. @tbl-local-quantization has the result.
+
+| Version | File | Memory | Tokens per second | Correct |
+|:---|:---:|:---:|:---:|:---:|
+| 16 bits | 2.0 GB | 2.1 GB | 10 | 13 of 20 |
+| 8 bits | 1.1 GB | 1.6 GB | 17 | 13 of 20 |
+| 4 bits | 0.8 GB | 1.2 GB | 17 | 14 of 20 |
+| 2 bits | 0.7 GB | 1.1 GB | 29 | 15 of 20 |
+
+: The same model, with four precisions {#tbl-local-quantization tbl-colwidths="[18,18,18,24,22]"}
+
+Someone in a hurry would conclude that rounding makes the model better. With 20 messages, a difference of one or two is chance. The correct reading is more modest: in **this** task, we did not see the quantization do any harm. It may do so in another one, and strong quantization is known for reducing the quality. For this reason, the version that we test must be the version that we will use.
+
+## Changing the Size
+
+Then we repeated the test with models of other sizes, in @tbl-local-size.
+
+| Model | Tokens per second | Correct |
+|:---|:---:|:---:|
+| Gemma 3 270M, 8 bits | 72 | 8 of 20 |
+| Gemma 3 1B, 4 bits | 17 | 14 of 20 |
+| Gemma 3 4B, 4 bits | 7 | 20 of 20 |
+| Qwen3 4B, 4 bits | 6 | 20 of 20 |
+
+: The same task, with models of different sizes {#tbl-local-size tbl-colwidths="[44,28,28]"}
+
+Now the difference is not chance. For the smallest one, "The shower has no hot water since yesterday" is a question about price. The two models with four billion parameters were right in all, in both languages.
+
+There is a practical conclusion here. The model with 1 billion in 16 bits and the one with 4 billion in 4 bits have files of similar size. For this task, it was much better to have **more** parameters with **less** precision.
+
+And would a model with 70 billion be better still? It cannot be right in 21 of 20. It would only be slower and would need another computer. The procedure is to write the test first, begin with the smallest model that seems to have a chance, go up until one passes, and stop. (A real decision needs more than 20 cases, taken from the real use, as Section 8.4 showed.)
+
+## Choosing
+
+The questions have an order, because some of them eliminate the others. Does the license allow our use? Does the model fit in the memory, with the context? Does it work in the language of our users? Does it pass our test? Is it fast enough?
+
+The position in a public ranking is not on the list. It helps to find candidates. The ranking did not test the messages of the hostel, and it does not know our computer.
+
+::: {.callout-important title="Key takeaways"}
+- **With open weights, we can download the model. With open source, we could rebuild it.** They are different rights.
+- **The license belongs to the version,** and not to the family. Keep a copy.
+- **The file comes from someone.** Look at who published it, and read the model card.
+- **Quantization saves a lot,** and the version tested must be the version used.
+- **In our test, the number of parameters mattered more than the precision.**
+- **Use the smallest model that passes your test.**
+:::
+
+## Reflection: What Does "Open" Mean Here?
+
+1. Look for a news article that calls a model "open source". Would it pass the definition of the Open Source Initiative? What is missing?
+2. Which condition of a license would be a problem for your project? Who, in your organization, would know how to answer?
+3. In our test, the version of 2 bits had the best result. How many messages would convince you that this was not chance?
+4. Write five cases to test a model in a task of your project. Which of them should separate a good model from a bad one?

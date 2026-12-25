@@ -1,0 +1,828 @@
+---
+pagetitle: "Module 13 · Lesson 13.1 · Open-Weight, Open-Source, and Proprietary Models"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-13-1.pdf) · [Course website](../../index.html)
+:::
+
+## Open-Weight,<br>Open-Source, and<br>Proprietary Models {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-13-1/team-screens.jpg){alt="Team of developers in front of many screens"}
+:::
+
+Three words that look alike, and give us very different rights.
+
+## The Question of This Module
+
+In Module 12, the model was always in the house of somebody else.
+
+::::::: {.split style="align-items:start"}
+
+:::::: {.item}
+### Module 12
+
+::::: {.layers}
+
+::: {.item}
+### Our application
+:::
+
+::: {.item}
+### API on the internet
+:::
+
+::: {.item}
+### **Model of the provider**
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+### Module 13
+
+::::: {.layers}
+
+::: {.item}
+### Our application
+:::
+
+::: {.item}
+### API on our machine
+:::
+
+::: {.item}
+### **Model that we downloaded**
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+The arrow is the same. What changes is **who** takes care of the box at the end.
+:::
+
+## What Is Downloaded? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-1/glass-network.jpg){alt="Network of luminous points and numbers"}
+:::
+
+During training, a model adjusts its **weights**: numbers that transform the input into the output.
+
+::::: {.figures}
+
+::: {.item}
+[4B]{.figure}
+
+### parameters: 4 billion numbers
+:::
+
+::: {.item}
+[2.5 GB]{.figure}
+
+### in one file
+:::
+:::::
+
+::: {.note}
+The file has no program and no list of facts. It has numbers, and another program needs to execute them.
+:::
+
+## Three Families of Models {.dense}
+
+| | Proprietary | Open weight | Open source |
+|---|---|---|---|
+| Can we use it? | Through the service | Yes, with a license | Yes, for any purpose |
+| Can we download the weights? | No | **Yes** | **Yes** |
+| Is the training code available? | No | Usually not | **Yes** |
+| Do we know the training data? | No | Usually not | **Yes**, in detail |
+| Who can turn it off? | The provider | Nobody, after the download | Nobody |
+
+::: {.warn}
+"It is on Hugging Face" and "it is open source" are two different sentences.
+:::
+
+## Open-Weight Model {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-13-1/vault-door.jpg){alt="Vault with the door open and light inside"}
+
+:::::: {.item}
+
+The trained parameters can be downloaded, **under a license**.
+
+::::: {.arrows}
+
+::: {.item}
+### Run
+On our own hardware
+:::
+
+::: {.item}
+### Adjust
+To our domain, with more training
+:::
+
+::: {.item}
+### Integrate
+Into our application
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+Each one of these three verbs depends on the license, and not on the file being available.
+:::
+
+## Open-Source AI {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-1/open-book.jpg){alt="Open book with light"}
+:::
+
+The Open Source Initiative (OSI) published a definition in 2024. The system must give four freedoms:
+
+::::: {.cards .two}
+
+::: {.card}
+### Use
+For any purpose, without asking
+:::
+
+::: {.card}
+### Study
+How it works
+:::
+
+::: {.card}
+### Modify
+For any purpose
+:::
+
+::: {.card}
+### Share
+With or without changes
+:::
+:::::
+
+To modify a system, we need more than its result.
+
+::: {.info}
+It is the same idea as in software: an executable that is free to copy is not open source.
+:::
+
+## What the Definition Requires {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Data information
+Enough detail about the training data for a skilled person to build an equivalent system
+:::
+
+::: {.card}
+### Code
+The complete code used to train and to run
+:::
+
+::: {.card}
+### Parameters
+The weights, and other configuration
+:::
+:::::
+
+In its own analysis, the OSI separated some known models:
+
+| Passed | Did not pass |
+|---|---|
+| Pythia, OLMo, Amber, CrystalCoder, T5 | Llama 2, Grok, Phi-2, Mixtral |
+
+::: {.note}
+It does not say that the second group is bad. It says that the word "open source" does not describe it. ([opensource.org](https://opensource.org/ai/faq))
+:::
+
+## Openness Has Degrees {.dense}
+
+::::: {.process .four}
+
+::: {.item}
+### Closed
+Only a product. No API
+:::
+
+::: {.item}
+### API
+We can call it
+:::
+
+::: {.item}
+### Open weight
+We can download it
+:::
+
+::: {.item}
+### Open source
+We can rebuild it
+:::
+:::::
+
+Each part of the system can have a different degree:
+
+::::: {.cards .four}
+
+::: {.card}
+### Weights
+:::
+
+::: {.card}
+### Architecture
+:::
+
+::: {.card}
+### Inference code
+:::
+
+::: {.card}
+### Training code
+:::
+
+::: {.card}
+### Data
+:::
+
+::: {.card}
+### Evaluation
+:::
+
+::: {.card}
+### Documentation
+:::
+
+::: {.card}
+### License
+:::
+:::::
+
+::: {.warn}
+Opening one part does not open the others. Ask about **each one**.
+:::
+
+## Why Does It Matter to Us? {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### Where it runs
+The text of a guest does not need to leave the hostel
+:::
+
+::: {.item}
+### For how long
+The file that works today will work in five years
+:::
+
+::: {.item}
+### At what price
+There is no bill for each token, and there is a computer to pay
+:::
+
+::: {.item}
+### With what changes
+We can adjust it, if the license allows
+:::
+:::::
+
+::: {.info}
+For the audit of a **bias**, the weights are not enough. We need to know the data, and here the difference between open weight and open source appears.
+:::
+
+## The Same Family, Two Licenses {.dense}
+
+| Model | License | What it says |
+|---|---|---|
+| Gemma 3 | Terms of Google | Forbidden uses. They must be passed on to whoever receives the model |
+| Gemma 4 | Apache 2.0 | Use, change, and distribute, keeping the notices |
+| Qwen3 4B | Apache 2.0 | The same |
+| Llama 3.3 | License of Meta | Special conditions (next slide) |
+
+::: {.danger}
+The name of the family does not tell the license. Check the **version**, on the day of the download, and keep a copy of the text.
+:::
+
+Consulted in December 2026: [Gemma](https://ai.google.dev/gemma/terms), [Llama](https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_3/LICENSE).
+
+## [LICENSE]{.tag}<br>Reading One of Them {.dense}
+
+The license of Llama 3.3 allows commercial use. It also says:
+
+::::: {.steps}
+
+::: {.item}
+### "Built with Llama"
+Must appear on the website, interface, or documentation of the product
+:::
+
+::: {.item}
+### The name begins with "Llama"
+If we use the model, **or its outputs**, to create another model that we distribute
+:::
+
+::: {.item}
+### 700 million users
+With more than this per month, on the date of the launch, a separate license is needed
+:::
+:::::
+
+::: {.note}
+For BlueVelvet, the third is a joke. The first is a **requirement**, and it goes to the backlog.
+:::
+
+## Questions for a License {.dense}
+
+::::: {.cards .two .numbered-cards}
+
+::: {.card}
+### Commercial use?
+BlueVelvet is a store
+:::
+
+::: {.card}
+### Can we change it?
+And distribute the changed version?
+:::
+
+::: {.card}
+### Is there a forbidden use?
+And who decides?
+:::
+
+::: {.card}
+### What must we show?
+A name, a notice, a copy
+:::
+
+::: {.card}
+### Can the outputs train another model?
+Some do not allow it
+:::
+
+::: {.card}
+### Can the conditions change?
+For the version that we already have?
+:::
+:::::
+
+::: {.warn}
+A class of engineering does not replace a lawyer. It teaches **which question** to take to them.
+:::
+
+## Where the Models Live {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-1/data-corridor.jpg){alt="Corridor with blocks of data"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Hugging Face
+The largest public repository, with models from companies and from anyone
+:::
+
+::: {.item}
+### Library of Ollama
+A smaller catalog, ready for one tool
+:::
+
+::: {.item}
+### Catalog of LM Studio
+A selection, with search on Hugging Face
+:::
+:::::
+
+::: {.danger}
+Anyone can publish. "Gemma, improved, by user_7731" is a file from a **stranger**. Look at who published it, as with any dependency.
+:::
+
+## The Model Card {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-13-1/laptop-page.jpg){alt="Laptop with a page of documentation"}
+
+:::::: {.item}
+
+The README of a model:
+
+::::: {.arrows}
+
+::: {.item}
+### What it was made for
+:::
+
+::: {.item}
+### What it should not be used for
+:::
+
+::: {.item}
+### The data, or a sentence about them
+:::
+
+::: {.item}
+### The evaluations, and who made them
+:::
+
+::: {.item}
+### The known limitations
+:::
+
+::: {.item}
+### The license
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.note}
+An empty field is also information. A card without limitations describes a model that nobody examined, or an author who preferred not to say.
+:::
+
+## Reading a Name
+
+> gemma-3-**4b**-**it**-**Q4_K_M**.gguf
+
+::::: {.cards .four}
+
+::: {.card}
+### 4b
+4 billion parameters
+:::
+
+::: {.card}
+### it
+Adjusted to follow instructions
+:::
+
+::: {.card}
+### Q4_K_M
+About 4 bits for each number
+:::
+
+::: {.card}
+### gguf
+Format of the file
+:::
+:::::
+
+::: {.success}
+Four decisions in one name. The next slides are about each one.
+:::
+
+## Base or Instruction? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-1/chat-monitor.jpg){alt="Monitor with a conversation"}
+:::
+
+::::: {.cards}
+
+::: {.card}
+### Base model
+Continues the text. To "What is the price?", it may answer with **another question**, as in a list of questions
+:::
+
+::: {.card}
+### Instruction model
+Was trained again to answer requests. It is the one that we want in almost every application
+:::
+:::::
+
+There are also specialized ones: code, images, embeddings for the search of Module 12.
+
+::: {.warn}
+The base model is not "more pure" or better. It is a starting point for whoever is going to train.
+:::
+
+## How Many Parameters? {.dense}
+
+More parameters need more memory, and more calculations for each word.
+
+| Parameters | In 4 bits, about | Where it fits |
+|:-:|:-:|---|
+| 1 billion | 0.8 GB | Almost any laptop |
+| 4 billion | 2.5 GB | Laptop with 8 GB, with little left |
+| 12 billion | 7 GB | 16 GB |
+| 70 billion | 40 GB | Large video card, or a server |
+
+The first two lines were measured. The others are estimates: 0.6 byte for each parameter.
+
+::: {.note}
+Add the memory of the **context**, which can be larger than we imagine (lesson 13.2).
+:::
+
+## Quantization {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-1/data-blocks.jpg){alt="Blocks of data reflected on the floor"}
+:::
+
+Each weight is stored with fewer bits. It is like rounding prices: 29.87 becomes 30.
+
+The same model, with 1 billion parameters:
+
+| Version | File |
+|---|:-:|
+| 16 bits | 2.01 GB |
+| 8 bits | 1.07 GB |
+| 4 bits (Q4_K_M) | 0.81 GB |
+| 2 bits (Q2_K) | 0.69 GB |
+
+::: {.info}
+From 4 to 2 bits, we saved very little. The version called "2 bits" keeps some parts with more.
+:::
+
+## [EXPERIMENT]{.tag}<br>What Do We Lose? {.dense}
+
+We asked models to classify 20 messages of guests in 4 categories, 10 in English and 10 in Portuguese. Computer **without a video card**, with 4 cores.
+
+| Model | File | Memory | Tokens/s | Correct |
+|---|:-:|:-:|:-:|:-:|
+| Gemma 3 1B, 16 bits | 2.0 GB | 2.1 GB | 10 | 13 |
+| Gemma 3 1B, 8 bits | 1.1 GB | 1.6 GB | 17 | 13 |
+| Gemma 3 1B, 4 bits | 0.8 GB | 1.2 GB | 17 | 14 |
+| Gemma 3 1B, 2 bits | 0.7 GB | 1.1 GB | 29 | 15 |
+
+::: {.warn}
+Is the version of 2 bits better? **No.** With 20 messages, a difference of one or two is chance. What we can say: here, the quantization was not the problem.
+:::
+
+## [EXPERIMENT]{.tag}<br>What Really Mattered {.dense}
+
+The same 20 messages, with models of other sizes:
+
+| Model | Tokens/s | Correct |
+|---|:-:|:-:|
+| Gemma 3 270M, 8 bits | 72 | 8 of 20 |
+| Gemma 3 1B, 4 bits | 17 | 14 of 20 |
+| Gemma 3 4B, 4 bits | 7 | **20 of 20** |
+| Qwen3 4B, 4 bits | 6 | **20 of 20** |
+
+::: {.success}
+For **this** task, 4 billion in 4 bits is better than 1 billion in 16 bits, with a file of similar size.
+:::
+
+"The shower has no hot water" was a *complaint* for the models of 4B, and a question of *price* for the smallest one.
+
+## Bigger Is Not the Answer Either {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### It passed the test
+20 of 20, with 4 billion. A model of 70 billion cannot make 21
+:::
+
+::: {.card}
+### It costs more
+Memory, time, and electricity, for each message
+:::
+:::::
+
+So, we go up slowly:
+
+::::: {.steps}
+
+::: {.item}
+### Write the test
+:::
+
+::: {.item}
+### Begin with the smallest that has a chance
+:::
+
+::: {.item}
+### Go up until it passes
+:::
+
+::: {.item}
+### **Stop**
+:::
+:::::
+
+::: {.note}
+20 messages are enough for a lesson. For a real decision, use more, taken from the real use, as in lesson 8.4.
+:::
+
+## The Format of the File {.dense}
+
+| Format | Who uses it |
+|---|---|
+| Safetensors | Training and servers with video cards |
+| **GGUF** | llama.cpp, Ollama, and LM Studio |
+| **MLX** | Computers with Apple Silicon |
+
+::: {.danger}
+Old formats based on *pickle*, from Python, can **execute code** when they are opened. Prefer Safetensors or GGUF.
+:::
+
+The next two lessons use tools that read GGUF.
+
+## [BLUEVELVET]{.tag}<br>Which Model? {.dense}
+
+The feature is the one from Module 12: a **draft** of the description of a record.
+
+::::: {.cards .two}
+
+::: {.card}
+### Task
+A short text, from three fields
+:::
+
+::: {.card}
+### Language
+English, and perhaps Portuguese
+:::
+
+::: {.card}
+### License
+Commercial use. With Gemma 3, read the terms. With Apache 2.0, keep the notices
+:::
+
+::: {.card}
+### Machine
+The laptop of the team, without a video card
+:::
+:::::
+
+::: {.info}
+Two candidates: Gemma 3 4B and Qwen3 4B. In lesson 13.3, we compare the descriptions that they wrote.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>Which Model? {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-13-1/office-monitor.jpg){alt="Monitor on an office desk"}
+
+:::::: {.item}
+
+The hostel receives messages with names, documents, and complaints.
+
+::::: {.arrows}
+
+::: {.item}
+### The task
+Classify the message
+:::
+
+::: {.item}
+### The reason for a local model
+The text does not need to leave
+:::
+
+::: {.item}
+### The result
+20 of 20 with 4B, in this small test
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+The system does not receive messages today. It registers guests. This is a **new** feature, and it begins with the question of lesson 12.3: is there a problem here?
+:::
+
+## Choosing, in Order {.dense}
+
+::::: {.steps}
+
+::: {.item}
+### The license allows our use?
+If not, nothing else matters
+:::
+
+::: {.item}
+### Does it fit in the machine?
+With the context
+:::
+
+::: {.item}
+### Does it speak the language of our users?
+:::
+
+::: {.item}
+### Does it pass **our** test?
+:::
+
+::: {.item}
+### Is it fast enough?
+:::
+:::::
+
+::: {.note}
+The number of downloads is not on the list. The position in a public ranking may help to choose candidates, and never to choose the winner.
+:::
+
+## Key Takeaways {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-1/meeting-room.jpg){alt="Meeting in front of a large screen"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Open weight: we can **download** it
+:::
+
+::: {.item}
+### Open source: we could **rebuild** it
+:::
+
+::: {.item}
+### The license belongs to the version, and not to the family
+:::
+
+::: {.item}
+### 4 bits are usually a good beginning, and the test confirms it
+:::
+
+::: {.item}
+### The size of the model mattered more than the precision
+:::
+
+::: {.item}
+### Use the smallest model that passes **your** test
+:::
+:::::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-1/two-laptops.jpg){alt="Laptops with code on a desk"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Name
+Would you call Llama "open source"? What would you lose with the more exact name?
+:::
+
+::: {.card .outline}
+### License
+Which condition of a license would stop your project?
+:::
+
+::: {.card .outline}
+### Test
+Which 20 cases would you write for your feature?
+:::
+
+::: {.card .outline}
+### Size
+When would you pay for a model larger than necessary?
+:::
+:::::
+
+::: {.info}
+Next: running one of them with Ollama.
+:::

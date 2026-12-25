@@ -1,0 +1,774 @@
+---
+pagetitle: "Module 13 · Lesson 13.3 · Exploring and Serving Local Models with LM Studio"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-13-3.pdf) · [Course website](../../index.html)
+:::
+
+## Exploring and<br>Serving Local Models<br>with LM Studio {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-13-3/dark-desk.jpg){alt="Desk with a monitor in a dark room"}
+:::
+
+The same models, in a tool made for looking, comparing, and only then connecting.
+
+## From the Terminal to the Window {.dense}
+
+| | Ollama | LM Studio |
+|---|---|---|
+| Begins with | A command | A window |
+| Good for | Automation, servers, scripts | Discovering, comparing, adjusting |
+| Local API | Port 11434 | Port 1234 |
+| Command line | `ollama` | `lms` |
+| Code of the tool | Open (MIT) | The application is **not** open. It is free, also at work |
+
+::: {.info}
+The open model and the closed application live well together. They are two licenses, and two different questions.
+:::
+
+## What Is LM Studio? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-3/wooden-desk.jpg){alt="Laptop on a wooden desk"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Discover
+Search for models and see which versions exist
+:::
+
+::: {.item}
+### Converse
+Test without writing code
+:::
+
+::: {.item}
+### Adjust
+Context, temperature, use of the video card
+:::
+
+::: {.item}
+### Serve
+An API for our application
+:::
+:::::
+
+It exists for macOS (Apple Silicon), Windows, and Linux.
+
+::: {.note}
+This lesson follows the documentation of December 2026, and the experiments were executed in Ollama. The names of the buttons change. The **steps** change much less.
+:::
+
+## The Path {.dense}
+
+::::: {.process}
+
+::: {.item}
+### Discover
+Search by task or by name
+:::
+
+::: {.item}
+### Choose
+The version that fits
+:::
+
+::: {.item}
+### Download
+To the disk
+:::
+
+::: {.item}
+### Load
+To the memory
+:::
+
+::: {.item}
+### Test
+With our cases
+:::
+:::::
+
+::: {.warn}
+The fifth step is the reason for the other four. It is also the one that people skip, because the chat has already answered something nice.
+:::
+
+## Does Our Machine Support It? {.dense}
+
+| System | What the documentation asks for |
+|---|---|
+| macOS | Apple Silicon (M1 or newer), 16 GB recommended |
+| Windows | x64 with AVX2, or ARM. 16 GB, and 4 GB on the video card, recommended |
+| Linux | x64 or ARM64 |
+
+::: {.info}
+With 8 GB, use small models and a modest context. The 1B model of the previous lesson used 1.2 GB.
+:::
+
+An older Mac, with an Intel processor, is not supported. Ollama is an alternative.
+
+## Discovering {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-3/archive-shelves.jpg){alt="Shelves with organized files"}
+:::
+
+The search looks at Hugging Face. Before the button, look at:
+
+::::: {.arrows}
+
+::: {.item}
+### Who published it?
+The author of the model, or another person?
+:::
+
+::: {.item}
+### Which license?
+:::
+
+::: {.item}
+### Which version?
+Q4, Q8, MLX...
+:::
+
+::: {.item}
+### Does it fit?
+The application gives an estimate
+:::
+:::::
+
+::: {.warn}
+"It fits" is about **memory**. It does not say if it will be fast, and even less if it will be correct.
+:::
+
+## GGUF or MLX? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-3/circuit-board.jpg){alt="Circuit board with a processor"}
+:::
+
+::::: {.cards}
+
+::: {.card}
+### GGUF
+Executed by llama.cpp, on the three systems
+:::
+
+::: {.card}
+### MLX
+Made by Apple for its processors. Only on Macs with Apple Silicon
+:::
+:::::
+
+::: {.note}
+If the team has two Macs and one Windows laptop, use **GGUF** on all of them for the evaluation. Different files are different models, even with the same name.
+:::
+
+## Downloading Is Not Loading
+
+::::: {.cards .two}
+
+::: {.card}
+### Downloading
+Copies the file to the **disk**. Once
+:::
+
+::: {.card}
+### Loading
+Puts the model in the **memory**. Every time
+:::
+:::::
+
+::::: {.arrows}
+
+::: {.item}
+### If the server receives a request for a model that is not loaded, it can load it at that time
+:::
+
+::: {.item}
+### Loaded like this, it leaves after 60 minutes without use, by default. In Ollama, it is 5
+:::
+:::::
+
+::: {.info}
+The "slow first request" of lesson 13.2 exists here too.
+:::
+
+## Settings When Loading {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-3/audio-dials.jpg){alt="Sound equipment with dials"}
+:::
+
+::::: {.cards}
+
+::: {.card}
+### Length of the context
+How much it reads. More context, more memory
+:::
+
+::: {.card}
+### Use of the video card
+How many layers go to it. The others stay on the processor
+:::
+
+::: {.card}
+### Runtime
+llama.cpp or MLX
+:::
+:::::
+
+::: {.warn}
+Write down the settings together with the result. "Qwen was better" without them is a story, and not a measurement.
+:::
+
+## Settings When Generating {.dense}
+
+| Setting | What it does | For classifying | For a draft |
+|---|---|:-:|:-:|
+| Temperature | More or less variation | 0 | 0.3 to 0.7 |
+| Maximum of tokens | Cuts the answer | Small | Enough |
+| Penalty for repetition | Avoids repeated phrases | Off | Low |
+| Schema | Forces the form | **Yes** | Not necessary |
+
+::: {.note}
+The numbers are places to start, and not rules. Each model comes with a recommendation from its author.
+:::
+
+## Temperature {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-3/thermometer.jpg){alt="Old wall thermometer"}
+:::
+
+::::: {.cards}
+
+::: {.card}
+### Low
+Chooses almost always the most probable word
+:::
+
+::: {.card}
+### High
+Gives a chance to the less probable ones
+:::
+:::::
+
+::: {.danger}
+Temperature zero is not "more correct". In lesson 13.1, all the models used zero, and the smallest was wrong in 12 of 20, always with the same tranquility.
+:::
+
+::: {.info}
+It helps to **repeat** a test. It does not help the answer to be true.
+:::
+
+## The Chat Deceives {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-3/woman-laptop.jpg){alt="Person working on a laptop"}
+:::
+
+With one question, almost every model looks good.
+
+::::: {.steps}
+
+::: {.item}
+### We ask about what we know
+:::
+
+::: {.item}
+### We read the first answer
+:::
+
+::: {.item}
+### It is well written
+:::
+
+::: {.item}
+### We choose it
+:::
+:::::
+
+::: {.warn}
+This is an evaluation with **one** case, without a criterion, made by someone who wants it to work.
+:::
+
+## A Fair Comparison {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### The same cases
+10 or more, from the real use
+:::
+
+::: {.card}
+### The same instructions
+Word for word
+:::
+
+::: {.card}
+### The same settings
+Temperature, context, limit
+:::
+
+::: {.card}
+### The same machine
+With the same programs open
+:::
+
+::: {.card}
+### A criterion written **before**
+What makes an answer bad?
+:::
+
+::: {.card}
+### One difficult case
+What should it do when it does not know?
+:::
+:::::
+
+::: {.success}
+With this, two people reach the same conclusion. Without it, the one who speaks louder wins.
+:::
+
+## [BLUEVELVET]{.tag}<br>The Comparison {.dense}
+
+Descriptions for 10 records, only with name, artist, and format. Instruction: **"Use only the data provided. Do not add facts."**
+
+::::: {.cards .two}
+
+::: {.card}
+### Eight real records
+*Kind of Blue*, *Abbey Road*, *Construção*, *Elis & Tom*, and others
+:::
+
+::: {.card}
+### **Two that do not exist**
+*Harbor Lights at 4*, by Marina Teles, and *Night Rehearsals*, by The Alfenas Quartet
+:::
+:::::
+
+::: {.info}
+The two invented records are the difficult case. No model can know how they sound. Whoever describes the sound is inventing.
+:::
+
+We executed it in Ollama, with GGUF files that LM Studio can also open.
+
+## The Automatic Check {.dense}
+
+The method `check`, from lesson 12.1: at most 300 characters, and no number that we did not send.
+
+| Model | Approved |
+|---|:-:|
+| Gemma 3 270M | 10 of 10 |
+| Gemma 3 1B (2, 4, 8, and 16 bits) | 10 of 10 |
+| Gemma 3 4B | 10 of 10 |
+| Qwen3 4B | 10 of 10 |
+
+::: {.warn}
+A perfect result for everyone. Is it good news?
+:::
+
+## Reading the Descriptions {.dense}
+
+> **270M:** "Abbey Road is a vintage, classic **record store**."
+
+> **1B, 8 bits:** "Experience a timeless classic on this **vinyl CD**."
+
+> **1B, 4 bits:** "a captivating blend of Brazilian and **American** music", about *Elis & Tom*
+
+> **Qwen3 4B:** "A serene, introspective journey through **delicate strings**", about a quartet that does not exist
+
+::: {.danger}
+All of them approved. The check looks for numbers, and none of these errors has a number.
+:::
+
+## Who Invented the Sound? {.dense}
+
+| Model | *Harbor Lights at 4* | Invented |
+|---|---|:-:|
+| Gemma 3 270M | "a vibrant and cheerful melody" | Yes |
+| Gemma 3 1B, 4 bits | "tranquil and atmospheric" | Yes |
+| **Gemma 3 4B** | "Harbor Lights at 4 by Marina Teles – Vinyl." | **No** |
+| Qwen3 4B | "coastal melodies and gentle rhythms" | Yes |
+
+(The result was the same for the other invented record.)
+
+::: {.info}
+Two models with 4 billion parameters, equal in the classification with 20 of 20, and **opposite** here. The best model depends on the task.
+:::
+
+## The Best Writer or the Most Obedient? {.dense}
+
+::::::: {.split style="align-items:start"}
+
+:::::: {.item}
+### Qwen3 4B
+"A serene vinyl release capturing coastal melodies and gentle rhythms."
+
+::::: {.arrows}
+
+::: {.item}
+### Beautiful
+:::
+
+::: {.item}
+### **False**, and the customer will notice after paying
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+### Gemma 3 4B
+"Harbor Lights at 4 by Marina Teles – Vinyl."
+
+::::: {.arrows}
+
+::: {.item}
+### Dull
+:::
+
+::: {.item}
+### True
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.success}
+Without the two invented records, we would have chosen the first one. A good case for a test is one that **separates** the candidates.
+:::
+
+## From the Chat to the Server {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-3/server-cables.jpg){alt="Rack of servers with colored cables"}
+:::
+
+::::: {.steps}
+
+::: {.item}
+### Start the server
+In the *Developer* area, or with `lms server start`
+:::
+
+::: {.item}
+### Choose the model
+`lms load`, or in the first request
+:::
+
+::: {.item}
+### Call
+`http://localhost:1234/v1`
+:::
+:::::
+
+```{.bash code-line-numbers="false"}
+lms ls            # on the disk
+lms ps            # in the memory
+lms server start  # begins to answer
+```
+
+::: {.note}
+There is also a mode without the window, for a server.
+:::
+
+## The Same Client, Two Addresses {.dense .tight}
+
+```{.properties code-line-numbers="false"}
+# Ollama
+bluevelvet.model.url=http://localhost:11434/v1
+bluevelvet.model.name=gemma3:4b
+# LM Studio
+bluevelvet.model.url=http://localhost:1234/v1
+bluevelvet.model.name=<name shown by lms ls>
+```
+
+We tested a client in Java against Ollama in this format, and three situations:
+
+| Situation | Result |
+|---|---|
+| Model that exists | 200, with the text |
+| Model that does not exist | 404 |
+| Nobody at the port | Connection refused, immediately |
+
+::: {.warn}
+In LM Studio, repeat these three tests before trusting the change.
+:::
+
+## Compatible with What? {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### It is the same
+The address of the calls, the format of the messages, the place of the answer
+:::
+
+::: {.card}
+### It may be different
+Supported fields, default size of the context, errors, format of the tools
+:::
+:::::
+
+::: {.danger}
+The program does not break. A field that the server does not know may simply be **ignored**, and the answer comes with another configuration.
+:::
+
+::: {.info}
+A test for each field that we use. It is the same idea as the characterization tests of lesson 8.6: what does it **really** do?
+:::
+
+## Structured Outputs {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-3/folder-grid.jpg){alt="Folders organized in a grid"}
+:::
+
+LM Studio also accepts a JSON Schema, in the field `response_format`.
+
+The documentation warns that not all models can do it, especially those with fewer than 7 billion parameters.
+
+::: {.note}
+In our test with Ollama, models of 270 million produced the right **form** in 20 of 20. The content was the problem. The warning is still good: test with your model and your tool.
+:::
+
+## Conversing with Documents {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-3/paper-pile.jpg){alt="Pile of papers with glasses on a table"}
+:::
+
+We can attach a file to the chat.
+
+::::: {.arrows}
+
+::: {.item}
+### If it fits in the context
+It enters **complete**
+:::
+
+::: {.item}
+### If it does not fit
+The tool searches for passages, and sends some
+:::
+:::::
+
+::: {.warn}
+The second case is the RAG of lesson 12.2, with choices that we did not make: the size of the passage, how many, and which search. It is good for a first look. For the hostel, we want to see the search.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>Test Without Exposing {.dense}
+
+To evaluate a model with messages of guests, we do not need guests:
+
+::::: {.process .four}
+
+::: {.item}
+### Invent
+20 messages, with the errors of real ones
+:::
+
+::: {.item}
+### Label
+Before looking at any answer
+:::
+
+::: {.item}
+### Execute
+The same for every model
+:::
+
+::: {.item}
+### Read
+The errors, one by one
+:::
+:::::
+
+::: {.success}
+We did this in lesson 13.1. "The people in room 7 did not let anyone sleep" does not need a real name to be a complaint.
+:::
+
+::: {.danger}
+"It is local, so I can use the real database" is wrong. The test would create a copy with real people on the laptop of a developer.
+:::
+
+## The Door of the Server {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-3/locked-door.jpg){alt="Door with a padlock in a corridor"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### By default, it only answers the machine itself
+:::
+
+::: {.item}
+### By default, it does **not ask for a password**
+:::
+
+::: {.item}
+### "Serve on Local Network" opens it to the others
+:::
+:::::
+
+If it needs to be open:
+
+::::: {.steps}
+
+::: {.item}
+### Turn on the authentication, in the settings of the server
+:::
+
+::: {.item}
+### Create one token for each application
+:::
+
+::: {.item}
+### Give only the necessary permissions
+:::
+:::::
+
+::: {.note}
+Tokens exist from version 0.4.0.
+:::
+
+## Which One to Use? {.dense}
+
+| Situation | Suggestion |
+|---|---|
+| "I have never executed a model" | LM Studio |
+| Comparing three models this afternoon | LM Studio |
+| A script that runs every night | Ollama |
+| Every student with the same configuration | Ollama, with a *Modelfile* |
+| Only software with open code is allowed | Ollama |
+
+::: {.info}
+It is possible to use both: choose in the window, and automate in the terminal. Confirm that it is the same **file**, with the same quantization.
+:::
+
+## What the Window Does Not Solve {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-3/standing-desk.jpg){alt="Person working at a standing desk"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Choosing the test cases
+:::
+
+::: {.item}
+### Reading the license
+:::
+
+::: {.item}
+### Deciding what the user sees when there is no answer
+:::
+
+::: {.item}
+### Answering for the text that was published
+:::
+:::::
+
+::: {.warn}
+A tool that is easy to use makes the **beginning** easy. The rest of the chapter continues the same size.
+:::
+
+## Key Takeaways {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-3/meeting-whiteboard.jpg){alt="Meeting room with a whiteboard"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Downloading occupies the disk. Loading occupies the memory
+:::
+
+::: {.item}
+### One good answer in the chat proves nothing
+:::
+
+::: {.item}
+### Include a case that **nobody can know**
+:::
+
+::: {.item}
+### All the models passed the automatic check, and only one did not invent the sound
+:::
+
+::: {.item}
+### The same client, two addresses, and a test for each field
+:::
+
+::: {.item}
+### Before opening to the network, turn on the token
+:::
+:::::
+
+## Open Floor<br>Discussion {.dense}
+
+::::: {.cards .two}
+
+::: {.card .outline}
+### Case
+What would be the "record that does not exist" of your project?
+:::
+
+::: {.card .outline}
+### Choice
+Would you publish the beautiful description or the dull one? Who decides?
+:::
+
+::: {.card .outline}
+### Check
+Which rule would catch "vinyl CD"?
+:::
+
+::: {.card .outline}
+### Tool
+What does your team lose when each one uses a different tool?
+:::
+:::::
+
+::: {.info}
+Next: where should the model run, and who pays for it?
+:::

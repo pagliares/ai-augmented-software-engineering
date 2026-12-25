@@ -1,0 +1,179 @@
+---
+title: "13.2 Running and Managing Local Models with Ollama"
+subtitle: "Chapter 13 · Local and Open Models"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 13](../modules/module-13/index.qmd).
+
+We have a file with four billion numbers. To obtain an answer, somebody has to load it into the memory, turn the text into tokens, do the calculations, and turn the tokens into text again. If an application is going to use it, somebody also has to receive the requests and organize the queue.
+
+**Ollama** does this work. It is a free program, with open code, for macOS, Windows, and Linux. The models that it downloads are another matter, each one with its own license.
+
+## The Basic Commands
+
+```bash
+ollama pull gemma3:4b     # download
+ollama run gemma3:4b      # talk in the terminal
+ollama ls                 # which ones are on the disk
+ollama ps                 # which ones are in the memory
+ollama rm gemma3:4b       # remove from the disk
+```
+
+The part after the colon says the size. Without it, Ollama chooses a standard version, and the standard can change. In a project, write the complete name.
+
+The difference between `ls` and `ps` is the difference between a book on the shelf and a book open on the table. The disk can have ten models. The memory has room for one or two. Gemma 3 4B occupied 3.5 GB of memory in our tests, which is almost half of a laptop with 8 GB, and the browser and the IDE are also there.
+
+One detail deserves attention from whoever chose a local model because of privacy. The library of Ollama also offers models with names that end in `cloud`, and these run on the servers of the company. The variable `OLLAMA_NO_CLOUD=1` turns this off ([Ollama](https://docs.ollama.com/faq)).
+
+## A Service on Our Machine
+
+When Ollama is running, it answers HTTP requests on port 11434:
+
+```bash
+curl http://localhost:11434/api/chat -d '{
+  "model": "gemma3:4b",
+  "messages": [
+    {"role": "system", "content": "Use only the data provided."},
+    {"role": "user", "content": "Name: Kind of Blue. Format: Vinyl"}],
+  "stream": false,
+  "options": {"temperature": 0, "num_ctx": 8192}
+}'
+```
+
+It is an API like those in Section 12.1, with two differences. There is no key, and so whoever reaches the port can use the model. And the time depends on our machine, not on that of a provider.
+
+The first request is the slowest, because the model needs to go from the disk to the memory. With Gemma 3 4B, a request of a single token took 3.2 seconds in this situation, and 0.4 seconds immediately afterwards. By default, after five minutes without use, the model leaves the memory and everything begins again. The time limit of Section 12.4 has to consider this first request, and not only the ordinary ones.
+
+## The Manual That Did Not Fit
+
+A model has a limit for how much text it can consider at once, the **context**. Gemma 3 1B accepts 32,768 tokens. We wrote an invented manual for the hostel, with 229 rules and 7,611 tokens in total, less than a quarter of this. The first rule had the code of the safe, 7315. Then we asked for the code. @tbl-local-context has the two answers.
+
+| Configured context | Tokens that the model read | Answer |
+|:---|:---:|:---|
+| Default (4,096) | 2,051 | "Manual does not have it." |
+| 8,192 | 7,611 | "7315" |
+
+: The same manual and the same question {#tbl-local-context tbl-colwidths="[30,34,36]"}
+
+The model accepts 32,768 tokens, but Ollama had reserved 4,096, which is the default for a machine without a large video card ([Ollama](https://docs.ollama.com/context-length)). The rest was discarded, beginning with the oldest part. The request returned the code 200. There was no error and no warning in the answer. The model read a manual without the first rule, and it answered correctly about what it had read.
+
+This is a dangerous type of failure, because everything looks normal. A person would conclude that the model is bad. The only sign is a number in the answer:
+
+```json
+{ "message": { "content": "Manual does not have it." },
+  "done_reason": "stop",
+  "prompt_eval_count": 2051 }
+```
+
+The application should estimate how many tokens it sends, compare the estimate with `prompt_eval_count`, and complain when the difference is large. A test also helps: put a fact at the beginning of the longest text that you intend to use, and ask about it. (The tests were made with version 0.40 of Ollama. Another version may behave differently, and this is one more reason to have the test.)
+
+### Why Not Always the Maximum?
+
+Because the context occupies memory. In Qwen3 4B, going from 4,096 to 32,768 tokens took the memory from 3.6 to 7.9 GB. In Gemma 3 4B, the same change went only from 3.5 to 3.7 GB, since its architecture treats the context in another way. The number of parameters does not predict this. It has to be measured, with `ollama ps`.
+
+There is also the time. Our machine took 60 seconds to read the complete manual. A second question about the same manual took 1 second, because Ollama reused what it had already read. The search of Section 12.2, which sends only the necessary passages, is still useful when the model is ours.
+
+## The Form and the Content
+
+For the classification of messages in Section 13.1, we asked for "JSON" in the instructions, and then repeated the test sending a schema in the field `format`:
+
+```json
+"format": {
+  "type": "object",
+  "properties": {
+    "category": { "type": "string",
+      "enum": ["lost_item", "check_in", "complaint", "price"] }
+  },
+  "required": ["category"]
+}
+```
+
+| Model | Pure JSON, only asking | Pure JSON, with the schema | Correct category, with the schema |
+|:---|:---:|:---:|:---:|
+| Gemma 3 270M | 0 of 20 | 20 of 20 | 8 of 20 |
+| Gemma 3 1B, 4 bits | 2 of 20 | 20 of 20 | 14 of 20 |
+| Gemma 3 4B | 17 of 20 | 20 of 20 | 20 of 20 |
+| Qwen3 4B | 20 of 20 | 20 of 20 | 20 of 20 |
+
+: What a schema solves, and what it does not {#tbl-local-schema tbl-colwidths="[25,25,25,25]"}
+
+The first line of @tbl-local-schema summarizes the subject. Without the schema, the smallest model put every answer inside a block of Markdown, and a program that expected JSON would have stopped. With the schema, its form became perfect, and 12 of the 20 answers were still wrong. Before, the error was visible. Now it goes into the database without anyone noticing.
+
+Our schema has another defect. There are four categories, and no way to say "none of them". A message about the parking lot will be forced into one of the four. An option `other` costs one word.
+
+## A Configuration with a Name
+
+A **Modelfile** joins a model, instructions, and parameters:
+
+```text
+FROM gemma3:4b
+SYSTEM You write product descriptions for BlueVelvet, a music store. Use only the data provided.
+PARAMETER temperature 0.3
+PARAMETER num_ctx 8192
+```
+
+The command `ollama create bluevelvet-writer -f Modelfile` creates a "new model", which is the same file with another configuration. Nothing was trained. It is useful for the whole team to have the same context and the same temperature, as long as the Modelfile is in the repository.
+
+It is also the way to solve a limitation. Ollama answers in the format of the API of OpenAI, at `/v1`, so that libraries made for that service work with it. This format has no field for the size of the context ([Ollama](https://docs.ollama.com/api/openai-compatibility)). Whoever uses it without a Modelfile, or without a general configuration, goes back to the manual that did not fit.
+
+## BlueVelvet Changes Only One Class
+
+In Section 12.1, the service of descriptions depended on an interface, `TextModel`. We said then that exchanging the provider was the smallest reason to have it. Now the reason appeared, and the exchange is one new class:
+
+```java
+public String complete(String instructions, String input) {
+    var body = Map.of("model", model, "stream", false,
+        "options", Map.of("temperature", 0, "num_ctx", 8192),
+        "messages", List.of(
+            Map.of("role", "system", "content", instructions),
+            Map.of("role", "user", "content", input)));
+    try {
+        var r = rest.postForObject(url + "/api/chat", body, JsonNode.class);
+        return r.at("/message/content").asText();
+    } catch (RestClientException e) {
+        throw new ModelUnavailable(e);
+    }
+}
+```
+
+The object `rest` is a `RestTemplate` with a time limit. We executed this method in three situations. With the model installed, it returned "Kind of Blue by Miles Davis is a vinyl record." With the name of a model that does not exist, and with nobody at the port, it threw `ModelUnavailable`, and in the store the field would stay empty for the administrator to write.
+
+The validation and the tests with a false provider do not change. The evaluation does: it is another model, and nothing that we measured about the previous one is valid.
+
+@fig-local-path shows the complete path. The arrows are those of Chapter 12. What moved was the line that separates our house from the rest of the world.
+
+![A suggestion with a local model](figures/local-path.svg){#fig-local-path width="100%" fig-alt="Boxes from left to right: browser, back end of BlueVelvet, Ollama, and the file of the model. The back end, Ollama, and the file are inside a dashed line called our machine. Below them, inside the same line, are the copies: history, logs, and backup. A provider appears outside, without an arrow."}
+
+## Five People at the Same Time
+
+On the laptop of the developer, there is only one user. We simulated five administrators asking for a description at the same moment. The first waited 11 seconds, and the others 21, 31, 42, and 52. By default, Ollama answers one request at a time for each model, and the others wait in a queue.
+
+It is possible to configure more simultaneous requests, and each one needs its own context in the memory. The application can also have its own queue, with a notice at the end, as in Section 12.4. In any case, the problem should be discovered in a test, and not on the day of the launch. For many users, there are servers designed for this, with video cards. Ollama is at its best on the machine of one person, or of a small team.
+
+## What Stays in the House
+
+We typed a sentence in the terminal, as a receptionist would, with the invented name and document of a guest:
+
+> The guest Ana Example, document 000.000, complained of noise. Summarize.
+
+Then we looked for it. The log of the server did not have it. The file `~/.ollama/history` did, in ordinary text. This history exists so that the arrow key can recover the previous commands, as in any terminal. Nobody did anything wrong, and there is now a copy of personal data that no document of the system mentions. (The command `/set nohistory` turns it off.)
+
+The other precaution is the door. Ollama answers only the machine itself, by default. Many tutorials suggest `OLLAMA_HOST=0.0.0.0` so that other computers can use it, and it works. It also removes the only protection that existed, because the local API has no password. Whoever reaches it can use the model, and even delete it: we did this with one request, without identifying ourselves.
+
+In January 2026, researchers reported 175,000 servers of Ollama open on the internet, in 130 countries ([SecurityWeek](https://www.securityweek.com/175000-exposed-ollama-hosts-could-enable-llm-abuse/)). To share a model, put it behind the back end of the application, which already knows who each person is and what they can do.
+
+::: {.callout-important title="Key takeaways"}
+- **Ollama turns a file into a service,** with a queue, a memory, and a port.
+- **Write the complete name of the model,** and keep the Modelfile in the repository.
+- **The default context is small, and the cut is silent.** Compare the tokens sent with the tokens read.
+- **A schema guarantees the form.** The content can continue wrong, and be harder to notice.
+- **Only the adapter changes in the application.** The evaluation begins again.
+- **Test with several people at the same time,** and keep the port closed.
+:::
+
+## Reflection: It Runs on My Machine
+
+1. In the experiment, the model said that the manual did not have the code. Would you suspect the model or the configuration? What would make you look at the right place?
+2. Think of a schema for a task of your project. Which valid answer would be missing from it?
+3. How many people would use your feature at the busiest hour? How long would the last one wait?
+4. Which programs on your computer keep a history of what you type? Is there personal data in one of them?

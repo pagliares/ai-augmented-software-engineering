@@ -31,7 +31,7 @@ The contents show the status of each chapter:
 | 10 | AI Agents | [In progress]{.status .status-draft} |
 | 11 | Agentic Workflows, Human Oversight, and MCP | [In progress]{.status .status-draft} |
 | 12 | Building AI-Augmented Applications | [In progress]{.status .status-draft} |
-| 13 | Local and Open Models | [Coming soon]{.status .status-soon} |
+| 13 | Local and Open Models | [In progress]{.status .status-draft} |
 | 14 | AI-Assisted DevOps, Software Delivery, and Operational Reliability | [Coming soon]{.status .status-soon} |
 | 15 | Responsible AI-Augmented Software Engineering and Future Trends | [In progress]{.status .status-draft} |
 
@@ -138,6 +138,13 @@ The contents show the status of each chapter:
 - [12.4 Integration Patterns, Reliability, and Observability](12-4-integration-reliability-observability.qmd)
 - [12.5 AI-Assisted UI/UX Design and Rapid Prototyping](12-5-ui-ux-prototyping.qmd)
 - [12.6 Generating and Evaluating Front-End Applications with AI](12-6-generated-front-ends.qmd)
+
+### Chapter 13 sections
+
+- [13.1 Open-Weight, Open-Source, and Proprietary Models](13-1-open-models.qmd)
+- [13.2 Running and Managing Local Models with Ollama](13-2-ollama.qmd)
+- [13.3 Exploring and Serving Local Models with LM Studio](13-3-lm-studio.qmd)
+- [13.4 Model Selection and Deployment Trade-Offs](13-4-deployment-trade-offs.qmd)
 
 ### Chapter 15 sections
 

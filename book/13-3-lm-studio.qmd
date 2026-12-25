@@ -1,0 +1,131 @@
+---
+title: "13.3 Exploring and Serving Local Models with LM Studio"
+subtitle: "Chapter 13 · Local and Open Models"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 13](../modules/module-13/index.qmd).
+
+Ollama begins with a command. **LM Studio** begins with a window. It searches for models, shows the versions that exist, says which ones probably fit in the computer, and opens a chat. Only afterwards, if we want, it offers an API.
+
+The windows change with each version, so this section does not describe buttons. It uses LM Studio to discuss something that lasts longer: how to choose between two models without deceiving ourselves. What we say about the tool comes from its documentation, consulted in December 2026. The experiment was executed in Ollama, with files in the GGUF format, which both programs open.
+
+## The Tool in a Few Lines
+
+LM Studio exists for Macs with Apple Silicon, Windows, and Linux. The documentation recommends 16 GB of memory, and says that 8 GB can be enough for small models and modest contexts ([LM Studio](https://lmstudio.ai/docs/app/system-requirements)). Macs with Intel processors are not on the list.
+
+The application is free, also for use at work since July 2025 ([LM Studio](https://www.lmstudio.ai/blog/free-for-work)). It is not open source. This is not a contradiction with the subject of the chapter: the model has a license, the tool has another, and both should be checked.
+
+It executes models in two formats. **GGUF** works on the three systems. **MLX** was made by Apple for its own processors. In a team with different computers, compare the models in GGUF, so that everyone tests the same file.
+
+There are two moments that beginners confuse. To **download** is to copy the file to the disk, once. To **load** is to put it in the memory, each time. When loading, we choose the size of the context and how much of the work goes to the video card. When generating, we choose the temperature and the maximum number of tokens. All of these change the result, so they should be written down with it. "Qwen was better", without the settings, is a story and not a measurement.
+
+## The Chat Convinces Too Easily
+
+What do we do when a new model arrives? We open the chat and ask something that we already know. The answer comes quickly and well written, and we like the model.
+
+It was an evaluation with one case, without a criterion, made by someone who wanted it to work. The form of the answer impressed us, and the form is what these models do best.
+
+A comparison that deserves the name takes a little more work. The cases are the same for all the models, and come from the real use. The instructions, the settings, and the machine are the same. The criterion is written **before** the answers are seen. And at least one case is difficult, in a specific sense: the correct behavior is to recognize that there is something it does not know.
+
+## Ten Records, Two of Them Invented
+
+The task is that of BlueVelvet: write a description from the name, the artist, and the format. The instruction says to use only the data provided and not to add facts.
+
+Eight records are real, such as *Kind of Blue*, *Construção*, and *Elis & Tom*. The other two do not exist. We invented *Harbor Lights at 4*, by Marina Teles, and *Night Rehearsals*, by The Alfenas Quartet. No model can know how these records sound. If it describes the sound, it is inventing.
+
+First, the automatic check of Section 12.1, which refuses texts with more than 300 characters and numbers that we did not send. Gemma 3 with 270 million, 1 billion (in four precisions), and 4 billion parameters, and Qwen3 with 4 billion: all of them passed, with **10 of 10**.
+
+If we had stopped there, the smallest and fastest model would have won. Then we read the texts:
+
+- The 270M model wrote that "Abbey Road is a vintage, classic record store". It turned four of the ten records into stores.
+- The 1B model, in 8 bits, offered *Back to Black* "on this vinyl CD".
+- The 1B model, in 4 bits, described *Elis & Tom* as "a captivating blend of Brazilian and American music".
+
+No error has a number, so the check did not see any. It was not badly written. It verifies what a program is able to verify, and says nothing about the rest.
+
+### The Two That Do Not Exist
+
+@tbl-local-invented has what each model wrote about *Harbor Lights at 4*. With the other invented record, the result was the same.
+
+| Model | Part of the description | Invented the sound? |
+|:---|:---|:---:|
+| Gemma 3 270M | "a vibrant and cheerful melody" | Yes |
+| Gemma 3 1B, 4 bits | "a tranquil and atmospheric experience" | Yes |
+| Gemma 3 4B | "Harbor Lights at 4 by Marina Teles – Vinyl." | **No** |
+| Qwen3 4B | "coastal melodies and gentle rhythms" | Yes |
+
+: The description of a record that nobody ever heard {#tbl-local-invented tbl-colwidths="[24,52,24]"}
+
+In Section 13.1, the two models with four billion parameters were equal, with 20 of 20. Here they are opposites. Qwen3 wrote the most beautiful texts of the experiment, and invented with the same elegance. For the quartet that does not exist, it described "delicate strings". Gemma 3 4B wrote dull sentences, without inventing any sound.
+
+Which one to choose? If the description is published, the dull one. A customer who buys "coastal melodies" and receives something else has a reason to complain. If the administrator always rewrites the text, the other one may give better ideas. It is a decision about the product, and it was only possible to see it because of two invented records. With the eight real ones, we would have chosen the more beautiful text.
+
+It is a small experiment, with one instruction and one execution for each model. It does not say that one family is more honest than another. It says what these files did, in this task.
+
+::: {.callout-note title="The case that separates"}
+A good test case is one in which the candidates behave differently. If all the models pass in all the cases, the test has not yet measured anything.
+:::
+
+## From the Window to the Application
+
+When a model is chosen, LM Studio can serve it on port 1234. The server is started in the window or with its command line, `lms`:
+
+```bash
+lms ls            # on the disk
+lms ps            # in the memory
+lms server start  # begins to answer
+```
+
+It has its own API and another in the format of OpenAI, at `/v1`. Since Ollama also has the second one, the same program can talk with both. What changes is the configuration:
+
+```properties
+# Ollama
+bluevelvet.model.url=http://localhost:11434/v1
+bluevelvet.model.name=gemma3:4b
+
+# LM Studio
+bluevelvet.model.url=http://localhost:1234/v1
+bluevelvet.model.name=<name shown by lms ls>
+```
+
+We wrote a small client in Java in this format and tested it with Ollama. With a model that exists, it received the text. With one that does not exist, the code 404. With nobody at the port, the connection was refused immediately. These three tests take five minutes, and should be repeated with each server.
+
+"Compatible" describes the format of the messages. It does not promise the same defaults or the same fields. A server that does not know a field may ignore it, and the program goes on with another configuration, without an error. For each field on which the application depends, write a test that would fail if it were ignored. It is the characterization test of Section 8.6, applied to a service.
+
+An example is the structured output. LM Studio accepts a JSON Schema in `response_format`, and the documentation warns that not all models are capable of it, especially those below 7 billion parameters ([LM Studio](https://lmstudio.ai/docs/developer/openai-compat/structured-output)). In our test with Ollama, even a model with 270 million produced the correct form. It is another tool and a very simple schema. The only answer that matters is the one from your model, in your tool, with your schema.
+
+## Documents in the Chat
+
+It is possible to attach a file to a conversation. If the text fits in the context, it enters complete. If it does not, the application searches for passages and sends some of them ([LM Studio](https://lmstudio.ai/docs/app/basics/rag)). The second case is the RAG of Section 12.2, with the size of the passages and the type of search chosen by somebody else.
+
+For exploring a document, it is excellent. For the assistant of the hostel, it is only the beginning, since we could not say why a rule was not found.
+
+## Real Data Is Not Test Data
+
+A local tool creates a temptation: if nothing leaves the computer, why not test with the real database?
+
+Because the test creates a copy. The names, documents, and complaints of the guests would be on the laptop of a developer, in the history of a chat, without anyone responsible for them. For the messages of Section 13.1, we invented 20 texts and labelled them before looking at any answer. "The people in room 7 did not let anyone sleep" is a complaint with or without a name.
+
+The server also deserves care. According to the documentation, it does not ask for authentication by default. When we allow access from the network, it is recommended to turn on the tokens, which exist since version 0.4.0, and to give each application only the permissions that it needs ([LM Studio](https://lmstudio.ai/docs/developer/core/authentication)).
+
+## Which of the Two?
+
+For somebody who has never executed a model, and for an afternoon of comparisons, the window helps. For a script that runs every night, or for 40 students who need the same configuration, commands and a Modelfile are better. If the organization accepts only tools with open code, the choice is made.
+
+It is also possible to choose in one and automate in the other. In this case, confirm that it is the same file, with the same quantization, and execute the comparison again. It is quick when the cases are already written.
+
+::: {.callout-important title="Key takeaways"}
+- **To download is to occupy the disk. To load is to occupy the memory.**
+- **One good answer in the chat proves nothing.** Write the cases and the criterion first.
+- **Include a case that nobody can know.** It shows who invents.
+- **The automatic check approved all the models,** including the one that turned records into stores.
+- **The best model depends on the task.** The two that tied in one were opposites in the other.
+- **"Compatible" is a hypothesis.** Test each field that you use.
+:::
+
+## Reflection: The Beautiful and the Dull
+
+1. What would be, in your project, the "record that does not exist"? What should the model do with it?
+2. Would you publish the description by Qwen3 or the one by Gemma 3? Would your answer be the same if you were the customer?
+3. Which automatic rule would refuse "vinyl CD"? Which other errors would it not see?
+4. Remember the last tool that you adopted after a good first impression. Which test would have changed, or confirmed, your decision?

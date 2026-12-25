@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 262" font-family="Tomorrow, Helvetica, Arial, sans-serif">
+<text x="361.0" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d1d1b">Proprietary</text>
+<text x="581.0" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d1d1b">Open weight</text>
+<text x="801.0" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d1d1b">Open source</text>
+<text x="250" y="64" text-anchor="end" font-size="14" font-weight="bold" fill="#1d1d1b">We can use it</text>
+<rect x="270" y="36" width="182" height="46" rx="6" fill="#f2f2ec" stroke="#8a8a82"/><text x="361.0" y="64" text-anchor="middle" font-size="13" fill="#1d1d1b">yes: by the service</text>
+<rect x="490" y="36" width="182" height="46" rx="6" fill="#f2f2ec" stroke="#8a8a82"/><text x="581.0" y="64" text-anchor="middle" font-size="13" fill="#1d1d1b">yes: with a license</text>
+<rect x="710" y="36" width="182" height="46" rx="6" fill="#d9e6d2" stroke="#8a8a82"/><text x="801.0" y="64" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d1d1b">yes: any purpose</text>
+<text x="250" y="120" text-anchor="end" font-size="14" font-weight="bold" fill="#1d1d1b">Parameters</text>
+<rect x="270" y="92" width="182" height="46" rx="6" fill="#ffffff" stroke="#8a8a82" stroke-dasharray="4 4"/><text x="361.0" y="120" text-anchor="middle" font-size="13" fill="#6a6a64">no</text>
+<rect x="490" y="92" width="182" height="46" rx="6" fill="#d9e6d2" stroke="#8a8a82"/><text x="581.0" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d1d1b">yes</text>
+<rect x="710" y="92" width="182" height="46" rx="6" fill="#d9e6d2" stroke="#8a8a82"/><text x="801.0" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d1d1b">yes</text>
+<text x="250" y="176" text-anchor="end" font-size="14" font-weight="bold" fill="#1d1d1b">Complete training code</text>
+<rect x="270" y="148" width="182" height="46" rx="6" fill="#ffffff" stroke="#8a8a82" stroke-dasharray="4 4"/><text x="361.0" y="176" text-anchor="middle" font-size="13" fill="#6a6a64">no</text>
+<rect x="490" y="148" width="182" height="46" rx="6" fill="#ffffff" stroke="#8a8a82" stroke-dasharray="4 4"/><text x="581.0" y="176" text-anchor="middle" font-size="13" fill="#6a6a64">usually not</text>
+<rect x="710" y="148" width="182" height="46" rx="6" fill="#d9e6d2" stroke="#8a8a82"/><text x="801.0" y="176" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d1d1b">yes</text>
+<text x="250" y="232" text-anchor="end" font-size="14" font-weight="bold" fill="#1d1d1b">Information about the data</text>
+<rect x="270" y="204" width="182" height="46" rx="6" fill="#ffffff" stroke="#8a8a82" stroke-dasharray="4 4"/><text x="361.0" y="232" text-anchor="middle" font-size="13" fill="#6a6a64">no</text>
+<rect x="490" y="204" width="182" height="46" rx="6" fill="#ffffff" stroke="#8a8a82" stroke-dasharray="4 4"/><text x="581.0" y="232" text-anchor="middle" font-size="13" fill="#6a6a64">usually not</text>
+<rect x="710" y="204" width="182" height="46" rx="6" fill="#d9e6d2" stroke="#8a8a82"/><text x="801.0" y="232" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d1d1b">yes, detailed</text>
+</svg>
