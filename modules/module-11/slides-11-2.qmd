@@ -1,0 +1,1017 @@
+---
+pagetitle: "Module 11 · Lesson 11.2 · Task Decomposition, Orchestration, and Execution Control"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-11-2.pdf) · [Course website](../../index.html)
+:::
+
+## Task Decomposition,<br>Orchestration, and<br>Execution Control {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-11-2/planning-team.jpg){alt="Team planning in front of screens"}
+:::
+
+From a goal to tasks that someone can execute, verify, and interrupt.
+
+## Why Plan? {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-2/cables-board.jpg){alt="Colored cables connected to a circuit board"}
+:::
+
+"Implement product reviews" is a wish. Nobody can verify it in one step.
+
+::::: {.cards}
+
+::: {.card .bar}
+### Without a plan
+The agent begins with what seems easy, and discovers the difficult part at the end
+:::
+
+::: {.card .bar}
+### With a plan
+Each part has a result, and a person can read the whole before the first change
+:::
+:::::
+
+::: {.note}
+Section 10.4: correcting a plan costs one sentence. Correcting twelve files costs an afternoon.
+:::
+
+## Three Words
+
+::::: {.cards .three .with-icons}
+
+::: {.card}
+![](images/icons/list-ol.svg)
+
+### Decomposition
+Which tasks exist, and what each one depends on
+:::
+
+::: {.card}
+![](images/icons/diagram-3.svg)
+
+### Orchestration
+Who starts each task, with which data, and who receives the result
+:::
+
+::: {.card}
+![](images/icons/shield-lock.svg)
+
+### Execution Control
+Limits, states, stops, and how to continue later
+:::
+:::::
+
+::: {.info}
+A good list of tasks, without the other two, is only a document.
+:::
+
+## Phases Are Not Tasks {.dense}
+
+An assistant, asked to divide "build an e-commerce system":
+
+::::: {.process}
+
+::: {.item}
+### Requirements
+:::
+
+::: {.item}
+### Architecture
+:::
+
+::: {.item}
+### Implementation
+:::
+
+::: {.item}
+### Tests
+:::
+
+::: {.item}
+### Deployment
+:::
+:::::
+
+It is a correct list, and it would be the same for a hospital.
+
+::: {.warn}
+A phase says **what kind** of work it is. A task says **what will exist** when it finishes. "Implementation" does not finish. "A customer can give from 1 to 5 stars to a product" does.
+:::
+
+## Planning, Step by Step {.dense}
+
+::::: {.steps}
+
+::: {.item}
+### Understand the goal
+For whom, and how we know that it was reached
+:::
+
+::: {.item}
+### Identify the tasks
+Each one with a result
+:::
+
+::: {.item}
+### Find the dependencies
+What needs what
+:::
+
+::: {.item}
+### Define who executes
+A program, an agent, or a person
+:::
+
+::: {.item}
+### Define the checks and the limits
+Before beginning
+:::
+
+::: {.item}
+### Follow, and correct the plan
+It is a hypothesis
+:::
+:::::
+
+## Why Divide? {.dense}
+
+::::: {.icons .three}
+
+::: {.item}
+![](images/icons/box.svg)
+
+### Less Context
+The agent receives only what the task needs
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Easier Verification
+A small change can really be read
+:::
+
+::: {.item}
+![](images/icons/clock-history.svg)
+
+### Parallel Work
+When the parts are independent
+:::
+
+::: {.item}
+![](images/icons/recycle.svg)
+
+### Less Rework
+One task fails, and not the whole
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Visible Progress
+"4 of 8 tasks", and not "almost ready"
+:::
+:::::
+
+::: {.warn}
+Dividing also costs. Each division creates an interface, and something is lost in each delivery. Ten tiny tasks may be worse than three good ones.
+:::
+
+## What a Good Task Contains {.dense}
+
+```
+Task:     register a review
+Result:   POST /products/{id}/reviews, in a branch
+Input:    criteria AC-1 to AC-5 (approved), ADR-001
+May edit: src/main/java/com/bluevelvet/reviews
+Check:    mvn test -Dtest=ReviewTests
+Stop:     3 attempts, or any question about a rule
+```
+
+::::: {.cards .three}
+
+::: {.card}
+### Result
+Something that can be opened, executed, or read
+:::
+
+::: {.card}
+### Check
+A command, or a person with a question
+:::
+
+::: {.card}
+### Stop
+Without this line, the task has no end
+:::
+:::::
+
+::: {.note}
+It is the delegation of Section 10.4, with two more lines: the check and the stop. Who executes them is the workflow, and not the agent.
+:::
+
+## Who Plans? {.dense}
+
+| Subject | People | Agent |
+|---|---|---|
+| Goal and priority | Decide | Asks |
+| Constraints: deadline, cost, law | Inform | Respects |
+| List of tasks | Correct and approve | Proposes |
+| Forgotten dependencies | Know the history | Finds them in the code |
+| Changes during the execution | Approve, if the scope changes | Proposes, with the reason |
+
+::: {.success}
+A good request: "Propose the plan. For each task, say what could make it fail. Do not change any file."
+:::
+
+## [EXAMPLE]{.tag}<br>Product Search, Divided in Two Ways {.dense}
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+**By layer**
+
+::::: {.arrows}
+
+::: {.item}
+### Repository
+:::
+
+::: {.item}
+### Service
+:::
+
+::: {.item}
+### API
+:::
+
+::: {.item}
+### Page
+:::
+
+::: {.item}
+### Tests
+:::
+:::::
+
+Nothing works until the last one.
+
+::::::
+
+:::::: {.item}
+
+**By behavior**
+
+::::: {.arrows}
+
+::: {.item}
+### Search by the exact artist
+:::
+
+::: {.item}
+### Tolerate small spelling mistakes
+:::
+
+::: {.item}
+### Order the results
+:::
+
+::: {.item}
+### Say when there are none
+:::
+:::::
+
+After each one, something can be used and tested.
+
+::::::
+
+:::::::
+
+::: {.info}
+The second is the division into stories of Chapter 4. For an agent, it has one more advantage: each task has a test that shows if it is ready.
+:::
+
+## Plans Are Trees {.dense}
+
+::::: {.nest}
+Complete a purchase
+
+:::: {.nest}
+Pay
+
+::: {.nest}
+Refuse an expired card · Avoid charging twice · Confirm to the customer
+:::
+::::
+:::::
+
+Order validation, delivery, and notification are the other branches. We open each branch only when its moment comes.
+
+| Stop dividing when... | Continue dividing when... |
+|---|---|
+| One check shows that it is ready | "And" appears in the description |
+| The change can be reviewed in one sitting | Nobody can say how to verify it |
+
+## Dependencies {.dense}
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+A task depends on another when it needs:
+
+::::: {.arrows}
+
+::: {.item}
+### A decision
+Which criteria were approved
+:::
+
+::: {.item}
+### A product
+The table must exist
+:::
+
+::: {.item}
+### An agreement
+The format of the answer of the API
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+It does not depend on it only because:
+
+::::: {.arrows}
+
+::: {.item}
+### "It was always done in this order"
+:::
+
+::: {.item}
+### It is the same person
+:::
+
+::: {.item}
+### It seems more organized
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+There is a hidden dependency that plans usually forget: **the same file**. Two tasks without any logical relation compete if both change the `pom.xml`.
+:::
+
+## [BLUEVELVET]{.tag}<br>The Tasks of Product Reviews {.dense .tight}
+
+| Task | Minutes | Depends on | Who |
+|---|---|---|---|
+| Criteria | 30 | – | Agent, and the manager |
+| Design | 20 | Criteria | Agent, and a developer |
+| Tests | 30 | Criteria | Agent |
+| Database | 15 | Design | Agent |
+| Page | 40 | Design | Agent |
+| Service | 40 | Database | Agent |
+| Documentation | 15 | Service | Agent |
+| Review | 25 | All the previous ones | Developer |
+
+::: {.info}
+The tests depend on the **criteria**, and not on the service. The minutes are estimates invented for the example.
+:::
+
+## How Much Does Parallel Work Save? {.dense}
+
+We placed the table in a short program, which starts each task as soon as its dependencies finish:
+
+| Execution | Time |
+|---|---|
+| One task at a time | 215 minutes |
+| In parallel, without any limit of agents | **145** minutes |
+
+It saves one third, and more agents would not change this. There is a chain that cannot be shortened: criteria, design, database, service, documentation, review.
+
+::::: {.cards .two}
+
+::: {.card .bar}
+### To go faster
+Shorten this chain. The documentation does not need to be in it
+:::
+
+::: {.card .bar}
+### What does not help
+A faster agent for the page, which already waits for the others
+:::
+:::::
+
+::: {.note}
+This is the **critical path**, known since the 1950s. It comes before the choice of any tool.
+:::
+
+## Who Coordinates? {.dense}
+
+|  | The code coordinates | A model coordinates |
+|---|---|---|
+| The list of tasks | Known before | Discovered during the work |
+| When it fails | We read the program | We read the conversation |
+| Repeating the execution | The same path | Perhaps another |
+| Good for | A process that repeats | A change of unknown size |
+
+::: {.success}
+A combination that works well: a model **proposes** the list of tasks, a person approves it, and the **code** executes the list.
+:::
+
+## An Orchestrator in Ten Lines {.dense}
+
+```{.python code-line-numbers="false"}
+def implement(task, agent, check, max_attempts=3):
+    feedback = None
+    for attempt in range(max_attempts):
+        change = agent(task, feedback)
+        feedback = check(change)
+        if not feedback:
+            return change
+    raise NeedsPerson(task, feedback)
+```
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+**The agent decides**
+
+What to change, and how to use the feedback
+
+::::::
+
+:::::: {.item}
+
+**The code decides**
+
+When to check, when to repeat, and when to stop
+
+::::::
+
+:::::::
+
+::: {.info}
+The agent never says "it is ready". It delivers a change, and `check` executes the tests.
+:::
+
+## Limits {.dense}
+
+::::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/arrow-repeat.svg)
+
+### Attempts
+Three, for example
+:::
+
+::: {.card}
+![](images/icons/clock-history.svg)
+
+### Time
+For the step, and for the whole
+:::
+
+::: {.card}
+![](images/icons/cash-coin.svg)
+
+### Cost
+Tokens, or money
+:::
+
+::: {.card}
+![](images/icons/file-text.svg)
+
+### Size
+Files changed, lines
+:::
+
+::: {.card}
+![](images/icons/shield-lock.svg)
+
+### Scope
+Folders and commands
+:::
+:::::
+
+::: {.warn}
+Reaching a limit is **not** a failure of the workflow. It is the workflow working: it noticed that the situation is not the one that was planned, and calls someone.
+:::
+
+## The States of a Task {.dense}
+
+| State | Means | Next |
+|---|---|---|
+| Waiting | A dependency is missing | Ready |
+| Ready | It can start | Running |
+| Running | An agent or a program is working | Done, failed, or in review |
+| In review | **A person** must decide | Done, or ready again |
+| Failed | The limit was reached | A person decides |
+| Done | The check passed | – |
+
+::: {.note}
+"In review" deserves its own state. Without it, a task that waits for a person for two days seems to be running, and nobody notices.
+:::
+
+## Stop and Continue {.dense}
+
+The computer restarts just before the fourth of four steps: open the pull request. We simulated two versions of the same workflow:
+
+| Version | Steps executed until the end |
+|---|---|
+| Without a saved state | **7**: the first three were repeated |
+| With the state saved after each step | **4** |
+
+Repeating costs time and tokens. It may cost more: the second execution creates another branch, or sends another e-mail.
+
+::: {.success}
+Save the state **outside** the conversation of the model: a file, a database, or the repository itself. And make each step safe to repeat (Section 10.3).
+:::
+
+## Plans Change {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-2/storm-map.jpg){alt="Screen with a satellite image of a storm"}
+:::
+
+Reasons to return to the plan:
+
+::::: {.cards}
+
+::: {.card .outline}
+### A new requirement
+The manager remembered something
+:::
+
+::: {.card .outline}
+### A tool that is not available
+:::
+
+::: {.card .outline}
+### The review of a person
+:::
+
+::: {.card .outline}
+### A discovery
+"The hostel has no reservations"
+:::
+:::::
+
+::: {.warn}
+An agent that changes the plan must **say so**. "I also updated the framework" is not an adaptation. It is another task, without approval.
+:::
+
+## The Planning Loop
+
+::::: {.cycle}
+
+::: {.card}
+### Plan
+The next tasks, in detail
+:::
+
+::: {.card}
+### Execute
+One small part
+:::
+
+::: {.card}
+### Verify
+With evidence
+:::
+
+::: {.card}
+### Evaluate
+What did we learn?
+:::
+:::::
+
+::: {.info}
+The plan of the next week is always vaguer than the plan of today. This is not a defect.
+:::
+
+## Is It Too Large? {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-2/magnifier-plan.jpg){alt="Magnifying glass over a technical drawing"}
+:::
+
+Before delivering a task to an agent:
+
+::::: {.steps}
+
+::: {.item}
+### Can I say in one sentence what will exist?
+:::
+
+::: {.item}
+### Is there a check that does not depend on the opinion of the agent?
+:::
+
+::: {.item}
+### Will someone read the whole change?
+:::
+
+::: {.item}
+### If everything is lost, does it matter little?
+:::
+:::::
+
+::: {.info}
+One "no" is enough to divide again. The third is the most honest one: 1,200 lines will be approved, and not read.
+:::
+
+## The Names Are New {.dense}
+
+| In the projects that you know | In an agentic workflow |
+|---|---|
+| Work breakdown structure | Tree of tasks |
+| User story, with criteria | Task, with a check |
+| Sprint planning | Approval of the plan |
+| Definition of done | Condition to leave the loop |
+| Blocked task, on the board | Task waiting for a person |
+
+::: {.note}
+The difference is in the speed. An agent executes in minutes a badly described task, and a colleague would have come to ask.
+:::
+
+## Planning With Constraints {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-11-2/hourglass-lock.jpg){alt="Hourglass, padlock, and keys"}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Deadline
+:::
+
+::: {.item}
+### Cost of the calls
+:::
+
+::: {.item}
+### Which tools are allowed
+:::
+
+::: {.item}
+### Who approves, and **when this person is available**
+:::
+
+::: {.item}
+### Security and law
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+The fourth one decides more plans than it seems. Three approvals of a manager who answers once a day are three days.
+:::
+
+## Approve the Plan
+
+::::: {.process .four}
+
+::: {.item}
+### Propose
+The agent, without changing files
+:::
+
+::: {.item}
+### Read
+A person
+:::
+
+::: {.item}
+### Approve
+The list, the limits, and the order
+:::
+
+::: {.item}
+### Execute
+The code follows the list
+:::
+:::::
+
+::: {.info}
+It is the cheapest approval that exists (Section 9.2). What the person approved is also what the workflow will demand: a file outside the plan is refused.
+:::
+
+## Following the Progress {.dense}
+
+::::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Done
+With the evidence of the check
+:::
+
+::: {.card}
+![](images/icons/x-circle.svg)
+
+### Failed
+With the last message
+:::
+
+::: {.card}
+![](images/icons/hourglass-split.svg)
+
+### Waiting
+For whom, and since when
+:::
+
+::: {.card}
+![](images/icons/arrow-repeat.svg)
+
+### Attempts
+The task that needs three every time was badly described
+:::
+:::::
+
+::: {.warn}
+"90% ready" is not a state. If the agent writes it, ask which checks have passed.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>Refusing Guests Without a Name {.dense .tight}
+
+The plan of Section 10.4 had a defect. Here it is, reordered:
+
+| Task | Check | Who |
+|---|---|---|
+| 1. Count who has no name | A number | Program |
+| 2. Decide about them | A written decision | **The hostel** |
+| 3. Message in the form | Tested by hand | Agent, developer |
+| 4. Refuse with status 400 | New test | Agent |
+| 5. Replace the old test | Review | Developer |
+| 6. All the tests | All pass | Program |
+
+::: {.info}
+The form comes before the back end. In the opposite order, the reception would see an internal error between the two deliveries.
+:::
+
+## When Something Unexpected Happens {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-2/warning-screen.jpg){alt="Person looking at a warning on a screen"}
+:::
+
+The tests report: "a behavior that existed has changed".
+
+::::: {.steps}
+
+::: {.item}
+### Stop what depends on this task
+And let the independent tasks continue
+:::
+
+::: {.item}
+### Keep the evidence
+The test, the change, the message
+:::
+
+::: {.item}
+### Ask a person
+Is it a defect, or a decision?
+:::
+
+::: {.item}
+### Correct the plan
+And only then continue
+:::
+:::::
+
+::: {.note}
+The question of the third step has no answer in the code. An agent will answer it anyway, if nobody else does.
+:::
+
+## Common Mistakes {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-11-2/loose-cables.jpg){alt="Loose cables connected to equipment"}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Tasks that are phases
+:::
+
+::: {.item}
+### Dependencies that nobody wrote
+:::
+
+::: {.item}
+### A loop without a limit
+:::
+
+::: {.item}
+### Ten agents, for a chain that has only one path
+:::
+
+::: {.item}
+### The state of the work only in the conversation
+:::
+:::::
+
+::::::
+
+:::::::
+
+## Human Responsibilities {.dense}
+
+::::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/bullseye.svg)
+
+### The Goal
+:::
+
+::: {.card}
+![](images/icons/list-ol.svg)
+
+### The Priorities
+:::
+
+::: {.card}
+![](images/icons/hourglass-split.svg)
+
+### The Limits
+:::
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### What "Ready" Means
+:::
+
+::: {.card}
+![](images/icons/person-check.svg)
+
+### Who Answers the Questions
+And in how much time
+:::
+:::::
+
+::: {.note}
+The last one belongs to the plan. An excellent workflow that waits for someone on vacation does not advance.
+:::
+
+## What We Gain {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-2/sunset-office.jpg){alt="Office with a view of the city at sunset"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### Reviews that are possible
+:::
+
+::: {.card .bar}
+### Errors that stay small
+:::
+
+::: {.card .bar}
+### Work that can be interrupted
+:::
+
+::: {.card .bar}
+### Estimates based on the longest chain
+:::
+:::::
+
+::: {.info}
+None of this depends on AI. With agents, the absence of a plan only appears sooner.
+:::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### A task ends when something **exists** and was **verified**
+:::
+
+::: {.item}
+### Prefer to divide by **behavior**, and not by layer
+:::
+
+::: {.item}
+### The longest **chain** defines the time, and not the number of agents
+:::
+
+::: {.item}
+### The model proposes the plan. The **code** controls the execution
+:::
+
+::: {.item}
+### Limits, saved state, and a person to call: before beginning
+:::
+:::::
+
+## Control Is Not<br>Distrust {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-2/developer-hologram.jpg){alt="Developer beside a luminous figure"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### A clear task
+Gives the agent a chance of being right
+:::
+
+::: {.card .bar}
+### A check
+Tells it when it was wrong
+:::
+
+::: {.card .bar}
+### A limit
+Calls us at the right moment
+:::
+:::::
+
+::: {.info}
+Next: the moments when the workflow stops and waits for a person, and the barriers that do not depend on anyone.
+:::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-2/round-table.jpg){alt="Team around a table"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Size
+What was the smallest task that you delegated to an assistant? Was it worth it?
+:::
+
+::: {.card .outline}
+### Chain
+Which is the critical path of your project?
+:::
+
+::: {.card .outline}
+### Limit
+How many attempts would you give to an agent? Does it depend on the task?
+:::
+
+::: {.card .outline}
+### Waiting
+Who does your project wait for most often?
+:::
+:::::

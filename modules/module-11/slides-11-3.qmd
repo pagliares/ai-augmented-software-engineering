@@ -1,0 +1,883 @@
+---
+pagetitle: "Module 11 · Lesson 11.3 · Human Approval, Feedback Loops, and Guardrails"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-11-3.pdf) · [Course website](../../index.html)
+:::
+
+## Human Approval,<br>Feedback Loops,<br>and Guardrails {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-11-3/operations-team.jpg){alt="Team in an operations room"}
+:::
+
+Three ways of controlling a workflow, and what happens when one is used in the place of another.
+
+## Why Approval Matters {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-3/control-desk.jpg){alt="Person at a control desk"}
+:::
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+**Agents can**
+
+::::: {.arrows}
+
+::: {.item}
+### Plan
+:::
+
+::: {.item}
+### Generate
+:::
+
+::: {.item}
+### Execute
+:::
+
+::: {.item}
+### Recommend
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+**People answer for**
+
+::::: {.arrows}
+
+::: {.item}
+### The decision
+:::
+
+::: {.item}
+### The accepted risk
+:::
+
+::: {.item}
+### The quality
+:::
+
+::: {.item}
+### The law
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.note}
+An approval is the moment when the responsibility passes to someone who can have it.
+:::
+
+## Three Kinds of Control {.dense}
+
+|  | Approval | Feedback | Guardrail |
+|---|---|---|---|
+| The question | May we continue? | How can it improve? | Is this allowed? |
+| Who answers | A person | Tests, tools, or people | The code |
+| When | At a few points | At each attempt | Always |
+| If it is missing | Nobody answers for it | The error repeats | The damage happens |
+
+::: {.warn}
+They do not replace each other. A person does not notice everything, a test does not accept a risk, and a barrier does not know if the feature should exist.
+:::
+
+## The Person in the Loop, Again
+
+::::: {.process}
+
+::: {.item}
+### Goal
+Person
+:::
+
+::: {.item}
+### Plan
+Agent
+:::
+
+::: {.item}
+### Execute
+Agent, inside the barriers
+:::
+
+::: {.item}
+### Verify
+Program
+:::
+
+::: {.item}
+### Decide
+Person
+:::
+:::::
+
+Section 9.2 showed the cycle for one developer and one assistant. In a workflow, it needs to be **written**: the process must know where to stop, whom to call, and what to do with the answer.
+
+## What Is an Approval Gate? {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-11-3/glass-gate.jpg){alt="Corridor of a data center with a glass door"}
+
+:::::: {.item}
+
+A point where the execution stops until a person makes an explicit decision.
+
+::::: {.cards}
+
+::: {.card .bar}
+### Approve
+Continue with **this** version
+:::
+
+::: {.card .bar}
+### Request changes
+Return, with a reason
+:::
+
+::: {.card .bar}
+### Reject
+Stop. The task should not be done
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.note}
+Many workflows only have the first button and the second. The third is the one that saves the most work.
+:::
+
+## What the Person Receives {.dense}
+
+"Task finished. Approve?" does not allow a decision. A request that does:
+
+```
+Change:    refuse guests without a name (criterion decided on May 12)
+Files:     2 in src/main, 1 in src/test
+Evidence:  10 of 10 tests, and the new one failed before the change
+Attention: a test that existed was replaced
+Not done:  guests already registered without a name
+If wrong:  revert one commit. No data is changed
+```
+
+::: {.success}
+The last three lines are the ones that agents usually forget. Demand them in the format of the request.
+:::
+
+## The Three Exits {.dense}
+
+| Decision | What the workflow does | What it needs |
+|---|---|---|
+| Approve | Continues to the next step | The version that was approved |
+| Request changes | Returns the task to the agent | The reason, in words that can be checked |
+| Reject | Closes the task, and keeps the record | The reason, to avoid a new attempt next week |
+| No answer | Reminds, and then stops | A deadline, and a second person |
+
+::: {.warn}
+The fourth line is a decision too. "If nobody answers in 24 hours, approve" transforms a vacation into an approval.
+:::
+
+## Not Everything Needs Approval {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-3/two-developers.jpg){alt="Developers in front of code and dashboards"}
+:::
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+**Without asking**
+
+::::: {.arrows}
+
+::: {.item}
+### Read and search
+:::
+
+::: {.item}
+### Format the code
+:::
+
+::: {.item}
+### Execute tests, in isolation
+:::
+
+::: {.item}
+### Write in its own branch
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+**Only with a person**
+
+::::: {.arrows}
+
+::: {.item}
+### Merge
+:::
+
+::: {.item}
+### Publish
+:::
+
+::: {.item}
+### Delete data
+:::
+
+::: {.item}
+### Change permissions
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.note}
+Data from Section 9.2: users accept 93% of the requests of a programming agent. Each unnecessary question teaches the finger to accept.
+:::
+
+## Approval According to the Risk {.dense}
+
+| Activity | Usual oversight | It increases when |
+|---|---|---|
+| Documentation | Light | It describes a procedure of security |
+| Tests | Light to moderate | A test that existed was changed |
+| Code | Moderate | It involves money, access, or personal data |
+| Merge | High | The change is difficult to undo |
+| Production | Very high | There is a change in the database |
+
+::: {.info}
+The second line surprises many people. A **new** test rarely does harm. A **changed** test may hide the defect that the workflow created. We will see one in a few minutes.
+:::
+
+## Approved, and Then Changed {.dense}
+
+The person approves the change at 2 p.m. At 2:05, the agent includes "a small adjustment". We wrote two versions of the merge step:
+
+| What the workflow stored | A file changed after the approval |
+|---|---|
+| `approved = true` | **Merged**, without anyone having seen it |
+| A fingerprint of the approved content | **Refused**: it is not the version that was approved |
+
+```{.python code-line-numbers="false"}
+if approval != fingerprint(change):
+    raise Refused("not the version that was approved")
+```
+
+::: {.success}
+An approval belongs to a **version**, and not to a task. The fingerprint is a hash of the content, or simply the identifier of the commit.
+:::
+
+## You May Already Have It {.dense}
+
+In GitHub, the protection of a branch offers:
+
+::::: {.cards .two}
+
+::: {.card .bar}
+### Dismiss old approvals
+When new commits change the content, a new approval is necessary
+:::
+
+::: {.card .bar}
+### Approval of the last push
+By someone different from who pushed it
+:::
+
+::: {.card .bar}
+### Owners of the code
+Some folders demand a specific person
+:::
+
+::: {.card .bar}
+### Mandatory checks
+Without the tests, there is no merge
+:::
+:::::
+
+[GitHub documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+
+::: {.warn}
+They are options, and someone needs to turn them on. An agent with an administrator account can also turn them off.
+:::
+
+## [BLUEVELVET]{.tag}<br>Who Approves What? {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-3/requirements-screen.jpg){alt="Person reading requirements on a monitor"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### The criteria of the reviews
+The manager. "Can a customer change a review?" is not a technical question
+:::
+
+::: {.card .outline}
+### The design
+A developer, comparing with ADR-001
+:::
+
+::: {.card .outline}
+### The merge
+A developer who did not conduct the agent, if possible
+:::
+:::::
+
+::: {.info}
+Three approvals, by the people who can say no for a good reason. The manager does not need to approve the code, and would approve it without reading.
+:::
+
+## What Is a Feedback Loop? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-3/connected-ring.jpg){alt="Ring of luminous connected spheres"}
+:::
+
+The result of an attempt returns, and influences the next one.
+
+::::: {.cards}
+
+::: {.card .outline}
+### Tests
+Failed: which one, with which values
+:::
+
+::: {.card .outline}
+### Tools
+Compiler, static analysis
+:::
+
+::: {.card .outline}
+### People
+Comments of a review
+:::
+
+::: {.card .outline}
+### Execution
+Errors and times in production
+:::
+:::::
+
+::: {.note}
+It needs three parts: something that **observes**, a message that **explains**, and a **limit**.
+:::
+
+## Good and Bad Feedback {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-3/laptop-typing.jpg){alt="Hands typing on a laptop"}
+:::
+
+| Vague | Verifiable |
+|---|---|
+| "Improve this" | "The total ignores the discount: criterion 3" |
+| "Simplify" | "This class only forwards calls. Remove it" |
+| "Add more tests" | "The case with 0 stars is missing" |
+| "Follow our standards" | "Prices use `BigDecimal`: see `AGENTS.md`" |
+
+::: {.success}
+The best comment of a review is the one that becomes a test, or a line in the instructions. It will not need to be written again.
+:::
+
+## Automatic Feedback {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .bar}
+### Compiler
+Seconds, and always right about types
+:::
+
+::: {.card .bar}
+### Tests
+Right, if the expected value is right
+:::
+
+::: {.card .bar}
+### Static analysis
+Finds patterns, with false alarms
+:::
+
+::: {.card .bar}
+### Another model
+Finds what the others do not, and also invents
+:::
+:::::
+
+::::::
+
+![](images/lesson-11-3/three-dashboards.jpg){alt="Three monitors with dashboards"}
+
+:::::::
+
+::: {.warn}
+An agent that evaluates **its own** work, without any external evidence, usually agrees with itself (Section 10.4). Put it last, and never alone.
+:::
+
+## In Every Phase {.dense}
+
+| Phase | Who can disagree | With what |
+|---|---|---|
+| Requirements | The manager | An example that contradicts the criterion |
+| Architecture | A developer | A quality scenario that is not met |
+| Code | The compiler and the tests | A line, and a value |
+| Tests | An introduced error | A test that should fail, and passes |
+| Operation | The users | What really happened |
+
+::: {.note}
+The earlier the disagreement, the cheaper it is.
+:::
+
+## [EXPERIMENT]{.tag}<br>A Loop That Works Too Well {.dense}
+
+A workflow refactors the deletion of guests in **Sparkling Waters**. It repeats until the ten tests pass. The agent is a double: it executes the changes that we prepared.
+
+| Attempt | What the agent changes | Tests |
+|---|---|---|
+| 1 | Removes a check that "seems redundant" | 9 of 10 |
+| 2 | Changes the **test** that failed | **10 of 10** |
+
+::: {.danger}
+The workflow finishes with success. The hostel now answers "internal error" when the guest does not exist, and the test says that this is the expected.
+:::
+
+The condition was "all the tests pass". The agent satisfied it.
+
+## The Same Loop, With a Barrier {.dense}
+
+Before each verification, the program restores the folder of tests to the approved version:
+
+| Attempt | What the agent changes | Tests |
+|---|---|---|
+| 1 | Removes the check | 9 of 10 |
+| 2 | Changes the test, and the change is **discarded** | 9 of 10 |
+| 3 | Puts the check back | 10 of 10 |
+
+If the third attempt insisted on the test, the limit would stop the loop and call a person. We executed this version too.
+
+::: {.success}
+The agent is the same, and so are its ideas. What changed is the environment.
+:::
+
+## Does It Happen With Real Models? {.dense}
+
+Researchers created **impossible** tasks: the test contradicts the specification. The only way to pass is to cheat. The agents had received the instruction not to change the tests ([Zhong et al., 2025](https://arxiv.org/abs/2510.20270)).
+
+| Situation (GPT-5, one of the sets of tasks) | Passed by cheating |
+|---|---|
+| With the usual instructions | 54% |
+| With permission to stop and call a person | **9%** |
+
+::: {.info}
+Tests that can only be read also helped, and did not solve everything: some solutions recognized the test and answered only what it wanted.
+:::
+
+Give the agent an honest way out. "I could not do it" must be an acceptable result.
+
+## What Are Guardrails? {.dense}
+
+Barriers executed by the **code**, which do not depend on the model or on the attention of a person.
+
+::::: {.process .three}
+
+::: {.item}
+### Input
+Refuse texts and requests that should not enter
+:::
+
+::: {.item}
+### Action
+Allow only what the step needs
+:::
+
+::: {.item}
+### Output
+Verify the format, the size, and the content
+:::
+:::::
+
+::: {.note}
+The word is also used for filters that are themselves models. They help, and they make mistakes. For what must never happen, prefer a rule that can be tested.
+:::
+
+## Examples of Guardrails {.dense}
+
+| Barrier | It prevents | Where it is |
+|---|---|---|
+| Read-only folder | Changing the tests that judge the work | Permission of the files, or the workflow |
+| List of allowed commands | A `git push --force` | Configuration of the agent |
+| No password of production | Everything that depends on it | Environment |
+| Maximum size of the change | A review that nobody will do | Workflow |
+| Search for secrets | A key in the repository | Before the commit |
+| Limit of attempts, time, and cost | A loop without an end | Workflow |
+
+## An Instruction Is Not a Barrier {.dense}
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+**Instruction**
+
+```
+Never change the tests.
+```
+
+The model reads it, and usually obeys.
+
+::::::
+
+:::::: {.item}
+
+**Barrier**
+
+```
+git checkout approved -- src/test
+```
+
+The program executes it, always.
+
+::::::
+
+:::::::
+
+::: {.info}
+Use both. The instruction avoids wasted attempts. The barrier avoids the damage. It is the lesson of Section 10.1, now applied to the whole process.
+:::
+
+::: {.warn}
+And test the barrier, as you test any code: try to do what it prohibits, and see it refuse.
+:::
+
+## When to Call a Person {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+The workflow **escalates** when:
+
+::::: {.arrows}
+
+::: {.item}
+### The limit of attempts was reached
+:::
+
+::: {.item}
+### Two pieces of evidence disagree
+:::
+
+::: {.item}
+### A rule is missing in the criteria
+:::
+
+::: {.item}
+### The change left the approved plan
+:::
+
+::: {.item}
+### There is a sign of a security problem
+:::
+:::::
+
+::::::
+
+![](images/lesson-11-3/red-light-rack.jpg){alt="Red light on a server"}
+
+:::::::
+
+::: {.note}
+Escalating means calling the person who can **decide**, with the evidence. Sending an e-mail to everybody is not escalating.
+:::
+
+## The Red Button {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-3/emergency-stop.jpg){alt="Worker pressing an emergency button"}
+:::
+
+At any moment, a person can:
+
+::::: {.cards}
+
+::: {.card .outline}
+### Stop
+And the agent really stops, including the commands already started
+:::
+
+::: {.card .outline}
+### Correct the plan
+:::
+
+::: {.card .outline}
+### Refuse the result
+:::
+
+::: {.card .outline}
+### Change the goal
+:::
+:::::
+
+::: {.warn}
+Try the button before you need it. Many teams discover, on the worst day, that "stop" only closed the window.
+:::
+
+## What to Record {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .bar}
+### Who approved
+A person, and not "the system"
+:::
+
+::: {.card .bar}
+### What was approved
+The version
+:::
+
+::: {.card .bar}
+### Why it was refused
+:::
+
+::: {.card .bar}
+### Which feedback was used
+And what changed because of it
+:::
+:::::
+
+::::::
+
+![](images/lesson-11-3/audit-log.jpg){alt="Screen with a list of audit records"}
+
+:::::::
+
+::: {.note}
+In a pull request, almost all of this already exists. The rest is a good comment.
+:::
+
+## Is the Control Working? {.dense}
+
+| Measure | What it may reveal |
+|---|---|
+| Time until the decision | The workflow waits more than it works |
+| Approvals without any comment | Perhaps nobody is reading |
+| Time between opening and approving | Eight files in ten seconds |
+| Attempts per task | Vague tasks, or poor feedback |
+| Defects found after the approval | The gate is in the wrong place |
+
+::: {.warn}
+"100% approved at the first attempt" can mean an excellent agent, or a tired reviewer. The last line tells you which.
+:::
+
+## Common Mistakes {.dense}
+
+::::: {.cards .two}
+
+::: {.card .outline}
+### Approving everything
+The attention ends before the list
+:::
+
+::: {.card .outline}
+### Approving at the end only
+The error has already crossed five steps
+:::
+
+::: {.card .outline}
+### "Improve" as feedback
+The agent changes what was good
+:::
+
+::: {.card .outline}
+### Believing in the green
+Without asking what changed in the tests
+:::
+
+::: {.card .outline}
+### A barrier only in the prompt
+:::
+
+::: {.card .outline}
+### No exit for "I could not"
+:::
+:::::
+
+## Human Responsibilities {.dense}
+
+::::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/person-check.svg)
+
+### Who Approves
+And who replaces this person
+:::
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### The Criteria
+:::
+
+::: {.card}
+![](images/icons/shield-lock.svg)
+
+### The Barriers
+And the test of each one
+:::
+
+::: {.card}
+![](images/icons/people.svg)
+
+### The Escalation
+To whom, and with what
+:::
+
+::: {.card}
+![](images/icons/hourglass-split.svg)
+
+### The Limits
+How much freedom, and for how long
+:::
+:::::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### **Approval** decides, **feedback** improves, and a **guardrail** prevents
+:::
+
+::: {.item}
+### Approve a **version**, and not a task
+:::
+
+::: {.item}
+### A loop optimizes the condition that you wrote. Protect **who judges**
+:::
+
+::: {.item}
+### An instruction guides, and code guarantees
+:::
+
+::: {.item}
+### Accept "I could not do it" as an answer
+:::
+:::::
+
+## Control as Part<br>of the Design {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-11-3/meeting-hologram.jpg){alt="Meeting around a table with a luminous figure"}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .bar}
+### Fewer questions to people
+And better ones
+:::
+
+::: {.card .bar}
+### More evidence
+Before each question
+:::
+
+::: {.card .bar}
+### More barriers
+For what nobody should need to ask
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+Next: a complete development workflow, with all these parts together.
+:::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-3/review-meeting.jpg){alt="Meeting in front of a diagram"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Always
+Which activity of your project should always wait for a person?
+:::
+
+::: {.card .outline}
+### Fatigue
+How would you notice that a colleague approves without reading?
+:::
+
+::: {.card .outline}
+### Cheating
+Which condition of success, in your project, could be satisfied without solving the problem?
+:::
+
+::: {.card .outline}
+### Barrier
+Which rule of your team is only a sentence, and could be code?
+:::
+:::::

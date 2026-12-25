@@ -1,0 +1,119 @@
+---
+title: "11.1 Workflows Versus Agents"
+subtitle: "Chapter 11 · Agentic Workflows, Human Oversight, and MCP"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 11](../modules/module-11/index.qmd).
+
+Chapter 10 opened one agent and looked at its parts: a model, instructions, a state, tools, and a loop. A real project has many other things around it. There are commands that need no intelligence, people who must decide, and tasks that wait for other tasks.
+
+This chapter is about the organization of all this. It begins with a distinction from Section 10.1 that now becomes practical: who chooses the next step?
+
+## Two Ways of Choosing the Path
+
+A **workflow** is a set of coordinated activities with a goal. It says which tasks exist, what depends on what, where there is a decision, and when the work is finished. The idea is much older than AI. A recipe is a workflow, and so is the pipeline that compiles your project.
+
+An **agent** is a system in which a language model works toward a goal by choosing actions and observing their results.
+
+In a workflow, the **code** defines the path. In an agent, the **model** does. @tbl-wf-versus shows what follows from this.
+
+| | Workflow | Agent |
+|:---|:---|:---|
+| Is the path known before? | Yes, with its branches | No |
+| Cost and time | Easy to estimate | Vary at each execution |
+| How we test it | Each path | Many executions, and a proportion of success |
+| Typical failure | A situation that nobody foresaw | A bad choice that nobody noticed |
+
+: The consequences of one difference {#tbl-wf-versus tbl-colwidths="[28,34,38]"}
+
+An example helps. The build of the project failed during the night. A workflow reads the log, asks a model for a summary, and sends it to the author of the last commit. An agent reads the log, suspects a conflict of versions, opens the `pom.xml`, looks at what changed yesterday, and proposes a correction, or says that it does not know.
+
+The first one uses a language model, and it is still a workflow. The three steps are always the same. In the second, each step depends on what the previous one found.
+
+## "Deterministic" Describes the Path
+
+A workflow with fixed steps is often called deterministic. It is worth asking what the word covers. The order of the steps, the data that each one receives, and the reaction to a failure are defined in the code. The text that a model writes inside a step is not. The same request may produce a different class tomorrow.
+
+So a workflow with a model inside has a predictable **path** and an unpredictable **content**. The practical conclusion is simple: after each step that uses a model, there is a check. A fixed path without checks only delivers the error to the next step with punctuality.
+
+A workflow can also be adaptive. It may skip a step, return until a check passes, or ask a model to classify a message and choose the branch. The path is then decided during the execution, among possibilities that somebody wrote. The most adaptive case is a step that contains an agent: free inside, and limited outside.
+
+## Five Common Forms
+
+A widely read text by Anthropic describes five forms that appear in many systems ([Building effective agents](https://www.anthropic.com/research/building-effective-agents)). @tbl-wf-forms relates them to development.
+
+| Form | How it works | Example |
+|:---|:---|:---|
+| Chain | Each step uses the previous result, with checks between them | Criteria, then tests, then code |
+| Routing | A classification chooses the path | Defect, question, or new feature |
+| Parallel | Independent parts, or several attempts, at the same time | Reviewing security and clarity separately |
+| Coordinator and workers | A model divides the task and delegates | A change in files that nobody knows yet |
+| Generator and evaluator | One produces, another criticizes, and the cycle repeats | Code and its review |
+
+: Five forms of workflow {#tbl-wf-forms tbl-colwidths="[24,42,34]"}
+
+The source calls the five of them workflows. The fourth is the closest to an agent, because a model decides which subtasks exist. The border is not a line, and it is not necessary to spend an afternoon deciding on which side your system is. The useful question remains: which decisions did we leave to the model, and did we want to?
+
+## Who Decides at Each Fork?
+
+A workflow has decision points. Each one can be answered by the code, by a model, or by a person.
+
+- "Did the tests pass?" is a question for the **code**. The command returns a number, and the number is exact.
+- "Is this message a complaint?" is a question for a **model**. It depends on interpreting a text, and an occasional error can be tolerated.
+- "Can a customer change a review after publishing it?" is a question for a **person**. Nobody else can answer for the rule of the store.
+
+The order matters. Use the first one that solves the problem. A model that reads the output of the tests and says that they passed may be wrong, at a cost, about something that was free and certain.
+
+The same reasoning applies to entire steps. Not every box needs an agent. Running the tests, formatting the code, and opening a pull request are commands.
+
+## Product Reviews in BlueVelvet
+
+The store wants its customers to evaluate the products that they bought. A possible workflow has six steps:
+
+1. An agent drafts the acceptance criteria, with its questions.
+2. The **manager** answers the questions and approves the criteria.
+3. An agent proposes the design, and a **developer** approves it.
+4. Agents write the tests and the code, in a branch.
+5. A program executes all the tests.
+6. A **developer** reviews and merges.
+
+The sequence is in the code. The agents work inside steps 1, 3, and 4. If step 5 fails, the workflow returns to step 4, at most three times. Section 11.2 deals with the division and the limit, and Section 11.3 with the approvals.
+
+In Sparkling Waters, the question is different, and so is the workflow. To refactor the back end of the hostel, the first step is to understand, the second is to characterize the current behavior, and a program compares before and after. The first obligation in an existing system is that nothing changes. Section 11.4 executes this workflow with the real code.
+
+## Is One Agent Not Enough?
+
+Section 10.4 recommended beginning with one agent, and dividing only for a reason of context, permission, or independence. Now we speak of a process with several steps. Is it a contradiction?
+
+No, because they are two divisions. What we divide first is the **process**. The same agent can execute several steps, one at a time, with a check between them. We divide the **agents** later, if there is a reason.
+
+Compare this with a single request: "here is the repository, implement the reviews, test them, and publish". There is no natural moment to look. If the result is bad, which of the eighty steps went wrong? The agent needs, during the whole time, every permission that it will use once. A change in one instruction affects everything.
+
+The analogy with a web application is imperfect, and useful. The controller receives the request and calls the service, without knowing the database. The workflow starts each step without knowing how the agent does it. In both, it is good to ask: why does this part know so much about the other?
+
+## Choosing
+
+The questions below are in order. Stop at the first "yes", except for the last one, which has priority over all the others.
+
+1. Can an ordinary program do it? Write the program.
+2. Is one call to a model enough? Make the call, and check the answer.
+3. Are the steps known? Write a workflow.
+4. Do the steps depend on what is found on the way? Put an agent inside a workflow.
+5. Is an error serious and impossible to undo? A person does it, with help.
+
+Whatever the choice, record the time of each step, the executions that reached the end, the steps that failed, and the interventions of people. Include the time of waiting. It is often the largest number, and it does not appear when we only measure the agents.
+
+::: {.callout-important title="Key takeaways"}
+- **In a workflow, the code chooses the path. In an agent, the model does.**
+- **They combine.** An agent can be one step of a workflow, free inside and limited outside.
+- **"Deterministic" describes the path,** and not the text that a model writes in it.
+- **Exact questions go to the code,** interpretation to a model, and responsibility to a person.
+- **Divide the process first.** Divide the agents later, and only with a reason.
+:::
+
+## Reflection: The Path of Your Work
+
+1. Which activity of your team is already a workflow, although nobody calls it by this name? Where is it written?
+2. In the example of the build that failed, when would you exchange the workflow for the agent? What would you lose?
+3. Find a decision that people usually leave to a model, and that the code could make.
+4. If the workflow of the product reviews could have only one approval, where would you put it?

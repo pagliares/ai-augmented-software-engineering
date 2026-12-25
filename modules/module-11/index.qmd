@@ -31,7 +31,13 @@ Durations are recording estimates.
 
 ## Materials
 
-Slides and videos will be linked here as they are published.
+- **Lesson 11.1:** [slides](slides-11-1.qmd) · [PDF](slides-11-1.pdf){download="ai-augmented-se-lesson-11-1-slides.pdf"}
+- **Lesson 11.2:** [slides](slides-11-2.qmd) · [PDF](slides-11-2.pdf){download="ai-augmented-se-lesson-11-2-slides.pdf"}
+- **Lesson 11.3:** [slides](slides-11-3.qmd) · [PDF](slides-11-3.pdf){download="ai-augmented-se-lesson-11-3-slides.pdf"}
+- **Lesson 11.4:** [slides](slides-11-4.qmd) · [PDF](slides-11-4.pdf){download="ai-augmented-se-lesson-11-4-slides.pdf"}
+- **Lesson 11.5:** [slides](slides-11-5.qmd) · [PDF](slides-11-5.pdf){download="ai-augmented-se-lesson-11-5-slides.pdf"}
+- **Lesson 11.6:** [slides](slides-11-6.qmd) · [PDF](slides-11-6.pdf){download="ai-augmented-se-lesson-11-6-slides.pdf"}
+- **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones
 

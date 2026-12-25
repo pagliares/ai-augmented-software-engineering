@@ -29,7 +29,7 @@ The contents show the status of each chapter:
 | 8 | AI-Assisted Testing and Quality Assurance | [In progress]{.status .status-draft} |
 | 9 | Human–AI Collaboration and Developer Control | [In progress]{.status .status-draft} |
 | 10 | AI Agents | [In progress]{.status .status-draft} |
-| 11 | Agentic Workflows, Human Oversight, and MCP | [Coming soon]{.status .status-soon} |
+| 11 | Agentic Workflows, Human Oversight, and MCP | [In progress]{.status .status-draft} |
 | 12 | Building AI-Augmented Applications | [In progress]{.status .status-draft} |
 | 13 | Local and Open Models | [Coming soon]{.status .status-soon} |
 | 14 | AI-Assisted DevOps, Software Delivery, and Operational Reliability | [Coming soon]{.status .status-soon} |
@@ -120,6 +120,15 @@ The contents show the status of each chapter:
 - [10.4 Agent Architectures: Reactive, Planning, Single-Agent, and Multi-Agent Systems](10-4-agent-architectures.qmd)
 - [10.5 Greenfield Example: Creating an Agent for a New Application](10-5-greenfield-agent.qmd)
 - [10.6 Brownfield Example: Introducing an Agent into an Existing System](10-6-brownfield-agent.qmd)
+
+### Chapter 11 sections
+
+- [11.1 Workflows Versus Agents](11-1-workflows-versus-agents.qmd)
+- [11.2 Task Decomposition, Orchestration, and Execution Control](11-2-task-decomposition-orchestration.qmd)
+- [11.3 Human Approval, Feedback Loops, and Guardrails](11-3-approval-feedback-guardrails.qmd)
+- [11.4 Agentic Software Development Workflows](11-4-agentic-development-workflows.qmd)
+- [11.5 Introduction to the Model Context Protocol (MCP)](11-5-introduction-mcp.qmd)
+- [11.6 MCP Servers, Tools, and Development Environments](11-6-mcp-servers-tools.qmd)
 
 ### Chapter 12 sections
 

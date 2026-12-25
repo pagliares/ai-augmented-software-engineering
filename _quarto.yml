@@ -133,6 +133,14 @@ website:
             - book/10-4-agent-architectures.qmd
             - book/10-5-greenfield-agent.qmd
             - book/10-6-brownfield-agent.qmd
+        - section: "Chapter 11 · Agentic Workflows, Human Oversight, and MCP"
+          contents:
+            - book/11-1-workflows-versus-agents.qmd
+            - book/11-2-task-decomposition-orchestration.qmd
+            - book/11-3-approval-feedback-guardrails.qmd
+            - book/11-4-agentic-development-workflows.qmd
+            - book/11-5-introduction-mcp.qmd
+            - book/11-6-mcp-servers-tools.qmd
         - section: "Chapter 12 · Building AI-Augmented Applications"
           contents:
             - book/12-1-llm-apis.qmd
