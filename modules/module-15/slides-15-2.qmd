@@ -1,0 +1,1006 @@
+---
+pagetitle: "Module 15 · Lesson 15.2 · Privacy, Copyright, Licensing, and Intellectual Property"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-15-2.pdf) · [Course website](../../index.html)
+:::
+
+
+## Privacy, Copyright,<br>Licensing, and<br>Intellectual Property {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-15-2/pointing-colleague.jpg){alt="Person pointing at the monitor of a colleague"}
+:::
+
+"Can I do it?" and "may I do it?" are different questions.
+
+## Four Questions {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-15-2/question-marks.jpg){alt="Four question marks made of glass"}
+:::
+
+::::: {.steps}
+
+::: {.item}
+### Privacy
+May this information be used here?
+:::
+
+::: {.item}
+### Copyright
+May this material be copied or adapted?
+:::
+
+::: {.item}
+### License
+Under which conditions?
+:::
+
+::: {.item}
+### Ownership
+Who has rights over the result?
+:::
+:::::
+
+::: {.warn}
+The answer to one does not answer the others. A public photo may be protected. A free library may require its notice. And our own code may belong to our employer.
+:::
+
+This lesson helps to recognize a problem. It does **not** replace a lawyer.
+
+## What Do We Send? {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-15-2/flying-documents.jpg){alt="Documents entering a laptop"}
+:::
+
+::::: {.cards .two}
+
+::: {.card}
+### Code
+Ours, or of the client?
+:::
+
+::: {.card}
+### Logs
+With the e-mail of whom?
+:::
+
+::: {.card}
+### Database
+Real, or invented?
+:::
+
+::: {.card}
+### Images
+Who made them?
+:::
+
+::: {.card}
+### Documents
+Confidential?
+:::
+
+::: {.card}
+### Texts
+Copied from where?
+:::
+:::::
+
+::: {.info}
+Each file that enters the request brings its owner, its people, and its conditions.
+:::
+
+## Private or Confidential? {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Privacy
+About **people**. The name of a guest, the address of a customer, the illness of an employee
+:::
+
+::: {.card}
+### Confidentiality
+About what should **not be revealed**. The price that we pay to a supplier, a defect without correction
+:::
+:::::
+
+| | Personal | Not personal |
+|---|---|---|
+| **Confidential** | The complaint of a customer | The plan for next year |
+| **Public** | The name of the author of a book | The documentation of a library |
+
+::: {.note}
+The first is a matter of law, and the second is usually a matter of contract. "It has no personal data" does not mean "you can send it".
+:::
+
+## The LGPD Does Not Change {.dense}
+
+The Brazilian General Data Protection Law has ten principles. None of them says "except with AI".
+
+::::: {.cards .three}
+
+::: {.card}
+### Purpose
+Why do we need it?
+:::
+
+::: {.card}
+### Adequacy
+Does the use match what we told the person?
+:::
+
+::: {.card}
+### **Necessity**
+Is it the minimum?
+:::
+
+::: {.card}
+### Transparency
+Does the person know?
+:::
+
+::: {.card}
+### Security
+Who can access it?
+:::
+
+::: {.card}
+### Accountability
+Can we demonstrate it?
+:::
+:::::
+
+(The other four: free access, quality, prevention, and non-discrimination. Law 13.709/2018, article 6.)
+
+::: {.info}
+The guest gave the address to stay in the hostel. "To test a prompt" is another purpose.
+:::
+
+## The Minimum {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-15-2/thinking-developer.jpg){alt="Thoughtful person in front of a monitor"}
+:::
+
+Before sending, in this order:
+
+::::: {.steps}
+
+::: {.item}
+### Does the task need this data?
+:::
+
+::: {.item}
+### Is an excerpt enough?
+:::
+
+::: {.item}
+### Do invented data solve it?
+:::
+
+::: {.item}
+### Is this tool authorized for it?
+:::
+:::::
+
+::: {.success}
+To correct a form, the guest can be called "Maria Test". The defect does not know the difference.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>We Removed the Names {.dense}
+
+The test data of the hostel has 23 guests, all invented. We removed fields and counted how many people were still **unique** in the table.
+
+| What remained | Unique people |
+|---|:-:|
+| Everything except the name | 23 of 23. The e-mail contains the name |
+| Address and state | **23 of 23** |
+| Only the state | 4 of 23 |
+
+::: {.warn}
+Without name, e-mail, and telephone, each guest continued to be a different line. Whoever knows an address finds the person.
+:::
+
+::: {.note}
+Removing the name is not anonymizing. For the LGPD, data is anonymous when the person cannot be identified again with reasonable effort.
+:::
+
+## [BLUEVELVET]{.tag}<br>Analyzing Complaints {.dense}
+
+> "I am Ana Souza, order 4471, card ending in 8810. The record arrived scratched, for the second time."
+
+::::::: {.split}
+
+:::::: {.item}
+
+### What the Task Needs
+
+> "The record arrived scratched, for the second time."
+
+::::::
+
+:::::: {.item}
+
+### What It Does Not Need
+
+::::: {.arrows}
+
+::: {.item}
+### The name
+:::
+
+::: {.item}
+### The number of the order
+:::
+
+::: {.item}
+### The card
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+The request is "group the complaints by subject". The subject is in one sentence. A program can remove the rest **before** the model, and some cases escape, because people write names in unexpected places.
+:::
+
+## Before Choosing a Service {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### What does it send?
+Only the question, or the whole file?
+:::
+
+::: {.card}
+### Where does it go?
+To which country?
+:::
+
+::: {.card}
+### How long does it stay?
+And can we delete it?
+:::
+
+::: {.card}
+### Does it train a model?
+By default?
+:::
+
+::: {.card}
+### Who can read it?
+Inside the company?
+:::
+
+::: {.card}
+### What does the contract say?
+And not the advertisement
+:::
+:::::
+
+::: {.warn}
+The free version and the one for companies, **from the same provider**, may have different answers. The authorization is for a product and a plan, and not for a brand.
+:::
+
+## And if the Model Is Local? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-15-2/server-rack.jpg){alt="Rack of servers in a dark room"}
+:::
+
+The data does not go to a provider. And it can still leak through:
+
+::::: {.arrows}
+
+::: {.item}
+### The history of the conversations
+:::
+
+::: {.item}
+### The logs and the backups
+:::
+
+::: {.item}
+### A computer used by several people
+:::
+
+::: {.item}
+### A port open to the network
+:::
+
+::: {.item}
+### A tool that sends it outside
+:::
+:::::
+
+::: {.note}
+Module 13 showed how to run one. It answers "where does it go?". The other questions of the LGPD are still there.
+:::
+
+## What Is Copyright? {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### It protects
+The **expression**: this code, this text, this photo, this melody
+:::
+
+::: {.card}
+### It does not protect
+The **idea**: selling records on the internet, ordering a list, a login page
+:::
+:::::
+
+::: {.info}
+In Brazil, a program is protected like a literary work, for 50 years, **without registration** (Law 9.609/1998). "It has no notice" does not mean "it has no owner".
+:::
+
+::: {.warn}
+Code on GitHub without a license is **not** free to use. You can read it. To copy it, you need permission.
+:::
+
+## What Enters {.dense}
+
+You want the assistant to imitate a page, and you paste its source code.
+
+::::: {.cards .two}
+
+::: {.card}
+### Can you see it?
+Yes. It is on the internet
+:::
+
+::: {.card}
+### May you copy it?
+It depends on the license or on the author
+:::
+
+::: {.card}
+### May you send it?
+It depends on the same, and also on the contract
+:::
+
+::: {.card}
+### May you use the result?
+If it is close to the original, the problem came along
+:::
+:::::
+
+::: {.danger}
+A model does not "wash" the code. If a protected excerpt enters and an almost identical one leaves, there was a copy.
+:::
+
+## What Comes Out {.dense}
+
+Most of the generated code does not reproduce any specific project. Some does.
+
+::::: {.cards .two}
+
+::: {.card}
+### Rare
+GitHub reports matches with public code in less than 1% of the suggestions in the line
+:::
+
+::: {.card}
+### And not zero
+The famous excerpts are the ones most repeated in the training
+:::
+:::::
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Little Risk
+
+A loop, a `getter`, the usual configuration
+
+::::::
+
+:::::: {.item}
+
+### Stop and Look
+
+Fifty specific lines, comments in another style, the name of an author
+
+::::::
+
+:::::::
+
+::: {.note}
+Some tools show the origin when they find a match, or block the suggestion. See whether this option is turned on in yours.
+:::
+
+## What Have the Courts Decided? {.dense}
+
+A group of programmers sued GitHub, Microsoft, and OpenAI because of Copilot.
+
+::::: {.cards .two}
+
+::: {.card}
+### September 2026
+An appeals court in the United States rejected one of the arguments: that Copilot **removed** the notices of authorship
+:::
+
+::: {.card}
+### Not decided
+Whether a very similar output violates copyright, and whether training with this code is allowed
+:::
+:::::
+
+::: {.warn}
+"The companies won" and "the programmers won" are both wrong summaries. Read what was asked and what was answered.
+:::
+
+(*Doe v. GitHub*, Ninth Circuit, September 16, 2026. Situation in December 2026.)
+
+## Who Is the Author? {.dense}
+
+| | What is known |
+|---|---|
+| **Brazil** | "The author is the **natural person** who creates" the work (Law 9.610, article 11). There is no specific rule for AI |
+| **United States** | Human authorship is required. For the Copyright Office, instructions alone are not enough, with the current technology |
+
+: {tbl-colwidths="[20,80]"}
+
+In March 2026, the Supreme Court of the United States did not accept a case about an image made by a machine alone, and the previous decision remained.
+
+::: {.info}
+A tool cannot be the author. And a text that you only requested may not have **any** owner. In this case, you cannot prevent others from copying it.
+:::
+
+## What Is Your Part? {.dense}
+
+::::: {.cards .three-two}
+
+::: {.card}
+### You brought the material
+A sketch, a text, a code
+:::
+
+::: {.card}
+### You chose
+Among many, and combined
+:::
+
+::: {.card}
+### You changed
+Substantially
+:::
+
+::: {.card}
+### You added
+AI wrote a part of something larger
+:::
+
+::: {.card}
+### You decided
+The structure and the expression
+:::
+:::::
+
+::: {.note}
+They are signs, and not a formula. It helps to have the **history**: the versions in Git show what came from the tool and what you did next.
+:::
+
+## Who Is the Owner? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-15-2/terms-paper.jpg){alt="Paper with terms and a pen on a wooden table"}
+:::
+
+Author and owner may be different.
+
+::::: {.arrows}
+
+::: {.item}
+### **Employees and contracts:** the rights belong to whoever hired, unless otherwise agreed
+:::
+
+::: {.item}
+### **Interns and scholarship holders:** the same rule
+:::
+
+::: {.item}
+### **On your own time,** with your own resources, outside the contract: yours
+:::
+:::::
+
+(Law 9.609/1998, article 4.)
+
+::: {.warn}
+The project of the internship is probably not yours to publish, or to paste into a personal account of an assistant.
+:::
+
+## What Do the Terms Say? {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### "The output is yours"
+Between you and the provider
+:::
+
+::: {.card}
+### What it does not say
+That nobody else has rights over it
+:::
+
+::: {.card}
+### "You are responsible for the use"
+Almost all of them say this
+:::
+
+::: {.card}
+### "We protect you from lawsuits"
+In some paid plans, and with conditions
+:::
+:::::
+
+::: {.info}
+A provider can give you what belongs to it. It cannot give you what belongs to **another person**.
+:::
+
+## Licenses in One Slide {.dense}
+
+| Family | Examples | In general |
+|---|---|---|
+| Permissive | MIT, Apache 2.0, BSD | Use, change, sell. **Keep the notice** |
+| Weak copyleft | LGPL, MPL | The changes in the library itself remain open |
+| Strong copyleft | GPL, AGPL | What you distribute with it follows the same license |
+| None | | You have no permission |
+
+: {tbl-colwidths="[20,24,56]"}
+
+::: {.note}
+"In general" is not a contract. The obligations depend on the license, on the version, and on how you use and distribute it.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>78 Libraries, Which Licenses? {.dense .tight}
+
+We read the license declared by each library of the front end.
+
+| Declared license | Libraries |
+|---|:-:|
+| Apache 2.0 | 62 |
+| Only LGPL | 2 (Hibernate) |
+| Others, or a choice between several | 13 |
+| **None declared** in the file of the package | 1 |
+
+::::: {.cards .two}
+
+::: {.card}
+### The two are not a problem by themselves
+They ask for a reading before distributing
+:::
+
+::: {.card}
+### The one without a license is a question
+The answer is in the site of the project
+:::
+:::::
+
+::: {.success}
+Two seconds of a program. An assistant asked "which licenses do we use?" may answer from memory.
+:::
+
+## Where Did This Code Come From? {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-15-2/code-monitor.jpg){alt="Monitor with code on a blue background"}
+:::
+
+Before accepting an important excerpt:
+
+::::: {.arrows}
+
+::: {.item}
+### Did I paste code of someone else into the request?
+:::
+
+::: {.item}
+### Does it look too specific?
+:::
+
+::: {.item}
+### Did the tool show a source?
+:::
+
+::: {.item}
+### Is there a notice, or a name?
+:::
+
+::: {.item}
+### Can I explain it, line by line?
+:::
+:::::
+
+::: {.note}
+This is the **provenance**: where an artifact came from, and which obligations came along.
+:::
+
+## The Cleaning That Went Too Far {.dense}
+
+> Remove the unnecessary comments from this file.
+
+```{.java code-line-numbers="false"}
+/*
+ * Copyright (c) 2019 Example Authors
+ * Licensed under the Apache License, Version 2.0
+ */
+```
+
+::: {.danger}
+For a tool that cleans, this is a comment. For the license, it is a **condition** of use. The MIT and Apache licenses ask for the notice to be kept.
+:::
+
+::: {.success}
+Write it in the instructions of the project, "never change the headers of license", and create a test that looks for them. The test is what guarantees.
+:::
+
+## Open Weights, Open Source {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Open weights
+You can download the model and execute it
+:::
+
+::: {.card}
+### Open source AI
+You can use, study, modify, and share it, with the code, the parameters, and enough **information about the data**
+:::
+:::::
+
+Before using a model in a product:
+
+::::: {.cards .three}
+
+::: {.card}
+### Is commercial use allowed?
+:::
+
+::: {.card}
+### Is there a limit of size or of users?
+:::
+
+::: {.card}
+### Can I train another one with it?
+:::
+:::::
+
+::: {.warn}
+The license of the model says nothing about the data with which it was trained. These are two questions.
+:::
+
+(Definition by the Open Source Initiative, version 1.0. Module 13 looks at the models.)
+
+## Beyond Copyright {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-15-2/brand-objects.jpg){alt="Cards with symbols of registered trademarks"}
+:::
+
+> "Create a cover in the style of a famous label, with a singer who looks like..."
+
+::::: {.cards}
+
+::: {.card}
+### Trademark
+The logo, the name of the label
+:::
+
+::: {.card}
+### Image and voice
+Of a real person
+:::
+
+::: {.card}
+### Deception
+"Recommended by", when nobody recommended it
+:::
+:::::
+
+::: {.danger}
+The image may be new, and the face continues to belong to somebody.
+:::
+
+## [BLUEVELVET]{.tag}<br>Before Publishing {.dense}
+
+| Generated | What to verify |
+|---|---|
+| Description of a record | Is it copied from a site of reviews? Are the musicians real? |
+| Image for a promotion | Does it show a cover, a logo, or a face? |
+| Recommendation | Does the customer know that it is automatic? |
+| Text for the site | Does it promise something that the store does not do? |
+
+::: {.info}
+The cover of the record is a work of someone. Selling the record and reproducing the cover are different permissions, and the second one existed before AI.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>"Copy This Login" {.dense .tight}
+
+An assistant proposes a complete authentication module, ready.
+
+::::: {.steps}
+
+::: {.item}
+### Where did it come from?
+Does it reproduce a known project?
+:::
+
+::: {.item}
+### What does it bring?
+New libraries, with which licenses?
+:::
+
+::: {.item}
+### Is it compatible?
+The course repository uses the MIT license
+:::
+
+::: {.item}
+### Is it secure?
+The questions of the previous lesson
+:::
+
+::: {.item}
+### Do we need it?
+The hostel already has a login
+:::
+:::::
+
+::: {.note}
+The last question eliminates the other four.
+:::
+
+## What to Record {.dense}
+
+| Field | Example |
+|---|---|
+| Artifact | `review-moderation`, 180 lines |
+| Tool | Coding assistant, with version and date |
+| We gave | The requirement, and our class `Review`. No customer data |
+| Changed by | Bruno (rules, messages, tests) |
+| Libraries | None added |
+| Licenses | Checked, December 10 |
+| Approved by | Ana |
+
+: {tbl-colwidths="[22,78]"}
+
+::: {.success}
+Two minutes on the day. Impossible to reconstruct one year later.
+:::
+
+Not for each line. For what will be distributed, or for what is large and specific.
+
+## The Rules of the Team {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Which tools
+And in which plan
+:::
+
+::: {.card}
+### Which data
+Green, yellow, red
+:::
+
+::: {.card}
+### What needs review
+And by whom
+:::
+
+::: {.card}
+### What we declare
+To the client, to the user
+:::
+
+::: {.card}
+### What we record
+And where
+:::
+
+::: {.card}
+### Whom to ask
+When in doubt
+:::
+:::::
+
+::: {.info}
+Without rules, each person decides alone, on a Friday, with a delivery waiting. It is not a question of character. It is a question of organization.
+:::
+
+## A Traffic Light for Data {.dense}
+
+| | Examples | Use in an external tool |
+|---|---|---|
+| **Green** | Public documentation, invented data | Yes |
+| **Yellow** | Our code, internal documents | Only in the authorized tool |
+| **Red** | Personal data, passwords, secrets of the client | No, except with a specific decision |
+
+::: {.note}
+An example, to be adapted. What matters is that it fits in one screen, and that a new person understands it on the first day.
+:::
+
+## When to Call a Lawyer {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-15-2/legal-meeting.jpg){alt="Two people analyzing papers at a table"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Sensitive data, such as health or biometrics
+:::
+
+::: {.item}
+### A license that nobody understands
+:::
+
+::: {.item}
+### An output that looks like a known work
+:::
+
+::: {.item}
+### A client asks who the owner is
+:::
+
+::: {.item}
+### A sale in another country
+:::
+
+::: {.item}
+### A letter arrived
+:::
+:::::
+
+::: {.success}
+Your part is to notice, to stop, and to bring the facts: what was used, when, and from where. The record of the previous slide is what the lawyer will ask for.
+:::
+
+## The Law Is Changing {.dense}
+
+| | In December 2026 |
+|---|---|
+| **LGPD** | In force. It applies to AI with personal data |
+| **Bill 2338/2023** | Not approved. The vote in the Chamber was postponed to February 2027 |
+| **European Union** | A person must know when they are talking with an AI, since August 2026. Obligations for high-risk systems were postponed |
+
+: {tbl-colwidths="[24,76]"}
+
+::: {.warn}
+This slide has an expiration date. Before using it, look for the current situation.
+:::
+
+A law of another place may apply to you, if your **customers** are there.
+
+## Common Mistakes {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### "It is on the internet"
+It has an owner
+:::
+
+::: {.card}
+### "I removed the name"
+The address stayed
+:::
+
+::: {.card}
+### "The AI made it"
+You published it
+:::
+
+::: {.card}
+### "It is open"
+Under which license?
+:::
+
+::: {.card}
+### "The terms say it is mine"
+Between you and them
+:::
+
+::: {.card}
+### "It is for a class"
+The data of the guest does not know that
+:::
+:::::
+
+## Key Takeaways {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-15-2/team-laptops.jpg){alt="Three people with laptops around a table"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Privacy, copyright, license, and ownership are four questions
+:::
+
+::: {.item}
+### Send the minimum, and invent the rest
+:::
+
+::: {.item}
+### Removing the name is not anonymizing
+:::
+
+::: {.item}
+### Code without a license is not free code
+:::
+
+::: {.item}
+### Record the origin on the day
+:::
+:::::
+
+::: {.info}
+Next: these decisions cannot depend on each person. Governance, ethics, and professional practice.
+:::
+
+## Open Floor<br>Discussion {.dense}
+
+::::: {.cards .two}
+
+::: {.card .outline}
+### Complaints
+What does the store lose if the names are removed before the analysis?
+:::
+
+::: {.card .outline}
+### Similar
+The generated function is identical to one of a known library. What do you do in the next ten minutes?
+:::
+
+::: {.card .outline}
+### Yours
+Who owns the project of this course? And the one of your internship?
+:::
+
+::: {.card .outline}
+### Open
+Why may a model be open for download, and not be open source?
+:::
+:::::

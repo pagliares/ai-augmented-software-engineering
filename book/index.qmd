@@ -33,7 +33,7 @@ The contents show the status of each chapter:
 | 12 | Building AI-Augmented Applications | [In progress]{.status .status-draft} |
 | 13 | Local and Open Models | [Coming soon]{.status .status-soon} |
 | 14 | AI-Assisted DevOps, Software Delivery, and Operational Reliability | [Coming soon]{.status .status-soon} |
-| 15 | Responsible AI-Augmented Software Engineering and Future Trends | [Coming soon]{.status .status-soon} |
+| 15 | Responsible AI-Augmented Software Engineering and Future Trends | [In progress]{.status .status-draft} |
 
 : {tbl-colwidths="[12,64,24]"}
 
@@ -138,3 +138,10 @@ The contents show the status of each chapter:
 - [12.4 Integration Patterns, Reliability, and Observability](12-4-integration-reliability-observability.qmd)
 - [12.5 AI-Assisted UI/UX Design and Rapid Prototyping](12-5-ui-ux-prototyping.qmd)
 - [12.6 Generating and Evaluating Front-End Applications with AI](12-6-generated-front-ends.qmd)
+
+### Chapter 15 sections
+
+- [15.1 Security Risks of AI-Augmented Development](15-1-security-risks.qmd)
+- [15.2 Privacy, Copyright, Licensing, and Intellectual Property](15-2-privacy-copyright-licensing.qmd)
+- [15.3 Governance, Ethics, and Responsible Professional Practice](15-3-governance-ethics.qmd)
+- [15.4 The Future of Software Engineering Work and Education](15-4-future-work-education.qmd)

@@ -1,0 +1,1056 @@
+---
+pagetitle: "Module 15 · Lesson 15.4 · The Future of Software Engineering Work and Education"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-15-4.pdf) · [Course website](../../index.html)
+:::
+
+
+## The Future of<br>Software Engineering<br>Work and Education {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-15-4/hologram-talk.jpg){alt="Two people talking in front of monitors"}
+:::
+
+What is changing, what remains, and what we do not know.
+
+## How to Talk About the Future {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Measured
+"In this study, with these people, this happened"
+:::
+
+::: {.card}
+### Probable
+"If this continues..."
+:::
+
+::: {.card}
+### Opinion
+"In five years, everyone will..."
+:::
+:::::
+
+::: {.warn}
+The three usually come in the same voice. Separate them, also in **this** lesson.
+:::
+
+::: {.note}
+This course was written in 2026, for classes from 2028 on. Some slides will be old when you see them. Finding out which ones is a good exercise.
+:::
+
+## Almost Everyone Uses It {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-15-4/night-developer.jpg){alt="Person working at night with several monitors"}
+:::
+
+The survey of Stack Overflow, with developers of many countries:
+
+::::: {.cards}
+
+::: {.card}
+### 2025
+84% used AI, or intended to use it. Among professionals, half used it **every day**
+:::
+
+::: {.card}
+### 2026
+Only 17% said that they do not use any AI tool
+:::
+:::::
+
+::: {.info}
+"Do you use it?" stopped being an interesting question. "For what, and how do you verify?" took its place.
+:::
+
+(More than 30,000 answers in each year. Those who answer are not a sample of all developers.)
+
+## And Do They Trust It? {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### 2025
+46% did not trust the accuracy of the answers, and 33% trusted
+:::
+
+::: {.card}
+### 2026
+48% trust **when they can easily verify**. Only 6.6% trust for important decisions
+:::
+:::::
+
+::: {.warn}
+The question changed from one year to the other, so we cannot say that the trust "went up" or "went down" by comparing these numbers.
+:::
+
+::: {.success}
+The most common answer of 2026 is a good summary of the course: to trust depends on being able to **verify**.
+:::
+
+## From the Line to the Task {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### Completes
+The line that you began
+:::
+
+::: {.item}
+### Generates
+A function
+:::
+
+::: {.item}
+### Talks
+About the code
+:::
+
+::: {.item}
+### Executes
+A task, with files and tests
+:::
+
+::: {.item}
+### Conducts
+A sequence of tasks
+:::
+:::::
+
+At each step, we ask for more with fewer words, and we have more to **review** at the end.
+
+::: {.note}
+Going down is not progress by itself. The same person uses all five in one day (Section 9.1).
+:::
+
+## Does the Work Move? {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Less Time
+
+::::: {.arrows}
+
+::: {.item}
+### Typing what we already know
+:::
+
+::: {.item}
+### The first version of a test
+:::
+
+::: {.item}
+### Looking for the syntax
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### More Time
+
+::::: {.arrows}
+
+::: {.item}
+### Saying what we want
+:::
+
+::: {.item}
+### Dividing the work
+:::
+
+::: {.item}
+### Choosing between alternatives
+:::
+
+::: {.item}
+### Reading and testing
+:::
+
+::: {.item}
+### Deciding what not to do
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+It is what many teams report, and it depends on the project. The column on the right is not new. It was always the difficult part, hidden behind the typing.
+:::
+
+## The Queue Changed Place {.dense}
+
+An invented team delivers 10 changes per week, and can review 12.
+
+| | Before | With AI |
+|---|:-:|:-:|
+| Changes written | 10 | 25 |
+| Capacity of review | 12 | 12 |
+| Delivered | 10 | **12** |
+| Waiting at the end of the week | 0 | **13** |
+
+::: {.warn}
+Writing 2.5 times faster delivered 20% more. In the second week, there will be 26 waiting, and somebody will suggest "reviewing faster".
+:::
+
+::: {.success}
+The gain is in improving the **narrowest** point: smaller changes, automatic checks, and fewer things that did not need to exist.
+:::
+
+## Why Learn to Program? {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### To verify
+If it does what we asked
+:::
+
+::: {.card}
+### To discover
+Why it failed
+:::
+
+::: {.card}
+### To notice
+What is missing
+:::
+
+::: {.card}
+### To choose
+Between two that work
+:::
+
+::: {.card}
+### To change
+What nobody understands
+:::
+
+::: {.card}
+### To answer
+For the result
+:::
+:::::
+
+::: {.danger}
+In 15.1, the hostel had a line that turned off a protection. The system worked. Only someone who **reads** code would ask about it.
+:::
+
+## The Engineer as Conductor {.dense}
+
+::::: {.process}
+
+::: {.item}
+### Defines
+The objective and the limits
+:::
+
+::: {.item}
+### Divides
+In verifiable parts
+:::
+
+::: {.item}
+### Delegates
+To people, agents, programs
+:::
+
+::: {.item}
+### Verifies
+With evidence
+:::
+
+::: {.item}
+### Corrects
+The direction
+:::
+:::::
+
+::: {.note}
+The image is good and has a trap. A conductor does not play all the instruments during the concert. But they **hear** a wrong note among eighty musicians, and this was learned by playing.
+:::
+
+## The Request Is Worth More {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### "Create a page of reviews"
+A hundred different systems satisfy it. The AI will choose one
+:::
+
+::: {.card}
+### Rules, limits, and criteria
+Few systems satisfy it, and we can verify which
+:::
+:::::
+
+::: {.info}
+When writing the code is cheap, the mistakes in **what to write** are the expensive ones. Modules 3 and 4 will probably become old more slowly than Module 6.
+:::
+
+## The Test as an Agreement {.dense}
+
+```{.java code-line-numbers="false"}
+@Test
+void receptionistCannotRegisterGuest() { ... }
+```
+
+::::: {.cards .two}
+
+::: {.card}
+### For a person
+It explains the rule
+:::
+
+::: {.card}
+### For an agent
+It is a limit that does not depend on interpretation
+:::
+:::::
+
+::: {.warn}
+If the same agent writes the code **and** changes the test to pass, the agreement has only one side. Protect the tests that represent rules.
+:::
+
+## Architecture Still Asks {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### What do we give up?
+:::
+
+::: {.card}
+### Who owns this data?
+:::
+
+::: {.card}
+### What happens if it stops?
+:::
+
+::: {.card}
+### What will change first?
+:::
+
+::: {.card}
+### Who will operate it at 3 a.m.?
+:::
+
+::: {.card}
+### What can we afford?
+:::
+:::::
+
+An agent produces a good component in ten minutes. A hundred good components are not a system.
+
+::: {.info}
+The answers depend on people, money, and history that are not in the repository.
+:::
+
+## Most Systems Already Exist {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Of someone
+Who already left
+:::
+
+::: {.card}
+### With rules
+That nobody wrote
+:::
+
+::: {.card}
+### With users
+Who depend on a strange behavior
+:::
+
+::: {.card}
+### With fear
+Of touching it
+:::
+:::::
+
+::: {.success}
+Exploring this is one of the best uses of AI: it reads without getting tired. And confirming what it says is where the experience counts, because a wrong explanation of old code is **very** convincing.
+:::
+
+::: {.note}
+It is why half of this course happened inside a hostel.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>"Modernize the System" {.dense}
+
+An agent can receive this order, and begin. Before that, somebody needs to decide:
+
+| Question | What we saw in the course |
+|---|---|
+| What must not change? | Only the administrator registers guests (4.6) |
+| Which tests show this? | The characterization tests (8.6) |
+| In which order? | The limit of time in the calls (12.4), the disabled protection (15.1) |
+| Who approves each step? | A person, with a small change (11.3) |
+
+::: {.info}
+The four answers fit in one page. Writing them is the work.
+:::
+
+## [BLUEVELVET]{.tag}<br>And the New Store? {.dense}
+
+::::: {.process}
+
+::: {.item}
+### Objective
+People
+:::
+
+::: {.item}
+### Requirements
+People, with AI
+:::
+
+::: {.item}
+### Structure
+People choose, AI compares
+:::
+
+::: {.item}
+### Implementation
+Agents, in small parts
+:::
+
+::: {.item}
+### Evidence
+Programs and people
+:::
+:::::
+
+Nothing here depends on a future technology. You did it in this semester, in a small size.
+
+::: {.warn}
+What depends on you is the first box. No tool will ask whether the store **should** exist.
+:::
+
+## Faster? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-15-4/doubtful-reader.jpg){alt="Thoughtful person in front of a laptop with charts"}
+:::
+
+Experienced developers, in projects that they knew well, with the tools of **early 2025**:
+
+::::: {.cards}
+
+::: {.card}
+### They expected
+24% faster
+:::
+
+::: {.card}
+### They believed afterwards
+20% faster
+:::
+
+::: {.card}
+### The clock
+19% **slower**
+:::
+:::::
+
+::: {.info}
+In a repetition with newer tools, the estimates pointed to a gain, with an uncertainty that includes zero. The authors believe that the tools improved.
+:::
+
+(METR, 2025 and 2026. Section 9.4.)
+
+## An Amplifier {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Good practices + AI
+Tests, small changes, review: more deliveries, with control
+:::
+
+::: {.card}
+### Weak practices + AI
+The same problems, arriving sooner
+:::
+:::::
+
+::: {.note}
+It is the image of the DORA report of 2025, with almost 5,000 participants. It shows what appears together, and not what causes what.
+:::
+
+::: {.success}
+Good news for students: what amplifies the result is what you can **learn**, and it does not expire with the version of a tool.
+:::
+
+## And the Jobs? {.dense}
+
+Data of the payroll of millions of workers in the United States, up to June 2026:
+
+::::: {.cards .two}
+
+::: {.card}
+### In general
+The authors do not see a wide loss of jobs because of AI
+:::
+
+::: {.card}
+### From 22 to 25 years old, in the most exposed occupations
+Employment is about **19% below** what would be expected. For the experienced, there is no similar difference
+:::
+:::::
+
+::: {.warn}
+The authors say that it is a description, and **not** a proof of the cause. The difference comes mainly from fewer hirings, and appears where AI replaces tasks more than where it helps.
+:::
+
+(Brynjolfsson, Chandar, and Chen, Stanford, update of August 2026. It is one country.)
+
+## What to Do with This Information? {.dense}
+
+Not panic, and not ignore it.
+
+::::: {.cards .three}
+
+::: {.card}
+### Show how you think
+And not only what you delivered
+:::
+
+::: {.card}
+### Go beyond the first version
+Test, correct, maintain
+:::
+
+::: {.card}
+### Know an area
+Health, agriculture, music
+:::
+
+::: {.card}
+### Read code of others
+It is what a team does all day
+:::
+
+::: {.card}
+### Work with people
+Ask, explain, disagree
+:::
+
+::: {.card}
+### Use AI with evidence
+And tell how you verified
+:::
+:::::
+
+::: {.info}
+For companies, there is also a question: if nobody hires beginners, where will the experienced people of 2035 come from?
+:::
+
+## What Can We Stop Knowing? {.dense}
+
+We already delegated: memory to the compiler, syntax to the editor, search to the search engine. Almost nobody regrets it.
+
+::::: {.cards .two}
+
+::: {.card}
+### It can go
+What gives an **immediate** error when it is wrong
+:::
+
+::: {.card}
+### It must stay
+What we need in order to **notice** that it is wrong
+:::
+:::::
+
+> If the AI made a mistake here, would I notice?
+
+::: {.note}
+"No" is not a prohibition. It is an indication of what to study, or of whom to ask.
+:::
+
+## Losing the Skill {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### I accepted, and cannot explain
+:::
+
+::: {.card}
+### I ask about every error, before reading it
+:::
+
+::: {.card}
+### I cannot change it without the tool
+:::
+
+::: {.card}
+### I stopped opening the documentation
+:::
+
+::: {.card}
+### "It said so" became a reason
+:::
+
+::: {.card}
+### Without internet, I do not begin
+:::
+:::::
+
+::: {.warn}
+One of these on a bad day is normal. Several, every week, are a sign.
+:::
+
+::: {.success}
+The correction is small and regular: ten minutes alone before asking, and one task per week without AI.
+:::
+
+## Who Is in Command? {.dense}
+
+To have **agency** is to be able to:
+
+::::: {.cards .three}
+
+::: {.card}
+### Understand
+:::
+
+::: {.card}
+### Choose
+:::
+
+::: {.card}
+### Disagree
+:::
+
+::: {.card}
+### Change direction
+:::
+
+::: {.card}
+### Refuse
+:::
+
+::: {.card}
+### Do without
+:::
+:::::
+
+::: {.info}
+None of the six requires doing everything by hand. All of them require **being able to**.
+:::
+
+::: {.danger}
+Nobody takes the agency away in one day. It is given up in small and comfortable pieces.
+:::
+
+## The Two Wrong Schools {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### "AI is prohibited"
+It teaches for a work that no longer exists, and the students use it in secret
+:::
+
+::: {.card}
+### "Now we only teach AI"
+It teaches how to ask, without teaching how to judge the answer
+:::
+:::::
+
+::: {.success}
+Fundamentals **and** responsible use. The order also matters: the first one makes the second one possible.
+:::
+
+## What Remains in the Program {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-15-4/classroom.jpg){alt="Classroom with students at computers"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Programming, algorithms, data
+:::
+
+::: {.item}
+### Requirements, architecture, tests
+:::
+
+::: {.item}
+### Security, version control, maintenance
+:::
+:::::
+
+And what enters, in all of them:
+
+::::: {.arrows}
+
+::: {.item}
+### How models work, and fail
+:::
+
+::: {.item}
+### Context, agents, evaluation
+:::
+
+::: {.item}
+### Privacy, licenses, responsibility
+:::
+:::::
+
+::: {.note}
+It enters **inside** the subjects, and not instead of them.
+:::
+
+## An Assignment, Before and Now {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Weak
+"Create an application for a library"
+:::
+
+::: {.card}
+### Better
+"Generate it with AI. Find three errors. Show the test that proves each one. Correct them. Explain what you would not accept, and why"
+:::
+:::::
+
+::::: {.process}
+
+::: {.item}
+### Generate
+:::
+
+::: {.item}
+### Inspect
+:::
+
+::: {.item}
+### Test
+:::
+
+::: {.item}
+### Challenge
+:::
+
+::: {.item}
+### Justify
+:::
+:::::
+
+::: {.info}
+In the first, the grade is for the product, which took ten minutes. In the second, it is for the **judgment**.
+:::
+
+## How to Evaluate? {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### The decision
+Why this, and not the other?
+:::
+
+::: {.card}
+### The conversation
+Explain this line to me
+:::
+
+::: {.card}
+### The change
+Now the requirement is different
+:::
+
+::: {.card}
+### The defect
+There is an error here. Find it
+:::
+
+::: {.card}
+### The process
+The history, and not only the end
+:::
+
+::: {.card}
+### The exam
+In person, without a tool
+:::
+:::::
+
+::: {.note}
+In this course: two projects with evidence of the use of AI, a demonstration in which each one explains, and written exams. Now you know why.
+:::
+
+## Learning with AI {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Asks for the Answer
+
+```{.text code-line-numbers="false"}
+Write the method.
+```
+
+::::: {.arrows}
+
+::: {.item}
+### Ready in two minutes
+:::
+
+::: {.item}
+### Forgotten in two days
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### Asks for Help to Think
+
+```{.text code-line-numbers="false"}
+Do not write code.
+What is wrong with my idea?
+```
+
+::::: {.arrows}
+
+::: {.item}
+### Ready in ten
+:::
+
+::: {.item}
+### Useful in the next problem
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+In an experiment, students with an ordinary assistant had better grades in the practice and **17% lower** ones in the exam. With an assistant that gave hints, most of the loss disappeared (Section 9.4).
+:::
+
+## What Expires, What Remains {.dense}
+
+| Expires quickly | Lasts |
+|---|---|
+| The name of the best tool | How to compare two of them |
+| The command, the button, the file | What an agent may do alone |
+| The limit of the context | Which information the task needs |
+| The price | How to calculate whether it is worth it |
+| The current text of the law | To ask whose data this is |
+
+::: {.success}
+To learn a tool, one afternoon is enough. Choose it by a real problem, compare it with what you already use, and write down what you concluded. In six months, repeat.
+:::
+
+## What Probably Does Not Change {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### People do not know exactly what they want
+:::
+
+::: {.card}
+### There is never time for everything
+:::
+
+::: {.card}
+### Old systems continue to work
+:::
+
+::: {.card}
+### Two good qualities are in conflict
+:::
+
+::: {.card}
+### Teams need to understand each other
+:::
+
+::: {.card}
+### Somebody answers for the result
+:::
+:::::
+
+::: {.info}
+Each of these existed before AI, before the web, and before many programming languages. It is a reasonable bet.
+:::
+
+## Neither One nor the Other {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### "It will replace everyone"
+It has been announced for the next year for several years
+:::
+
+::: {.card}
+### "It is only one more tool"
+And half of the professionals began to use it every day in a few years
+:::
+:::::
+
+::: {.success}
+A question that can be answered: **in my work, which activity changed, which one remains, and which one appeared?**
+:::
+
+Answer it today, write the date, and read it in one year.
+
+## The Course in One Page {.dense .tight}
+
+| Modules | The sentence |
+|---|---|
+| 1 and 2 | The model writes what is probable, and not what is true |
+| 3 | Say the task, the context, the limits, and how you will verify |
+| 4 and 5 | A good text about the wrong problem is still wrong |
+| 6 | Small changes, which you can explain |
+| 7 and 8 | Without evidence, it is an opinion |
+| 9 | You can delegate the task, and not the responsibility |
+| 10 and 11 | The limits stay outside the model |
+| 12 and 13 | AI is a component: it fails, it costs, and it needs a plan B |
+| 14 | Publish little by little, and know how to return |
+| 15 | "Can we do it?" is not the last question |
+
+: {tbl-colwidths="[18,82]"}
+
+## Five Decisions {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-15-4/hologram-talk.jpg){alt="Two people talking in front of monitors"}
+:::
+
+The central skill may not be to make the AI produce code. It may be to decide:
+
+::::: {.steps}
+
+::: {.item}
+### What to delegate
+:::
+
+::: {.item}
+### What to keep under control
+:::
+
+::: {.item}
+### Which evidence is enough
+:::
+
+::: {.item}
+### When to refuse
+:::
+
+::: {.item}
+### When to stop and think
+:::
+:::::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### The use is general, and the trust depends on being able to verify
+:::
+
+::: {.item}
+### When writing is cheap, defining and reviewing are the expensive part
+:::
+
+::: {.item}
+### Productivity is measured, and not felt
+:::
+
+::: {.item}
+### Fundamentals are what allows us to judge an answer
+:::
+
+::: {.item}
+### Study to be able to refuse, and not only to be able to ask
+:::
+:::::
+
+::: {.success}
+AI should increase what engineers can do, without taking away their understanding, their agency, and their responsibility.
+:::
+
+## Open Floor<br>Discussion {.dense .tight}
+
+::::: {.cards .two}
+
+::: {.card .outline}
+### Today
+What do you do differently from the first week of this course?
+:::
+
+::: {.card .outline}
+### Alone
+Which skill do you want to keep, even if AI does it better?
+:::
+
+::: {.card .outline}
+### Beginner
+You coordinate a team in 2030. What do you ask of a person in the first month?
+:::
+
+::: {.card .outline}
+### Refusal
+Which use of AI in software would you refuse to develop?
+:::
+:::::
+
+::: {.info}
+Thank you for coming this far. The book continues to be written, and it accepts corrections: the repository is public.
+:::
