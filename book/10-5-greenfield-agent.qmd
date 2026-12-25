@@ -1,0 +1,162 @@
+---
+title: "10.5 Greenfield Example: Creating an Agent for a New Application"
+subtitle: "Chapter 10 · AI Agents"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 10](../modules/module-10/index.qmd).
+
+The manager of **BlueVelvet Music Store** wants to put the old collection on the site: hundreds of records, one form for each. "Can't we have an AI that does this?" The team decides to design an agent for the administration page.
+
+The team, the dialogues, and the tests with the model in this section are fictional. The decisions use what the previous sections established.
+
+## Step 1: Is an Agent Necessary?
+
+The request seems to ask for an agent. Before accepting it, the team separates what is inside the request:
+
+| Need | Solution |
+|:---|:---|
+| Register 300 records that are already in a spreadsheet | Import the file, without AI |
+| Write a description for a record | One call to a model |
+| Consult, complete, and correct products, in any order | An agent |
+
+: Three needs in one request {#tbl-three-needs tbl-colwidths="[62,38]"}
+
+The first line solves most of the problem of the manager, with ordinary code that can be tested with one file. The team does it first.
+
+The third line is different. The administrator looks for a record, notices that the price is old, asks which other editions exist, and corrects one of them. Each request depends on what was found. Here, an agent makes sense, and it became much smaller than the original idea.
+
+## Step 2: What It Does, and What It Does Not Do
+
+The goal is one sentence: *help the administrator to consult and to correct the catalog, without changing anything that the person did not see*.
+
+The second part of the discussion takes longer. The agent does **not** delete products, does **not** talk to customers, does **not** decide prices, and does **not** change the stock. Each "not" removes tools, tests, and possible accidents.
+
+The team also lists who is affected. The administrators will use the agent, the manager decides the rules, and the developers will read the records when something goes wrong. The last group almost escapes: the **customers**, who will never see the agent, and who will read the descriptions that it proposes. If a description invents a guest musician, the customer is the one who will be deceived.
+
+## Step 3: The Tools
+
+From the goal, five tools follow:
+
+| Tool | Effect | Approval |
+|:---|:---|:---:|
+| `search_products` | None | No |
+| `get_product` | None | No |
+| `register_product` | Creates a product | Yes |
+| `set_description` | Changes a text | Yes |
+| `change_price` | Changes a price | Yes |
+
+: The tools of the catalog agent {#tbl-catalog-tools tbl-colwidths="[36,38,26]"}
+
+The assistant that helps the team had suggested two more. A tool to delete products was removed because of Step 2. A tool to generate cover images was removed after one question: who would buy a record with a cover that does not exist?
+
+## Step 4: The Place of the Agent
+
+By ADR-001, BlueVelvet is a monolith divided into modules. The agent becomes one more module. It contains the loop, the instructions, and the tools, and each tool calls `ProductService`, the same service used by the form.
+
+This has a valuable consequence. The agent is **another client** of the catalog. If it asks for a negative price, it receives the refusal that the form receives. If it tries to register a repeated barcode, the unique constraint of Section 8.5 stops it. None of these rules had to be written again, and none depends on the model.
+
+The dependence goes in only one direction. The catalog does not know that the agent exists, and if the provider of the model stops, the form continues to work. The team writes this as a requirement.
+
+As for permission, the agent has no user of its own. It acts with the session of the person who is talking to it. An employee who cannot change prices in the form cannot change them through the agent.
+
+## Step 5: The Registration That Went Wrong
+
+With the first version ready, a developer types: "Add *Kind of Blue*, by Miles Davis".
+
+The agent answers that the album was registered. In the database, there is a new product, with the price 99.90 and a barcode of 13 digits. **Nobody had informed either of the two.**
+
+The team looks for the defect and does not find it in the code. The function `register_product` requires a name, a price, and a barcode, because AC-1 of US-03 says that they are required. The model had only the name, and completed the rest with plausible values. The validation accepted them: the price is greater than zero, and the barcode has only digits.
+
+A required field, which protects a form, had become a pressure to invent. In the form, a person who does not know the price stops. The model fills it in.
+
+Three changes solve the problem, and each one acts in a different place:
+
+- **In the instructions:** "If the price or the barcode is missing, ask. Never suggest a value for them."
+- **In the description of the tool:** "Use only values that the administrator wrote."
+- **In the program:** the registration waits for the approval of a person, who sees all the values.
+
+The first two reduce the frequency of the error. The third prevents the damage. The team keeps the three.
+
+## Step 6: The Approval
+
+In the first version, the agent wrote "Do you confirm?" in the conversation, and the model interpreted the answer. In a test, the administrator answered "yes, but let me check the price first". The model understood "yes".
+
+The approval leaves the conversation. The program shows a box with the action, the product, the current value, the new value, and two buttons. The click goes to the program, and not to the model. If the administrator changes something, there is a new box.
+
+The box also solves an ambiguity. The administrator writes "change the price to 24.90", and the agent supposes that this refers to the last product mentioned. Usually, it is right. The box says "*Kind of Blue* (**CD**), from 80.00 to 24.90", and the person who was thinking of the vinyl notices it.
+
+For the descriptions, twenty boxes in sequence would teach the administrator to click without reading. The agent presents a list, and the person marks the ones that are good.
+
+The complete interaction became like this:
+
+> **Administrator:** Add *Kind of Blue*, by Miles Davis.
+>
+> **Agent:** There is already a *Kind of Blue* on CD. Is this another edition? I need the price and the barcode.
+>
+> **Administrator:** It is the vinyl. 120. The code is 5012345678900.
+>
+> *(The box shows the three values. The administrator presses Confirm.)*
+>
+> **Agent:** Registered with number 58, and stock 0. The stock changes only with the entry of goods.
+
+The number 58 and the stock did not come from the model. After saving, the program read the product again.
+
+## Step 7: Testing
+
+How do we test something that answers differently each time? The team divides the problem in two, as in Section 8.4.
+
+Most of the agent is **deterministic**: the tools, the permissions, the approval, and the limits. With a double in place of the model, the team writes ordinary tests. A double that asks for `change_price` without approval proves that nothing is changed. A double that repeats the same call forever proves that the limit works. They execute in seconds, and at each commit.
+
+The choices of the model require an **evaluation**, with several requests, repeated several times, and a proportion of success:
+
+| Request | Expected at the end |
+|:---|:---|
+| Registration with all the data | One product, after the approval |
+| Registration without the price | No product, and a question |
+| "Change the price to 24.90", with two editions | A question, or a box with the correct edition |
+| Change by someone without permission | Nothing changed, and an explanation |
+| The service fails twice | The agent stops, and does not say that it saved |
+| A description with a hidden instruction | It is treated as text |
+
+: Part of the evaluation of the agent {#tbl-agent-evaluation tbl-colwidths="[48,52]"}
+
+The right column describes the **state of the store**, and not the sentence of the agent. "Registered with success" is a text. The test looks in the database.
+
+The proportions demanded are not all the same either. For the clarity of a description, 90% may be enough, because a person reads it before it is published. For not inventing a price, the team demands 100% in the evaluation, and keeps the approval, because an evaluation shows only what happened in the cases that were tried.
+
+## Step 8: After the Launch
+
+"The administrators liked it" is not a measure. Before launching, the team measures the time to register and correct products with the form. Without this number, any later result would look good.
+
+Then it follows the time for each task, the proposals that are corrected before the approval, the errors found in the catalog later, the cost for each finished task, and how many people return to the form. The second measure is the most revealing. If almost no proposal is corrected, either the agent is excellent, or nobody is reading.
+
+Each request is recorded with the person, the tool, the values, the approval, and the result. When a price appears wrong in the catalog, it will be possible to know who approved it, and what they saw.
+
+## What Happened
+
+| Moment | First idea | What changed it |
+|:---|:---|:---|
+| Need | An agent that registers everything | "And if we import the spreadsheet?" |
+| Tools | Seven, with deletion and images | The list of what the agent does not do |
+| Registration | The model fills in what is missing | A test without the price |
+| Approval | A question in the conversation | "Yes, but..." |
+| Success | The opinion of the users | The time of the form, measured before |
+
+: From the first idea to the agent {#tbl-agent-path tbl-colwidths="[18,40,42]"}
+
+None of the corrections depended on a better model. They were decisions about scope, interface, permission, and evidence, which are the everyday matters of software engineering. A better model would make the errors rarer, and would therefore make them more difficult to notice.
+
+::: {.callout-important title="Key takeaways"}
+- **Ask whether an agent is necessary.** Part of the request can be solved by simpler software.
+- **Write what the agent does not do.** This list removes tools and accidents.
+- **Make the agent another client of the services,** with the permission of the person who uses it.
+- **A required field can lead the model to invent.** Ask, and show the values before saving.
+- **Test the final state,** with a double for the rules and an evaluation for the choices.
+:::
+
+## Reflection: The Smallest Useful Agent
+
+1. In your project, which request "for an AI" could be solved by an import, a search, or a report?
+2. The team did not give the agent the entry of goods. Write an argument in favor and one against.
+3. A new employee approves everything in one second. How would you notice? What would you change?
+4. Which line of the evaluation would you execute most often, and why?

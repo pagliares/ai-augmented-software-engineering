@@ -1,0 +1,144 @@
+---
+title: "10.4 Agent Architectures: Reactive, Planning, Single-Agent, and Multi-Agent Systems"
+subtitle: "Chapter 10 · AI Agents"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 10](../modules/module-10/index.qmd).
+
+With a model, instructions, tools, and a loop, we have an agent. We have not yet decided how it works. Should it write a plan before acting, or discover the path while walking? Should it review its own work? Should there be one agent, or five?
+
+An **agent architecture** is the answer to these questions: how the decision, the action, and the verification are organized, and who controls them. As in Chapter 5, there are alternatives, each one with a cost, and the most sophisticated is rarely the best place to begin.
+
+## Reactive Agents
+
+A **reactive** agent receives something, decides once, and acts. There is no plan and no memory of what came before. The term comes from robotics, where it describes machines that respond directly to a stimulus.
+
+In BlueVelvet, a message arrives: "My order has not come yet". The model chooses one of three subjects, delivery, payment, or exchange, and the message goes to the right queue. It is fast and cheap, and easy to test: two hundred old messages, with the correct queue for each one, give a proportion of success.
+
+The reactive agent is a modest solution, and often a sufficient one. It is not enough when the right action depends on something that has to be discovered.
+
+## ReAct: Deciding One Step at a Time
+
+The word **ReAct** joins *reasoning* and *acting*. In the study that proposed it, the model alternated between thinking about the situation and executing an action, such as a search in an encyclopedia, whose result fed the next thought. In questions about facts, the possibility of consulting a source reduced invented information, compared with reasoning alone ([Yao et al., 2022](https://arxiv.org/abs/2210.03629)).
+
+The loop of Section 10.2 already works like this. Here, it investigates **Sparkling Waters**, with the question "Is the message for a guest that does not exist covered by a test?":
+
+| Step | Reasoning | Action | Observation |
+|:---:|:---|:---|:---|
+| 1 | Where is the message created? | Search for "not found with id" | Three places, in one controller |
+| 2 | Which one is used in the deletion? | Read the file | The third |
+| 3 | Is there a test? | Search in the tests | None |
+| 4 | I can answer | | |
+
+: An investigation with ReAct {#tbl-react tbl-colwidths="[8,34,30,28]"}
+
+The second step only makes sense because the first found three places. This is the strength of ReAct: it does not need to know the path. It is also its weakness. Nobody, including the agent, can say what it will do in ten steps, and an agent without a good observation may walk in circles.
+
+The reasoning that the model shows is useful for following the work. It should not be treated as proof of why the model acted. It is one more text that the model produced.
+
+## Planning First
+
+A **planning** agent writes the steps before executing them:
+
+```text
+Goal: refuse guests without a name.
+1. Add the validation to the back end
+2. Return 400 with the field
+3. Update the test that accepts guests without data
+4. Show the message in the form
+5. Run all the tests
+```
+
+The plan helps the agent not to lose the goal. Its main benefit is another: **a person can read it before anything is changed**. In two minutes, a developer who knows the hostel makes three observations. What happens to the guests who are already registered without a name? Between steps 2 and 4, the form will show an internal error. And step 4 cannot be verified by the tests that exist.
+
+Correcting a plan costs one sentence. Correcting twelve files costs an afternoon.
+
+The typical failure of this architecture is loyalty. The plan is a hypothesis, written before looking at the details. If the second step reveals that the hypothesis was wrong, the agent should change the plan and say so. In practice, the forms are combined: a plan for the whole, and ReAct inside each step.
+
+## Reflection, and What Makes It Work
+
+In **reflection**, the agent evaluates what it produced and tries to improve it. The idea is attractive, and the evidence asks for care.
+
+In one study, an agent received the result of tests, wrote down in words what had gone wrong, and tried again with these notes. In a known set of programming problems, it went from 80% to 91% of correct solutions. In another set of the same study, the result **fell**, from 80% to 77%. The authors explain: the agent wrote its own tests, and in that set they accepted wrong solutions more often ([Shinn et al., 2023](https://arxiv.org/abs/2303.11366)).
+
+Another group examined what happens without any external information, when the model is simply asked to review its answer. In tasks of reasoning, the result did not improve, and sometimes became worse ([Huang et al., 2023](https://arxiv.org/abs/2310.01798)).
+
+The two studies, with models of 2023, point in the same direction. "Review your answer" gives the model nothing that it did not have. "The test failed at line 42" does. **Reflection works when something from outside can disagree**: a compiler, a test, a rule, or a person. When you design this step, begin by choosing who will disagree.
+
+## Comparing the Forms
+
+| Form | Good for | Cost | Typical failure |
+|:---|:---|:---|:---|
+| Reactive | Simple and frequent tasks | One call | Does not see what is missing |
+| ReAct | Investigation | Grows with the steps | Goes around in circles |
+| Planning | Large tasks, with approval | The plan, and its corrections | Follows a wrong plan |
+| Reflection | Results that can be checked | Several attempts | Approves its own error |
+
+: Four forms of organizing an agent {#tbl-agent-forms tbl-colwidths="[16,32,26,26]"}
+
+The last column is perhaps the most useful. Every architecture fails, and choosing one is also choosing the kind of failure for which we will prepare.
+
+The approval by people enters at different points. With a plan, there is a natural moment: before the execution. With ReAct, nobody knows the next step, and so the approval must be in the tools.
+
+## When One Is Not Enough
+
+A **multi-agent system** has two or more agents, each one with its own context, instructions, and tools, that contribute to the same goal. The most common form has a **coordinator**, which divides the goal, delegates the parts, and joins the results. For the coordinator, each specialist is similar to a tool: it receives a request and returns an answer.
+
+The image of a team is irresistible: an analyst, an architect, a developer, a tester, and a reviewer. It is good for starting a conversation, and it deceives us in the details. People remember last week, ask in the corridor, and know different things. Five agents based on the same model share the same gaps. And telling one of them that it is "a senior tester with twenty years of experience" does not give it any experience.
+
+There are three better reasons to divide:
+
+- **Context.** The subjects are different, and each one fills the window. An agent reads the front end, and another reads the back end.
+- **Permission.** The agent that changes the code cannot change the tests that judge it, because it has no permission to write in that folder.
+- **Independence.** The parts can be done at the same time, or we want a review by someone who did not see the justifications of the author.
+
+If none of them applies, one agent will probably do better. It has an advantage that is easy to forget: everything that it learned is in one place.
+
+### Delegating
+
+What a specialist knows is what the request says. "Test the registration" leaves out which registration, by which criteria, and what should come back. A complete request looks like this:
+
+```text
+Write tests for POST /products.
+Source: the criteria of US-03. Do not read the implementation.
+Change only src/test.
+Return: the files, the result of the execution, and your doubts.
+```
+
+Anthropic described the difficulty in a system for research. With short requests, one agent investigated a crisis of 2021 while two others repeated each other's work about 2025 ([Anthropic, 2025](https://www.anthropic.com/engineering/multi-agent-research-system)). The quality of a coordinator is the quality of its requests.
+
+It also matters what circulates between the agents. At each summary, something is lost. It is better to exchange **files** than descriptions of files, and to record decisions where all can read them, as we do with ADRs.
+
+### Verifying Between the Parts
+
+When the agents work in sequence, an error in the first crosses the others and becomes more convincing. A wrong criterion generates a design, a code, and tests, all in agreement with each other and all wrong. For this reason, the best place for a person is after the criteria, and not only at the end.
+
+A reviewer agent helps, if it can disagree. An agent that receives the code with the explanation of the author tends to agree with it. One that receives the criteria and the task "find an input that violates one of them, and execute it" has to bring evidence. An analysis of more than 1,600 executions of seven multi-agent systems found verifiers that did only superficial checks, such as whether the code compiled. The authors attribute many failures to the organization of the system, and not to the capacity of each model ([Cemri et al., 2025](https://arxiv.org/abs/2503.13657)).
+
+When two agents disagree, avoid the vote. Agents with the same model tend to be wrong together. The requirements decide, or a test decides, or a person decides.
+
+## Does It Pay Off?
+
+The research system of Anthropic, with several agents, did 90% better than a single one in an internal evaluation. The same report informs that such systems use about 15 times the tokens of a chat, and that most programming tasks have fewer parts to do in parallel than research has.
+
+A larger study compared one agent with four multi-agent forms, in 260 configurations. The results went from an improvement of 81%, in a financial analysis that could be divided, to a loss of 70%, in a planning task in which each step depended on the previous one ([Kim et al., 2025](https://arxiv.org/abs/2512.08296), version of 2026). They are the extremes, and both are relative to a single agent.
+
+The question, therefore, is not how many agents are better. It is whether **this task divides**. A practical path follows from it: begin with one agent, measure where it fails, separate one responsibility for one of the three reasons, and measure again. If you cannot say what improved, return to one.
+
+None of this should be new to you. One responsibility for each part, few messages between them, and interfaces defined before the work are the criteria of cohesion and coupling of Chapter 5. Two classes that call each other at every line should be one class. Two agents that exchange messages at every step should be one agent.
+
+::: {.callout-important title="Key takeaways"}
+- **ReAct discovers the path, and planning shows it.** They can be combined.
+- **A plan is cheap to correct.** Read it before the execution.
+- **Reflection needs something that can disagree.** Without evidence, it is a second opinion of the same person.
+- **Divide because of context, permission, or independence,** and not to imitate a team.
+- **Several agents cost more, and may do worse.** It depends on whether the task divides.
+- **Begin with the simplest form,** and change because of a measurement.
+:::
+
+## Reflection: How Many, and Why?
+
+1. Choose the architecture for an agent that answers questions about the rules of your course. Which failure do you prefer?
+2. The plan for refusing guests without a name has a problem between steps 2 and 4. How would you reorder it?
+3. A colleague proposes eight agents for a project of the course. Which three questions would you ask?
+4. In which situation would you trust the agreement between two agents? What would have to be different between them?
