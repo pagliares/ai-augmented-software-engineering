@@ -1,0 +1,82 @@
+---
+title: "Configuring AI Agents for Brownfield Development"
+subtitle: "Module 10 · Home exercise 10.10"
+---
+
+Write a map of your existing system in which each fact has evidence, configure an agent that only reads, and measure if the map really helps. The map and the agent are part of Milestone 3, AI-Augmented Evolution, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 32 minutes. **Work:** individually or with your project team. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), the instructions file from [exercise 3.10](module-03-brownfield.qmd), if you have it, and an AI assistant that can read files. A free one is enough. If your assistant does not have agents, follow the note at the end.
+
+## Steps
+
+### 1. Write questions with answers that you know, without AI (8 min)
+
+Create `brownfield/agent-questions.md` with **three questions** about your system and the correct answer of each one. Find the answers yourself, in the code or in the running system, and write where you found them.
+
+- One about a **change**: which files must change to add one field, one rule, or one option?
+- One about a **behavior**: what happens when somebody does something unusual?
+- One about something that **does not exist** in the system, although a newcomer would expect it.
+
+Commit the file before you use AI.
+
+If you chose Sparkling Waters, do not use the language of the guest or the four questions of the demonstration. You could ask about the contact page, the sign-in, or the state of the guest.
+
+### 2. Build the map (8 min)
+
+Ask the assistant for **eight facts** about the repository that a newcomer would probably get wrong. Ask for the file and the exact text that prove each one.
+
+Open every file. Create `docs/repository-map.md` only with the facts that you confirmed, at least five.
+
+| Fact | File | Text that proves it |
+|---|---|---|
+| | | |
+
+In `brownfield/agent-questions.md`, write the facts that were wrong or had no evidence. Remove also the facts that give away the answers of your questions, or your measurement in step 4 will be worth nothing.
+
+### 3. Configure an agent that only reads (4 min)
+
+Create an agent called `analyst`, in the format of your tool. Give it only the tools to read and search. Its instructions must say:
+
+- to read the map first;
+- to give the complete path and to separate what it observed from what it inferred;
+- to say when the code contradicts the map;
+- which folders to ignore, if there are any.
+
+Ask it to change one line of a file. If it can do this, correct the list of tools before you continue.
+
+### 4. Measure (8 min)
+
+Ask your three questions twice, each time in a **new conversation**: first to the assistant without the map and without the instructions file, and then to the analyst.
+
+| Question | Without the map | With the map |
+|---|---|---|
+| | Correct, partial, or wrong, and how many files it opened | The same |
+
+Compare with your answers, and not with the confidence of the text. If the two results are equal, write this. It is also a result. Then write **one line** that you would add to the map or remove from it because of what you saw.
+
+### 5. Record the activity (4 min)
+
+Write in `brownfield/agent-questions.md` the date, the tool, the model if shown, and one fact of the map that will become old first, with the change that would make it false.
+
+Then create `portfolio/10-brownfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say who should update the map in a team, and when.
+
+## Before you finish
+
+- [ ] The three questions and their answers were committed before any use of AI.
+- [ ] Every fact of the map has a file and a text that you opened.
+- [ ] The analyst could not change a file.
+- [ ] The questions were asked in new conversations, with and without the map.
+- [ ] The result of the comparison was recorded, even if the map did not help.
+
+With three questions, the result is an indication, and not a proof. What matters is that the answers were written before.
+
+::: {.callout-note}
+## If your assistant does not have agents
+Use a new conversation, attach the map, and paste the instructions of the analyst at the beginning. Give it only the files that it asks for, and count them.
+:::
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential code to the assistant. Check the data and configuration files before an agent reads the repository. Never give it access to a system that other people are using.
+:::
+
+[Module 10](../modules/module-10/index.qmd) · [Greenfield exercise](module-10-greenfield.qmd) · [All exercises](index.qmd)

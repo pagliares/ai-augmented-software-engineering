@@ -38,6 +38,8 @@ Durations are recording estimates.
 - **Lesson 10.4, part 2, Multi-Agent Systems:** [slides](slides-10-4-part-2.qmd) · [PDF](slides-10-4-part-2.pdf){download="ai-augmented-se-lesson-10-4-part-2-slides.pdf"}
 - **Lesson 10.5:** [slides](slides-10-5.qmd) · [PDF](slides-10-5.pdf){download="ai-augmented-se-lesson-10-5-slides.pdf"}
 - **Lesson 10.6:** [slides](slides-10-6.qmd) · [PDF](slides-10-6.pdf){download="ai-augmented-se-lesson-10-6-slides.pdf"}
+- **Exercise 10.9:** [Configuring AI Agents for Greenfield Development](../../exercises/module-10-greenfield.qmd)
+- **Exercise 10.10:** [Configuring AI Agents for Brownfield Development](../../exercises/module-10-brownfield.qmd)
 - **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones
