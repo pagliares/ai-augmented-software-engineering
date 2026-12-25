@@ -33,7 +33,7 @@ The contents show the status of each chapter:
 | 12 | Building AI-Augmented Applications | [In progress]{.status .status-draft} |
 | 13 | Local and Open Models | [Coming soon]{.status .status-soon} |
 | 14 | AI-Assisted DevOps, Software Delivery, and Operational Reliability | [In progress]{.status .status-draft} |
-| 15 | Responsible AI-Augmented Software Engineering and Future Trends | [Coming soon]{.status .status-soon} |
+| 15 | Responsible AI-Augmented Software Engineering and Future Trends | [In progress]{.status .status-draft} |
 
 : {tbl-colwidths="[12,64,24]"}
 
@@ -145,3 +145,10 @@ The contents show the status of each chapter:
 - [14.2 AI-Assisted CI/CD Pipeline Development and Maintenance](14-2-cicd-pipelines.qmd)
 - [14.3 Quality Gates, Security Checks, and Release Readiness](14-3-quality-gates.qmd)
 - [14.4 Deployment, Release Management, Monitoring, and Rollback](14-4-deployment-rollback.qmd)
+
+### Chapter 15 sections
+
+- [15.1 Security Risks of AI-Augmented Development](15-1-security-risks.qmd)
+- [15.2 Privacy, Copyright, Licensing, and Intellectual Property](15-2-privacy-copyright-licensing.qmd)
+- [15.3 Governance, Ethics, and Responsible Professional Practice](15-3-governance-ethics.qmd)
+- [15.4 The Future of Software Engineering Work and Education](15-4-future-work-education.qmd)

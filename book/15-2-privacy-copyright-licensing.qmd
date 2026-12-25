@@ -1,0 +1,135 @@
+---
+title: "15.2 Privacy, Copyright, Licensing, and Intellectual Property"
+subtitle: "Chapter 15 · Responsible AI-Augmented Software Engineering and Future Trends"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 15](../modules/module-15/index.qmd).
+
+The test data of Sparkling Waters has 23 guests, all invented, with names taken from novels. Suppose that they were real, and that we wanted to send the table to an assistant to investigate a defect. A careful colleague says: "Remove the names first."
+
+We removed the names. The e-mails contain them. We removed the e-mails and the telephones, and left the address and the state. How many people could still be distinguished? All 23. Whoever knows an address finds the person. With only the state, four of them were still alone in the table.
+
+The colleague had a good intention and an incomplete idea. This section is about questions of this kind, in which "can I do it?" has an easy answer and "may I do it?" does not.
+
+It is a text for engineers, and does not replace legal advice. The information on laws and lawsuits was checked in **December 2026**.
+
+## Four Questions
+
+They are often mixed:
+
+- **Privacy:** may this information about people be used here?
+- **Copyright:** may this material be copied or adapted?
+- **License:** under which conditions?
+- **Ownership:** who has rights over the result?
+
+The answer to one does not answer the others. A photo on the internet can be seen by anyone and belong to someone. A free library may require its notice to be kept. The code that we wrote yesterday may belong to our employer.
+
+There is also **confidentiality**, which is not about people. The price that the store pays to a supplier is not personal data, and should not be revealed. "It has no personal data" does not mean "you can send it".
+
+## The Law Does Not Have an Exception for Prompts
+
+In Brazil, the General Data Protection Law (LGPD) defines ten principles for the use of personal data ([Law 13.709/2018](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm), article 6). Three of them solve most of the daily doubts. **Purpose**: why do we need this? **Adequacy**: is the use compatible with what we told the person? **Necessity**: is it the minimum?
+
+The guest gave an address in order to stay at the hostel. Testing a prompt is another purpose. To correct a form, a guest called "Maria Test" is enough, and the defect does not know the difference.
+
+The same law says that anonymized data is not personal data, unless the process can be reversed with reasonable effort (article 12). Our experiment was a small example of why this is difficult. The combination of ordinary fields identifies people.
+
+When the real text is necessary, send an excerpt. A customer of BlueVelvet writes: "I am Ana Souza, order 4471, card ending in 8810. The record arrived scratched, for the second time." To group the complaints by subject, the last sentence is sufficient. A program can remove the rest before the model, and some cases will escape, because people write their names in unexpected places. The best filter is not to send what the task does not need.
+
+### Where Does It Go?
+
+Before using a service, find out what it sends, to which country, for how long it is kept, who can read it, and whether it is used to train models. The free version and the version for companies of **the same provider** may have different answers. For this reason, an authorization refers to a product and a plan, and not to a brand.
+
+A local model, as in Chapter 13, answers one of these questions: the data does not go to a provider. The history of the conversations, the logs, the backups, and the colleagues who use the same computer continue to exist.
+
+## Expression and Idea
+
+Copyright protects an **expression**: this code, this text, this photo. It does not protect the idea of selling records on the internet, or of ordering a list. In Brazil, computer programs have the protection of literary works, for 50 years, and it does not depend on registration ([Law 9.609/1998](https://www.planalto.gov.br/ccivil_03/leis/l9609.htm)).
+
+This has a consequence that surprises many students. A repository on GitHub without a license is not free. We can read it. To copy it into our project, we need the permission of the author.
+
+And if the copy passes through a model? Someone pastes the source code of a page into a request and asks for "something similar". If a protected excerpt enters and an almost identical one leaves, there was a copy. The model does not wash the code.
+
+## What Comes Out of the Model
+
+Most of the generated code does not reproduce any specific project. GitHub reports that less than 1% of the inline suggestions of Copilot match public code ([GitHub](https://docs.github.com/en/copilot/concepts/completions/code-referencing)). It is little, and it is not zero. A loop or a `getter` does not deserve an investigation. Fifty very specific lines, with comments in another style and the name of someone, do. Some tools show the origin when they find a match, or block the suggestion. Discover whether this option is active in yours.
+
+And what do the courts say? In the lawsuit of a group of programmers against GitHub, Microsoft, and OpenAI, an appeals court in the United States rejected, in September 2026, one of the arguments: that Copilot had removed the notices of authorship from their code. The court did **not** decide whether a very similar output can violate copyright, or whether training with this code is allowed ([Authors Alliance, 2026](https://www.authorsalliance.org/2026/09/23/resolving-an-interlocutory-appeal-ninth-circuit-affirms-dismissal-of-section-1202-dmca-claims-in-ongoing-doe-v-github-litigation/)). "The companies won" and "the programmers won" are both wrong summaries. News about lawsuits deserves the same reading as a report of tests: what was asked, and what was answered?
+
+## Author and Owner
+
+For Brazilian law, an author is the **natural person** who creates the work ([Law 9.610/1998](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm), article 11). There is no specific rule for works made with AI. In the United States, human authorship is also required, and the Copyright Office considers that instructions alone, with the current technology, do not give enough control over the result. In March 2026, the Supreme Court declined to review a case about an image made by a machine alone, and the previous decision remained ([Copyright Lately, 2026](https://copyrightlately.com/thaler-is-dead-ai-copyright-questions/)).
+
+For a team, the practical consequence is curious. The risk is not only that the generated text belongs to someone else. It may belong to **nobody**, and then we cannot prevent others from copying it. What we brought, chose, combined, and changed counts. The history in Git, with the versions of the tool and ours, is a good way to show it.
+
+The owner may be a different person from the author. Unless otherwise agreed, the rights over a program made in a job or in a contract belong to whoever hired. The same rule applies to interns and scholarship holders. What was made without relation to the contract, and without the resources of the employer, belongs to the person who made it (Law 9.609, article 4). The code of your internship is probably not yours to publish, or to paste into your personal account of an assistant.
+
+And the terms of the service? "The output is yours" is an agreement between you and the provider. It can give you what belongs to it. It cannot give you what belongs to another person.
+
+## Licenses
+
+@tbl-ip-licenses is a simplification. The obligations depend on the license, on its version, and on how the software is used and distributed.
+
+| Family | Examples | In general |
+|:---|:---|:---|
+| Permissive | MIT, Apache 2.0, BSD | Use, change, and sell, keeping the notice |
+| Weak copyleft | LGPL, MPL | Changes in the library remain open |
+| Strong copyleft | GPL, AGPL | What is distributed with it follows the same license |
+| No license | | There is no permission |
+
+: Families of licenses {#tbl-ip-licenses tbl-colwidths="[22,30,48]"}
+
+What does the hostel use? A small program read the declaration of each of the 78 libraries of the front end. In 62, the license is Apache 2.0. Two parts of Hibernate declare only the LGPL. Thirteen have others, or offer a choice. One does not declare any license in its file. None of this is a problem by itself. The two ask for a reading before we distribute the system, and the last one asks for a visit to the site of the project. An assistant asked "which licenses do we use?" may answer from memory. The program took two seconds and read the files.
+
+There is a risk in the opposite direction, when AI edits what already exists. For a tool that receives the request "remove the unnecessary comments", a header with a copyright notice is a comment. For the license, it is a condition. Write in the instructions of the project that these headers must not be changed, and create a test that looks for them.
+
+### Open Weights and Open Source
+
+To download a model and execute it, we need its **weights**. For the Open Source Initiative, an open source AI system goes further: anyone can use, study, modify, and share it, with access to the code, to the parameters, and to sufficient information about the training data ([OSI](https://opensource.org/ai/open-source-ai-definition)). Many models called "open" offer only the first part, with a license that may limit commercial use, the number of users, or the training of other models.
+
+The license of the model also says nothing about the data with which it was trained. These are two questions.
+
+## Not Only Code
+
+BlueVelvet asks for an image "in the style of a famous label, with a singer who looks like" a real one. Even if every pixel is new, there may be a trademark, the image of a person, and a customer who believes that the artist recommends the store. For the descriptions, it is necessary to verify whether they were copied from a site and whether the musicians exist. And the cover of the record is a work of someone. Selling the record and reproducing its cover were already different permissions before AI.
+
+## Recording the Origin
+
+The **provenance** of an artifact is the answer to "where did this come from?". It costs two minutes on the day, and it is almost impossible to reconstruct a year later.
+
+```text
+Artifact:   review-moderation, 180 lines
+Tool:       coding assistant, version and date
+We gave:    the requirement, our class Review
+Not given:  customer data
+Changed by: Bruno (rules, messages, tests)
+Libraries:  none added
+Licenses:   checked, December 10
+Approved:   Ana
+```
+
+It is not for each line. It is for what will be distributed, and for what is large or specific.
+
+A team also needs a rule that a new person understands on the first day. A traffic light works well. **Green**, for public documentation and invented data, can go to any tool. **Yellow**, for our code and internal documents, goes only to the authorized one. **Red**, for personal data, passwords, and secrets of a client, does not go, except with a specific decision.
+
+## Knowing When to Ask
+
+An engineer does not need to know the law of each country. We need to **notice** the problem, stop, and bring the facts. Some signs are sensitive data, such as health or biometrics, a license that nobody understands, an output that looks like a known work, a client who asks about ownership, and a sale to another country.
+
+The rules are also moving. In Brazil, bill 2338/2023, on artificial intelligence, had not been approved in December 2026, and its vote in the Chamber of Deputies was postponed to February 2027 ([Brasil de Fato, 2026](https://www.brasildefato.com.br/2026/12/21/sob-pressao-de-setores-empresariais-camara-adia-votacao-de-marco-regulatorio-da-inteligencia-artificial-para-2027/)). The LGPD is in force and already applies to AI that uses personal data. In the European Union, since August 2026, a person must be informed when talking with an AI, if this is not obvious ([Morgan Lewis, 2026](https://www.morganlewis.com/blogs/sourcingatmorganlewis/2026/08/eu-ai-acts-transparency-rules-what-went-into-effect-on-2-august)). A law of another place may apply to you if your customers are there. When you read this paragraph, look for the current situation.
+
+::: {.callout-important title="Key takeaways"}
+- **Privacy, copyright, license, and ownership are four questions.** Answer each one.
+- **Send the minimum, and invent the rest.** Removing the name is not anonymizing.
+- **Code without a license is not free code.**
+- **A tool is not an author,** and the terms of the provider do not give you the rights of others.
+- **Protect the notices** when AI edits the code.
+- **Record the origin on the day.** Notice, stop, and ask when it is beyond your competence.
+:::
+
+## Reflection: May I?
+
+1. Think of the last file that you gave to an assistant. Who appears in it, and who is its owner?
+2. The generated function is identical to one of a known library. What do you do in the next ten minutes?
+3. Which license does your last project have? Do the licenses of its libraries allow it?
+4. Who owns the project that you are developing in this course? How would you confirm it?
