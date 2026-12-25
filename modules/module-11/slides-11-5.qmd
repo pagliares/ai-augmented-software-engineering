@@ -1,0 +1,973 @@
+---
+pagetitle: "Module 11 · Lesson 11.5 · Introduction to the Model Context Protocol (MCP)"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-11-5.pdf) · [Course website](../../index.html)
+:::
+
+## Introduction to the<br>Model Context<br>Protocol (MCP) {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-11-5/mixed-team.jpg){alt="Team working beside luminous figures"}
+:::
+
+One common way of connecting AI applications to the tools and data of the world outside.
+
+## Agents Need the World Outside {.dense}
+
+A language model, alone, only has the text that it receives (Section 10.3). To help in a project, it needs:
+
+::::: {.icons .three}
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Source Code
+:::
+
+::: {.item}
+![](images/icons/book.svg)
+
+### Documentation
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Issues
+:::
+
+::: {.item}
+![](images/icons/database.svg)
+
+### Databases
+:::
+
+::: {.item}
+![](images/icons/globe.svg)
+
+### Services and APIs
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Tests and Builds
+:::
+:::::
+
+::: {.note}
+Each item lives in a different system, with its own way of being consulted.
+:::
+
+## The Problem of Integration
+
+::::: {.process .three}
+
+::: {.item}
+### AI application
+Knows how to call tools
+:::
+
+::: {.item}
+### Integration
+Somebody writes it
+:::
+
+::: {.item}
+### External system
+Has its own API
+:::
+:::::
+
+Until now, the box in the middle was ours, and it only worked with **one** application.
+
+::: {.warn}
+Your team writes a tool to consult the issues in one coding assistant. A colleague uses another assistant. The tool must be written again.
+:::
+
+## Many With Many {.dense}
+
+::::::: {.split .photo-wide style="align-items: start;"}
+
+:::::: {.item}
+
+|  | Integrations |
+|---|---|
+| 4 applications, 6 systems, one for each pair | 4 × 6 = **24** |
+| The same, with a common protocol | 4 + 6 = **10** |
+
+Each application learns the protocol once. Each system offers it once.
+
+::::::
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .bar}
+### Without a standard
+The number grows with the **product**
+:::
+
+::: {.card .bar}
+### With a standard
+It grows with the **sum**
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.note}
+Ten is not zero. Somebody still writes the ten, and maintains them. The gain is that they are reused.
+:::
+
+## What Is MCP? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-5/protocol-hub.jpg){alt="Luminous cube connected to servers"}
+:::
+
+The **Model Context Protocol** is an open protocol that connects AI applications to external systems.
+
+::::: {.cards}
+
+::: {.card .outline}
+### 2024
+Anthropic publishes it, in November
+:::
+
+::: {.card .outline}
+### 2025
+In December, it is donated to a foundation of the Linux Foundation, with the support of competitors
+:::
+
+::: {.card .outline}
+### 2026
+In July, a new version simplifies the protocol
+:::
+:::::
+
+Sources: [announcement](https://www.anthropic.com/news/model-context-protocol), [donation](https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/), and [specification](https://modelcontextprotocol.io/specification/2026-07-28).
+
+## The Analogy With USB-C {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-11-5/usb-c-desk.jpg){alt="Laptop connected by cables to other devices"}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .bar}
+### Before
+One connector for each manufacturer
+:::
+
+::: {.card .bar}
+### After
+One connector, and many devices
+:::
+
+::: {.card .bar}
+### In MCP
+One protocol, and many systems
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+The analogy also shows the limit. The connector fits, and this does not mean that the device is good, or that it is safe to connect it to your computer.
+:::
+
+## Another Analogy, Closer to Us {.dense}
+
+The specification mentions its inspiration: the **Language Server Protocol** (LSP), of the editors.
+
+|  | LSP | MCP |
+|---|---|---|
+| Before | Each editor supported each language | Each AI application supported each system |
+| What was standardized | Go to the definition, complete, show errors | Read a context, call a tool |
+| Who writes the server | Who knows the language | Who knows the system |
+
+::: {.success}
+If your editor understands Java, Python, and Rust in the same way, you already use this idea every day.
+:::
+
+## Before and After {.dense}
+
+|  | A tool written for one application | A server of MCP |
+|---|---|---|
+| Who can use it | That application | Any application that speaks the protocol |
+| Where the description is | In the code of the application | In the server, which answers when asked |
+| When the system changes | Each application is corrected | The server is corrected |
+| What we still have to do | Everything | Choose, limit, test, and approve |
+
+## The Architecture {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### Host
+The application that the person uses, with the model
+:::
+
+::: {.item}
+### Client
+One for each server, inside the host
+:::
+
+::: {.item}
+### Server
+Offers capabilities of one system
+:::
+
+::: {.item}
+### External system
+Repository, database, service
+:::
+:::::
+
+::: {.info}
+The model does not appear as a layer. It continues to do only one thing: ask. Who speaks MCP is the program around it.
+:::
+
+## The Host {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-5/purple-desk.jpg){alt="Developer in front of a wide monitor"}
+:::
+
+The application with which the person talks: a coding assistant, an editor, a chat, or your own program.
+
+::::: {.cards}
+
+::: {.card .bar}
+### Creates the clients
+One for each server
+:::
+
+::: {.card .bar}
+### Shows and asks
+Which tools exist, and which ones may be used
+:::
+
+::: {.card .bar}
+### Protects
+It decides what each server receives
+:::
+:::::
+
+::: {.note}
+The workflow of Lesson 11.4 can also be a host.
+:::
+
+## The Client {.dense}
+
+A component **inside** the host. Each client talks to exactly one server.
+
+::::: {.arrows}
+
+::: {.item}
+### Asks which capabilities exist
+:::
+
+::: {.item}
+### Sends the calls, and receives the results
+:::
+
+::: {.item}
+### Keeps the servers separated from each other
+:::
+:::::
+
+::: {.note}
+You will rarely write one, because the libraries offer it. The name confuses many people: the "client" is not the person, and is not the application either.
+:::
+
+## The Server {.dense}
+
+A program that offers some capabilities of a system, in the format of the protocol.
+
+::::: {.icons .three}
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Files
+:::
+
+::: {.item}
+![](images/icons/share.svg)
+
+### Repository
+:::
+
+::: {.item}
+![](images/icons/database.svg)
+
+### Database
+:::
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Issues
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Tests
+:::
+
+::: {.item}
+![](images/icons/globe.svg)
+
+### Any API
+:::
+:::::
+
+::: {.info}
+"Server" here does not mean a machine in a data center. It is often a small program that the host starts on your own computer.
+:::
+
+## One Host, Several Servers {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-5/central-server.jpg){alt="Central server connected by luminous cables"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Repository
+Search, read
+:::
+
+::: {.card .outline}
+### Tests
+Execute, consult the result
+:::
+
+::: {.card .outline}
+### Documentation
+Search
+:::
+:::::
+
+By design, a server does not see the whole conversation, and does not see the other servers ([architecture](https://modelcontextprotocol.io/specification/2026-07-28/architecture)).
+
+::: {.warn}
+The model sees **all** the results. A text that came from one server may influence a call to another. Lesson 11.6 shows a case.
+:::
+
+## Three Capabilities {.dense}
+
+|  | Question | Who usually decides to use it | Example |
+|---|---|---|---|
+| **Resources** | What can be read? | The application | The map of the repository |
+| **Tools** | What can be done? | The model | Search in the code |
+| **Prompts** | Which requests are ready? | The person | "Investigate a behavior" |
+
+::: {.info}
+The second column is a good definition of the three. The third column decides the control that each one needs.
+:::
+
+## Resources {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-5/floating-folders.jpg){alt="Luminous folders and documents"}
+:::
+
+Context and data, each one with an address:
+
+```
+hostel://map
+```
+
+::::: {.arrows}
+
+::: {.item}
+### Files of the project
+:::
+
+::: {.item}
+### Documentation and ADRs
+:::
+
+::: {.item}
+### Structure of the database
+:::
+
+::: {.item}
+### Report of the last build
+:::
+:::::
+
+::: {.note}
+A resource only delivers a content. The application decides when to place it in the context of the model.
+:::
+
+## Tools {.dense}
+
+Functions that the model can ask for, as in Section 10.3:
+
+::::: {.cards .three}
+
+::: {.card}
+### Consult
+`search_code`, `get_issue`
+:::
+
+::: {.card}
+### Execute
+`run_tests`
+:::
+
+::: {.card}
+### Change
+`update_issue`, `create_branch`
+:::
+:::::
+
+Each one has a name, a description, and the format of its input.
+
+::: {.warn}
+The specification says that there **should** always be a person with the possibility of denying a call. It is a recommendation to the application. The protocol does not verify it.
+:::
+
+## Prompts {.dense}
+
+Requests that are ready, with parameters. The person chooses one, usually in a menu or with a command:
+
+```
+investigate(behavior)
+
+"Investigate: {behavior}. Cite file and line. Do not propose changes."
+```
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .outline}
+### Review this change
+:::
+
+::: {.card .outline}
+### Investigate a defect
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .outline}
+### Explain this module
+:::
+
+::: {.card .outline}
+### Prepare the notes of the version
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.note}
+It is a way of sharing, in a team, the good prompts of Module 3.
+:::
+
+## Which of the Three? {.dense}
+
+| Need | Capability | Why |
+|---|---|---|
+| The agent must know the ADRs | Resource | It is only reading, and the content is known |
+| Find where a message is created | Tool | The model chooses what to look for |
+| Execute the tests | Tool | It produces an effect |
+| Every review should follow the same script | Prompt | The person begins it |
+
+::: {.info}
+The border between the first two is not rigid. Many servers offer reading as a tool, because the model can then ask for it alone.
+:::
+
+## [EXPERIMENT]{.tag}<br>A Conversation in MCP {.dense .tight}
+
+We wrote a small server for the code of **Sparkling Waters**, and looked at the messages. The request, abbreviated:
+
+```{.json code-line-numbers="false"}
+{ "method": "tools/call",
+  "params": { "name": "search_code",
+              "arguments": { "text": "Customer not found with id" } } }
+```
+
+The answer, also abbreviated:
+
+```{.json code-line-numbers="false"}
+{ "result": { "isError": false, "content": [
+  { "type": "text", "text": "CustomerServicesController.java:49: throw new ..." },
+  { "type": "text", "text": "CustomerServicesController.java:56: throw new ..." },
+  { "type": "text", "text": "CustomerServicesController.java:68: throw new ..." } ] } }
+```
+
+::: {.note}
+It is text, in JSON. There is nothing of AI in these messages, and an ordinary test can send them. Lesson 11.6 shows the server.
+:::
+
+## MCP and Function Calling {.dense}
+
+|  | Function calling | MCP |
+|---|---|---|
+| Between whom | The model and the application | The application and the server |
+| Defines | How the model **asks** for a function | How the application **finds and calls** it |
+| Without the other | Tools written inside the application | Data, but nobody to choose the tool |
+
+::::: {.process .three}
+
+::: {.item}
+### Model asks
+Function calling
+:::
+
+::: {.item}
+### Host decides
+Permission, approval
+:::
+
+::: {.item}
+### Server executes
+MCP
+:::
+:::::
+
+## MCP and Agents {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-5/robot-dashboard.jpg){alt="Robot in front of luminous panels"}
+:::
+
+In the loop of the agent:
+
+::::: {.steps}
+
+::: {.item}
+### Discover
+Which tools exist?
+:::
+
+::: {.item}
+### Read
+The context that is missing
+:::
+
+::: {.item}
+### Call
+A tool
+:::
+
+::: {.item}
+### Observe
+The result, and decide again
+:::
+:::::
+
+::: {.info}
+MCP participates in the four steps, and does not choose any of them.
+:::
+
+## Four Concepts, Four Questions {.dense}
+
+| Concept | Question that it answers |
+|---|---|
+| Workflow | In which order, and with which approvals? |
+| Agent | What do I do now? |
+| MCP | How do I reach this system? |
+| Tool | How is this action executed? |
+
+::: {.note}
+When someone says "let us solve this with MCP", ask which of the four questions was open.
+:::
+
+## [BLUEVELVET]{.tag}<br>Which Servers? {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-5/project-room.jpg){alt="Office with boards and monitors"}
+:::
+
+For the workflow of the product reviews:
+
+::::: {.cards}
+
+::: {.card .outline}
+### Issues
+Read the request, and the answers of the manager
+:::
+
+::: {.card .outline}
+### Repository
+Read the code and the ADRs
+:::
+
+::: {.card .outline}
+### Tests
+Execute, and read the result
+:::
+:::::
+
+::: {.note}
+For the first two, there are probably servers ready. Before writing one, look for the one that the supplier of the system maintains.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>Only Reading {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-5/legacy-code.jpg){alt="Person reading old code on a screen"}
+:::
+
+To understand an old system:
+
+::::: {.cards}
+
+::: {.card .outline}
+### Resource
+A map of the files
+:::
+
+::: {.card .outline}
+### Tools
+Search a text, read a file
+:::
+
+::: {.card .outline}
+### Prompt
+Investigate a behavior, without proposing changes
+:::
+:::::
+
+::: {.success}
+It is the server of our experiment: about fifty lines. It cannot damage the hostel, because it has no operation that writes.
+:::
+
+## MCP Does Not Replace the API {.dense}
+
+::::: {.process .three}
+
+::: {.item}
+### AI application
+Host and client
+:::
+
+::: {.item}
+### MCP server
+Translates, and limits
+:::
+
+::: {.item}
+### API or database
+Continues to exist
+:::
+:::::
+
+The server is in front of something that already works.
+
+::: {.warn}
+A REST API with 80 operations does not need to become 80 tools. A person who programs reads the documentation once. A model receives the descriptions again, and chooses among all of them.
+:::
+
+## Local and Remote {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-11-5/laptop-window.jpg){alt="Laptop on a desk beside a window"}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .bar}
+### Local
+The host starts the program, and talks through its standard input and output (**stdio**)
+:::
+
+::: {.card .bar}
+### Remote
+A service at an address, through **HTTP**
+:::
+:::::
+
+::::::
+
+:::::::
+
+|  | Local | Remote |
+|---|---|---|
+| Who can use it | You | Several people |
+| Main care | It is a program executing **with your permissions** | Authentication, and what leaves your network |
+
+## A Protocol That Changes {.dense}
+
+The version of July 28, 2026 is quite different from the previous ones ([changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog)):
+
+| Before | Now |
+|---|---|
+| An initial handshake opened a session | Each message is complete: there is no session |
+| The server could send requests to the client | The server answers "I need more information", and the client repeats the call |
+| Roots, sampling, and logging | Discouraged, and will be removed in the future |
+
+::: {.info}
+Many tutorials still describe the left column. Look at the **date** of the material, and at the version of the library. The concepts of this lesson are valid in both.
+:::
+
+## Why It Matters {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-5/connected-office.jpg){alt="Office with diagrams of connected services"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Reuse
+One server, several applications
+:::
+
+::: {.card .outline}
+### Choice
+Changing the assistant does not discard the integrations
+:::
+
+::: {.card .outline}
+### Separation
+Who knows the system writes the server
+:::
+
+::: {.card .outline}
+### Discovery
+The application asks what exists
+:::
+:::::
+
+::: {.note}
+In December 2025, the project reported more than 10,000 active servers. The number says that it is used. It does not say that they are good.
+:::
+
+## When You Do Not Need It {.dense}
+
+::::: {.cards .two}
+
+::: {.card .bar}
+### The tool is only of your application
+A function in the code is simpler
+:::
+
+::: {.card .bar}
+### The agent already has a terminal
+`git` and `mvn` exist, and the model knows them
+:::
+
+::: {.card .bar}
+### The steps are fixed
+The workflow calls the API directly
+:::
+
+::: {.card .bar}
+### It is one experiment
+Do not begin with the infrastructure
+:::
+:::::
+
+::: {.success}
+MCP pays off when **several** applications need the same system, or when we want a controlled door in front of it.
+:::
+
+## Security Continues to Be Ours {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-5/padlock-circuit.jpg){alt="Luminous padlock over a circuit"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### Who can connect?
+Authentication and authorization
+:::
+
+::: {.card .bar}
+### What can it do?
+Permission of each tool
+:::
+
+::: {.card .bar}
+### What can leave?
+Data in the results
+:::
+
+::: {.card .bar}
+### What needs a person?
+Approval
+:::
+:::::
+
+::: {.warn}
+The specification is explicit: the protocol cannot enforce these principles. Who writes the host and the server must do it.
+:::
+
+## Who Decides? {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-11-5/approve-button.jpg){alt="Finger on a button that says approve"}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Which servers may be installed
+:::
+
+::: {.item}
+### Which tools of each one are turned on
+:::
+
+::: {.item}
+### Which calls need approval
+:::
+
+::: {.item}
+### Which data may be read
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.note}
+In a company, this is a decision of the team, written in the repository, and not of each developer at the moment of the click.
+:::
+
+## Three Misunderstandings {.dense}
+
+| We hear | In fact |
+|---|---|
+| "MCP is a framework for agents" | It does not have a loop, a plan, or a decision. It connects |
+| "MCP replaces function calling" | The model continues to ask by function calling. MCP is on the other side of the application |
+| "It is a standard, so it is safe" | The standard defines the messages, and not the intentions of who wrote the server |
+
+## Key Takeaways {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-5/summary-screen.jpg){alt="Monitor with a summary"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### MCP connects **applications** to **systems**, with one protocol
+:::
+
+::: {.item}
+### **Host**, **client**, and **server**: the person uses only the first
+:::
+
+::: {.item}
+### **Resources** are read, **tools** act, and **prompts** begin
+:::
+
+::: {.item}
+### It does not decide, organize, or protect: we do
+:::
+:::::
+
+## The Door Is Open.<br>What Do We Put Behind It? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-5/launch-party.jpg){alt="Team celebrating at night"}
+:::
+
+The protocol is the easy part. The next lesson is about the difficult one:
+
+::::: {.cards}
+
+::: {.card .bar}
+### Which tools to offer
+:::
+
+::: {.card .bar}
+### What they answer
+:::
+
+::: {.card .bar}
+### Who may call them
+:::
+:::::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-5/standing-discussion.jpg){alt="Team talking in front of a board"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### First system
+Which system of your project would you connect first?
+:::
+
+::: {.card .outline}
+### Resource or tool
+How would you offer the ADRs?
+:::
+
+::: {.card .outline}
+### Without MCP
+Which integration of yours would be simpler without it?
+:::
+
+::: {.card .outline}
+### Trust
+What would you verify before installing a server written by a stranger?
+:::
+:::::

@@ -1,0 +1,141 @@
+---
+title: "11.2 Task Decomposition, Orchestration, and Execution Control"
+subtitle: "Chapter 11 · Agentic Workflows, Human Oversight, and MCP"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 11](../modules/module-11/index.qmd).
+
+"Implement product reviews" is a wish. Nobody can verify it in one step, and an agent that receives it will begin with what seems easy and discover the difficult part at the end.
+
+Between the wish and the software there are three kinds of work. **Decomposition** decides which tasks exist and what each one depends on. **Orchestration** starts each task, with the right data, and collects its result. **Execution control** defines limits and states, and knows how to stop and continue. A good list of tasks, without the other two, is only a document.
+
+## Phases Are Not Tasks
+
+Ask an assistant to divide "build an e-commerce system", and it will probably answer: requirements, architecture, implementation, tests, deployment. The list is correct. It would also be correct for a hospital.
+
+A phase says what **kind** of work is done. A task says **what will exist** when it finishes. "Implementation" does not finish. "A customer can give from 1 to 5 stars to a product that they bought" does.
+
+The same subject can be divided in two ways. For a product search, a division by layer gives the repository, the service, the API, the page, and the tests. Nothing works until the last one. A division by behavior gives: search by the exact artist, tolerate small spelling mistakes, order the results, say when there are none. After each one, there is something to use and to test. It is the division into stories of Chapter 4. For an agent, it has an additional advantage, because each task arrives with a test that shows whether it is ready.
+
+## What a Task Contains
+
+This is a task that an agent can receive:
+
+```text
+Task:     register a review
+Result:   POST /products/{id}/reviews, in a branch
+Input:    criteria AC-1 to AC-5 (approved), ADR-001
+May edit: src/main/java/com/bluevelvet/reviews
+Check:    mvn test -Dtest=ReviewTests
+Stop:     3 attempts, or any question about a rule
+```
+
+It is the delegation of Section 10.4 with two lines that we usually forget. The **check** is a command, or a person with a specific question. The **stop** is the condition under which the agent gives up. Without it, the task has no end. The two lines are executed by the workflow, and not by the agent.
+
+How small should a task be? Four questions help. Can I say in one sentence what will exist? Is there a check that does not depend on the opinion of the agent? Will someone read the whole change? If everything is lost, does it matter little? One "no" is enough to divide again. The third question is the most honest one: a change of 1,200 lines will be approved, and not read.
+
+Dividing also costs. Each division creates an interface, and something is lost in each delivery. Ten tiny tasks may be worse than three good ones.
+
+## Dependencies
+
+A task depends on another when it needs a decision ("which criteria were approved?"), a product ("the table must exist"), or an agreement ("what is the format of the answer?"). It does not depend on another only because it was always done in this order, or because the same person does both.
+
+There is a dependency that plans usually forget: the **same file**. Two tasks without any logical relation compete if both of them change the `pom.xml`.
+
+@tbl-wf-tasks shows the tasks of the product reviews. The minutes are estimates invented for the example, and include the time of the people.
+
+| Task | Minutes | Depends on |
+|:---|:---:|:---|
+| Criteria | 30 | – |
+| Design | 20 | Criteria |
+| Tests | 30 | Criteria |
+| Database | 15 | Design |
+| Page | 40 | Design |
+| Service | 40 | Database |
+| Documentation | 15 | Service |
+| Review | 25 | All the previous ones |
+
+: The tasks of the product reviews {#tbl-wf-tasks tbl-colwidths="[36,20,44]"}
+
+Notice that the tests depend on the criteria, and not on the service. They can be ready before the code exists, and in this case nobody can copy the code into them.
+
+## How Much Does Parallel Work Save?
+
+It is common to read that several agents in parallel reduce the time by some impressive percentage. The percentage depends on the plan, and we can calculate it before calling any agent. We placed the table in a short program that starts each task as soon as its dependencies finish.
+
+One task at a time takes 215 minutes. In parallel, without any limit on the number of agents, it takes **145**. We save one third, and more agents would not save anything else. The reason is a chain that cannot be shortened: criteria, design, database, service, documentation, review.
+
+This is the **critical path**, known in project management since the 1950s. It tells us where to work. A faster agent for the page changes nothing, because the page already waits for the others. Taking the documentation out of the chain would help. So would a faster answer from the manager.
+
+## Who Coordinates?
+
+The coordinator can be the code or a model. When the **code** coordinates, the list of tasks is known before, the path can be repeated, and a failure is found by reading the program. When a **model** coordinates, the list is discovered during the work, and a failure is found by reading a conversation. The second is for changes whose size nobody knows.
+
+A combination works well. A model **proposes** the list of tasks, a person approves it, and the code **executes** it. This is a good request for the first part: "Propose the plan. For each task, say what could make it fail. Do not change any file."
+
+The approval of a plan is the cheapest approval that exists, as we saw in Section 9.2. Correcting it costs a sentence. It also creates something that the workflow can demand later: a file outside the approved plan is refused.
+
+## A Small Orchestrator
+
+The core of the control fits in a few lines:
+
+```python
+def implement(task, agent, check, max_attempts=3):
+    feedback = None
+    for attempt in range(max_attempts):
+        change = agent(task, feedback)
+        feedback = check(change)
+        if not feedback:
+            return change
+    raise NeedsPerson(task, feedback)
+```
+
+The agent decides what to change and how to use the feedback. The code decides when to check, when to repeat, and when to stop. The agent never says "it is ready". It delivers a change, and `check` executes the tests.
+
+The number of attempts is only one of the limits. There are others: time for the step and for the whole, cost in tokens or money, size of the change, and folders that may be touched. Reaching a limit is **not** a failure of the workflow. It is the workflow working. It noticed that the situation is not the one that was planned, and it calls someone.
+
+## States, and the Ability to Continue
+
+Each task has a state: waiting, ready, running, in review, failed, or done. "In review" deserves its own name. Without it, a task that waits for a person for two days seems to be running, and nobody notices.
+
+"90% ready" is not a state. If an agent writes it, ask which checks have passed.
+
+Where is the state stored? We simulated a workflow of four steps, in a computer that restarts just before the last one: opening the pull request. Without a saved state, seven steps were executed until the end, because the first three were repeated. With the state saved after each step, four were enough.
+
+The repetition costs time and tokens, and it may cost more. The second execution creates another branch, or sends another e-mail. Two rules follow. Save the state **outside** the conversation of the model, in a file, in a database, or in the repository itself. And make each step safe to repeat, which is the idempotency of Section 10.3.
+
+## When the Plan Meets Reality
+
+A plan is a hypothesis. A new requirement appears, a tool is unavailable, the review finds something, or the agent discovers that the hostel does not have reservations. The plan of next week is always vaguer than the plan of today, and this is not a defect.
+
+What matters is that the change of plan be visible. "I also updated the framework" is not an adaptation. It is another task, without approval.
+
+Section 10.4 left a plan with a defect. It refused guests without a name in the back end of Sparkling Waters before the form knew how to show the message. Between the two deliveries, the reception would see an internal error. @tbl-wf-hostel shows an order that works.
+
+| Task | Check | Who |
+|:---|:---|:---|
+| 1. Count the guests without a name | A number | Program |
+| 2. Decide what to do with them | A written decision | **The hostel** |
+| 3. Show the message in the form | The form, tested by hand | Agent and developer |
+| 4. Refuse in the back end, with status 400 | A new test | Agent |
+| 5. Replace the test that accepted them | Review of the change | Developer |
+| 6. Execute all the tests | All pass | Program |
+
+: Refusing guests without a name, reordered {#tbl-wf-hostel tbl-colwidths="[44,32,24]"}
+
+The second task has no code. It is a decision of the hostel about guests who are already registered, and no agent can take its place. If it waits for someone who is on vacation, the plan waits too. Who answers the questions, and in how much time, is part of the plan.
+
+::: {.callout-important title="Key takeaways"}
+- **A task ends when something exists and was verified.** A phase does not.
+- **Prefer to divide by behavior,** and not by layer.
+- **The longest chain defines the time,** and not the number of agents.
+- **The model proposes the plan. The code controls the execution.**
+- **Limits, a saved state, and a person to call** are defined before the beginning.
+:::
+
+## Reflection: A Plan That Can Stop
+
+1. What was the smallest task that you delegated to an assistant? Was the division worth it?
+2. Draw the dependencies of your current project. What is the critical path?
+3. How many attempts would you give to an agent that corrects a test? And to one that changes the database?
+4. For whom does your project wait most often? How would this appear in a plan?

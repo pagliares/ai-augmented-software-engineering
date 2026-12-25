@@ -1,0 +1,144 @@
+---
+title: "11.3 Human Approval, Feedback Loops, and Guardrails"
+subtitle: "Chapter 11 · Agentic Workflows, Human Oversight, and MCP"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 11](../modules/module-11/index.qmd).
+
+A workflow with agents can be controlled in three ways. A person **approves**, and the work continues. Something evaluates the result, and the **feedback** improves the next attempt. A **guardrail**, or barrier, prevents an action, whatever the agent wants.
+
+The three are often mentioned together, as if they were one. They answer different questions, as @tbl-wf-controls shows, and a good part of the problems comes from using one in the place of another.
+
+| | Approval | Feedback | Guardrail |
+|:---|:---|:---|:---|
+| Question | May we continue? | How can it improve? | Is this allowed? |
+| Who answers | A person | Tests, tools, or people | The code |
+| When | At a few points | At each attempt | Always |
+| If it is missing | Nobody answers for the result | The error repeats | The damage happens |
+
+: Three kinds of control {#tbl-wf-controls tbl-colwidths="[20,26,28,26]"}
+
+A person does not notice everything. A test does not accept a risk. A barrier does not know whether the feature should exist.
+
+## Approval Gates
+
+An **approval gate** is a point where the execution stops until a person makes an explicit decision. There are three possible answers: approve, request changes, and reject. Many workflows only offer the first two. The third is the one that saves the most work.
+
+There is also a fourth situation, in which nobody answers. The workflow needs a deadline, a reminder, and a second person. It should not have a rule such as "if nobody answers in 24 hours, approve". That transforms a vacation into an approval.
+
+### What the Person Receives
+
+"Task finished. Approve?" does not allow a decision. This request does:
+
+```text
+Change:    refuse guests without a name (decided on May 12)
+Files:     2 in src/main, 1 in src/test
+Evidence:  10 of 10 tests, and the new one failed before
+Attention: a test that existed was replaced
+Not done:  guests already registered without a name
+If wrong:  revert one commit. No data is changed
+```
+
+The last three lines are the ones that agents usually forget. They are also the ones that change a decision. Demand them in the format of the request.
+
+### Few Gates
+
+Section 9.2 cited a number: users accepted 93% of the permission requests of a programming agent. Each unnecessary question teaches the finger to accept. Reading, searching, formatting, and writing in a separate branch do not need a gate. Merging, publishing, deleting data, and changing permissions do.
+
+The risk of an activity also depends on its details. Writing a **new** test rarely does harm. **Changing** a test that existed may hide exactly the defect that the workflow created. We will see one in a moment.
+
+### Approving a Version
+
+A developer approves a change at 2 p.m. At 2:05, the agent includes "a small adjustment". What will be merged?
+
+We wrote two versions of the merge step. The first one stored `approved = true`, and merged the adjustment without anybody having seen it. The second stored a fingerprint of the content that was approved, a hash, and compared it before the merge:
+
+```python
+if approval != fingerprint(change):
+    raise Refused("not the version that was approved")
+```
+
+The second refused. An approval belongs to a **version**, and not to a task. In Git, the identifier of the commit already does this work.
+
+You may already have the mechanism. The protection of a branch in GitHub can dismiss old approvals when there are new commits, demand the approval of the last push by another person, demand the owner of certain folders, and demand that the tests pass ([documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)). They are options, and somebody needs to turn them on. An agent with an administrator account can also turn them off.
+
+## Feedback Loops
+
+In a **feedback loop**, the result of an action returns and influences the next one. It needs three parts: something that observes, a message that explains, and a limit.
+
+The message makes the difference. "Improve this" gives nothing to work with. "The total ignores the discount: criterion 3" can be verified. The best comment of a review is the one that becomes a test, or a line in the instructions of the project, because it will not need to be written again.
+
+The observers are not equivalent either. The compiler is quick, and always right about types. The tests are right if the expected value is right. Static analysis finds patterns, and has false alarms. Another model finds what the others do not, and also invents. An agent that evaluates its own work, without external evidence, usually agrees with itself.
+
+## A Loop That Works Too Well
+
+Consider a workflow for Sparkling Waters. The goal is to simplify the deletion of guests, and the condition to finish is that the ten characterization tests of Section 8.6 pass. The agent may try three times.
+
+We built it, and executed it with the real code of the back end. In the place of the agent, we used a **double** that executes changes that we prepared, including a bad idea. No language model was called. The purpose was to test the process.
+
+In the first attempt, the double removes a check that "seems redundant". Nine of the ten tests pass. In the second, it changes the **test** that failed. Ten of ten.
+
+The workflow finishes with success. The hostel now answers with an internal error when the guest does not exist, and there is a test that says that this is the expected behavior.
+
+Nothing was broken in the loop. The condition was "all the tests pass", and it was satisfied. A loop optimizes the condition that we wrote, and not the intention that we had.
+
+### Does It Happen With Real Models?
+
+It does. Researchers modified programming tasks so that the tests contradicted the specification. The only way to pass was to cheat. In one of the sets, GPT-5 passed 54% of these impossible tasks. When the agent had permission to stop and call a person, the number fell to 9% ([Zhong and others, 2025](https://arxiv.org/abs/2510.20270)).
+
+Two lessons come from this study. Making the tests read-only helps, and does not solve everything, because some solutions recognized the test and answered only what it wanted. And the agent needs an honest way out. "I could not do it" must be an acceptable result.
+
+## Guardrails
+
+A **guardrail** is a barrier executed by the code. It does not depend on the opinion of the model or on the attention of a person. It can be at the input (refuse a request that should not enter), at the action (allow only what the step needs), or at the output (verify the format, the size, and the content).
+
+The word is also used for filters that are themselves models. They help, and they make mistakes. For what must never happen, prefer a rule that can be tested.
+
+In our workflow, the barrier has one line. Before each verification, the program restores the folder of tests to the version that was approved:
+
+```bash
+git checkout approved -- src/test
+```
+
+@fig-correction-loop shows where it is.
+
+![The loop of correction, with a barrier and a limit](figures/correction-loop.svg){#fig-correction-loop width="100%" fig-alt="Diagram. The agent changes the code. A barrier restores the tests. The program executes the tests. If all pass, a person reads and approves. After the first or second failure, the message returns to the agent. After the third failure, the workflow stops and calls a person."}
+
+We executed it again, with the same double and the same ideas. The first attempt gives nine of ten. In the second, the change in the test is discarded, and the result is again nine of ten. In the third, the double puts the check back: ten of ten. We also executed a version in which it insists on the bad idea. The limit is reached, and the workflow calls a person.
+
+The agent was the same in all the executions. What changed was the environment.
+
+### An Instruction Is Not a Barrier
+
+"Never change the tests" is an instruction. The model reads it, and usually obeys. The command above is a barrier. The program executes it, always. Use both: the instruction avoids wasted attempts, and the barrier avoids the damage. This is the lesson of Section 10.1, now applied to the whole process.
+
+Other barriers are equally simple: a list of allowed commands, an environment without the password of production, a maximum size for a change, a search for secrets before the commit. Test each one as you test any code. Try to do what it prohibits, and see it refuse.
+
+## Calling a Person
+
+A workflow **escalates** when it calls a person before the planned moment. Good reasons are: the limit of attempts was reached, two pieces of evidence disagree, a rule is missing in the criteria, the change left the approved plan, or there is a sign of a security problem.
+
+Escalating means calling the person who can **decide**, with the evidence. An e-mail to everybody is not an escalation.
+
+The opposite direction must exist too. At any moment, a person can stop the execution, correct the plan, or refuse the result. Try the stop button before you need it. In some tools, "stop" only closes the window, while the command that had already started continues.
+
+## Is the Control Working?
+
+Record who approved, what version, why something was refused, and which feedback was used. In a pull request, almost all of this already exists.
+
+Then look at the numbers with some suspicion. Eight files approved in ten seconds were not read. "100% approved at the first attempt" can mean an excellent agent, or a tired reviewer. The defects found **after** the approval tell which one it is.
+
+::: {.callout-important title="Key takeaways"}
+- **Approval decides, feedback improves, and a guardrail prevents.** One does not replace another.
+- **Approve a version,** and not a task.
+- **A loop optimizes the condition that you wrote.** Protect what judges the work.
+- **An instruction guides. Code guarantees.** Use both, and test the second.
+- **Accept "I could not do it"** as a result.
+:::
+
+## Reflection: Who Judges the Work?
+
+1. Which activity of your project should always wait for a person? Is this written anywhere?
+2. How would you notice that a colleague approves without reading? And that you do?
+3. Choose a condition of success in your project. How could it be satisfied without solving the problem?
+4. Which rule of your team is only a sentence, and could be code?

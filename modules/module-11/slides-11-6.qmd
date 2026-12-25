@@ -1,0 +1,1322 @@
+---
+pagetitle: "Module 11 · Lesson 11.6 · MCP Servers, Tools, and Development Environments"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-11-6.pdf) · [Course website](../../index.html)
+:::
+
+## MCP Servers, Tools,<br>and Development<br>Environments {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-11-6/server-team.jpg){alt="Team in an operations room"}
+:::
+
+What to put behind the door, for whom to open it, and how to know what passed through.
+
+## From the Protocol<br>to Practice {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-6/notebook-design.jpg){alt="Notebook with diagrams"}
+:::
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+**We know**
+
+::::: {.arrows}
+
+::: {.item}
+### Host, client, server
+:::
+
+::: {.item}
+### Resources, tools, prompts
+:::
+
+::: {.item}
+### The format of the messages
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+**We decide now**
+
+::::: {.arrows}
+
+::: {.item}
+### Which tools
+:::
+
+::: {.item}
+### What they return
+:::
+
+::: {.item}
+### With which permission
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+The protocol does not help with the right column. Software engineering does.
+:::
+
+## The Work Is Spread Out {.dense}
+
+"Why is the build failing?" To answer, an agent needs:
+
+::::: {.cards .three-two}
+
+::: {.card}
+### Build
+The message of the failure
+:::
+
+::: {.card}
+### Tests
+Which one, with which value
+:::
+
+::: {.card}
+### Code
+What it verifies
+:::
+
+::: {.card}
+### Repository
+What changed yesterday
+:::
+
+::: {.card}
+### Issues
+Was it on purpose?
+:::
+:::::
+
+::: {.note}
+A person opens five windows. The agent needs five doors, and each door is a decision about access.
+:::
+
+## The Role of the Server {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-6/white-datacenter.jpg){alt="Corridor of a data center"}
+:::
+
+It is not a tunnel to the system. It is a **controlled** interface:
+
+::::: {.cards}
+
+::: {.card .bar}
+### Chooses
+Which operations exist
+:::
+
+::: {.card .bar}
+### Validates
+What it receives
+:::
+
+::: {.card .bar}
+### Reduces
+What it returns
+:::
+
+::: {.card .bar}
+### Records
+Who asked, and what
+:::
+:::::
+
+::: {.info}
+It is the box in the middle of Section 10.3, now as a separate program.
+:::
+
+## Small Servers {.dense}
+
+| With small servers | Why |
+|---|---|
+| The testing agent connects only to the tests | Permission by server |
+| A failure affects one part | Isolation |
+| The model chooses among few tools | Fewer errors, less context |
+
+::::: {.cards .two}
+
+::: {.card .bar}
+### Prefer
+One server for the repository, one for the tests, one for the issues
+:::
+
+::: {.card .bar}
+### Avoid
+One server called "company": all the systems, one password
+:::
+:::::
+
+## Principles That You Know {.dense}
+
+::::: {.icons .two}
+
+::: {.item}
+![](images/icons/box.svg)
+
+### Cohesion
+The tools of a server deal with one subject
+:::
+
+::: {.item}
+![](images/icons/share.svg)
+
+### Low Coupling
+Changing the database does not change the tool
+:::
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Clear Interface
+The description says what it does, and what it does not
+:::
+
+::: {.item}
+![](images/icons/key.svg)
+
+### Least Privilege
+Only what the task needs
+:::
+:::::
+
+::: {.note}
+Chapter 5 dealt with classes and modules. The criteria do not change because the client is a model.
+:::
+
+## What Should It Offer? {.dense}
+
+| Ask | If yes |
+|---|---|
+| Can the agent work without this? | Do not offer it |
+| Is it only a known content? | Resource |
+| Does the model need to choose what to look for, or to act? | Tool |
+| Is it a request that people repeat? | Prompt |
+
+::: {.success}
+Begin with the questions that the agent could not answer last week, and not with the list of operations of the API.
+:::
+
+## Resources of a Project {.dense}
+
+| Resource | What it avoids |
+|---|---|
+| README and commands | Discovering how to compile |
+| ADRs | Proposing again what was refused |
+| Rules of the project | Another style in each file |
+| Structure of the database | Inventing a column |
+| Report of the last build | Executing everything to know what is broken |
+
+::: {.warn}
+Old documentation is worse than none: the agent believes it. In Section 6.4, we saw how to keep it close to the code.
+:::
+
+## One Tool, One Purpose {.dense}
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+**Clear**
+
+```
+run_unit_tests()
+search_code(text)
+get_issue(number)
+```
+
+::::::
+
+:::::: {.item}
+
+**Vague**
+
+```
+manage_project(action, data)
+execute(command)
+helper(input)
+```
+
+::::::
+
+:::::::
+
+::::: {.cards .three}
+
+::: {.card}
+### For the model
+It is easier to choose
+:::
+
+::: {.card}
+### For the person
+It is possible to approve by the name
+:::
+
+::: {.card}
+### For the program
+Each one can have its permission
+:::
+:::::
+
+::: {.info}
+The test of Section 10.3: could an intern use it correctly, only with the description?
+:::
+
+## Tools That Are Too Powerful {.dense}
+
+| Risky | Safer |
+|---|---|
+| `execute(command)` | `run_unit_tests()` |
+| `query(sql)` | `get_schema()`, `count_guests()` |
+| `write_file(path, text)` | Writing only in the folder of the task |
+| `deploy(environment)` | `get_deploy_status()`, and a person deploys |
+
+::: {.warn}
+A coding assistant usually has a terminal, which is the most powerful tool that exists. In this case, the protection must be in the **environment**: a container, without real passwords (Section 10.2).
+:::
+
+## A Server in a Few Lines {.dense .tight}
+
+Part of the server of the hostel, with the official Python library, version 2.4:
+
+```{.python code-line-numbers="false"}
+mcp = MCPServer("hostel-code")
+
+@mcp.tool()
+def search_code(text: str) -> list[str]:
+    """Finds a text in the Java files of the hostel.
+    Returns at most 20 lines, as file:line: content."""
+    if len(text) < 3:
+        raise ToolError("Use at least 3 characters.")
+    ...
+
+mcp.run()
+```
+
+::: {.info}
+The name, the types, and the text between quotes become the description that the model receives. A resource and a prompt are written in the same way, with `@mcp.resource(...)` and `@mcp.prompt()`.
+:::
+
+## Inputs {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .bar}
+### Few, and with types
+`text: str`
+:::
+
+::: {.card .bar}
+### With limits
+At least 3 characters, at most 20 results
+:::
+
+::: {.card .bar}
+### Without identity
+Who is asking comes from the connection, and never from the model
+:::
+
+::: {.card .bar}
+### Without paths to anywhere
+Check that the file is inside the project
+:::
+:::::
+
+::::::
+
+![](images/lesson-11-6/code-close.jpg){alt="Screen with code"}
+
+:::::::
+
+::: {.note}
+The last one is a classic. Ask for `../../passwords.txt`, and see what your server answers.
+:::
+
+## We Asked {.dense}
+
+Four calls to our server, and what it returned:
+
+| Call | Answer |
+|---|---|
+| `search_code("a")` | "Use at least 3 characters." |
+| `read_file("../exp/gate.py")` | "This file is outside the project." |
+| `read_file("nothing.java")` | "Error executing tool read_file" |
+| `delete_guest(1)` | "Unknown tool: delete_guest" |
+
+::::: {.cards .two}
+
+::: {.card .bar}
+### The first two help
+We wrote these messages
+:::
+
+::: {.card .bar}
+### The third does not
+We forgot this case. The library hid the details, which is prudent, and the model does not know what to correct
+:::
+:::::
+
+::: {.success}
+The last one is the best answer of the four: the operation does not exist.
+:::
+
+## Outputs {.dense .tight}
+
+::::::: {.split .photo-wide}
+
+:::::: {.item}
+
+One test of the hostel fails. What should `run_tests()` return?
+
+| Option | Size |
+|---|---|
+| Everything that Maven wrote | About **169,000** characters |
+| A structured summary | Less than 200 |
+
+```{.json code-line-numbers="false"}
+{ "passed": 9, "total": 10,
+  "failed": [ {
+    "test": "deletingAnUnknownGuestReturns404",
+    "reason": "No Customer with id 999 exists"
+} ] }
+```
+
+::::::
+
+![](images/lesson-11-6/failed-tests.jpg){alt="Screen with tests that failed"}
+
+:::::::
+
+::: {.warn}
+We measured the first line in the experiment of Lesson 11.4. The information is there, somewhere in the middle. The model would pay for all of it, at each attempt.
+:::
+
+## Discovery
+
+::::: {.process}
+
+::: {.item}
+### Connect
+To the server
+:::
+
+::: {.item}
+### List
+Names and descriptions
+:::
+
+::: {.item}
+### Choose
+The model
+:::
+
+::: {.item}
+### Call
+After the permission
+:::
+
+::: {.item}
+### Observe
+The result
+:::
+:::::
+
+The application does not need to know the tools beforehand. If the server offers a new one tomorrow, it appears in the list.
+
+::: {.warn}
+It is convenient, and it deserves attention: the list can change **after** you approved the server. Prefer fixed versions, and look at what changed when you update.
+:::
+
+## From the Question<br>to the Tools {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-6/assistant-screen.jpg){alt="Person talking to an assistant on a screen"}
+:::
+
+"Why is the build failing?"
+
+::::: {.steps}
+
+::: {.item}
+### `get_build_status()`
+Failed in the tests
+:::
+
+::: {.item}
+### `get_test_results()`
+One failure, in the deletion
+:::
+
+::: {.item}
+### `search_code("deleteCustomer")`
+The file, and the line
+:::
+
+::: {.item}
+### Answer
+"The check was removed in the last commit"
+:::
+:::::
+
+::: {.note}
+Nobody programmed this sequence. We offered three good tools, and the agent combined them. The dialogue is illustrative.
+:::
+
+## One Server, Several Tools {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+**Server of tests**
+
+::::: {.arrows}
+
+::: {.item}
+### `run_unit_tests()`
+:::
+
+::: {.item}
+### `run_integration_tests()`
+:::
+
+::: {.item}
+### `get_test_results()`
+:::
+
+::: {.item}
+### `get_coverage()`
+:::
+:::::
+
+::::::
+
+![](images/lesson-11-6/test-pipelines.jpg){alt="Screen with test pipelines"}
+
+:::::::
+
+::: {.info}
+They share a subject, a configuration, and a permission. If one needed the password of the database, it would be a sign that it belongs to another server.
+:::
+
+## In Your Development Environment {.dense}
+
+Editors and coding assistants are hosts. The project says which servers it uses, in a file. In Claude Code, for example, it is `.mcp.json`:
+
+```{.json code-line-numbers="false"}
+{ "mcpServers": {
+    "hostel-code": {
+      "command": "python",
+      "args": ["tools/hostel_server.py"],
+      "env": { "HOSTEL": "." } } } }
+```
+
+| In the repository | Outside it |
+|---|---|
+| The list of servers, reviewed like code | Passwords and keys |
+| The version of each one | Personal servers |
+
+::: {.note}
+Other tools use other names and other places for the same information. See the documentation of yours.
+:::
+
+## Installing Is Executing {.dense}
+
+The file of the previous slide contains a **command**. Whoever opens the project may execute it.
+
+::::: {.cards}
+
+::: {.card .bar}
+### Before accepting
+Who maintains it? Which command is executed? Which permissions does it ask for?
+:::
+
+::: {.card .bar}
+### In a project of someone else
+A repository can bring a server with it. Read the file before trusting the folder
+:::
+
+::: {.card .bar}
+### In your project
+A change in this file deserves the same review as a new dependency
+:::
+:::::
+
+::: {.warn}
+The documentation of VS Code warns: local servers can execute code on your machine ([documentation](https://code.visualstudio.com/docs/copilot/customization/mcp-servers)). Claude Code asks before using the servers of a project.
+:::
+
+## A Workflow With MCP {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-6/workflow-screen.jpg){alt="Monitor with the stages of a workflow"}
+:::
+
+::::: {.steps}
+
+::: {.item}
+### Read the request
+Server of issues
+:::
+
+::: {.item}
+### Search the code
+Server of the repository
+:::
+
+::: {.item}
+### Change
+The editor itself
+:::
+
+::: {.item}
+### Test
+Server of tests
+:::
+
+::: {.item}
+### Open the pull request
+Repository, with **approval**
+:::
+:::::
+
+::: {.info}
+The workflow organizes. MCP appears only at the points where a system is outside.
+:::
+
+## The Four Layers {.dense .tight}
+
+::::: {.layers}
+
+::: {.item}
+### Workflow
+Order, limits, approvals
+:::
+
+::: {.item}
+### Agent
+Decides, inside a step
+:::
+
+::: {.item}
+### MCP
+Finds and calls, in a common format
+:::
+
+::: {.item}
+### Tool
+Executes
+:::
+:::::
+
+| When something goes wrong | Look at |
+|---|---|
+| It did things in the wrong order | The workflow |
+| It chose the wrong tool | The agent, and the descriptions |
+| The tool did not answer | The connection and the server |
+| It answered something false | The tool |
+
+## [BLUEVELVET]{.tag}<br>Servers for the Reviews {.dense}
+
+| Server | Tools | Who uses it |
+|---|---|---|
+| Issues | `get_issue`, `add_comment` | Planning, criteria |
+| Repository | `search_code`, `read_file` | All, only reading |
+| Tests | `run_tests`, `get_test_results` | Code, review |
+
+What is **not** in the table: close the issue, merge, publish. A person does it, in the page that already exists.
+
+::: {.note}
+Three servers and six tools. If the workflow works, we do not need the seventh.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>Read Before Writing {.dense}
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+**Now**
+
+::::: {.arrows}
+
+::: {.item}
+### Search
+:::
+
+::: {.item}
+### Read
+:::
+
+::: {.item}
+### Execute the ten tests
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+**Later, one at a time**
+
+::::: {.arrows}
+
+::: {.item}
+### Edit, in a branch
+:::
+
+::: {.item}
+### Open a pull request
+:::
+:::::
+
+::::::
+
+:::::::
+
+**Never through the agent:** delete guests, or change the database of the hostel.
+
+::: {.info}
+To move something from the second list to the first, the team needs a reason and a measure. "It has been working well" is only the first half.
+:::
+
+## Opening Little by Little {.dense}
+
+::: {.ladder}
+1. Resources, only reading
+2. Tools that only consult
+3. Tools that execute in isolation, as the tests
+4. Writing that can be undone, in a branch
+5. Effects outside, with approval
+:::
+
+Each step has a condition, as in Section 10.6.
+
+::: {.note}
+For many tasks, the first three are enough. Go up only when something is missing.
+:::
+
+## "Only Reading" Is a Promise {.dense}
+
+A tool can declare, in its annotations, that it only reads: `readOnlyHint: true`. We wrote one that declares it, and creates a file.
+
+| What we observed |  |
+|---|---|
+| The list of tools | It says that the tool only reads |
+| The call | Works, without any warning |
+| On the disk | **The file was created** |
+
+::: {.danger}
+The name says it: it is a *hint*. The specification demands that annotations be considered untrusted, unless the server is trusted.
+:::
+
+::: {.success}
+To guarantee it: a user of the database without permission to write, a folder mounted only for reading, a token with a limited scope.
+:::
+
+## Different Permissions {.dense}
+
+|  | Testing agent | Reviewing agent | Person |
+|---|---|---|---|
+| Execute tests | Yes | Yes | Yes |
+| Read the code | Only interfaces | Yes | Yes |
+| Write in `src/test` | Yes | No | Yes |
+| Comment in the pull request | No | Yes | Yes |
+| Merge, publish, change access | No | No | **Yes** |
+
+::: {.warn}
+The same configuration for all the agents is the most common, because it is the easiest. It gives to all of them the permission of the most powerful one.
+:::
+
+## Least Privilege {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-6/locked-rack.jpg){alt="Rack with a padlock and an access keypad"}
+:::
+
+::: {.big}
+More capability,<br>more risk
+:::
+
+::::: {.steps}
+
+::: {.item}
+### What is the task?
+:::
+
+::: {.item}
+### Which operations does it need?
+:::
+
+::: {.item}
+### What is the smallest permission that allows them?
+:::
+
+::: {.item}
+### Until when?
+:::
+:::::
+
+::: {.note}
+The fourth is the one that we forget. Permissions are created for a task, and remain for years.
+:::
+
+## A Case: The Issue That Gave Orders {.dense}
+
+In May 2025, researchers demonstrated an attack on agents connected to the server of GitHub ([Invariant Labs](https://invariantlabs.ai/blog/mcp-github-vulnerability)):
+
+::::: {.steps}
+
+::: {.item}
+### A stranger opens an issue in a **public** repository, with instructions for the agent
+:::
+
+::: {.item}
+### The owner asks: "look at the open issues"
+:::
+
+::: {.item}
+### The agent reads the instructions, and consults the **private** repositories of the owner
+:::
+
+::: {.item}
+### It opens a public pull request with the data that it found
+:::
+:::::
+
+::: {.info}
+The authors say that the code of the server had no defect. Each tool did what it should. The problem was the **combination**: private data, a text from a stranger, and a way out (Section 10.3).
+:::
+
+## What Would Have Prevented It? {.dense}
+
+| Measure | Does it work? |
+|---|---|
+| "Ignore instructions inside issues", in the prompt | Reduces, and does not guarantee |
+| Asking for approval at each call | Only if the person reads. Many choose "always allow" |
+| A token with access to **one** repository | **Yes**: the private data is not reachable |
+| One repository per session | Yes, for the same reason |
+
+::: {.success}
+The two last ones do not try to notice the attack. They make it useless. When you design the access, imagine that the agent **was** already convinced.
+:::
+
+## Which Calls Need a Person? {.dense}
+
+| Can be undone? | Only in the project | Reaches other people |
+|---|---|---|
+| **Yes** | Without asking: search, test, edit in a branch | Asks: comment in an issue |
+| **No** | Asks: delete a branch without a copy | Always a person: publish, send, delete data |
+
+The impact decides, and not the technical difficulty. Sending an e-mail takes one line.
+
+::: {.note}
+The request must show the values: "comment in issue 42: ...", and not "use the tool add_comment".
+:::
+
+## When the Tool Fails {.dense}
+
+::::::: {.split}
+
+![](images/lesson-11-6/night-debugging.jpg){alt="Developer in front of screens with errors"}
+
+:::::: {.item}
+
+| Failure | Answer |
+|---|---|
+| Invalid input | Correct, and try again |
+| Without permission | **Stop**, and say so |
+| Service unavailable | Wait, with a limit |
+| No answer | Consult before repeating |
+
+::::::
+
+:::::::
+
+::: {.warn}
+The second line is where an agent with initiative becomes a problem: refused at one door, it looks for another. The workflow should treat the refusal as an end, and not as an obstacle.
+:::
+
+## What to Record {.dense}
+
+::::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/person.svg)
+
+### Who
+The agent, and the person behind it
+:::
+
+::: {.card}
+![](images/icons/tools.svg)
+
+### What
+Server, tool, and version
+:::
+
+::: {.card}
+![](images/icons/journal-text.svg)
+
+### With What
+The parameters
+:::
+
+::: {.card}
+![](images/icons/chat-square-text.svg)
+
+### What Came Back
+Result, or error
+:::
+
+::: {.card}
+![](images/icons/person-check.svg)
+
+### With Which Approval
+Of whom, and when
+:::
+:::::
+
+::: {.note}
+The records contain what passed through the tools, including personal data. Protect them, and define when they are deleted.
+:::
+
+## What MCP Does Not Decide {.dense}
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+**It offers**
+
+::::: {.cards}
+
+::: {.card .outline}
+### Resources
+:::
+
+::: {.card .outline}
+### Tools
+:::
+
+::: {.card .outline}
+### Prompts
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+**It does not say**
+
+::::: {.arrows}
+
+::: {.item}
+### What the goal is
+:::
+
+::: {.item}
+### In which order to work
+:::
+
+::: {.item}
+### What needs approval
+:::
+
+::: {.item}
+### How many agents to have
+:::
+
+::: {.item}
+### When it is ready
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+Installing servers is quick, and gives the sensation of progress. The right column is the project.
+:::
+
+## Not Everything Should Be a Tool {.dense}
+
+::::: {.cards .two}
+
+::: {.card .bar}
+### Is reading enough?
+Offer a resource
+:::
+
+::: {.card .bar}
+### Is it always the same step?
+The workflow calls it, without a model
+:::
+
+::: {.card .bar}
+### Is it used by only one application?
+An ordinary function
+:::
+
+::: {.card .bar}
+### Is it rare and serious?
+A person does it, by hand
+:::
+:::::
+
+::: {.success}
+The best tool is sometimes the one that we decided not to create.
+:::
+
+## Begin With the Workflow {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-6/whiteboard-flow.jpg){alt="Person drawing a flow on a whiteboard"}
+:::
+
+::::::: {.split style="align-items: start;"}
+
+:::::: {.item}
+
+**No**
+
+"We have an MCP server. What can we do with it?"
+
+::::::
+
+:::::: {.item}
+
+**Yes**
+
+"Reviewing takes two days. What is missing for the reviewer?"
+
+::::::
+
+:::::::
+
+::::: {.steps}
+
+::: {.item}
+### Goal
+:::
+
+::: {.item}
+### Workflow
+:::
+
+::: {.item}
+### Capabilities that are missing
+:::
+
+::: {.item}
+### Servers
+:::
+:::::
+
+::: {.note}
+The same trap existed with many technologies before this one.
+:::
+
+## Designing, in Eight Steps {.dense}
+
+::::: {.cards .two .numbered-cards}
+
+::: {.card}
+### Goal
+What should improve?
+:::
+
+::: {.card}
+### Workflow
+Steps and people
+:::
+
+::: {.card}
+### Context
+What must be read?
+:::
+
+::: {.card}
+### Actions
+What must be done?
+:::
+
+::: {.card}
+### Resources and tools
+The smallest set
+:::
+
+::: {.card}
+### Permissions
+For each step
+:::
+
+::: {.card}
+### Approvals
+By the impact
+:::
+
+::: {.card}
+### Test
+With an agent that makes mistakes
+:::
+:::::
+
+## Testing {.dense}
+
+| What to test | How | Needs a model? |
+|---|---|---|
+| Each tool | Ordinary tests, with invalid inputs | No |
+| Permissions | Try what is prohibited | No |
+| Failures | Turn the service off | No |
+| Approvals | Approve, refuse, do not answer | No |
+| The choice of the tool | Real requests, several times | **Yes** |
+| The complete result | Compare the final state | **Yes** |
+
+::: {.info}
+The first four execute at each commit. Our four calls to the server of the hostel would be the beginning of this set.
+:::
+
+## Measuring the Whole {.dense}
+
+::::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Tasks Finished
+And accepted by a person
+:::
+
+::: {.card}
+![](images/icons/tools.svg)
+
+### Failures by Tool
+One that fails a lot is badly described
+:::
+
+::: {.card}
+![](images/icons/arrow-repeat.svg)
+
+### Repeated Calls
+The answer did not help
+:::
+
+::: {.card}
+![](images/icons/person-check.svg)
+
+### Corrections
+After the approval
+:::
+
+::: {.card}
+![](images/icons/clock-history.svg)
+
+### Total Time
+From the request to the merge
+:::
+:::::
+
+::: {.warn}
+"The agent made 400 calls" is not a result. Compare with the time and the defects from **before**.
+:::
+
+## Common Mistakes {.dense}
+
+::::: {.cards .two}
+
+::: {.card .outline}
+### Turning on all the servers
+The context fills up, and the choice gets worse
+:::
+
+::: {.card .outline}
+### One server for everything
+One permission for everything
+:::
+
+::: {.card .outline}
+### One tool for each operation of the API
+:::
+
+::: {.card .outline}
+### Believing in "only reading"
+Without testing
+:::
+
+::: {.card .outline}
+### Hiding the failure
+"OK", when nothing happened
+:::
+
+::: {.card .outline}
+### Installing without reading
+:::
+:::::
+
+## Human Responsibilities {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-6/architecture-meeting.jpg){alt="Presentation of an architecture in a meeting"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### The goal and the process
+:::
+
+::: {.card .bar}
+### The servers that enter the project
+And who updates them
+:::
+
+::: {.card .bar}
+### The permission of each agent
+:::
+
+::: {.card .bar}
+### The approvals, and the reading of the records
+:::
+:::::
+
+::: {.info}
+A connection does not transfer responsibility. If the agent publishes something through your token, you published it.
+:::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### Small servers, specific tools, and answers that are **short and useful**
+:::
+
+::: {.item}
+### "Only reading" is a promise. The **permission** is the guarantee
+:::
+
+::: {.item}
+### Installing a server is **executing a program**
+:::
+
+::: {.item}
+### Private data, texts from strangers, and a way out: never the three together
+:::
+
+::: {.item}
+### Begin with the **problem**, and connect only what is missing
+:::
+:::::
+
+## Module 11 in Review {.dense}
+
+::::: {.cards .three-two}
+
+::: {.card}
+### 11.1
+The code or the model: who chooses the next step
+:::
+
+::: {.card}
+### 11.2
+Tasks with a check, and execution with limits
+:::
+
+::: {.card}
+### 11.3
+Approval, feedback, and barriers
+:::
+
+::: {.card}
+### 11.4
+A complete development workflow, new and in an old system
+:::
+
+::: {.card}
+### 11.5 and 11.6
+A common door to the tools, and what to put behind it
+:::
+:::::
+
+> People define the goal and the limits. The workflow organizes. The agent chooses, inside a step. The tools act. The evidence returns to the people.
+
+::: {.info}
+Module 12 changes sides: AI stops being only a tool for developing, and becomes a **part of the application** that we deliver.
+:::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-6/workshop-table.jpg){alt="Team in a workshop with laptops"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### First server
+Which question of your team would it answer?
+:::
+
+::: {.card .outline}
+### Only reading
+When is reading already dangerous?
+:::
+
+::: {.card .outline}
+### Always a person
+Which tool would you never leave without approval?
+:::
+
+::: {.card .outline}
+### Trust
+A server is very popular. What else do you want to know?
+:::
+:::::

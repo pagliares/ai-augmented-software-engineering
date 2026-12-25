@@ -133,6 +133,14 @@ website:
             - book/10-4-agent-architectures.qmd
             - book/10-5-greenfield-agent.qmd
             - book/10-6-brownfield-agent.qmd
+        - section: "Chapter 11 · Agentic Workflows, Human Oversight, and MCP"
+          contents:
+            - book/11-1-workflows-versus-agents.qmd
+            - book/11-2-task-decomposition-orchestration.qmd
+            - book/11-3-approval-feedback-guardrails.qmd
+            - book/11-4-agentic-development-workflows.qmd
+            - book/11-5-introduction-mcp.qmd
+            - book/11-6-mcp-servers-tools.qmd
   page-footer:
     center: '[![](/resources/cover/professor-mini.jpg){.rodape-foto width="40" height="40" style="width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(224,145,86,0.6)" fig-alt="Photo of Rodrigo Martins Pagliares"} [[AI-Augmented Software Engineering]{style="display:block"} [Prof. Rodrigo Martins Pagliares](https://pagliares.github.io/) · UNIFAL-MG]{style="display:block;line-height:1.45"}]{style="display:inline-flex;align-items:center;gap:0.7rem;text-align:left"}'
 

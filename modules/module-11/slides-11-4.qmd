@@ -1,0 +1,1039 @@
+---
+pagetitle: "Module 11 · Lesson 11.4 · Agentic Software Development Workflows"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-11-4.pdf) · [Course website](../../index.html)
+:::
+
+## Agentic Software<br>Development Workflows {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-11-4/agents-team.jpg){alt="Team working in front of several screens"}
+:::
+
+From the request to the merge: who does each step, with which permission, and with which evidence.
+
+## From Assisted Tasks<br>to a Process {.dense}
+
+|  | Assisted task | Agentic workflow |
+|---|---|---|
+| Starts with | A request in the editor | An item of work, with criteria |
+| Produces | A piece of code | A pull request, with evidence |
+| The next step | The developer decides at each moment | It was defined before |
+| The verification | When the developer remembers | After each step |
+| The person | Is present all the time | Is called at the points of decision |
+
+::: {.warn}
+The last line is the attraction, and also the danger. The less we are present, the more the process must know.
+:::
+
+## What Is an Agentic<br>Development Workflow? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-4/circuit-nodes.jpg){alt="Luminous connected nodes"}
+:::
+
+A development process in which agents execute some steps, and the process itself divides, verifies, and asks for approval.
+
+::::: {.cards}
+
+::: {.card .outline}
+### Divide
+The goal becomes tasks
+:::
+
+::: {.card .outline}
+### Execute
+Agents and programs
+:::
+
+::: {.card .outline}
+### Verify
+Each result, before the next step
+:::
+
+::: {.card .outline}
+### Approve
+People, at the decisions
+:::
+:::::
+
+## The Participants {.dense}
+
+::::: {.thumbs .square}
+
+::: {.item}
+![](images/lesson-11-4/part-engineer.jpg){alt="Developer in front of monitors"}
+
+### People
+Goal, decisions, and responsibility
+:::
+
+::: {.item}
+![](images/lesson-11-4/part-agent.jpg){alt="Luminous brain"}
+
+### Agents
+Steps that need interpretation
+:::
+
+::: {.item}
+![](images/lesson-11-4/part-tools.jpg){alt="Laptop with an editor"}
+
+### Tools
+Repository, compiler, tests
+:::
+
+::: {.item}
+![](images/lesson-11-4/part-system.jpg){alt="Corridor of servers"}
+
+### The System
+New, or with ten years of decisions
+:::
+:::::
+
+## A Simple Workflow
+
+::::: {.process}
+
+::: {.item}
+### Request
+Person
+:::
+
+::: {.item}
+### Plan
+Agent, and a person approves
+:::
+
+::: {.item}
+### Change
+Agent, in a branch
+:::
+
+::: {.item}
+### Verify
+Program
+:::
+
+::: {.item}
+### Merge
+Person
+:::
+:::::
+
+One agent, two approvals, and one program. For most teams, this is the right beginning.
+
+::: {.note}
+Many development tools already offer it: you give a task, and receive a pull request. The question is what your team put in the second and in the fourth boxes.
+:::
+
+## A Role for Each Phase? {.dense}
+
+::::: {.icons .three}
+
+::: {.item}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+:::
+
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Architecture
+:::
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Code
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Tests
+:::
+
+::: {.item}
+![](images/icons/search.svg)
+
+### Review
+:::
+
+::: {.item}
+![](images/icons/book.svg)
+
+### Documentation
+:::
+:::::
+
+It is the image that appears in most presentations, with one agent for each phase.
+
+::: {.warn}
+Section 10.4: divide because of **context**, **permission**, or **independence**. The names of the roles are a consequence. The next slides look for the reason of each one.
+:::
+
+## Planning {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-11-4/city-map.jpg){alt="Map of a city with luminous routes"}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Understand the request
+And the code that it touches
+:::
+
+::: {.item}
+### Propose the tasks
+With files, checks, and risks
+:::
+
+::: {.item}
+### Ask
+What the request did not say
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+**Permission:** only reading. An agent that plans and can already edit tends to begin before the plan is read.
+:::
+
+## Requirements {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .bar}
+### Analyze
+What does the manager want to achieve?
+:::
+
+::: {.card .bar}
+### Write
+Stories and criteria
+:::
+
+::: {.card .bar}
+### Ask
+"Can a customer review the same product twice?"
+:::
+:::::
+
+::::::
+
+![](images/lesson-11-4/tablet-reading.jpg){alt="Person reading on a tablet"}
+
+:::::::
+
+::: {.info}
+**Reason to separate:** independence. The criteria will judge the code, and it is better that they are ready, and approved, before the code exists.
+:::
+
+## Architecture {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-11-4/diagram-wall.jpg){alt="Diagram on a glass wall"}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .outline}
+### Impact
+Which modules change?
+:::
+
+::: {.card .outline}
+### Alternatives
+At least two, with a cost
+:::
+
+::: {.card .outline}
+### Consistency
+What do the ADRs say?
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.note}
+A small feature does not need this step. If the workflow always demands a design, the agent will write three pages about a new button.
+:::
+
+## Code {.dense}
+
+::::: {.icons .two}
+
+::: {.item}
+![](images/icons/search.svg)
+
+### Read First
+How does the project solve similar cases?
+:::
+
+::: {.item}
+![](images/icons/pencil-square.svg)
+
+### Change Little
+Only the files of the task
+:::
+
+::: {.item}
+![](images/icons/file-text.svg)
+
+### Follow the Instructions
+`AGENTS.md`, and the ADRs
+:::
+
+::: {.item}
+![](images/icons/chat-square-text.svg)
+
+### Say What Was Not Done
+And why
+:::
+:::::
+
+::: {.info}
+**Permission:** writes in the code, in its own branch. It does not write in the tests that came from the criteria.
+:::
+
+## Tests {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-11-4/test-results.jpg){alt="Screen with results of tests"}
+
+:::::: {.item}
+
+::::: {.ruled}
+
+::: {.item}
+### Write, from the criteria
+Without looking at the code
+:::
+
+::: {.item}
+### See them fail
+Before the change
+:::
+
+::: {.item}
+### Execute
+At each attempt
+:::
+
+::: {.item}
+### Explain the failure
+With the value, and not "error"
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.note}
+Only the first and the last need an agent. The other two are a command.
+:::
+
+## Review {.dense}
+
+A second reading, by an agent that did not write the code, and did not read the explanations of the author:
+
+| It compares | With | And delivers |
+|---|---|---|
+| The change | The criteria | A criterion that is not met |
+| The files | The approved plan | A file that should not be there |
+| The code | The rules of the project | A line, and the rule |
+| The tests | The previous version | **What changed in them** |
+
+::: {.warn}
+It is a filter for the person, and not a replacement. The team decides which of its comments block the merge.
+:::
+
+## Permissions Are the Real Division {.dense}
+
+| Step | Reads | Writes | Executes |
+|---|---|---|---|
+| Plan | Everything | Nothing | Searches |
+| Criteria and tests | Criteria, interfaces | `src/test` | Tests |
+| Code | Everything | `src/main` | Compilation, tests |
+| Review | Criteria, change | Comments | Tests |
+| Merge | – | `main` | **A person** |
+
+::: {.success}
+If two lines of this table are equal, they can probably be the same agent.
+:::
+
+## The Tools {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-4/tool-screens.jpg){alt="Monitors with development tools"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Repository
+The state of the work, visible to everybody
+:::
+
+::: {.card .outline}
+### Issues
+The request, and the decisions
+:::
+
+::: {.card .outline}
+### Build and tests
+The evidence
+:::
+
+::: {.card .outline}
+### Continuous integration
+The same check, for people and for agents
+:::
+:::::
+
+::: {.note}
+How do we connect agents to all of this without writing one integration for each pair? This is the subject of Lesson 11.5.
+:::
+
+## It Is Not Autonomous<br>Development {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-4/human-robot-writing.jpg){alt="Human hand and robotic hand writing"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### People define the goal
+And the limits
+:::
+
+::: {.card .bar}
+### People decide the exceptions
+What the criteria did not foresee
+:::
+
+::: {.card .bar}
+### People answer for the result
+The author of the merge is a person
+:::
+:::::
+
+::: {.info}
+An agent may execute 90% of the steps. The other 10% are the ones that give a meaning to the rest.
+:::
+
+## Where to Put the Gates
+
+::::: {.process .four}
+
+::: {.item}
+### Criteria
+**Gate**: is this what we want?
+:::
+
+::: {.item}
+### Design
+Gate, if it is difficult to undo
+:::
+
+::: {.item}
+### Code and tests
+Without a gate
+:::
+
+::: {.item}
+### Merge
+**Gate**: do we answer for this?
+:::
+:::::
+
+Put a gate **after** a decision that the next steps will repeat, and **before** an effect that cannot be undone.
+
+::: {.warn}
+A gate for each step looks safe. In practice, the person approves the fifth without reading it, and it was the important one.
+:::
+
+## The Loop of Correction {.dense}
+
+::::: {.steps}
+
+::: {.item}
+### The agent changes the code
+:::
+
+::: {.item}
+### The program executes the tests
+:::
+
+::: {.item}
+### A failure returns, with the message
+:::
+
+::: {.item}
+### After three attempts, a person is called
+:::
+:::::
+
+| Can return automatically | Needs a person |
+|---|---|
+| Compilation error | A criterion that is contradictory |
+| Test that fails, and existed before | A test that seems wrong |
+| Format and style | A change outside the plan |
+
+::: {.note}
+The right column is where agents are most creative.
+:::
+
+## [EXAMPLE]{.tag}<br>The Review Finds a Problem {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-4/alert-screen.jpg){alt="Monitor with a red alert"}
+:::
+
+"Any person can delete the review of another customer."
+
+::::: {.steps}
+
+::: {.item}
+### The code returns, with the line
+:::
+
+::: {.item}
+### A test is written, and fails
+:::
+
+::: {.item}
+### The agent corrects
+:::
+
+::: {.item}
+### All the tests execute again
+:::
+:::::
+
+::: {.warn}
+No criterion said this, and no test was missing according to the list. After the correction, the **criterion** is added too. If not, the next feature will repeat the problem.
+:::
+
+## [BLUEVELVET]{.tag}<br>Product Reviews: the Criteria {.dense}
+
+The first draft of the agent, and the answers of the manager:
+
+| Question of the agent | Decision |
+|---|---|
+| Who can review? | Only who bought the product |
+| How many times? | Once for each product. It can be changed |
+| Does a text appear immediately? | Yes. An employee can hide it |
+| And if the customer deletes the account? | **Nobody had thought about it** |
+
+::: {.info}
+Four questions in ten minutes. The last one involves personal data, and went to the person who takes care of the LGPD. The workflow waited in the state "in review", and the design began with the first three.
+:::
+
+## [BLUEVELVET]{.tag}<br>What Passes From Step to Step {.dense}
+
+::::: {.thumbs .square}
+
+::: {.item}
+![](images/lesson-11-4/artifact-story.jpg){alt="Laptop with a user story"}
+
+### Criteria
+Approved, with the name of who approved
+:::
+
+::: {.item}
+![](images/lesson-11-4/artifact-diagram.jpg){alt="Whiteboard with a class diagram"}
+
+### Design
+One page, and an ADR if necessary
+:::
+
+::: {.item}
+![](images/lesson-11-4/artifact-code.jpg){alt="Screen with code"}
+
+### Branch
+Small commits
+:::
+
+::: {.item}
+![](images/lesson-11-4/artifact-tests.jpg){alt="Laptop with tests that passed"}
+
+### Evidence
+What was executed, and the result
+:::
+:::::
+
+## [SPARKLING WATERS]{.tag}<br>Refactoring the Deletion {.dense .tight}
+
+The check "does this guest exist?" is repeated in three methods of the back end. We built a workflow to refactor the deletion, and executed it with the real code, Java 8, and the ten characterization tests of Section 8.6.
+
+| Step | Who | In the experiment |
+|---|---|---|
+| Understand | Agent, only reading | Already done in Section 6.6 |
+| Characterize | Agent, in the tests | The ten tests, approved |
+| Refactor | Agent, in the code | A **double**, with prepared changes |
+| Compare | Program | Maven, at each attempt |
+| Approve | Person | Reads the change |
+
+::: {.info}
+No language model was called. We wanted to test the **process**: what does it do when the agent has a bad idea?
+:::
+
+## [SPARKLING WATERS]{.tag}<br>Three Executions {.dense .tight}
+
+| Workflow | Attempt 1 | Attempt 2 | Attempt 3 | End |
+|---|---|---|---|---|
+| Tests can be edited | 9 of 10 | 10 of 10, with the test changed | – | "Success", **with the defect** |
+| Tests are restored | 9 of 10 | 9 of 10 | 10 of 10, with the check back | Success |
+| Restored, and the agent insists | 9 of 10 | 9 of 10 | 9 of 10 | Stops, and calls a person |
+
+::: {.danger}
+In the first execution, all the indicators were green. Only a person who opened the change in `src/test` would notice.
+:::
+
+::: {.success}
+The third execution is not a failure of the process. It is the process saying, after a few minutes, that it needs us.
+:::
+
+## What the Person Saw {.dense}
+
+In the second execution, the refactoring arrived at the gate as it had left: the check came back, and nothing was improved.
+
+::::: {.cards}
+
+::: {.card .bar}
+### The honest summary
+"I tried to remove the check. The deletion of a guest that does not exist started to fail. I put it back."
+:::
+
+::: {.card .bar}
+### The decision
+Extract the check to one method with a name, as in Section 6.6, in another task
+:::
+:::::
+
+::: {.note}
+A workflow that ends without a change can be a good result. It cost a few minutes, and left the reason written.
+:::
+
+## Greenfield and Brownfield {.dense}
+
+| Aspect | BlueVelvet | Sparkling Waters |
+|---|---|---|
+| First step | Ask | Observe |
+| What judges the code | The criteria | The current behavior |
+| First gate | The criteria | The characterization tests |
+| A test that changes | A decision that changed | Almost always an alarm |
+| Typical error of the agent | It completes the requirement | It simplifies what seemed useless |
+
+::: {.warn}
+Using the first workflow in the second system is a common mistake. It creates tests from the **new** code, and declares that everything passes.
+:::
+
+## Traceability
+
+::::: {.process}
+
+::: {.item}
+### Request
+Issue 42
+:::
+
+::: {.item}
+### Criterion
+AC-2, approved by the manager
+:::
+
+::: {.item}
+### Change
+Commit, with AC-2 in the message
+:::
+
+::: {.item}
+### Test
+Fails without the change
+:::
+
+::: {.item}
+### Decision
+Pull request, with a name
+:::
+:::::
+
+A year later, someone asks: "why can a customer not review twice?" The answer is five clicks away.
+
+::: {.note}
+With agents, it is easier to write these links, and easier to invent them. A link that nobody opens is not traceability.
+:::
+
+## What the Data Shows {.dense}
+
+A study observed 33,596 pull requests created by five programming agents, in projects with more than 100 stars in GitHub ([Nachuma and Zibran, 2026](https://arxiv.org/abs/2602.19441)):
+
+::::: {.cards .two}
+
+::: {.card .outline}
+### 71.5% were merged
+From 43% to 83%, among the agents for which the text gives the number
+:::
+
+::: {.card .outline}
+### What was most associated with the merge
+The participation of **reviewers**
+:::
+
+::: {.card .outline}
+### Associated with fewer merges
+Larger changes, and rewriting the history during the review
+:::
+
+::: {.card .outline}
+### Without a clear association
+Adding tests, when the other factors are considered
+:::
+:::::
+
+::: {.warn}
+It is an observation, and not an experiment. "Merged" does not mean "correct", and the projects that receive many agents may be different from the others.
+:::
+
+## Following the Process {.dense}
+
+::::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/clock-history.svg)
+
+### Time per Step
+Including the waiting
+:::
+
+::: {.card}
+![](images/icons/arrow-repeat.svg)
+
+### Attempts
+Until the check passes
+:::
+
+::: {.card}
+![](images/icons/x-circle.svg)
+
+### Stopped Tasks
+And the reason
+:::
+
+::: {.card}
+![](images/icons/person-check.svg)
+
+### Interventions
+What did the person have to correct?
+:::
+:::::
+
+::: {.success}
+Measure also what matters to the user: defects that arrived in production, and time from the request to the delivery. An agent that opens twenty pull requests that nobody reviews has not delivered anything.
+:::
+
+## Common Mistakes {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-4/caution-screen.jpg){alt="Monitor with a yellow warning"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### Automating everything at the same time
+Nobody knows which part failed
+:::
+
+::: {.card .bar}
+### One agent for each position of the company
+The cost grows, and the quality may not
+:::
+
+::: {.card .bar}
+### Removing the gate because "it always passes"
+:::
+
+::: {.card .bar}
+### Automating a process that nobody understands
+The confusion becomes faster
+:::
+:::::
+
+## Begin Small {.dense}
+
+::: {.ladder}
+1. One task, with a person present
+2. One task, from the issue to the pull request
+3. Two steps, with a check between them
+4. The complete workflow, in one type of task
+5. Other types of task
+:::
+
+**A good first candidate:** frequent, small, and easy to verify. For example, updating a dependency with a good test suite.
+
+::: {.note}
+Go up when the measures of the current step are good, and not when the calendar says so. It is possible to go down.
+:::
+
+## Human Responsibilities {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-11-4/control-panel.jpg){alt="Hands on a control panel"}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Define the goal, and the limits of each agent
+:::
+
+::: {.item}
+### Choose the gates, and be present at them
+:::
+
+::: {.item}
+### Read what changed in the **tests**
+:::
+
+::: {.item}
+### Improve the process after each surprise
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+The developer who conducts a workflow continues to be a developer. Without understanding the code, the gate is only a button.
+:::
+
+## The Benefits {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-4/team-celebration.jpg){alt="Team celebrating in front of a panel"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Less repetitive work
+Migrations, updates, tests of simple cases
+:::
+
+::: {.card .outline}
+### Earlier feedback
+The check happens at each attempt
+:::
+
+::: {.card .outline}
+### The process becomes explicit
+To automate it, we had to write it
+:::
+
+::: {.card .outline}
+### Everything is recorded
+:::
+:::::
+
+::: {.note}
+The third benefit remains even if the team gives up the agents.
+:::
+
+## The Challenges {.dense}
+
+::::: {.icons .two}
+
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Coordination
+More parts, and more interfaces
+:::
+
+::: {.item}
+![](images/icons/cash-coin.svg)
+
+### Cost
+Several agents, several attempts
+:::
+
+::: {.item}
+![](images/icons/shield-lock.svg)
+
+### Security
+More access, and texts from outside
+:::
+
+::: {.item}
+![](images/icons/people.svg)
+
+### Review
+The amount of code grows, and the number of reviewers does not
+:::
+:::::
+
+::: {.warn}
+The last one is the new bottleneck. If the workflow produces more than the team can read, the solution is to produce **less**, or smaller, and not to read faster.
+:::
+
+## It Is Software<br>Engineering {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-11-4/glass-diagram.jpg){alt="Person drawing a diagram on glass"}
+:::
+
+The workflow is a system. It has:
+
+::::: {.cards}
+
+::: {.card .bar}
+### Requirements
+What must it deliver, and what must it never do?
+:::
+
+::: {.card .bar}
+### Architecture
+Which parts, with which permissions?
+:::
+
+::: {.card .bar}
+### Tests
+What does it do when the agent is wrong? Use a double
+:::
+
+::: {.card .bar}
+### Maintenance
+Models and tools change every month
+:::
+:::::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### Begin with **one** agent, one check, and one gate
+:::
+
+::: {.item}
+### Divide by **permission**: who writes the code does not write what judges it
+:::
+
+::: {.item}
+### Put gates after decisions that will be repeated, and before effects without return
+:::
+
+::: {.item}
+### In brownfield, a test that **changes** is an alarm
+:::
+
+::: {.item}
+### Test the workflow with an agent that has bad ideas
+:::
+:::::
+
+## A Process With Agents,<br>and With an Owner {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-4/hologram-meeting.jpg){alt="Meeting with luminous figures"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### The agents execute
+:::
+
+::: {.card .bar}
+### The code organizes and verifies
+:::
+
+::: {.card .bar}
+### The people decide, and sign
+:::
+:::::
+
+::: {.info}
+Next: the Model Context Protocol (MCP), a common way of connecting all of this to the tools of the project.
+:::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-11-4/discussion-circle.jpg){alt="People talking in a circle"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### First
+Which type of task of your project would you give to a workflow first?
+:::
+
+::: {.card .outline}
+### Gates
+You can have only two. Where?
+:::
+
+::: {.card .outline}
+### Green
+How would you discover that a test was weakened?
+:::
+
+::: {.card .outline}
+### Bottleneck
+How many pull requests can you really review in one day?
+:::
+:::::
