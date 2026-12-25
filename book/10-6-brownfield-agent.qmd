@@ -19,11 +19,11 @@ What exists, as we recovered in Section 5.6, is a front end, with pages and a cl
 
 ## Step 2: Define a Goal That Fits
 
-The team talks to the reception. What takes time is **finding** a guest: the page shows everybody, in one list, without a search.
+The team talks to the reception. What takes time is **finding** a guest when the name is not certain. The page already has a search box, which came with DataTables, as we saw in Section 4.6. It only looks at the five columns of the list: number, telephone, first name, last name, and e-mail. The country and the address are in the record of each guest, and the reception opens one record after another.
 
-For "find Holden Caulfield", nobody needs an agent. A search field is enough. An agent begins to make sense with requests such as "the American who gave an e-mail from MIT", or "are there two records of the same person?".
+For "find Holden Caulfield", nobody needs an agent. The box is enough. An agent begins to make sense with requests such as "the American who gave an e-mail from MIT", or "are there two records of the same person?".
 
-The team decides to build the search first, as an ordinary function of the system. It will be useful alone, and will become the first tool. The goal of the agent is limited: find guests and answer questions about their data. Creating, changing, and deleting stay out.
+The box works in the browser, after the page has received all the guests, and no other part of the system can use it. The team decides to begin with a wider search, which also looks at the country, as an ordinary function of the front end. It will be useful alone, and will become the first tool. The goal of the agent is limited: find guests and answer questions about their data. Creating, changing, and deleting stay out.
 
 ## Step 3: Choose the Door
 
@@ -91,7 +91,7 @@ GET /customers?lastName=Gatsby
 
 The answer has status 200, and contains **all** the guests. The parameter does not exist, and Spring ignores it without any warning. An agent would receive a success and a list of people who are apparently called Gatsby.
 
-An interface made for programmers supposes that somebody has read the code. The tool cannot suppose this. The team writes `search_guests(name)`, which filters in the front end and returns the number and the name of at most ten guests, and `get_guest(id)`, for the details of one. When there are more than ten, it says so. When the back end does not answer, it says "I could not search", which is very different from "I did not find", especially for the person waiting at the counter.
+An interface made for programmers supposes that somebody has read the code. The tool cannot suppose this. The team writes `search_guests(text)`, which looks for the text in the name, the e-mail, and the country, filters in the front end, and returns the number and the name of at most ten guests, and `get_guest(id)`, for the details of one. When there are more than ten, it says so. When the back end does not answer, it says "I could not search", which is very different from "I did not find", especially for the person waiting at the counter.
 
 ## Step 7: Ask About the Data
 
@@ -105,7 +105,7 @@ The introduction follows a sequence, and each step has a condition for the next:
 
 | Step | What enters | Condition to continue |
 |:---:|:---|:---|
-| 1 | The search field, without AI | The reception uses it |
+| 1 | The wider search, without AI | The reception uses it |
 | 2 | The agent, only reading, with two people | In 100 questions, 98 correct answers, and none about the wrong guest |
 | 3 | The agent fills in the form, and a person saves | Few corrections, for one month |
 | 4 | Changes, with approval | Validation in the back end, and access control |
@@ -114,7 +114,7 @@ The introduction follows a sequence, and each step has a condition for the next:
 
 The deletion is not in the table. It exists in the back end, and the page does not offer it. Nobody knows if this was a decision or something that was forgotten. While there is no answer, the agent will not be the first to use it.
 
-Any step can be the last. If the agent is abandoned after the second, the hostel keeps a search field and a rule in the right place, and both are improvements.
+Any step can be the last. If the agent is abandoned after the second, the hostel keeps a better search and a rule in the right place, and both are improvements.
 
 ## Step 9: Test the Integration
 
@@ -158,4 +158,4 @@ The two examples used only **one** agent, few tools, and a simple loop. In the n
 1. In a system that you know, where is the permission checked? Which new path would escape from it?
 2. The rule was moved to `CustomerService`, and the back end is still open. What would you do first, and how would you test it?
 3. The reception likes the agent and asks for "only one more tool", to correct telephone numbers. Which conditions would you demand?
-4. Compare the search field with the agent. For which requests would each one be better? How would you measure it?
+4. Compare the search box of the page, the wider search, and the agent. For which requests would each one be better? How would you measure it?

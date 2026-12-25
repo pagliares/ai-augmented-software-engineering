@@ -160,7 +160,7 @@ The usual advice is "connect the agent to the service layer, where the rules are
 ![](images/lesson-10-6/receptionist.jpg){alt="Receptionist in front of a monitor"}
 :::
 
-The staff was asked. What takes time is finding a guest: the page shows everybody, and has no search.
+The staff says that finding a guest takes time when the name is not certain.
 
 ::::: {.cards}
 
@@ -186,7 +186,7 @@ An assistant suggested to begin with "show today's arrivals". It is reasonable f
 
 ## And Without an Agent?
 
-A search field in the page would solve "find Holden Caulfield".
+The page already has a search box, from DataTables. It solves "find Holden Caulfield". It does not see the country or the address.
 
 An agent begins to make sense with requests such as:
 
@@ -201,12 +201,12 @@ An agent begins to make sense with requests such as:
 :::
 
 ::: {.item}
-### "Which guests have no telephone number?"
+### "Mendes or Mendez, I am not sure. From Brazil."
 :::
 :::::
 
 ::: {.success}
-The team decides to make the search first, as an ordinary function. The agent will use the same one, and the reception wins even if the agent is abandoned.
+The team begins with a wider search, which includes the country, as an ordinary function. The agent will use the same one, and the reception wins even if the agent is abandoned.
 :::
 
 ## Step 3<br>Reuse, and Do Not Rebuild {.dense}
@@ -376,7 +376,7 @@ The most natural tool would be "list the guests", because the operation exists.
 :::::
 
 ::: {.success}
-Better: `search_guests(name)`, which filters in the front end, and returns the number and the name of at most 10.
+Better: `search_guests(text)`, which looks at name, e-mail, and country in the front end, and returns the number and the name of at most 10.
 :::
 
 ## A Parameter That Does Not Exist {.dense}
@@ -471,7 +471,7 @@ The link lets the receptionist check. "Show today's arrivals" receives another a
 ::::: {.layers}
 
 ::: {.item}
-### Search, without AI
+### A wider search, without AI
 Useful alone, and the base of the first tool
 :::
 
@@ -532,7 +532,7 @@ The deletion exists in the back end, and nobody knows why the page does not have
 | Guest not found | 404 | "I did not find this guest" |
 | Back end stopped | Page with error **500** | "I could not consult the guests now" |
 | Without permission | 403 | "Your user cannot do this" |
-| Several with the name | Shows everybody | "There are three. Which one?" |
+| Several with the name | The search box shows them all | "There are three. Which one?" |
 
 ::: {.warn}
 "I did not find" and "I could not search" are very different for someone who is at the counter with a person waiting. The tool must return different messages.
@@ -790,8 +790,8 @@ One experiment changed the plan
 :::
 
 ::: {.card}
-### The simplest part had the most value
-A search field
+### The simplest part is useful alone
+A wider search, without AI
 :::
 :::::
 
