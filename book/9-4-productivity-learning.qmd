@@ -1,0 +1,127 @@
+---
+title: "9.4 Productivity, Quality, Learning, and Skill Retention"
+subtitle: "Chapter 9 · Human–AI Collaboration and Developer Control"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 9](../modules/module-09/index.qmd).
+
+Sixteen experienced developers estimated how much AI would accelerate their work, in projects that they knew well. They expected to be 24% faster. After the tasks, they believed that they had been 20% faster. The clock showed that they had been 19% **slower** ([Becker et al., 2025](https://metr.org/Early_2025_AI_Experienced_OS_Devs_Study-paper.pdf)).
+
+The tools were those of early 2025, and the number does not describe those of today. What makes the study interesting is the distance between the feeling and the measurement. The participants were competent, and they were wrong about their own work.
+
+This section discusses what we gain with AI and how to know it. Then it discusses something that is even more difficult to notice: what happens to our own skill.
+
+## What Is Productivity?
+
+A common idea is that productivity is the value delivered divided by the time and the effort. The formula helps us to think, and not to calculate, because nobody has a unit for "value". It is useful for what it leaves out. Lines, commits, and accepted suggestions are not there. A day in which we removed 300 lines, or discovered that a feature was not necessary, can be the best of the month.
+
+Writing code is also only a part of the work. Suppose that it takes 30% of the time of a team. If AI makes it twice as fast, the team saves 15% of the total. If the time of review increases because there is more to read, it saves less. This simple calculation explains why great accelerations in a demonstration become modest in a project.
+
+## What the Studies Say
+
+Sections 1.3 and 6.1 presented the main experiments. A new and specific task was completed 55.8% faster ([Peng et al., 2023](https://arxiv.org/abs/2302.06590)). Experienced developers, in their own projects, were 19% slower. In a repetition with newer tools, the estimates were of 18% and 4% faster for two groups, and in both the uncertainty includes zero. The authors consider these last data unreliable, and believe that the tools have improved ([METR, 2026](https://metr.org/blog/2026-02-24-uplift-update/)).
+
+The results do not contradict each other. The task, the person, the project, and the tool were different. "AI increases productivity by X%" is an incomplete sentence, whatever the X.
+
+What happens in organizations? In the DORA report of 2025, with almost 5,000 participants, the adoption of AI was associated with **more deliveries** and also with **more instability**. The report describes the main role of AI as that of an amplifier of what the organization already is ([DORA, 2025](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf)). It is a survey, so it shows what appears together, and not what causes what. It is compatible with what we have seen in small scale: a team with good tests and small changes uses the speed well, and a team without them arrives earlier at its problems.
+
+## When Do We Stop the Clock?
+
+On Monday, the AI generated 5,000 lines for **BlueVelvet**. In the next two weeks, the team corrected defects. Was it a productive month?
+
+The answer depends on when we stop the clock. On Monday afternoon, it was a success. At the end of the month, probably not. Quality is not the opposite of speed. It is a part of it, measured later. Defects bring rework, rework delays the next feature, and the time that seemed to be saved returns as interruptions.
+
+@tbl-measures compares what is worth observing with what is easy to count.
+
+| Dimension | Useful | Misleading |
+|:---|:---|:---|
+| Speed | Time from the request to the use | Generated lines |
+| Effort | Hours of review and correction | Accepted suggestions |
+| Quality | Defects after the delivery | Number of tests |
+| People | What they say, and what they can explain | Hours of use of the tool |
+
+: Measures of the effect of AI {#tbl-measures tbl-colwidths="[16,46,38]"}
+
+The authors of the SPACE framework recommend observing at least three different dimensions, and including the perception of the people ([Forsgren et al., 2021](https://queue.acm.org/detail.cfm?id=3454124)). The perception is not a measure of the time, as we saw in the beginning. It is a measure of something else that matters: whether the work is good to do.
+
+Two cautions are important. A measure that becomes a target tends to improve, with or without the software. Section 8.6 had two suites with 100% coverage of the controller, and one of them noticed only one error in four. And measures of the team should not be used to compare people. Someone who is evaluated by the number of lines will produce lines.
+
+You do not need a department for this. Choose a real task per month, write down the total time including the review, and observe whether something returned later. After three or four months, you will know more about your case than any report.
+
+## Producing and Learning Are Not the Same
+
+Almost a thousand high school students practiced mathematics with the help of AI. With a common assistant, their grades during the practice were 48% higher. Then the assistant was removed, and in the exam they obtained grades 17% **lower** than those of the students who had never had it. In a second version, the assistant gave hints instead of answers. The gain in the practice was larger, and the loss in the exam was largely avoided ([Bastani et al., 2025](https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html)).
+
+The students had not become less capable. They had practiced something else: asking for answers.
+
+A similar experiment was made with programmers. Fifty-two people learned a Python library that they did not know, and half of them could use an assistant. In the test about the library, those who used AI had an average of 50%, and the others 67%. They were about two minutes faster, a difference that was not significant. The greatest distance was in the questions about **finding errors** ([Shen and Tamkin, 2026](https://arxiv.org/abs/2601.20245)). It was a small study, with a task of about one hour, and it was made by a company that sells an assistant. It measured what people knew immediately after, and not after a year.
+
+Still, the detail deserves attention. Finding errors is precisely what we ask of the person who reviews generated code.
+
+## It Depends on How We Ask
+
+The same study compared the ways in which the participants used the assistant. The groups were very small, from two to seven people, so that they suggest more than they prove.
+
+Those who delegated everything, those who delegated more and more, and those who asked the AI to find each error had averages below 40%. In three other groups, the averages were of 65% or more. Some asked only about concepts, and wrote the code themselves. Some asked for the code together with an explanation. And some generated the code and then asked questions until they understood it.
+
+All of them used AI. The difference was in who did the thinking. Compare two requests:
+
+```text
+Write a method that finds the guests with repeated e-mails.
+```
+
+```text
+I want to find guests with repeated e-mails. My idea is to
+compare each one with all the others.
+Do not write code. What is the problem with my idea when
+there are 50,000 guests?
+```
+
+The first gives a method in two minutes. The second gives a method in ten, and a reason that will be useful in the next problem. Both are legitimate. On a day of delivery, the first may be the right one. The problem is to use the first while believing that we are doing the second.
+
+## What Can We Forget?
+
+Every tool makes some skill less necessary, and this is often good. Few people miss sorting a list by hand. It would be absurd to require that a professional remember everything that a machine remembers better.
+
+A useful criterion is not "can the AI do this?". It is "**could I notice** if the AI did it wrong?". We can delegate the syntax of a configuration file, because an error appears immediately. It is more dangerous to forget how the data moves through the system, why a design was chosen, and how to look for the cause of a failure. When these disappear, nothing fails. We only stop noticing.
+
+Here we return to the irony of Section 9.1. The more we delegate, the rarer and more difficult are the cases that reach us, and the less prepared we are for them. The skill of programming is not the opposite of the use of AI. It is what makes the control of Section 9.2 possible.
+
+For those who are learning, the list of what must remain is longer. An experienced developer who delegates a loop has already written a thousand. The tenth loop of a student may be the one in which the idea becomes clear.
+
+## Keeping the Skill
+
+Pilots practice manual flight, and musicians practice scales. For a developer, some habits cost little:
+
+1. **Try first.** Ten minutes alone, before the first question. Even a wrong attempt prepares us to understand the answer.
+2. **Predict before executing.** "I think that it will return an empty list." When the prediction fails, we have found something to learn.
+3. **Ask for hints.** "Do not give the code. Which concept am I missing?"
+4. **Explain without looking,** to a colleague or on paper.
+5. **Do without AI, sometimes.** One small task per week, from beginning to end.
+
+The team also has a part in this. When a beginner asks only the assistant, nobody is interrupted, and nobody discovers what the beginner does not know. If the simple tasks, in which people used to learn, now go to the AI, somebody needs to decide how the next experts will be formed. Working in pairs, reviewing together, and reserving time to study are parts of the answer. They will hardly appear in a report of productivity in the same month.
+
+## Sparkling Waters: Did It Improve?
+
+Imagine that, in one week, a team uses AI to refactor two classes of **Sparkling Waters Hostel**, create thirty tests, and write twelve pages of documentation. The report is excellent, and it can be written on Friday.
+
+Other questions take longer. Does the next change take less time than the previous one? Would the thirty tests notice an error? Do the twelve pages describe this hostel, or a usual one? Can someone besides the author explain the code?
+
+If the answers are good, the week was really productive. If nobody asks, the numbers of the report are only the size of what will need to be maintained.
+
+::: {.callout-important title="Key takeaways"}
+- **Productivity is value, and not volume.** Include the review and the corrections in the time.
+- **We are bad judges of our own speed.** Measure a real task.
+- **The studies give different answers,** because the tasks and the people are different.
+- **AI can improve the result of today and reduce the learning.** It depends on how we ask.
+- **Keep the skills that allow you to notice an error.** The control depends on them.
+:::
+
+## Reflection: What Do You Want to Keep?
+
+1. Choose a task for this week. Before beginning, estimate the time with AI. Afterward, compare it with the clock.
+2. Look at your last ten requests to an assistant. How many were to deliver, and how many were to learn?
+3. What could you do a year ago that you would not do today without AI? Does it matter?
+4. You coordinate a team with two beginners and an excellent agent. Which tasks do you reserve for the beginners?
+
+This chapter looked at the person who works with AI. The next one looks inside the partner, when it stops only answering and begins to act: AI agents.

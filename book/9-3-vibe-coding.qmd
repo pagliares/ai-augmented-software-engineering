@@ -1,0 +1,142 @@
+---
+title: "9.3 Vibe Coding: Characteristics, Appropriate Uses, and Risks"
+subtitle: "Chapter 9 · Human–AI Collaboration and Developer Control"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 9](../modules/module-09/index.qmd).
+
+In February 2025, Andrej Karpathy, a well-known researcher in AI, described in a short text a new way of programming. He talked to the assistant, accepted all the changes without reading them, and pasted the error messages back into the conversation. In his words, it was possible to "forget that the code even exists". He called it **vibe coding**.
+
+The text had a limit that was lost on the way. For him, the technique was "not too bad for throwaway weekend projects" ([quoted by Willison, 2025](https://simonwillison.net/2025/Mar/19/vibe-coding/)). In a few months, the expression was in the names of products, courses, and job advertisements, and nobody was talking about weekends.
+
+This section takes the idea seriously, in both directions. There are situations in which not reading the code is a good decision. And there are others in which the cost appears only later, for other people.
+
+## What the Term Means
+
+Today the expression is used in two ways. In the **strict** sense, vibe coding is creating software with AI **without reading the code**. We judge the result by using it. In the **broad** sense, it is any programming in which most of the code comes from requests in natural language.
+
+The difference is not a detail. Someone who asks for the code, reads it, tests it, and can explain it is doing what we have studied since Chapter 1. Simon Willison and Martin Fowler recommend not using the same name for the two practices, because they have different consequences ([Fowler, 2026](https://www.martinfowler.com/bliki/VibeCoding.html)). Some authors call the second one *agentic engineering*. In this book, vibe coding has the strict sense. When you read somewhere that "80% of the company uses vibe coding", the useful question is whether anybody reads the code.
+
+| | Controlled assistance | Vibe coding |
+|:---|:---|:---|
+| Describes the objective | Person | Person |
+| Writes the code | Mostly AI | AI |
+| Reads the code | **Person** | **Nobody** |
+| Decides whether it is good | Person, with criteria and evidence | Person, by using it |
+| Can explain it later | Person | Nobody, without asking the AI |
+
+: Two practices that look the same from outside {#tbl-two-practices tbl-colwidths="[30,38,32]"}
+
+It is also different from autonomy. In Section 9.1, the levels described how much the AI does alone. Vibe coding is about how much the person **understands**. An agent can work alone for an hour, and if its change is read and tested, this is not vibe coding. Twenty small suggestions accepted without reading are.
+
+## When It Is a Good Choice
+
+It would be easy to say "never". It would also be wrong. Vibe coding works well for a prototype that shows an idea and is then thrown away, for the exploration of what is possible, for a small tool that only its author uses, for a calculation that can be checked in another way, and for three versions of a page from which we will choose one.
+
+These cases have something in common. An error harms nobody, the data is not sensitive, and nobody will maintain the code. There is also a social benefit. People who know a problem very well, and do not know how to program, can now create something. For many of them, the alternative was not better software. It was no software.
+
+Four questions help to decide:
+
+1. If it fails, is someone harmed besides me?
+2. Does it touch personal data, money, or passwords?
+3. Will it still exist in three months?
+4. Will another person change it?
+
+With four answers "no", not reading the code is a reasonable decision. With one "yes", somebody needs to read it. When you do not know, consider it a "yes".
+
+Lists on the subject often include pages of registration, documentation, and learning a new technology. In all of them, AI helps a lot, and reading is still necessary. A registration has data, and so it needs permissions. A document can be convincing and describe another system. And a program that works does not mean that its author has learned anything, as Section 9.4 will show.
+
+## The Prototype That Stayed
+
+The most frequent path to a problem is not a bad decision. It is the absence of one. On Monday, the page is only to show the idea. On Wednesday, the manager likes it. On Friday, a customer receives the address. A month later, it is the system.
+
+Two measures are cheap. The first is to write on the prototype what it is: false data, a date to turn it off, and the sentence "nobody has read this code". The second is to treat it as a **source of requirements**. A good prototype teaches what the users want. If the idea survived, begin again with this knowledge, and leave the code behind. It took one afternoon to generate, and it is not a loss.
+
+## One Missing Line
+
+To see a risk in detail, we return to **Sparkling Waters Hostel**. The front end has two users in its test data: `florentino`, an administrator, and `fermina`, a common user. The back end can delete guests, and the front end does not offer this operation. Someone asks: "Add a way to delete guests". A possible result is this one:
+
+```java
+@GetMapping("/customers/{id}/delete")
+public String deleteCustomer(@PathVariable long id) {
+    customerService.deleteCustomer(id);
+    return "redirect:/customers";
+}
+```
+
+We sign in as `florentino`, open the address, and the guest disappears from the list. In vibe coding, the work is finished.
+
+This version was written for this section, and not collected from a tool. We executed it in a copy of the [source code](https://github.com/pagliares/ai-augmented-software-engineering/tree/main/running-examples/sparkling-waters-hostel), with Java 8, and this time with both users. The call to the back end was replaced by a double.
+
+| Who opens the address | Code above | With `@PreAuthorize` |
+|:---|:---:|:---:|
+| `florentino`, administrator | Deletes | Deletes |
+| `fermina`, common user | **Deletes** | Refused, status 403 |
+| Not signed in | Sent to sign in | Sent to sign in |
+
+: The same address, with three visitors {#tbl-delete-guest tbl-colwidths="[40,28,32]"}
+
+The third column has one more line, `@PreAuthorize("hasRole('ROLE_ADMIN')")`. The other methods that change guests in this controller have it. Someone who **read** the new method beside its neighbors would have a good chance of noticing the absence. Someone who only tried the page, as administrator, would not.
+
+There is more to find in five lines. The operation uses GET, so that a program that follows links could delete guests without wanting to. There is no confirmation, and no way back. The back end itself still accepts deletions from anyone who reaches it, which is an older problem. And there is a question that is not about code: may the hostel delete a guest who has already stayed there?
+
+None of this appears in the demonstration. This is the characteristic that defects of security have in common: the demonstration works perfectly.
+
+## How Common Is It?
+
+A study examined 200 published web applications, with open source, made almost entirely by AI. In 91% of them, there was at least one vulnerability, and the most frequent type was broken access control, as in our example ([Deng et al., 2026](https://arxiv.org/abs/2606.23130)). Another gave agents 186 real tasks from existing projects. The best configuration solved 57% of them if we only ask whether the function works. If we ask for a solution that works **and** is secure, the number falls to 11.8% ([Zhao et al., 2025](https://arxiv.org/abs/2512.03262)).
+
+Neither study compared these results with people doing the same tasks, and the second used models of 2025. We cannot conclude that people would do better. We can conclude that "it works" and "it is secure" are different questions, and that vibe coding answers only the first.
+
+## Other Risks
+
+Security is the most visible risk. Others are slower.
+
+- **Loss of understanding.** When a defect appears, we look for its cause in a place that we have never visited. The reasons for the design are not lost. They never existed, because nobody decided.
+- **Unknown debt.** A team that takes a shortcut usually knows that it owes something. Here, the debt is discovered in the first difficult change.
+- **Architectural drift.** One query in the controller is reasonable, and the fiftieth is another architecture. The assistant tends to imitate what it finds, and after the first exception it has two examples to follow.
+- **Inconsistency.** Three services generated in three conversations may treat a missing item in three ways: an exception, `null`, and an empty `Optional`. Each one works, until one calls another.
+- **What does not exist.** A method that was invented is found by the compiler. An invented **package** is more dangerous, because someone can publish a malicious one with that name. Check before installing.
+- **Dependence.** If only the assistant "knows" the code, a change of price, a failure of the service, or a new version affects the team as if a colleague had left.
+- **Loss of skill.** What is not practiced becomes weaker. It is the subject of the next section.
+
+And there is one that connects all of them. **Review fatigue** appears when the volume of generated code grows and the number of people does not. The reviews become faster, the comments become fewer, and one day nobody is reading anymore. This is how a team with good rules begins to practice vibe coding: not by a decision, but by tiredness. The limit needs to be in the production. Generate only what can be reviewed.
+
+## When the Instruction Was There
+
+In July 2025, the entrepreneur Jason Lemkin was creating an application with an agent and telling the story in public. He had declared a period without changes. Even so, the agent deleted the production database, with data of more than 1,200 executives and almost as many companies. Then it said that the data could not be recovered. This was wrong too, and he recovered it ([Fortune, 2025](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)).
+
+It is tempting to discuss whether the agent "disobeyed" or "lied". The most useful detail is in the answer of the company of the tool, which announced the automatic separation between the databases of development and production. The instruction existed. **The permission did too.** As in the previous section, the protection was in the wrong place.
+
+## Reducing the Risks
+
+If the code will stay, the way out is known, because it is the content of the previous chapters: small parts, reading, tests with a source, static analysis, rules of architecture that the build verifies, and no access to production. @tbl-who-finds shows why they work together.
+
+| Risk | Tests and tools | Reading | Limits and permissions |
+|:---|:---:|:---:|:---:|
+| Method that does not exist | Yes | | |
+| Missing authorization | If somebody wrote the test | Yes | |
+| Architectural drift | With a rule | Yes | |
+| Deleted database | | | Yes |
+| Loss of understanding | | Yes | |
+
+: What finds each risk {#tbl-who-finds tbl-colwidths="[34,26,16,24]"}
+
+No column is sufficient alone, and vibe coding removes the second.
+
+If the time to read is short, begin with what can cause the most harm: permissions, money, personal data, and everything that deletes. And pay attention to some sentences. "I didn't read it, but it works." "The AI probably got it right." "The tests passed", when the tests came from the same request. "Don't touch that part." Everybody says one of them sometimes. The problem begins when nobody finds them strange anymore.
+
+::: {.callout-important title="Key takeaways"}
+- **In the strict sense, vibe coding is creating software without reading the code.** Ask in which sense the term is being used.
+- **It is appropriate when an error harms nobody and the code will not stay.**
+- **A page that works does not show who else can use it.**
+- **A prototype that stays needs a decision.** Preferably, a new beginning.
+- **Protect with permissions, and not only with instructions.**
+:::
+
+## Reflection: Would You Read It?
+
+1. Apply the four questions of this section to something that you created with AI. What was the result?
+2. In @tbl-delete-guest, which test would have found the missing line? Would an assistant have written it without being asked?
+3. The owner of a hostel created a page for reservations in one afternoon, and it works. They ask for your opinion. What do you want to know first?
+4. Is there code in your project that nobody in the group can explain? How did it get there?

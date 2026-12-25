@@ -1,0 +1,1038 @@
+---
+pagetitle: "Module 9 · Lesson 9.2 · Human-in-the-Loop Development, Approval, and Developer Control"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-9-2.pdf) · [Course website](../../index.html)
+:::
+
+## Human-in-the-Loop<br>Development {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-9-2/review-table.jpg){alt="Two colleagues reviewing code together"}
+:::
+
+Approval and developer control, in a process where people and AI exchange results and corrections.
+
+## From Automation<br>to Collaboration {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-2/night-panels.jpg){alt="Developer in front of screens at night"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Traditional View
+Person → Software<br>People build the software directly, and AI is absent or peripheral
+:::
+
+::: {.card}
+### AI-Augmented View
+Person ⇄ AI → Software<br>AI increases what engineers can do, and does not replace their judgment
+:::
+::::
+
+::: {.note}
+Lesson 9.1 presented the levels of collaboration. Now the question is where the person **enters** the process, and with which power.
+:::
+
+## What Is Human-in-the-Loop Development? {.dense}
+
+A process in which AI produces, and people evaluate and decide **before** the result takes effect.
+
+:::: {.process .four}
+
+::: {.item}
+### AI Generates
+Suggestions, code, tests, documents
+:::
+
+::: {.item}
+### People Review
+Compare with the criteria and apply judgment
+:::
+
+::: {.item}
+### People Decide
+Accept, correct, or reject
+:::
+
+::: {.item}
+### AI Incorporates
+The feedback guides the next version
+:::
+::::
+
+::: {.warn}
+A person who sees the result and cannot stop it is **watching** the loop, and is not in it.
+:::
+
+## The Human-in-the-Loop Cycle
+
+:::: {.cycle}
+
+::: {.item .card}
+### Problem
+What must be solved, and how we will know
+:::
+
+::: {.item .card}
+### Request
+Task, context, and limits
+:::
+
+::: {.item .card}
+### Result
+What the AI proposes
+:::
+
+::: {.item .card}
+### Review
+What agrees with the criteria, and what does not
+:::
+::::
+
+## The Human Role {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-9-2/notes-wall.jpg){alt="Developer in front of a wall with notes"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Goals
+Define what success looks like
+:::
+
+::: {.card}
+### Context
+Business rules, constraints, and history
+:::
+
+::: {.card}
+### Domain Knowledge
+What the AI cannot reliably infer
+:::
+
+::: {.card}
+### Engineering Judgment
+Trade-offs, risks, and architectural decisions
+:::
+::::
+
+## The AI Role {.photo-right}
+
+::: {.photo}
+![](images/lesson-9-2/neon-monitor.jpg){alt="Monitor with code and charts"}
+:::
+
+:::: {.icons}
+
+::: {.item}
+![](images/icons/code-slash.svg)
+
+### Generate Artifacts
+Code, tests, documentation, user stories
+:::
+
+::: {.item}
+![](images/icons/search.svg)
+
+### Point to Possible Problems
+Errors, security gaps, code smells
+:::
+
+::: {.item}
+![](images/icons/lightning-charge.svg)
+
+### Do Repetitive Work
+Structure, formats, mechanical changes
+:::
+::::
+
+## Collaboration Across the Life Cycle {.dense}
+
+AI can help at every stage. What the person approves is different in each one.
+
+| Stage | AI proposes | A person approves |
+|---|---|---|
+| Requirements | Stories and questions | What the system must do |
+| Architecture | Alternatives and trade-offs | The decision and its reason |
+| Programming | Code and explanations | The change |
+| Testing | Cases and automated tests | The expected results |
+| Documentation | Drafts | That it describes the real system |
+| Maintenance | Diagnoses and corrections | The cause, and the correction |
+
+## [BLUEVELVET]{.tag}<br>Requirements in Practice {.dense}
+
+:::: {.process .four}
+
+::: {.item}
+### Requirement
+"Customers want to know when a product returns"
+:::
+
+::: {.item}
+### AI Drafts
+A story with six criteria
+:::
+
+::: {.item}
+### Person Reviews
+One criterion has no source
+:::
+
+::: {.item}
+### Approved
+Five criteria, and one question to the manager
+:::
+::::
+
+:::: {.cards .two}
+
+::: {.card}
+### What the review found
+"The notification expires in 30 days." Nobody had said this
+:::
+
+::: {.card}
+### What it avoided
+Code, tests, and documents for an invented rule
+:::
+::::
+
+::: {.note}
+The correction took one sentence, because no code existed yet.
+:::
+
+## Architecture Collaboration {.dense}
+
+:::: {.ruled}
+
+::: {.item}
+### Define the Constraints
+People: scale, budget, team, deadlines
+:::
+
+::: {.item}
+### Propose Alternatives
+AI: two or three, with the disadvantages of each one
+:::
+
+::: {.item}
+### Evaluate the Trade-Offs
+Both: AI argues, and people know what matters
+:::
+
+::: {.item}
+### Approve the Architecture
+People: with a name, a date, and the reason
+:::
+::::
+
+::: {.info}
+AI explores the space of solutions. The authority over the decision remains with those who will live with it.
+:::
+
+## Programming Collaboration {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-9-2/two-monitors.jpg){alt="Developer with two monitors"}
+:::
+
+:::: {.steps}
+
+::: {.item}
+### The Developer Defines the Feature
+Intention, constraints, and acceptance criteria
+:::
+
+::: {.item}
+### AI Proposes a Plan
+Which files will change, and in what order
+:::
+
+::: {.item}
+### The Developer Corrects the Plan
+It is the cheapest moment to say no
+:::
+
+::: {.item}
+### AI Generates a Small Part
+With its tests
+:::
+
+::: {.item}
+### The Developer Reviews and Decides
+Before the next part
+:::
+::::
+
+## Testing Collaboration {.dense}
+
+:::: {.process .four}
+
+::: {.item}
+### Acceptance Criteria
+The source of the expected results
+:::
+
+::: {.item}
+### AI Generates Tests
+Many cases, quickly
+:::
+
+::: {.item}
+### Person Reviews
+Is each expected result right?
+:::
+
+::: {.item}
+### Execution
+The machine compares, every time
+:::
+::::
+
+:::: {.cards .two}
+
+::: {.card}
+### What AI accelerates
+Unit and integration tests, unusual cases, regression suites
+:::
+
+::: {.card}
+### What the person guarantees
+That the tests would notice an error that matters
+:::
+::::
+
+::: {.warn}
+A test that nobody reviewed is one more generated artifact, and not a control.
+:::
+
+## Continuous Feedback {.dense}
+
+The review produces information. If it is not used, the same error returns tomorrow.
+
+:::: {.cards .two}
+
+::: {.card .bar}
+### Correct the Error
+"The total ignores the discount. See criterion 3."
+:::
+
+::: {.card .bar}
+### Clarify the Requirement
+"Discount applies before the shipping."
+:::
+
+::: {.card .bar}
+### Improve the Code
+"Use the existing `PriceCalculator`."
+:::
+
+::: {.card .bar}
+### Correct the Rule
+Write it in the instructions of the repository
+:::
+::::
+
+::: {.info}
+The last one is worth more than the others. The first three correct **this** result, and the last one corrects the next ones.
+:::
+
+## Refining the Request Is Engineering {.dense}
+
+:::::: {.split style="align-items: start"}
+::::: {.item}
+
+### Rarely
+
+One request → perfect result
+
+:::::
+::::: {.item}
+
+### More Commonly
+
+Request → review → better request → better result
+
+:::::
+::::::
+
+:::: {.cards .two}
+
+::: {.card .outline}
+### Vague feedback
+"It is not good. Try again."
+:::
+
+::: {.card .outline}
+### Precise feedback
+"With 0 units it returns 200. Criterion 2 asks for 400. Change only the validation."
+:::
+::::
+
+::: {.note}
+If the third attempt fails, the problem is probably not in the words. Divide the task, or do that part yourself.
+:::
+
+## AI Needs Context {.dense}
+
+:::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/file-text.svg)
+
+### Requirements
+What was agreed
+:::
+
+::: {.card}
+![](images/icons/diagram-3.svg)
+
+### Architecture
+Where each thing belongs
+:::
+
+::: {.card}
+![](images/icons/card-checklist.svg)
+
+### Coding Standards
+How the team writes
+:::
+
+::: {.card}
+![](images/icons/folder.svg)
+
+### Existing Code
+What can be reused, and what depends on it
+:::
+
+::: {.card}
+![](images/icons/people.svg)
+
+### Business Rules
+What only the people of the business know
+:::
+::::
+
+::: {.warn}
+The **relevant** context helps, and not all the context. Section 3.2 showed how to choose.
+:::
+
+## Points of Decision
+
+::: {.big}
+The person decides, and the process gives them time to do it.
+:::
+
+:::: {.arrows .three}
+
+::: {.item}
+### What problem to solve
+:::
+
+::: {.item}
+### Which solution to adopt
+:::
+
+::: {.item}
+### Which suggestions to reject
+:::
+
+::: {.item}
+### When the quality is acceptable
+:::
+
+::: {.item}
+### When to publish
+:::
+
+::: {.item}
+### When to stop
+:::
+::::
+
+## Three Moments to Approve {.dense}
+
+| Moment | What is approved | Advantage | Limit |
+|---|---|---|---|
+| **Before** | The plan | Correcting costs one sentence | The plan may hide details |
+| **During** | Each sensitive action | Avoids irreversible damage | Interrupts, and tires |
+| **After** | The complete change | Can be done calmly, with evidence | The work is already done |
+
+::: {.note}
+Before and after are for **quality**. During is for **safety**: deleting, sending, paying, publishing.
+:::
+
+## Which Actions Need Permission? {.dense}
+
+:::: {.cards .three}
+
+::: {.card .outline}
+### Free
+Reading files, searching, running tests in an isolated environment
+:::
+
+::: {.card .outline}
+### Ask First
+Installing a dependency, changing the database structure, accessing the network
+:::
+
+::: {.card .outline}
+### Never
+Production data, passwords, the main branch
+:::
+::::
+
+::: {.info}
+"Never" should be a **permission that does not exist**, and not an instruction in the prompt. An instruction can be ignored, and a missing password cannot be used.
+:::
+
+BlueVelvet writes this list once, in the repository, and reviews it when an agent asks for something new.
+
+## When Approving Becomes a Reflex {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-2/alert-monitor.jpg){alt="Monitor with a red alert"}
+:::
+
+A manufacturer of a programming agent published its own data:
+
+:::: {.cards}
+
+::: {.card}
+### 93%
+of the requests for permission are accepted by the users
+:::
+
+::: {.card}
+### 13.6%
+of the dangerous commands were refused by 1,053 professionals, in an experiment
+:::
+::::
+
+And the refusals decreased in long sessions.
+
+::: {.warn}
+Asking for more confirmations can **reduce** the control.
+:::
+
+Anthropic, [2026a](https://www.anthropic.com/engineering/claude-code-auto-mode) and [2026b](https://claude.com/blog/auto-mode-default-in-claude-code). The company sells the automatic alternative that it compared with people.
+
+## Fewer Approvals, Better Approvals {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Remove the obvious ones
+Reading a file does not need a click
+:::
+
+::: {.card}
+### Block what is never acceptable
+Without asking
+:::
+
+::: {.card}
+### Group the related ones
+One plan, and not forty steps
+:::
+
+::: {.card}
+### Show the consequence
+"Deletes 1,204 records", and not `DELETE FROM guests`
+:::
+::::
+
+::: {.success}
+The attention of a person is the most limited resource of the process. Each unnecessary question spends it.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>One Request, Four Kinds of Change {.dense}
+
+> Analyze the module of guests and suggest improvements.
+
+| Proposal | Level of control |
+|---|---|
+| Extract the repeated search to one method | Usual review, and the existing tests |
+| Tests for guests that do not exist | Check the expected status, one by one |
+| Correct the documentation | Quick reading beside the code |
+| Require sign-in in the back end | A decision of the hostel **before** the code |
+
+::: {.warn}
+Four proposals in the same answer, and the same button to accept them all. Separate them before deciding.
+:::
+
+## It Is Not Micromanagement {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-2/standing-reader.jpg){alt="Person reading a document beside a monitor"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Not the goal
+Giving the same attention to every character that the AI produces
+:::
+
+::: {.card}
+### The goal
+Concentrating the attention on decisions, assumptions, and risks
+:::
+::::
+
+::: {.info}
+This does not mean accepting without reading. It means reading a getter in one second, and a rule of payment three times.
+:::
+
+## Oversight According to the Risk {.dense}
+
+| Task | Oversight | What it includes |
+|---|---|---|
+| Update of a document | Light | One reading |
+| Repetitive structure | Moderate | Reading, and automatic checks |
+| Business rule | High | Criteria, tests, and one reviewer |
+| Security mechanism | Very high | The above, a specialist, and attempts to break it |
+| Software that can hurt people | Maximum | What the standards of the area require |
+
+::: {.warn}
+The risk is in the **effect**, and not in the size. One line can remove the control of access.
+:::
+
+## What Is Developer Control? {.dense}
+
+Approving is one part. Control exists when the developer can do these four things:
+
+:::: {.cards .numbered-cards}
+
+::: {.card}
+### Understand
+Explain what changed, and why
+:::
+
+::: {.card}
+### Direct
+Say what to do, and what not to do
+:::
+
+::: {.card}
+### Stop
+Interrupt at any moment, without losing the work
+:::
+
+::: {.card}
+### Undo
+Return to the previous state in minutes
+:::
+::::
+
+::: {.note}
+If one is missing, find out **before** delegating. The fourth is usually discovered on the worst day.
+:::
+
+## An Easy Way Back {.dense}
+
+:::: {.process .four}
+
+::: {.item}
+### Branch
+The agent never works in the main one
+:::
+
+::: {.item}
+### Small Commits
+One idea in each one
+:::
+
+::: {.item}
+### Isolated Environment
+Test data, and no production passwords
+:::
+
+::: {.item}
+### Tested Return
+Somebody has already tried it
+:::
+::::
+
+:::: {.cards .two}
+
+::: {.card}
+### What Git recovers
+The code
+:::
+
+::: {.card}
+### What Git does not recover
+The database, the e-mails sent, the money transferred
+:::
+::::
+
+::: {.danger}
+For what cannot be undone, the approval comes **before**, from a person who can see the consequence.
+:::
+
+## The Explanation Test {.dense}
+
+Before accepting, close the assistant and answer:
+
+:::: {.arrows}
+
+::: {.item}
+### What does this change do, in two sentences?
+:::
+
+::: {.item}
+### Which case would break it?
+:::
+
+::: {.item}
+### Why was it done like this, and not in the simplest way?
+:::
+
+::: {.item}
+### Where would I look if it failed tomorrow?
+:::
+::::
+
+::: {.success}
+If you can answer, the code is yours. If you cannot, ask, read, simplify, or reject.
+:::
+
+It takes two minutes. It is also the criterion for the projects of this course: who submits must be able to explain.
+
+## Effective Collaboration {.dense}
+
+:::: {.icons .two}
+
+::: {.item}
+![](images/icons/chat-square-text.svg)
+
+### Give Clear Context
+Requirements, constraints, and existing code
+:::
+
+::: {.item}
+![](images/icons/layers.svg)
+
+### Work in Small Parts
+Each one can be read at once
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Verify the Results
+Test and review before integrating
+:::
+
+::: {.item}
+![](images/icons/arrow-repeat.svg)
+
+### Correct and Repeat
+Improve the request, and also the rules
+:::
+::::
+
+::: {.note}
+It is a skill, and it improves with practice that includes looking at what went wrong.
+:::
+
+## Common Anti-Patterns {.dense}
+
+:::: {.cards .two}
+
+::: {.card .outline}
+### Accepting without Reading
+"It compiled"
+:::
+
+::: {.card .outline}
+### Trusting Too Much
+"It was right the last ten times"
+:::
+
+::: {.card .outline}
+### Asking Vaguely
+The AI completes what is missing, without warning
+:::
+
+::: {.card .outline}
+### Skipping the Tests
+"The change is small"
+:::
+
+::: {.card .outline}
+### Reviewing at the End
+Two thousand lines on a Friday
+:::
+
+::: {.card .outline}
+### The Decorative Human
+Approves everything, and appears in the diagram
+:::
+::::
+
+## Governance and the Loop {.dense}
+
+The points of approval of the team are also the points where the organization can see what happened.
+
+:::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/person-check.svg)
+
+### Accountability
+A person answers for each accepted change
+:::
+
+::: {.card}
+![](images/icons/card-checklist.svg)
+
+### Compliance
+The decisions can be shown to those who ask
+:::
+
+::: {.card}
+![](images/icons/share.svg)
+
+### Traceability
+The history of the review is preserved
+:::
+
+::: {.card}
+![](images/icons/shield-check.svg)
+
+### Quality
+The agreed checks were done
+:::
+::::
+
+::: {.info}
+A record is only useful if the review was real. A signature on something that was not read documents the problem.
+:::
+
+## What We Can Expect {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-2/celebration.jpg){alt="Team celebrating in front of monitors"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Quality
+More errors found before the users find them
+:::
+
+::: {.card}
+### Decisions
+With more alternatives, and a recorded reason
+:::
+
+::: {.card}
+### Trust
+Based on evidence, and different for each kind of task
+:::
+
+::: {.card}
+### Better requests
+Each correction teaches something about the next one
+:::
+::::
+
+::: {.warn}
+None of these is automatic. They depend on the time and the knowledge of who reviews.
+:::
+
+## Limitations to Keep in Mind {.dense}
+
+:::::: {.split style="align-items: start"}
+::::: {.item}
+
+### Real Costs
+
+:::: {.arrows}
+
+::: {.item}
+### The review takes time
+:::
+
+::: {.item}
+### It requires technical knowledge
+:::
+
+::: {.item}
+### People get tired, and accept more
+:::
+
+::: {.item}
+### Those who only review lose practice
+:::
+::::
+
+:::::
+::::: {.item}
+
+### The Right Question
+
+It is not how to remove people from the process, or how to put them everywhere.
+
+It is **where a person makes a difference**, and what they need to do it well.
+
+:::::
+::::::
+
+::: {.note}
+For the rest, use tests, types, static analysis, and permissions. They do not get tired.
+:::
+
+## Along the Course {.dense}
+
+This practice has appeared in all the modules, with other names.
+
+:::: {.cards .three-two}
+
+::: {.card}
+### Requirements
+Validation with those who asked
+:::
+
+::: {.card}
+### Architecture
+Decision records
+:::
+
+::: {.card}
+### Code
+Review of each diff
+:::
+
+::: {.card}
+### Tests
+Expected results with a source
+:::
+
+::: {.card}
+### Documentation
+Checking against the code
+:::
+::::
+
+## Key Takeaways {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-2/flip-chart.jpg){alt="Person beside a flip chart"}
+:::
+
+:::: {.arrows}
+
+::: {.item}
+### Being in the loop means being able to **stop** it
+:::
+
+::: {.item}
+### Approve the plan before, the irreversible action during, and the change after
+:::
+
+::: {.item}
+### Too many confirmations produce automatic clicks
+:::
+
+::: {.item}
+### What must never happen should be **impossible**, and not forbidden by a sentence
+:::
+
+::: {.item}
+### Accept only what you can explain
+:::
+::::
+
+## Control Is<br>a Design Decision {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-9-2/blue-hall.jpg){alt="Team in a hall with screens"}
+:::
+
+:::: {.cards}
+
+::: {.card .bar}
+### AI is a powerful assistant
+And it needs direction
+:::
+
+::: {.card .bar}
+### Collaboration is iterative
+It is not one single delivery
+:::
+
+::: {.card .bar}
+### The process protects the attention
+So that it is there when it matters
+:::
+::::
+
+Next lesson: what happens when we decide not to look at the code.
+
+## Open Floor Discussion {.dense}
+
+:::: {.cards .two .with-icons}
+
+::: {.card .outline}
+![](images/icons/eye.svg)
+
+### More oversight
+Which activities need the most human attention? Why?
+:::
+
+::: {.card .outline}
+![](images/icons/box.svg)
+
+### Safe delegation
+Which tasks could you delegate today without reading everything?
+:::
+
+::: {.card .outline}
+![](images/icons/sliders.svg)
+
+### The right level
+How would your team decide how much to review?
+:::
+
+::: {.card .outline}
+![](images/icons/signpost-split.svg)
+
+### The future
+If the tools make fewer errors, what changes in this lesson?
+:::
+::::
