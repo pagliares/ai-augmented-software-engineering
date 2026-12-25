@@ -1,0 +1,81 @@
+---
+title: "Evaluating Human–AI Collaboration in Brownfield Development"
+subtitle: "Module 9 · Home exercise 9.8"
+---
+
+Take a change that you made with AI in your existing system, and find out if you can still explain it. Then check your explanation against the system, and decide to keep, correct, or undo the change. The result can be used as evidence in Milestone 3, AI-Augmented Evolution, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 25 minutes. **Work:** individually. If you work in a team, choose a change that another member accepted. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), running, and a change made with AI, such as the one from [exercise 8.10](module-08-brownfield.qmd). An AI assistant is used only in step 3, and a free one is enough.
+
+If you do not have a change, ask the assistant for a small one now, in a branch, and accept it without reading. If your system is Sparkling Waters, do not use the speed of the guest list, which was used in the demonstration.
+
+## Steps
+
+### 1. Explain from memory (5 min)
+
+Close the assistant. Look only at the **name of the change and the list of files**, for example with `git show --stat`. Do not open the code. Create `brownfield/control.md` and answer:
+
+1. What does this change do, in two sentences?
+2. Which case would break it?
+3. Why was it done like this, and not in the simplest way?
+4. Where would I look if it failed tomorrow?
+
+Write *I do not know* where it is true. Commit the file. An empty answer here is useful information, and not a failure.
+
+### 2. Compare with the system (7 min)
+
+Now open the difference and read it, still without AI. For each answer, write *right*, *incomplete*, or *wrong*, and correct it. Write also **one thing that the change does and that its message does not mention**, or say that there is none.
+
+Then choose the case of question 2. Write a prediction, execute the case in the running system, and complete the line.
+
+| Case | My prediction | What happened |
+| --- | --- | --- |
+|  |  |  |
+
+### 3. Ask for questions, and not for answers (5 min)
+
+Create `prompts/explain-change.md`. Attach the difference and the file that was changed. Your prompt must:
+
+- say that you want to verify if **you** understand the change;
+- ask for **three questions**, one at a time, about the path of the data, the cases that fail, and the effect on other parts of the system;
+- ask for a hint when you are wrong, and not for the answer;
+- say that no code may be written or changed.
+
+Answer without copying. Check one of the hints in the code, because the assistant can be wrong too. Write the question that was the most difficult.
+
+### 4. Decide, and test the way back (4 min)
+
+Write one decision for the change: **keep**, **correct**, or **undo**, with the evidence of steps 2 and 3. If a part must be corrected, describe it in one sentence. You do not need to correct it now.
+
+Then verify that you can return. In a new branch, undo the change, check that the system starts, and delete the branch.
+
+```bash
+git switch -c way-back
+git revert --no-edit <identifier of the commit>
+```
+
+Write one thing that this command would **not** recover, such as a deleted record or a message that was sent. If there is a conflict, use `git revert --abort` and write what caused it.
+
+### 5. Record the activity (4 min)
+
+At the end of `brownfield/control.md`, write **two rules** for the next changes with AI in this system. For example, a part that always needs a second reader, or an action that an assistant must not have permission to execute.
+
+At the end of `prompts/explain-change.md`, note the date, the tool, the model if shown, and one limitation of the prompt.
+
+Then create `portfolio/09-brownfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, compare your answers of step 1 with what you know now.
+
+## Before you finish
+
+- [ ] The four answers from memory were committed before you opened the code.
+- [ ] One case was executed, with a prediction.
+- [ ] The assistant asked questions, and did not change the code.
+- [ ] The change has a decision, with evidence.
+- [ ] The way back was tried in a branch.
+
+You may discover that you can explain everything. In that case, write what you did during that change that made this possible, and use it in one of the rules.
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential code to the assistant. Work in a branch or in a copy, and never test on a system that other people are using.
+:::
+
+[Module 9](../modules/module-09/index.qmd) · [Greenfield exercise](module-09-greenfield.qmd) · [All exercises](index.qmd)

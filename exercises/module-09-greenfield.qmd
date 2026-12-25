@@ -1,0 +1,78 @@
+---
+title: "Evaluating Human–AI Collaboration in Greenfield Development"
+subtitle: "Module 9 · Home exercise 9.7"
+---
+
+Choose how much control each task of your new system needs. Then create one small prototype without reading the code, discover what the assistant decided for you, and say what happens to the prototype. The result can be used as evidence in Milestone 3, AI-Augmented Evolution, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 25 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository and an AI assistant that can create a page or a small program. A free one is enough, in the editor or in a chat.
+
+If your project is BlueVelvet, do not use the customer reviews, which were used in the demonstration.
+
+## Steps
+
+### 1. Choose the level of each task without AI (5 min)
+
+Create `greenfield/collaboration.md` with **four tasks** that your project still needs. Use the five levels of lesson 9.1: suggestion, conversation, pair, delegation, and supervision.
+
+| Task | Who is harmed by an error? | Can it be undone? | Level | Reason |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
+
+At least two tasks must have different levels. Commit the file before you use AI.
+
+### 2. Create a prototype without reading the code (5 min)
+
+Choose an **idea that is not in your project yet**, such as a chart, a new page, or a filter. Answer the four questions of lesson 9.3. If one answer is *yes*, choose another idea, or use only invented data.
+
+Create the branch `prototype` and ask for the idea in one or two sentences. Do not read the code. If there is an error, paste it. Stop after five minutes, even if it is not perfect.
+
+Commit with this message:
+
+```text
+Prototype of ____. Nobody has read this code. Invented data. Discard on ____.
+```
+
+### 3. Find the decisions that nobody made (7 min)
+
+Use the prototype as **another person** would. Try two of these: an empty field, a very long text, a value outside the limits, a page without data, or a user who should not have access.
+
+Then open the code for the first time. Write **three decisions** that are in it and that you did not make.
+
+| Decision in the code or on the screen | Would I accept it? | What I would have written in a criterion |
+| --- | --- | --- |
+|  |  |  |
+
+If you do not understand a part, ask the assistant to explain it, and not to change it.
+
+### 4. Decide what happens to the prototype (4 min)
+
+Write one of these decisions in `greenfield/collaboration.md`, with the reason:
+
+- **discard:** the idea was not good, or it was only to see;
+- **begin again:** the idea is good. Write **three criteria** that the prototype taught you, and choose the level for the new version;
+- **keep as a prototype:** say who uses it, and until when.
+
+Do not merge the branch into `main`. Then return to the table of step 1. Would you change the level of any task?
+
+### 5. Record the activity (4 min)
+
+Save your requests in `prompts/prototype.md`, with the date, the tool, the model if shown, and one limitation.
+
+Then create `portfolio/09-greenfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say which decision of step 3 would be the most expensive to discover after the delivery.
+
+## Before you finish
+
+- [ ] The four tasks and their levels were committed before any use of AI.
+- [ ] The prototype is in its own branch, and the message says that nobody read the code.
+- [ ] Two unusual uses were tried.
+- [ ] Three decisions that you did not make are written.
+- [ ] The prototype has a decision, with a reason.
+
+A prototype that does not work after five minutes is also a result. Write what you would need to know to continue.
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential information to the assistant. Do not publish the prototype on the internet.
+:::
+
+[Module 9](../modules/module-09/index.qmd) · [Brownfield exercise](module-09-brownfield.qmd) · [All exercises](index.qmd)
