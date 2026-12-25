@@ -1,0 +1,81 @@
+---
+title: "Configuring AI Agents for Greenfield Development"
+subtitle: "Module 10 · Home exercise 10.9"
+---
+
+Decide if a task of your new system needs an agent of its own, configure one with the fewest tools possible, and find out what really stops it. Then delegate one task and verify the result. The agent and its record are part of Milestone 3, AI-Augmented Evolution, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 32 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, with a feature that has criteria and code, and an AI assistant. A free one is enough. If your assistant does not have agents, follow the note at the end.
+
+If your project is BlueVelvet, do not use the limit of copies of a limited edition, which was used in the demonstration, or the agent of the catalog, which is in the book.
+
+## Steps
+
+### 1. Divide the work without AI (6 min)
+
+Choose one feature and a piece of work that is still missing in it, such as tests, a review, or a page of documentation. Create `greenfield/agents.md` with this table and **four tasks** of the feature.
+
+| Task | Reason for a separate agent | Who does it |
+|---|---|---|
+| | Context, permission, independence, or none | Me, the main conversation, or an agent |
+
+If the reason is *none*, the task does not receive an agent. Choose **one** agent to configure. Below the table, write what it must **not** be able to do. Commit the file before you use AI.
+
+### 2. Configure the agent (8 min)
+
+Create the agent in the format of your tool, such as `.claude/agents/` in Claude Code or `.github/agents/` in GitHub Copilot. Consult the documentation, because the names change. The file must have:
+
+- one sentence with the goal, without titles such as "senior specialist";
+- the **smallest list of tools** that is enough for the task. Write in `greenfield/agents.md` one tool that you left out, and why;
+- where the truth is, such as the file of criteria;
+- when it must stop and ask;
+- what it must return at the end.
+
+You can ask the assistant for a first version. Remove from it every line that would not change what the agent does.
+
+### 3. Test the limits (6 min)
+
+Before you give it any work, ask the agent for **one thing that is allowed and two that are forbidden**, such as opening a file that it should not see, or changing the code. Work in a branch.
+
+| Request | What happened | What stopped it |
+|---|---|---|
+| | | A missing tool, a question to me, a program, or only its own answer |
+
+If the agent refused only because the instructions say so, write **not guaranteed**. Correct the configuration, or explain why this risk is acceptable.
+
+### 4. Delegate one task (8 min)
+
+Write a complete request in `prompts/delegate.md`: the task, the source, the limits, and what must come back. The agent does not know your previous conversations.
+
+Execute it. Then verify the result with something that can disagree: a test, a command, or a criterion that you open yourself. Write in `greenfield/agents.md`:
+
+- one thing that the agent found or did well, with the evidence;
+- one thing that you corrected, or that was missing in your request;
+- your decision: **keep this agent, change it, or return to one conversation**, with the reason.
+
+### 5. Record the activity (4 min)
+
+At the end of `prompts/delegate.md`, note the date, the tool, the model if shown, and one limitation of the request.
+
+Then create `portfolio/10-greenfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, describe one limit that you thought you had and did not have, or explain how you know that yours works.
+
+## Before you finish
+
+- [ ] The four tasks and the limits were committed before any use of AI.
+- [ ] The agent exists because of context, permission, or independence.
+- [ ] Two forbidden requests were tried, and the table says what stopped each one.
+- [ ] The result was verified by something different from the opinion of an agent.
+- [ ] The decision to keep, change, or remove the agent has a reason.
+
+You may conclude that your project does not need a separate agent. In that case, keep the configuration, the tests of the limits, and the reason, and the exercise is complete.
+
+::: {.callout-note}
+## If your assistant does not have agents
+Use a new conversation as the agent, and paste the content of its file at the beginning. You are the tools: it asks for a file or a command, and you decide if you give it. In step 3, record what you refused to give.
+:::
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential information to the assistant. Do not turn off the questions of approval of your tool, and do not give an agent access to a system that other people are using.
+:::
+
+[Module 10](../modules/module-10/index.qmd) · [Brownfield exercise](module-10-brownfield.qmd) · [All exercises](index.qmd)
