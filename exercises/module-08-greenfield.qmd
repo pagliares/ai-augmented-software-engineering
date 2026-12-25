@@ -1,0 +1,79 @@
+---
+title: "AI-Assisted Testing for Greenfield Development"
+subtitle: "Module 8 · Home exercise 8.9"
+---
+
+Write a one-page test strategy for one feature of your new system, generate tests from its criteria, and find out which of them deserve to stay. The strategy and the tests are the last part of Milestone 2, Implementation and Quality Assurance, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 34 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, with a feature that has criteria and code, such as the one from exercise 6.9, and an AI assistant. A free one is enough, in the editor or in a chat.
+
+If your project is BlueVelvet, do not use the discount coupon, which was used in the demonstration, or the registration of products and the shipping rule, which are in the book.
+
+## Steps
+
+### 1. Choose what to test without AI (6 min)
+
+Open the criteria of the feature. Do not open the code. Create `greenfield/test-strategy.md` with this table and **four risks**. At least one line must have the decision *not now*, with the reason.
+
+| What can go wrong | Harm to a person | Level | Decision |
+|---|---|---|---|
+| | High, medium, or low | Unit, integration, or none | How many tests, or not now, and why |
+
+Below the table, write the **values on both sides of one limit** of your criteria, with the expected result for each one. Commit the file before you use AI.
+
+### 2. Ask for cases, and not for code (8 min)
+
+Create `prompts/test-feature.md`. In a new conversation, attach the criteria and the table of risks. Do **not** attach the code or your limit. Your prompt must:
+
+- ask for **at most eight cases**, each with the input, the expected result, and the criterion that supports it;
+- ask for `QUESTION` in place of the result when no criterion gives the answer;
+- say that you do not want the code of the tests yet.
+
+In an editor, the assistant may read the code by itself. Use a chat, or check which files it opened.
+
+Compare the answer with your limit. Remove the cases that repeat the same reason. Answer one question, or write who can answer it. Add the final list to `greenfield/test-strategy.md`.
+
+### 3. Generate the tests and read the assertions (9 min)
+
+Ask for one test for each approved case. Say that the expected value must be the one in the list, and not a calculation. Run the tests.
+
+If a test fails, open the criterion before you change anything, and decide: **is the software wrong, or is the test wrong?** Write the answer.
+
+Then choose **three tests**, from this exercise or from a previous one, and complete this table.
+
+| Test | Where the expected value comes from | One error that would make it fail | Keep, correct, or remove |
+|---|---|---|---|
+| | Criterion, calculation, code, or nowhere | | |
+
+### 4. Look for the error that nobody notices (6 min)
+
+Now attach the code and the tests, and ask for **three changes in the code that would harm a user and that no test would notice**.
+
+Try two of them, one at a time. Run the tests and undo the change. If the tests did not notice one, write the missing test, or explain in the strategy why it is not necessary.
+
+### 5. Record the activity (5 min)
+
+At the end of `prompts/test-feature.md`, note the date, the tool, the model if shown, and one limitation of the prompts. Save the final result of the tests in `greenfield/test-strategy.md`.
+
+Then create `portfolio/08-greenfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, describe one generated test that you removed, or one that looked good and needed a correction.
+
+## Before you finish
+
+- [ ] The risks and the limit were committed before any use of AI.
+- [ ] The cases were approved before the code of the tests was generated.
+- [ ] You know where the expected value of three tests comes from.
+- [ ] Two changes suggested by the assistant were tried and undone.
+- [ ] The strategy says what will not be tested now, and why.
+
+You may finish with fewer tests than the assistant proposed. The reason for each removal is part of the result.
+
+::: {.callout-note}
+## If your feature uses a language model
+Test the code around it as in these steps, with prepared answers in place of the model. In step 4, write instead **six sentences of an evaluation dataset**, one of each type of lesson 8.4, with the acceptable answers and the limit for approval. You do not need to execute it now.
+:::
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential information to the assistant. Use invented people in the data of the tests.
+:::
+
+[Module 8](../modules/module-08/index.qmd) · [Brownfield exercise](module-08-brownfield.qmd) · [All exercises](index.qmd)
