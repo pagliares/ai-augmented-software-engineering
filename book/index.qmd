@@ -27,7 +27,7 @@ The contents show the status of each chapter:
 | 6 | AI Coding Assistants and AI-Powered Development Environments | [In progress]{.status .status-draft} |
 | 7 | Verification and Evaluation of AI-Generated Software Artifacts | [In progress]{.status .status-draft} |
 | 8 | AI-Assisted Testing and Quality Assurance | [In progress]{.status .status-draft} |
-| 9 | Human–AI Collaboration and Developer Control | [Coming soon]{.status .status-soon} |
+| 9 | Human–AI Collaboration and Developer Control | [In progress]{.status .status-draft} |
 | 10 | AI Agents | [In progress]{.status .status-draft} |
 | 11 | Agentic Workflows, Human Oversight, and MCP | [Coming soon]{.status .status-soon} |
 | 12 | Building AI-Augmented Applications | [Coming soon]{.status .status-soon} |
@@ -104,6 +104,13 @@ The contents show the status of each chapter:
 - [8.4 Testing Non-Deterministic and LLM-Enabled Features](8-4-llm-enabled-features.qmd)
 - [8.5 Greenfield Example: Designing and Implementing a Test Strategy](8-5-greenfield-test-strategy.qmd)
 - [8.6 Brownfield Example: Characterization Testing and Increasing Legacy Test Coverage](8-6-brownfield-characterization.qmd)
+
+### Chapter 9 sections
+
+- [9.1 Models of Human–AI Collaboration in Software Engineering](9-1-collaboration-models.qmd)
+- [9.2 Human-in-the-Loop Development, Approval, and Developer Control](9-2-developer-control.qmd)
+- [9.3 Vibe Coding: Characteristics, Appropriate Uses, and Risks](9-3-vibe-coding.qmd)
+- [9.4 Productivity, Quality, Learning, and Skill Retention](9-4-productivity-learning.qmd)
 
 ### Chapter 10 sections
 

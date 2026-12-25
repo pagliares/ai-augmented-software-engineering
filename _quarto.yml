@@ -119,6 +119,12 @@ website:
             - book/8-4-llm-enabled-features.qmd
             - book/8-5-greenfield-test-strategy.qmd
             - book/8-6-brownfield-characterization.qmd
+        - section: "Chapter 9 · Human–AI Collaboration and Developer Control"
+          contents:
+            - book/9-1-collaboration-models.qmd
+            - book/9-2-developer-control.qmd
+            - book/9-3-vibe-coding.qmd
+            - book/9-4-productivity-learning.qmd
         - section: "Chapter 10 · AI Agents"
           contents:
             - book/10-1-from-llm-applications-to-agents.qmd

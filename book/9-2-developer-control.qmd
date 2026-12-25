@@ -1,0 +1,126 @@
+---
+title: "9.2 Human-in-the-Loop Development, Approval, and Developer Control"
+subtitle: "Chapter 9 · Human–AI Collaboration and Developer Control"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 9](../modules/module-09/index.qmd).
+
+An agent works on a task and stops at each step to ask: may I read this file? May I run the tests? May I install this library? In the first hour, we read each question. In the third, the finger is already on the key before the text appears. If the next question were "may I delete the database?", would we notice?
+
+There is a person in this process, and there is very little control. Section 7.5 discussed what makes a review real and who answers for the result. This section deals with the design of the process: where the person enters, what they approve, and what they need in order to be able to say no.
+
+## What It Means to Be in the Loop
+
+In **human-in-the-loop development**, AI produces, and people evaluate and decide **before** the result takes effect. The two parts of the definition matter. Someone who receives a report about what the agent did yesterday is informed, and is not in the loop. Someone who sees the change and cannot stop it is watching.
+
+The cycle is the one of Section 1.4: a problem, a request, a result, and a review that leads to a new request. AI takes part in every phase of the development, and what the person approves is different in each one. In requirements, it is what the system must do. In architecture, a decision and its reason. In tests, the expected results. In documentation, that the text describes the real system.
+
+The earlier the review, the cheaper the correction. The **BlueVelvet** team asked for a story about notifying customers when a product returns to the stock. The AI wrote six criteria, and one of them said that the notification expires in 30 days. Nobody had said this. Removing the criterion took one sentence. If it had been noticed at the end, there would already be code, tests, and a page of documentation for an invented rule.
+
+## Three Moments to Approve
+
+An approval can happen before, during, or after the work. @tbl-approval-moments compares them.
+
+| Moment | What is approved | Advantage | Limit |
+|:---|:---|:---|:---|
+| Before | The plan | Correcting costs one sentence | The plan may hide details |
+| During | Each sensitive action | Avoids damage that cannot be undone | Interrupts, and tires |
+| After | The complete change | There is time and evidence | The work is already done |
+
+: Moments of approval {#tbl-approval-moments tbl-colwidths="[14,26,34,26]"}
+
+The approval of the **plan** is probably the least used and the most profitable. "Which files will you change, and in what order?" takes one minute to read, and it is the moment at which a wrong direction costs nothing.
+
+Before and after are moments for **quality**. We can think, compare, and ask for another version. During is a moment for **safety**. It should be reserved for what cannot be undone: deleting, sending, paying, and publishing.
+
+## When Approving Becomes a Reflex
+
+It seems that more confirmations would mean more control. The available data points in the other direction. The manufacturer of a programming agent reported that its users accept 93% of the requests for permission ([Anthropic, 2026a](https://www.anthropic.com/engineering/claude-code-auto-mode)). Perhaps most of them were really harmless. For this reason, the same company made an experiment with 1,053 professional testers, in which one of the requests was replaced by a clearly dangerous command. Only 13.6% refused it, and the refusals became rarer as the session got longer ([Anthropic, 2026b](https://claude.com/blog/auto-mode-default-in-claude-code)).
+
+These numbers need care. The company sells the automatic mechanism that it compared with people, and the test did not happen in the projects of the participants. The effect, however, is not surprising to anyone who has accepted the terms of use of a website.
+
+The conclusion is not that people are useless as a control. It is that their **attention is a limited resource**, and each unnecessary question spends a part of it. Four measures help:
+
+- remove the obvious questions, such as reading a file of the project;
+- block what is never acceptable, without asking;
+- group what is related, approving one plan and not forty steps;
+- show the consequence, and not only the command. "This deletes 1,204 guests" is easier to refuse than a line of SQL.
+
+## Permission Is Not a Request
+
+A team can organize the actions of an agent in three lists. **Free** actions, such as reading, searching, and running tests in an isolated environment. Actions that **need approval**, such as installing a dependency or changing the structure of the database. And actions that must **never** happen, such as touching the production data.
+
+The third list has a particularity. It should not be written only in the prompt. "Never access production" is an instruction, and a model can ignore it, misunderstand it, or be convinced by a text that it reads on the way. If the password of production is not in the environment of the agent, there is nothing to ignore. What must never happen should be **impossible**, and not only forbidden.
+
+This is an old principle of security, the least privilege, applied to a new kind of user. Section 9.3 tells what happened when the two were confused.
+
+## What Is Developer Control?
+
+Approving is one part of the control. We can say that a developer controls the work with AI when four things are possible:
+
+1. **Understand:** explain what changed, and why.
+2. **Direct:** say what to do, and what not to do.
+3. **Stop:** interrupt at any moment, without losing what is good.
+4. **Undo:** return to the previous state in minutes.
+
+If one of them is missing, it is better to find out before delegating. The fourth is usually discovered on the worst day.
+
+The way back depends on simple habits. The agent works in its own branch. Each commit has one idea. The environment has test data and no real passwords. And somebody has already tried to return, at least once. Git recovers the code very well. It does not recover the deleted records, the e-mails that were sent, or the money that was transferred. For these, the approval must come **before**, from a person who can see the consequence.
+
+## The Explanation Test
+
+How can we know if we really understood a change? Close the assistant and answer four questions:
+
+- What does this change do, in two sentences?
+- Which case would break it?
+- Why was it done like this, and not in the simplest way?
+- Where would I look if it failed tomorrow?
+
+If you can answer, the code is yours, whoever typed it. If you cannot, there are four ways out: ask, read again, simplify, or reject. All of them are better than hoping.
+
+The test takes about two minutes. It is also what the [assessment](../assessment.qmd) of this course expects from the projects, in which students must be able to explain, test, and justify what they submit.
+
+## Feedback That Remains
+
+A review produces information, and it is a pity to use it only once. When the AI ignores the discount in the total, we can say "correct this", or we can say "the total ignores the discount; see criterion 3". The second is better. There is a third possibility: writing in the instructions of the repository that every calculation of price goes through `PriceCalculator`. The first two correct this result. The last one corrects the next ones.
+
+It is also useful to know when to stop. If the third attempt fails, the problem is probably not in the words of the request. The task may be too large, some information may be missing, or it may be faster to write that part yourself.
+
+## Oversight According to the Risk
+
+Controlling is not giving the same attention to every character. Reading a getter may take one second. A rule of payment may deserve three readings. @tbl-oversight suggests a scale.
+
+| Task | Oversight | What it includes |
+|:---|:---|:---|
+| Update of a document | Light | One reading |
+| Repetitive structure | Moderate | Reading and automatic checks |
+| Business rule | High | Criteria, tests, and one reviewer |
+| Security mechanism | Very high | The above, a specialist, and attempts to break it |
+| Software that can hurt people | Maximum | What the standards of the area require |
+
+: Oversight and risk {#tbl-oversight tbl-colwidths="[34,18,48]"}
+
+The risk is in the effect, and not in the size. In a change of eight hundred lines, the important one may be the line that is **not** there.
+
+The table also helps with answers that mix everything. Someone asks an assistant to "analyze the module of guests" of **Sparkling Waters Hostel** and "suggest improvements". A typical answer has four proposals: extract a repeated search, add tests for guests that do not exist, correct the documentation, and require sign-in in the back end. The first three are ordinary work, with different depths of review. The last one changes how the two applications communicate, and it needs a decision of the hostel before any code. All four come in the same tone, sometimes with a single button to accept them. The first act of control is to **separate** them.
+
+## The Limits of the Loop
+
+A person in the process costs time and requires knowledge. People get tired and accept more. Those who only review may lose the practice that makes the review possible, as we saw in the previous section. Being in the loop is not free, and it is not a guarantee.
+
+For this reason, the question is not how to put people everywhere, or how to remove them. It is **where a person makes a difference**. Types, tests, static analysis, and permissions do not get tired, and they can take care of a large part of what is checked today by reading. What remains for people is what the machines do not know: whether the rule is right, whether the risk is acceptable, and whether the change should exist.
+
+::: {.callout-important title="Key takeaways"}
+- **Being in the loop means being able to stop it.** The rest is watching.
+- **Approve the plan before, the irreversible action during, and the change after.**
+- **Too many confirmations produce automatic clicks.** Protect the attention.
+- **What must never happen should be impossible,** and not only forbidden in a prompt.
+- **Control is understanding, directing, stopping, and undoing.** Verify the four before delegating.
+:::
+
+## Reflection: Your Last Click
+
+1. Think of the last permission that you gave to a tool. What did it ask for? What could have happened?
+2. Write the three lists of actions (free, with approval, and never) for an agent in your project. How would the third be made impossible?
+3. Apply the explanation test to a change that you accepted this month. Which question was the most difficult?
+4. In your project, what can Git not recover? Who would approve a change there?

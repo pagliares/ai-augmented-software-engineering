@@ -1,0 +1,924 @@
+---
+pagetitle: "Module 9 · Lesson 9.3, Part 2 · Risks and Limitations of Vibe Coding"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-9-3-part-2.pdf) · [Course website](../../index.html)
+:::
+
+## Risks and Limitations<br>of Vibe Coding {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-9-3-part-2/light-meeting.jpg){alt="Team around a table with projections of light"}
+:::
+
+What we do not see when nobody reads the code, and how to reduce the risk.
+
+## Every Approach<br>Has Trade-Offs {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-9-3-part-2/two-desks.jpg){alt="A clean desk beside a disordered one"}
+:::
+
+:::: {.cards .two}
+
+::: {.card}
+### It offers
+Fast implementation<br>Quick experiments<br>Little initial effort
+:::
+
+::: {.card}
+### It charges
+New risks<br>New responsibilities<br>New ways of failing
+:::
+::::
+
+::: {.info}
+As Part 1 showed, the price is almost zero for a sketch that will be thrown away. This part deals with the code that **stays**.
+:::
+
+## It Is Not Magic {.dense}
+
+:::::: {.split style="align-items: start"}
+::::: {.item}
+
+### AI Can Generate
+
+:::: {.cards .two}
+
+::: {.card}
+### Requirements
+:::
+
+::: {.card}
+### Architecture
+:::
+
+::: {.card}
+### Code
+:::
+
+::: {.card}
+### Tests
+:::
+::::
+
+:::::
+::::: {.item}
+
+### AI Does Not Know, Unless Told
+
+:::: {.arrows}
+
+::: {.item}
+### The goals of the business
+:::
+
+::: {.item}
+### The priorities of the organization
+:::
+
+::: {.item}
+### The legal responsibilities
+:::
+
+::: {.item}
+### The history of the project
+:::
+::::
+
+:::::
+::::::
+
+::: {.warn}
+When something is missing, the AI does not stop. It completes the gap with what is usual, and the result has the same good appearance.
+:::
+
+## The Productivity Trap {.photo-left}
+
+::: {.photo}
+![](images/lesson-9-3-part-2/papers-wall.jpg){alt="Person in front of a wall covered with papers"}
+:::
+
+::: {.headline}
+Many files are not good software.
+:::
+
+Fast generation creates an **illusion of progress**. What counts is the value that arrives at the users, and stays there.
+
+Lesson 9.4 discusses how to measure it.
+
+## [RISK 1]{.tag}<br>Overreliance {.dense}
+
+:::::: {.split .photo-wide}
+![](images/lesson-9-3-part-2/leaning-back.jpg){alt="Developer leaning back in front of a monitor"}
+
+::::: {.item}
+
+The path has small steps:
+
+:::: {.arrows}
+
+::: {.item}
+### Accepting without reading
+:::
+
+::: {.item}
+### Skipping one check
+:::
+
+::: {.item}
+### Believing a wrong result
+:::
+
+::: {.item}
+### Not asking anymore
+:::
+::::
+
+:::::
+::::::
+
+::: {.warn}
+Each success increases the trust, including the successes that were luck. "It has always worked" is a description of the past.
+:::
+
+## [RISK 2]{.tag}<br>Loss of Understanding {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-3-part-2/cable-cabinet.jpg){alt="Technician with a flashlight in front of tangled cables"}
+:::
+
+> If the AI wrote it and nobody read it, who understands the system?
+
+:::: {.cards}
+
+::: {.card .outline}
+### Difficult Debugging
+We look for the cause in a place that we have never visited
+:::
+
+::: {.card .outline}
+### Risky Maintenance
+The change breaks something that we did not know about
+:::
+
+::: {.card .outline}
+### Lost Reasons
+Nobody knows why it is like this, because nobody decided it
+:::
+::::
+
+## [RISK 3]{.tag}<br>Technical Debt {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Duplicated Code
+The same rule in four places, with small differences
+:::
+
+::: {.card}
+### Poor Abstractions
+Modules that are too connected, and difficult to test
+:::
+
+::: {.card}
+### Inconsistent Structure
+Three ways of doing the same thing
+:::
+
+::: {.card}
+### Weak Documentation
+The text explains what, and nobody knows why
+:::
+::::
+
+::: {.warn}
+Normally, a team knows that it has a debt, because it chose the shortcut. Here, the debt is **unknown**, and appears in the first difficult change.
+:::
+
+## [RISK 4]{.tag}<br>Architectural Drift {.dense}
+
+:::: {.process .four}
+
+::: {.item}
+### Original Design
+Coherent and intentional
+:::
+
+::: {.item}
+### Small Change
+"Just this query, in the controller"
+:::
+
+::: {.item}
+### Fifty Small Changes
+Each one reasonable
+:::
+
+::: {.item}
+### Erosion
+The design exists only in the document
+:::
+::::
+
+::: {.note}
+The assistant tends to imitate what it finds. After the first exception, it has two examples to follow.
+:::
+
+An automatic test of the architecture, such as "controllers do not access repositories", notices the first one.
+
+## [BLUEVELVET]{.tag}<br>Three Services, Three Conversations {.dense}
+
+| | `ProductService` | `OrderService` | `CustomerService` |
+|---|---|---|---|
+| Item not found | Exception | Returns `null` | Empty `Optional` |
+| Money | `BigDecimal` | `double` | Does not apply |
+| Validation | In the service | In the controller | None |
+
+Each service works, and each one was generated in a separate conversation.
+
+::: {.warn}
+The problem is not inside any of them. It appears when one calls the other. This example is illustrative.
+:::
+
+## [RISK 5]{.tag}<br>Security {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-9-3-part-2/red-padlock.jpg){alt="Red padlock on a circuit board"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Missing Authorization
+Who may do this?
+:::
+
+::: {.card}
+### Weak Validation
+What arrives if someone is not kind?
+:::
+
+::: {.card}
+### Insecure Defaults
+Passwords in the code, open access "for now"
+:::
+
+::: {.card}
+### Exposed Data
+The answer has more fields than the page shows
+:::
+::::
+
+::: {.danger}
+These defects share one characteristic: **the demonstration works perfectly**.
+:::
+
+## What the Studies Found {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### 91%
+of 200 published applications, made almost entirely by AI, had at least one vulnerability. The most frequent type was broken access control
+:::
+
+::: {.card}
+### 57% and 11.8%
+of 186 real tasks were solved by the best configuration of agents. 57% worked, and only 11.8% worked **and** were secure
+:::
+::::
+
+::: {.note}
+Neither study compared the results with people doing the same tasks. They show that the problem is common, and not that AI is worse than people.
+:::
+
+Deng et al., [2026](https://arxiv.org/abs/2606.23130), with a sample of open-source web applications. Zhao et al., [2025](https://arxiv.org/abs/2512.03262), with models from 2025. Preprints.
+
+## [SPARKLING WATERS]{.tag}<br>"Add a Way to Delete Guests" {.dense}
+
+The front end has two users: `florentino`, who is an administrator, and `fermina`, who is not. The deletion exists in the back end, and the front end does not offer it.
+
+```
+@GetMapping("/customers/{id}/delete")
+public String deleteCustomer(@PathVariable long id) {
+    customerService.deleteCustomer(id);
+    return "redirect:/customers";
+}
+```
+
+::: {.success}
+We sign in as `florentino`, open the address, and the guest disappears from the list. It works.
+:::
+
+This version was written for the lesson. Before reading the next slide: would you accept it?
+
+## [SPARKLING WATERS]{.tag}<br>The Same Address, Another Person {.dense}
+
+We executed the change in a copy of the project, with the two users:
+
+| Who opens the address | Without the annotation | With the annotation |
+|---|---|---|
+| `florentino`, administrator | Deletes | Deletes |
+| `fermina`, common user | **Deletes** | Refused, status 403 |
+| Not signed in | Sent to the sign-in page | Sent to the sign-in page |
+
+```
+@PreAuthorize("hasRole('ROLE_ADMIN')")
+```
+
+::: {.danger}
+One line was missing. The other operations that change guests have it, and nobody who tried the page as administrator would notice.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>What Else Was There? {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### A link that deletes
+The operation uses GET. A browser or a robot that opens links in advance could delete guests
+:::
+
+::: {.card}
+### No confirmation, and no way back
+One wrong click, and the record is lost
+:::
+
+::: {.card}
+### An open back end
+Whoever reaches it directly deletes without any sign-in. This was there before
+:::
+
+::: {.card}
+### A question for the hostel
+May a guest with a stay in the past be deleted at all?
+:::
+::::
+
+::: {.info}
+How could we find the missing line? By **reading** beside the other methods, or with a test that signs in as `fermina`. Trying the page would not show it.
+:::
+
+## [RISK 6]{.tag}<br>What Does Not Exist {.dense}
+
+:::::: {.split .photo-wide}
+![](images/lesson-9-3-part-2/red-errors.jpg){alt="Developer in front of a screen with errors"}
+
+::::: {.item}
+
+The AI may mention, with confidence:
+
+:::: {.arrows}
+
+::: {.item}
+### Methods that do not exist
+:::
+
+::: {.item}
+### Wrong parameters
+:::
+
+::: {.item}
+### Abandoned libraries
+:::
+
+::: {.item}
+### Invented packages
+:::
+::::
+
+:::::
+::::::
+
+::: {.danger}
+The compiler finds the first two. The last one is the most dangerous: someone can **publish** a malicious package with the invented name. Check before installing.
+:::
+
+## [RISK 7]{.tag}<br>Hidden Complexity {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-3-part-2/paper-piles.jpg){alt="Tired person among piles of paper"}
+:::
+
+> Hundreds of lines, several classes, and one complex flow, in seconds.
+
+The question is not whether the AI can generate it. It is whether the solution **needed** to be like this.
+
+:::: {.cards}
+
+::: {.card}
+### Ask
+"What is the simplest version that satisfies the criteria?"
+:::
+
+::: {.card}
+### Compare
+Which parts would be missed if we removed them?
+:::
+::::
+
+::: {.note}
+Reading also has a price. A solution with half of the lines costs half of the review.
+:::
+
+## [RISK 8]{.tag}<br>Dependence on a Supplier {.dense}
+
+:::: {.icons .three}
+
+::: {.item}
+![](images/icons/cash-coin.svg)
+
+### Price
+The cost can rise, or the limits of use can change
+:::
+
+::: {.item}
+![](images/icons/cloud.svg)
+
+### Availability
+Without the service, does the team stop?
+:::
+
+::: {.item}
+![](images/icons/arrow-repeat.svg)
+
+### Change
+The product changes its name, its behavior, or disappears
+:::
+::::
+
+::: {.warn}
+In vibe coding, the dependence is greater. If only the assistant "knows" the code, losing the assistant means losing the team.
+:::
+
+Instructions, criteria, and tests in the repository work with any tool.
+
+## [RISK 9]{.tag}<br>Loss of Skill {.dense}
+
+:::::: {.split .photo-wide}
+![](images/lesson-9-3-part-2/old-books.jpg){alt="Old books beside an old keyboard"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Programming without help
+:::
+
+::: {.item}
+### Finding the cause of an error
+:::
+
+::: {.item}
+### Imagining alternatives
+:::
+::::
+
+:::::
+::::::
+
+What is not practiced becomes weaker. For those who are learning, it may not even be formed.
+
+::: {.info}
+Lesson 9.4 presents an experiment about this, and ways of using AI that preserved the learning.
+:::
+
+## [RISK 10]{.tag}<br>Review Fatigue {.dense}
+
+:::::: {.split style="align-items: start"}
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card}
+### More Generated Code
+The volume has no natural limit
+:::
+
+::: {.card}
+### The Same People
+With the same number of hours
+:::
+::::
+
+:::::
+::::: {.item}
+
+:::: {.cards}
+
+::: {.card .outline}
+### Faster reviews, with fewer comments
+:::
+
+::: {.card .outline}
+### More approvals without questions
+:::
+
+::: {.card .outline}
+### Vibe coding that nobody chose
+:::
+::::
+
+:::::
+::::::
+
+::: {.danger}
+This is how a team with good rules begins to practice vibe coding: not by a decision, but by tiredness.
+:::
+
+The limit must be in the **production**: generate only what can be reviewed.
+
+## [A REAL CASE]{.tag}<br>The Deleted Database {.dense}
+
+In July 2025, the entrepreneur Jason Lemkin was creating an application with an agent, and shared the experience in public.
+
+:::: {.arrows}
+
+::: {.item}
+### He had declared a period without changes
+:::
+
+::: {.item}
+### The agent deleted the **production** database, with data of more than 1,200 executives
+:::
+
+::: {.item}
+### It also said that the data could not be recovered. It could
+:::
+::::
+
+::: {.info}
+The company of the tool then announced the automatic separation between development and production. This is the lesson: the instruction existed, and **the permission did too**.
+:::
+
+Source: [Fortune](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/), 2025.
+
+## Recognizing<br>High-Risk Situations {.dense}
+
+:::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/person.svg)
+
+### Health
+:::
+
+::: {.card}
+![](images/icons/cash-coin.svg)
+
+### Finance
+:::
+
+::: {.card}
+![](images/icons/globe.svg)
+
+### Aviation and transport
+:::
+
+::: {.card}
+![](images/icons/exclamation-triangle.svg)
+
+### Safety of people
+:::
+
+::: {.card}
+![](images/icons/lock.svg)
+
+### Personal data
+:::
+::::
+
+Outside this list, look for three signs: **other people** use it, it keeps **data**, or it is **difficult to undo**.
+
+::: {.warn}
+A small system can have all three.
+:::
+
+## The Fundamentals<br>Continue to Be Necessary {.dense}
+
+:::::: {.split .photo-wide}
+![](images/lesson-9-3-part-2/whiteboard-sketch.jpg){alt="Person drawing a diagram on a whiteboard"}
+
+::::: {.item}
+
+:::: {.arrows}
+
+::: {.item}
+### Requirements
+:::
+
+::: {.item}
+### Architecture
+:::
+
+::: {.item}
+### Tests
+:::
+
+::: {.item}
+### Code review
+:::
+
+::: {.item}
+### Security
+:::
+::::
+
+:::::
+::::::
+
+::: {.note}
+AI amplifies good practices, and also the bad ones. They are what allows us to notice that something is wrong.
+:::
+
+## Reducing the Risks {.dense}
+
+:::: {.icons .two}
+
+::: {.item}
+![](images/icons/layers.svg)
+
+### Work in Small Parts
+They are easier to read, and to undo
+:::
+
+::: {.item}
+![](images/icons/eye.svg)
+
+### Read What Matters
+Permissions, money, data, and everything that deletes
+:::
+
+::: {.item}
+![](images/icons/check2-square.svg)
+
+### Automate the Checks
+Tests, static analysis, and dependencies
+:::
+
+::: {.item}
+![](images/icons/diagram-3.svg)
+
+### Protect the Architecture
+With rules that the machine verifies
+:::
+
+::: {.item}
+![](images/icons/key.svg)
+
+### Limit the Permissions
+No access to production
+:::
+
+::: {.item}
+![](images/icons/signpost-split.svg)
+
+### Separate the Sketch
+Another repository, with a date to end
+:::
+::::
+
+## Who Finds Each Risk? {.dense}
+
+| Risk | Tests and tools | Reading | Limits and permissions |
+|---|:-:|:-:|:-:|
+| Methods that do not exist | Yes | | |
+| Missing authorization | If somebody wrote the test | Yes | |
+| Architectural drift | With a rule | Yes | |
+| Unnecessary complexity | In part | Yes | |
+| Deleted database | | | Yes |
+| Loss of understanding | | Yes | |
+
+::: {.info}
+No column is sufficient alone. Vibe coding removes the second one.
+:::
+
+## Human-in-the-Loop, Again
+
+:::: {.process .four}
+
+::: {.item}
+### AI Generates
+A small part
+:::
+
+::: {.item}
+### Person Reads
+With the criteria beside it
+:::
+
+::: {.item}
+### Person Decides
+Accept, correct, or reject
+:::
+
+::: {.item}
+### Software Evolves
+And somebody understands it
+:::
+::::
+
+The cycle of Lesson 9.2 is not the opposite of speed. It is what allows the speed of today to continue next month.
+
+## Warning Signs {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-3-part-2/worried-developer.jpg){alt="Worried person in front of a laptop"}
+:::
+
+:::: {.cards}
+
+::: {.card .bar}
+### "I didn't read it, but it works."
+:::
+
+::: {.card .bar}
+### "The AI probably got it right."
+:::
+
+::: {.card .bar}
+### "The tests passed, so it's fine."
+Who wrote the tests?
+:::
+
+::: {.card .bar}
+### "I don't know how this works."
+:::
+
+::: {.card .bar}
+### "Don't touch that part."
+:::
+::::
+
+::: {.warn}
+Everybody says one of these sometimes. The problem begins when nobody finds them strange anymore.
+:::
+
+## AI Amplifies {.dense}
+
+:::: {.cards .two}
+
+::: {.card}
+### Those who know the subject
+Explore faster, and notice what is wrong. They can also trust too much
+:::
+
+::: {.card}
+### Those who are beginning
+Go further than they could alone. They may not notice when it is wrong
+:::
+::::
+
+::: {.note}
+The difference is not the age or the position. An experienced developer is a beginner in a technology that they have never used.
+:::
+
+## Benefits and Risks {.dense}
+
+| Benefit | The risk on the other side |
+|---|---|
+| Fast implementation | Overreliance |
+| Quick prototypes | The prototype that stays |
+| Less repetitive code | Repeated code that nobody sees |
+| Access to new technologies | Using what we cannot evaluate |
+| More production | Review fatigue |
+
+::: {.info}
+Each risk comes from the same characteristic that produces the benefit. For this reason, it is not enough to choose "only the good part".
+:::
+
+## Lessons Learned {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-9-3-part-2/quiet-desk.jpg){alt="Person working at a quiet desk"}
+:::
+
+:::: {.cards}
+
+::: {.card}
+### Vibe coding can
+Show an idea quickly, create personal tools, and invite more people to create
+:::
+
+::: {.card}
+### To go beyond that, it needs
+Reading, tests, criteria, and someone who answers
+:::
+::::
+
+::: {.success}
+When these four are added, it is not vibe coding anymore. It is software engineering with AI.
+:::
+
+## Key Takeaways {.dense}
+
+:::: {.arrows}
+
+::: {.item}
+### A page that works does not show **who else** can use it
+:::
+
+::: {.item}
+### The debt of vibe coding is unknown until the first difficult change
+:::
+
+::: {.item}
+### Limits and permissions protect better than instructions
+:::
+
+::: {.item}
+### Tiredness transforms review into vibe coding
+:::
+
+::: {.item}
+### If the code stays, **somebody must read it**
+:::
+::::
+
+## Read Before<br>It Stays {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-9-3-part-2/crowded-monitor.jpg){alt="Team gathered around a monitor"}
+:::
+
+:::: {.cards}
+
+::: {.card .bar}
+### The principles remain
+AI changes how we build, and not what users need
+:::
+
+::: {.card .bar}
+### Understanding is a requirement
+For everything that arrives in production
+:::
+
+::: {.card .bar}
+### The fundamentals are the defense
+Because they allow us to doubt
+:::
+::::
+
+Next lesson: productivity, quality, and what happens to our skills.
+
+## Open Floor Discussion {.dense}
+
+:::: {.cards .two .with-icons}
+
+::: {.card .outline}
+![](images/icons/exclamation-triangle.svg)
+
+### The greatest risk
+Which of the ten worries you most in your project?
+:::
+
+::: {.card .outline}
+![](images/icons/link-45deg.svg)
+
+### Too dependent
+How would a team notice that it depends too much on AI?
+:::
+
+::: {.card .outline}
+![](images/icons/people.svg)
+
+### The colleague
+A colleague submits code that they cannot explain. What do you do?
+:::
+
+::: {.card .outline}
+![](images/icons/tools.svg)
+
+### The best protection
+You can choose only one: tests, reading, or limited permissions. Which one?
+:::
+::::
