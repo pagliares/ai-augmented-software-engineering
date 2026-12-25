@@ -1,0 +1,741 @@
+---
+pagetitle: "Module 13 · Lesson 13.4 · Model Selection and Deployment Trade-Offs"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-13-4.pdf) · [Course website](../../index.html)
+:::
+
+## Model Selection<br>and Deployment<br>Trade-Offs {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-13-4/two-people.jpg){alt="Two people in conversation at a table"}
+:::
+
+Where should the model run, and what do we receive and pay for this decision?
+
+## Four Places {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### API of a provider
+Somebody else takes care of everything, and receives the data
+:::
+
+::: {.card}
+### The device of the person
+Laptop or phone. Works without internet
+:::
+
+::: {.card}
+### A server of the organization
+One machine for everyone, and a team to maintain it
+:::
+
+::: {.card}
+### Rented cloud
+The machine belongs to another company, and the configuration is ours
+:::
+:::::
+
+::: {.info}
+A fifth option is to combine them: each task goes to the place that suits it.
+:::
+
+"Local" can mean the second or the third. Before discussing, ask **which one**.
+
+## Who Takes Care of What? {.dense}
+
+| | API | Our server | Device of the person |
+|---|:-:|:-:|:-:|
+| Machine | Provider | **We** | The person |
+| Update of the model | Provider | **We** | **We** |
+| Many users at the same time | Provider | **We** | Each one has their own |
+| Works without internet | No | In the internal network | **Yes** |
+| Security of the application | **We** | **We** | **We** |
+| Quality of the answers | **We** | **We** | **We** |
+
+::: {.warn}
+The last two lines do not change. No place of execution takes them from us.
+:::
+
+## [PRIVACY]{.tag}<br>What Leaves in a Request {.photo-left .dense .tight}
+
+::: {.photo}
+![](images/lesson-13-4/fiber-light.jpg){alt="Fiber optic cables with blue light"}
+:::
+
+More than the question that the person typed:
+
+::::: {.cards}
+
+::: {.card}
+### The instructions
+With the rules of the business
+:::
+
+::: {.card}
+### The retrieved documents
+Passages of the manual, or of a contract
+:::
+
+::: {.card}
+### The history
+All of the conversation up to here
+:::
+
+::: {.card}
+### The metadata
+Who, when, and how much
+:::
+:::::
+
+::: {.note}
+With a local model, all of this stays. It is the strongest reason to use one, and in some contracts it is the only accepted one.
+:::
+
+## Local Is Not Private by Itself {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-4/dark-corridor.jpg){alt="Dark corridor between servers"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### The history of the terminal
+We found the text of the guest there, in lesson 13.2
+:::
+
+::: {.item}
+### The logs of the application
+:::
+
+::: {.item}
+### The backup, which copies both
+:::
+
+::: {.item}
+### The laptop that was stolen
+:::
+
+::: {.item}
+### The colleague who has access and should not
+:::
+:::::
+
+::: {.danger}
+A local model removes **one** path: the one to the provider. The others existed before, and continue to exist.
+:::
+
+## Send Less {.dense}
+
+The best protection does not depend on the place.
+
+::::: {.cards .two}
+
+::: {.card}
+### Before
+"Ana Souza, passport FX123456, room 7, arrived on the 3rd, complains that the shower has no hot water."
+:::
+
+::: {.card}
+### After
+"The shower has no hot water."
+:::
+:::::
+
+Four questions before sending:
+
+::::: {.steps}
+
+::: {.item}
+### Does the task need this field?
+:::
+
+::: {.item}
+### Can the name leave?
+:::
+
+::: {.item}
+### Is a summary enough?
+:::
+
+::: {.item}
+### Does it need AI?
+:::
+:::::
+
+::: {.success}
+The classification of the message is the same. The second version can go to almost **any** place.
+:::
+
+## Permission Continues to Exist {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### Person
+Session and role
+:::
+
+::: {.item}
+### Our application
+Decides what this person can see
+:::
+
+::: {.item}
+### Model
+Receives only what was authorized
+:::
+:::::
+
+::: {.danger}
+"The model is ours, so it can read everything" is how the receptionist discovers the salary of the manager.
+:::
+
+::: {.note}
+For the LGPD, a local model is still **processing** of personal data. There is a purpose, a period, and a person responsible.
+:::
+
+## [COST]{.tag}<br>Two Forms of Paying {.dense}
+
+::::::: {.split style="align-items:start"}
+
+:::::: {.item}
+### API
+
+::::: {.arrows}
+
+::: {.item}
+### Nothing to begin
+:::
+
+::: {.item}
+### A price for each token
+:::
+
+::: {.item}
+### Twice the use, twice the bill
+:::
+
+::: {.item}
+### Price can change
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+### Our Own
+
+::::: {.arrows}
+
+::: {.item}
+### The machine, before the first request
+:::
+
+::: {.item}
+### Electricity, space, network
+:::
+
+::: {.item}
+### **Hours of people**
+:::
+
+::: {.item}
+### The same bill with one request or one million
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+"It is free" describes the license. It does not describe the electricity, and even less the Saturday on which the server stopped.
+:::
+
+## [CALCULATION]{.tag}<br>When Does the Machine Pay for Itself? {.dense}
+
+The description of a record: 200 tokens of input and 80 of output. With the **invented** prices of lesson 12.1, 1 and 5 reais per million.
+
+| | |
+|---|---|
+| Cost of one request in the API | R$ 0.0006 |
+| Our machine (invented) | R$ 12,000 |
+| Requests to pay for it | **20 million** |
+
+BlueVelvet registers perhaps 300 records in a year. The API would cost R$ 0.18.
+
+::: {.warn}
+For small tasks, the price is rarely the reason to have a local model. Privacy, independence, and work without internet can be.
+:::
+
+## The Calculation Needs Another Line {.dense}
+
+Can our machine **do** 20 million requests?
+
+::::: {.steps}
+
+::: {.item}
+### In lesson 13.2, each description took about 10 seconds
+:::
+
+::: {.item}
+### 20 million × 10 s = 200 million seconds
+:::
+
+::: {.item}
+### More than **6 years**, day and night
+:::
+:::::
+
+::: {.danger}
+On this machine, without a video card, it never pays for itself. With a video card, it is much faster, and the machine is much more expensive.
+:::
+
+A calculation of cost without the **capacity** is only half of the calculation.
+
+## When the Calculation Changes {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-4/wall-charts.jpg){alt="Person in front of a screen with charts"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Large volume
+Millions of tokens **every day**
+:::
+
+::: {.item}
+### Long texts
+Contracts and entire repositories in each request
+:::
+
+::: {.item}
+### A machine that already exists
+And is idle
+:::
+
+::: {.item}
+### A more expensive model in the API
+:::
+:::::
+
+::: {.note}
+Put your numbers in a spreadsheet: price of today, volume measured, hours of a person. If the answer changes with a small change in one number, the answer is "we do not know yet".
+:::
+
+## [HARDWARE]{.tag}<br>What Fits? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-13-4/processor-board.jpg){alt="Processor on a board with blue lights"}
+:::
+
+::::: {.steps}
+
+::: {.item}
+### Size of the file
+Parameters × bits
+:::
+
+::: {.item}
+### Context
+In Qwen3 4B, from 3.6 to **7.9 GB** when we went from 4,096 to 32,768 tokens
+:::
+
+::: {.item}
+### Number of people
+Each simultaneous request needs its own context
+:::
+
+::: {.item}
+### The rest
+System, database, and application
+:::
+:::::
+
+::: {.warn}
+Calculate the four together. A model that fits alone may not fit on Monday morning.
+:::
+
+## Is Local Faster? {.dense}
+
+The request does not travel on the internet. Even so:
+
+| Our machine, without a video card | Tokens/s | A text of 80 tokens |
+|---|:-:|:-:|
+| Gemma 3 270M | 72 | 1 s |
+| Gemma 3 1B | 17 | 5 s |
+| Gemma 3 4B | 7 | 12 s |
+
+::: {.info}
+The network usually costs a fraction of a second. The **calculation** is the slow part, and it depends on the machine. Measure the complete path, with the number of people that you expect.
+:::
+
+## Many People {.dense}
+
+::::::: {.split style="align-items:start"}
+
+:::::: {.item}
+### API
+
+::::: {.arrows}
+
+::: {.item}
+### Another person's problem
+:::
+
+::: {.item}
+### Until the limit of requests of our contract
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+### Our Own
+
+::::: {.arrows}
+
+::: {.item}
+### Queue, and a notice for whoever waits
+:::
+
+::: {.item}
+### More copies of the model, more memory
+:::
+
+::: {.item}
+### A plan for the busiest hour
+:::
+:::::
+
+::::::
+
+:::::::
+
+Our five people at the same time waited from 11 to 52 seconds.
+
+::: {.success}
+The queue of lesson 12.4 solves both cases: the 429 of the provider, and our own limit.
+:::
+
+## When It Stops {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-4/monitoring-wall.jpg){alt="Wall of monitors with alerts"}
+:::
+
+| | API | Our own |
+|---|---|---|
+| Cause | Internet, provider, limit | Memory, disk, update |
+| Who solves it | They do | **We** do |
+| At 3 a.m. | They are awake | Are we? |
+
+::: {.note}
+In both, the user sees **plan B**: the empty field, the ordinary search, the manual. It does not matter who failed.
+:::
+
+## Who Changes the Model? {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### API
+The provider can change or remove it. We receive a date, and we evaluate again
+:::
+
+::: {.card}
+### Our own
+Nothing changes alone. This includes the **security corrections** of the tool
+:::
+:::::
+
+With our own model, the routine is ours:
+
+::::: {.steps}
+
+::: {.item}
+### Keep the exact version, with the identifier of the file
+:::
+
+::: {.item}
+### Before updating, execute the evaluation
+:::
+
+::: {.item}
+### Keep the old file, to go back
+:::
+:::::
+
+::: {.warn}
+A server that nobody updates is stable until the day on which someone finds it.
+:::
+
+## The Quality {.dense}
+
+In general, the largest models are available only in an API, or in weights that do not fit in our machine. The question is not which one is better. It is:
+
+> Is the smaller one **enough** for this task?
+
+| Task | Local model with 4B, in our tests |
+|---|---|
+| Classify a message | 20 of 20 |
+| Describe a record without inventing | One yes, and another no |
+
+::: {.info}
+Classifying, extracting, and summarizing short texts are good candidates. Long reasoning and changes in many files usually are not. **Test it.**
+:::
+
+## Combining {.dense}
+
+::::: {.process .four}
+
+::: {.item}
+### Request arrives
+From our application
+:::
+
+::: {.item}
+### Has personal data?
+Yes: local, always
+:::
+
+::: {.item}
+### Is the small one enough?
+Yes: local
+:::
+
+::: {.item}
+### Then
+API, with the minimum of data
+:::
+:::::
+
+::: {.danger}
+If the local model fails, the plan B of a request with personal data is **not** the API. It is the empty field. A silent detour to the internet breaks the promise that justified the whole project.
+:::
+
+::: {.note}
+Two paths are two evaluations, two logs, and two problems. Combine only when the difference pays for this.
+:::
+
+## [BLUEVELVET]{.tag}<br>The Decision {.dense}
+
+| Criterion | What we know |
+|---|---|
+| Data | Public: name, artist, format |
+| Volume | Some hundreds in a year |
+| Machine | None beyond the ones of the team |
+| Quality | Gemma 3 4B did not invent a sound, in 10 descriptions |
+| Waiting | 3 to 11 seconds, for one person |
+
+::::: {.cards .two}
+
+::: {.card}
+### In the store
+An **API** is simpler: few requests, no secret
+:::
+
+::: {.card}
+### In the course
+A **local** model: no key, no bill, and we can see everything
+:::
+:::::
+
+::: {.success}
+Because of the interface, this decision can be changed in one afternoon, plus the evaluation.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>The Decision {.dense .tight}
+
+| Criterion | What we know |
+|---|---|
+| Data | Messages with names, documents, complaints |
+| Volume | Some tens in a day |
+| Machine | One computer at the reception |
+| Quality | 20 of 20, in invented messages |
+| Waiting | It can take a minute. Nobody is watching |
+
+::::: {.cards .two}
+
+::: {.card}
+### Suggestion
+**Local**, in a queue, on a machine with access control
+:::
+
+::: {.card}
+### Before that
+Real messages, authorized, and without names, to repeat the test
+:::
+:::::
+
+::: {.warn}
+The questions about the manual do not have personal data. They could have another answer, and that is fine.
+:::
+
+## Record the Decision {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Decision
+Classification of messages with Gemma 3 4B, Q4_K_M, on the server of the hostel
+:::
+
+::: {.card}
+### Reason
+Personal data. 20 of 20 in the test of December
+:::
+
+::: {.card}
+### Rejected
+API: requires a contract about data. 1B: 14 of 20
+:::
+
+::: {.card}
+### Consequences
+We take care of updates, backup, and memory
+:::
+
+::: {.card}
+### Review when
+More than 200 messages a day, or the test falls below 18
+:::
+
+::: {.card}
+### Responsible
+A name, and not "the team"
+:::
+:::::
+
+::: {.info}
+It is the decision record of lesson 5.4. The line "Review when" is the one that saves whoever arrives next.
+:::
+
+## Common Mistakes {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### "It is local, so it is safe"
+The copies are also local
+:::
+
+::: {.card}
+### "It is free"
+And the hours?
+:::
+
+::: {.card}
+### Choosing by the ranking
+It does not have your task
+:::
+
+::: {.card}
+### Forgetting the capacity
+It works for one person
+:::
+
+::: {.card}
+### Detour to the API
+Without telling anyone
+:::
+
+::: {.card}
+### Installing and forgetting
+No owner, no update
+:::
+:::::
+
+## Key Takeaways {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-13-4/terminal-laptop.jpg){alt="Laptop with a terminal in a dark room"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Local removes the path to the **provider**, and not the others
+:::
+
+::: {.item}
+### Sending less data is good in any place
+:::
+
+::: {.item}
+### For small tasks, the price is rarely the reason
+:::
+
+::: {.item}
+### Calculate the cost **and** the capacity
+:::
+
+::: {.item}
+### Whoever has the control also has the maintenance
+:::
+
+::: {.item}
+### Decide by task, and write when to review
+:::
+:::::
+
+## Open Floor<br>Discussion {.dense}
+
+::::: {.cards .two}
+
+::: {.card .outline}
+### Place
+Where would the model of your project run? Which line of the table decided?
+:::
+
+::: {.card .outline}
+### Calculation
+At which volume would your machine pay for itself? Can it do this volume?
+:::
+
+::: {.card .outline}
+### Hidden work
+Which maintenance task did you forget in the first version of the plan?
+:::
+
+::: {.card .outline}
+### Trust
+How would you prove to a guest that the text did not leave?
+:::
+:::::
+
+::: {.info}
+Next, in Module 14: how all of this arrives in production, and what happens afterwards.
+:::
