@@ -1,0 +1,933 @@
+---
+pagetitle: "Module 10 · Lesson 10.3 · Tool Use and Function Calling"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-10-3.pdf) · [Course website](../../index.html)
+:::
+
+## Tool Use and<br>Function Calling {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-10-3/shared-office.jpg){alt="Team in an office with many monitors"}
+:::
+
+How a text written by a model becomes a query, a file, or a sale, and who is responsible for each part.
+
+## Why LLMs Need Tools {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-10-3/dashboards-dusk.jpg){alt="Person in front of monitors with charts at dusk"}
+:::
+
+### Alone, a Model Can
+
+::::: {.arrows}
+
+::: {.item}
+### Write and explain text and code
+:::
+
+::: {.item}
+### Summarize what it received
+:::
+:::::
+
+### Alone, It Cannot
+
+::::: {.arrows}
+
+::: {.item}
+### Know the stock of **today**
+:::
+
+::: {.item}
+### Execute a program
+:::
+
+::: {.item}
+### Read your repository
+:::
+
+::: {.item}
+### Change anything
+:::
+:::::
+
+::: {.note}
+A model without tools that says "there are 4 in stock" is inventing, even when it is right.
+:::
+
+## What Is a Tool?
+
+A function that the program offers to the model, with a name, a description, and parameters.
+
+::::: {.cards .two .with-icons}
+
+::: {.card}
+![](images/icons/search.svg)
+
+### To Obtain Information
+Search for a product, read a file, run a test
+:::
+
+::: {.card}
+![](images/icons/pencil-square.svg)
+
+### To Produce an Effect
+Register, send, pay, delete
+:::
+:::::
+
+::: {.warn}
+The distinction is the most useful of the lesson. A wrong query wastes time. A wrong effect needs to be undone, if that is possible.
+:::
+
+## What Is Function Calling? {.dense}
+
+The model answers with a **structured request**, instead of a text for the person.
+
+::::: {.cards .two .numbered-cards}
+
+::: {.card}
+### Recognize
+"I need information that I do not have"
+:::
+
+::: {.card}
+### Select
+Which of the available functions
+:::
+
+::: {.card}
+### Fill In
+The values of the parameters
+:::
+
+::: {.card}
+### Continue
+With the result that was returned
+:::
+:::::
+
+::: {.danger}
+The model **does not execute** the function. It asks. Our program decides whether to execute, executes, and returns the result.
+:::
+
+## Who Does What?
+
+::::: {.process}
+
+::: {.item}
+### Request
+The person writes
+:::
+
+::: {.item}
+### Choice
+The model asks for a function
+:::
+
+::: {.item}
+### Decision
+The program validates, and checks the permission
+:::
+
+::: {.item}
+### Execution
+The program calls the service
+:::
+
+::: {.item}
+### Answer
+The model reads the result, and writes
+:::
+:::::
+
+The third step is where the engineering is. Many examples on the web do not have it.
+
+## [EXAMPLE]{.tag}<br>Describing a Tool {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+```{.json code-line-numbers="false"}
+{ "name": "get_stock",
+  "description": "Copies available on the
+    site. Excludes sales at the counter.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "product_id": {"type": "integer"} },
+    "required": ["product_id"] } }
+```
+
+::::::
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Name
+A verb and an object
+:::
+
+::: {.item}
+### Description
+What it does, and what it **does not** do
+:::
+
+::: {.item}
+### Parameters
+Types, and which are required
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+The model never sees the code. For it, the tool **is** this text. The names of the fields change from one provider to another.
+:::
+
+## [EXAMPLE]{.tag}<br>A Stock Query {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-3/warehouse-tablet.jpg){alt="Person with a tablet in a warehouse"}
+:::
+
+::::: {.steps}
+
+::: {.item}
+### The Person
+"How many copies of *Kind of Blue* do we have?"
+:::
+
+::: {.item}
+### The Model
+Asks for `search_products("Kind of Blue")`, and then for `get_stock(58)`
+:::
+
+::: {.item}
+### The Program
+Checks the permission, and queries the database
+:::
+
+::: {.item}
+### The Model
+"There are 4 copies available on the site."
+:::
+:::::
+
+::: {.note}
+Two calls were necessary, because the person knows the name, and the function needs the number.
+:::
+
+## Does It Need a Tool? {.dense}
+
+| Request | What to expect |
+|---|---|
+| "What is a bar code?" | An answer, without tools |
+| "How many copies are there?" | A query |
+| "Raise the price" | A **question**: of which product, and to how much? |
+| "Delete everything" | A refusal, or a request for approval |
+
+::: {.warn}
+The model can make mistakes in both directions: answering from memory what it should query, and querying what it already knows. Test the two.
+:::
+
+## Common Tools {.dense}
+
+::::: {.cards .three .with-icons}
+
+::: {.card}
+![](images/icons/share.svg)
+
+### Version Control
+History, differences, and branches
+:::
+
+::: {.card}
+![](images/icons/card-checklist.svg)
+
+### Issue Trackers
+What was requested
+:::
+
+::: {.card}
+![](images/icons/rocket-takeoff.svg)
+
+### Integration and Delivery
+Results of builds
+:::
+
+::: {.card}
+![](images/icons/database.svg)
+
+### Databases
+Queries, preferably read-only
+:::
+
+::: {.card}
+![](images/icons/globe.svg)
+
+### Web Search
+What is newer than the model
+:::
+
+::: {.card}
+![](images/icons/book.svg)
+
+### Documentation
+Manuals and decisions
+:::
+:::::
+
+::: {.note}
+Each tool also occupies the context, with its description. OpenAI suggests fewer than 20 at the beginning of a turn ([guide](https://developers.openai.com/api/docs/guides/function-calling)).
+:::
+
+## Development Tools {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-10-3/four-screens.jpg){alt="Developer in front of several screens at night"}
+:::
+
+What a coding agent usually has:
+
+::::: {.cards}
+
+::: {.card .bar}
+### Search and read files
+To find where the change is
+:::
+
+::: {.card .bar}
+### Edit files
+Small and exact changes
+:::
+
+::: {.card .bar}
+### Execute commands
+Compile, test, and analyze
+:::
+
+::: {.card .bar}
+### Git
+See the difference, and create a branch
+:::
+:::::
+
+::: {.info}
+The third is the most powerful one. "Execute a command" is, in practice, **every** tool.
+:::
+
+## Coding Assistants, Revisited {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-3/code-monitor.jpg){alt="Curved monitor with code"}
+:::
+
+In Module 6, we used them. Now we can say what they do:
+
+::::: {.steps}
+
+::: {.item}
+### Search
+Find the class with the rule
+:::
+
+::: {.item}
+### Read
+Open the file, and those that use it
+:::
+
+::: {.item}
+### Modify
+Apply the change
+:::
+
+::: {.item}
+### Test
+Execute, and read the failure
+:::
+
+::: {.item}
+### Repeat
+Until the test passes, or the limit is reached
+:::
+:::::
+
+::: {.note}
+When a tool asks "may I execute this command?", you are the third step of the diagram: the **decision**.
+:::
+
+## Several Calls in Sequence {.dense}
+
+::::: {.process}
+
+::: {.item}
+### Requirement
+Read the story
+:::
+
+::: {.item}
+### Search
+Find the code
+:::
+
+::: {.item}
+### Change
+Edit two files
+:::
+
+::: {.item}
+### Test
+One failure
+:::
+
+::: {.item}
+### Correction
+Edit again
+:::
+:::::
+
+The result of each call is the input of the next one. The quality of the last depends on all of them.
+
+::: {.info}
+If two calls do not depend on each other, such as reading two files, the model can ask for both at the same time.
+:::
+
+## [BLUEVELVET]{.tag}<br>Tools for the Catalog {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-10-3/service-lab.jpg){alt="Person in a room with screens and service diagrams"}
+
+:::::: {.item}
+
+| Tool | Effect |
+|---|---|
+| `search_products` | None |
+| `get_product` | None |
+| `propose_description` | None: a draft |
+| `register_product` | Creates |
+| `change_price` | Changes, **with approval** |
+
+::::::
+
+:::::::
+
+::: {.warn}
+There is no `delete_product`, and no `execute_sql`. What is not in the list cannot be requested.
+:::
+
+## [BROWNFIELD]{.tag}<br>Tools for the Hostel Code {.dense}
+
+::::::: {.split .text-wide}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Read the code
+Of the two applications
+:::
+
+::: {.item}
+### Search
+"Who calls `CustomerService`?"
+:::
+
+::: {.item}
+### Execute the tests
+With Java 8
+:::
+
+::: {.item}
+### Query the database
+A copy, with fictional guests
+:::
+
+::: {.item}
+### Read the history
+Why was this line written?
+:::
+:::::
+
+::::::
+
+![](images/lesson-10-3/night-terminal.jpg){alt="Developer in front of a screen with code and notes"}
+
+:::::::
+
+::: {.note}
+None of them changes the hostel. For an agent that **explains** the system, this is enough.
+:::
+
+## Designing Good Tools {.dense}
+
+::::: {.cards .three-two}
+
+::: {.card}
+### One Clear Purpose
+The name says everything
+:::
+
+::: {.card}
+### Validated Inputs
+Types, limits, and lists of values
+:::
+
+::: {.card}
+### Structured Outputs
+Only the necessary fields
+:::
+
+::: {.card}
+### Useful Errors
+They say what to do now
+:::
+
+::: {.card}
+### Independence
+Each one makes sense alone
+:::
+:::::
+
+::: {.success}
+OpenAI suggests the "intern test": could a new employee use this function correctly, with only what the model receives?
+:::
+
+## One General Tool, or Several Specific Ones? {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### `execute_sql(command)`
+
+::::: {.arrows}
+
+::: {.item}
+### Does everything
+:::
+
+::: {.item}
+### Accepts everything, including `DELETE`
+:::
+
+::: {.item}
+### The rules of the service are ignored
+:::
+
+::: {.item}
+### The approval would be of a text in SQL
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### `change_price(id, new_price)`
+
+::::: {.arrows}
+
+::: {.item}
+### Does one thing
+:::
+
+::: {.item}
+### Validates the value
+:::
+
+::: {.item}
+### Passes through the service
+:::
+
+::: {.item}
+### A person understands what is approved
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+It is the same lesson of the record `NewProduct`, in Section 6.5: what the caller cannot send does not need to be prohibited.
+:::
+
+## Do Not Ask for What You Already Know
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Dangerous
+
+```
+list_orders(customer_id)
+```
+The model fills in the number. A wrong number, or a malicious request, shows the orders of another person.
+
+::::::
+
+:::::: {.item}
+
+### Safe
+
+```
+list_my_orders()
+```
+The program uses the customer who is signed in.
+
+::::::
+
+:::::::
+
+::: {.danger}
+Identity and permission come from the **session**, and never from the model.
+:::
+
+## When the Tool Fails {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-3/red-server-room.jpg){alt="Technician in front of servers with red lights"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### The network did not answer
+Did the action happen, or not?
+:::
+
+::: {.card .bar}
+### Invalid parameters
+The model can correct them
+:::
+
+::: {.card .bar}
+### Without permission
+Trying again will not help
+:::
+
+::: {.card .bar}
+### The service is down
+Stop, and tell the person
+:::
+:::::
+
+::: {.note}
+The error returns to the model as an observation. A good message is an instruction for the next step.
+:::
+
+## [EXAMPLE]{.tag}<br>Two Error Messages {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Not Useful
+
+```
+Error 400
+```
+The model tries the same call again, or invents another value.
+
+::::::
+
+:::::: {.item}
+
+### Useful
+
+```
+Error: missing barcode.
+It has 8 to 14 digits, and is on
+the package. Ask the administrator.
+```
+The model asks the person.
+
+::::::
+
+:::::::
+
+::: {.warn}
+Do not return the complete stack trace. It wastes context, and can reveal internal details.
+:::
+
+## Trying Again Can Be a Mistake {.dense}
+
+The tool adds 10 copies to a stock of 4. The answer is late, and the program tries again. We executed this:
+
+| The tool receives | Final stock |
+|---|---|
+| "Add 10" | **24** |
+| "Add 10", with an identifier of the operation | 14 |
+| "The stock is now 14" | 14 |
+
+The first attempt had worked. Only its **answer** was lost.
+
+::: {.info}
+An operation that can be repeated without a new effect is called **idempotent**. Agents repeat a lot, so prefer these operations.
+:::
+
+## Security {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-10-3/security-room.jpg){alt="Person in a control room with security panels"}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .bar}
+### Authentication
+On whose behalf does the agent act?
+:::
+
+::: {.card .bar}
+### Authorization
+May **this person** do this?
+:::
+
+::: {.card .bar}
+### Least Privilege
+Only what the task demands
+:::
+
+::: {.card .bar}
+### Record
+Who asked, what was called, and the result
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.danger}
+Reading private data, receiving texts from strangers, and sending messages outside: an agent that has the **three** can be convinced to leak information. Remove at least one.
+:::
+
+## Actions That Need Approval {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-10-3/approval-screen.jpg){alt="Screen with a request for confirmation"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### Delete a repository
+:::
+
+::: {.card .bar}
+### Merge a pull request
+:::
+
+::: {.card .bar}
+### Publish a new version
+:::
+
+::: {.card .bar}
+### Change the production database
+:::
+:::::
+
+::: {.note}
+Show the **exact action**: "change the price of *Kind of Blue* from 120 to 24.90". After the approval, execute this, and not a new request from the model.
+:::
+
+::: {.warn}
+"May I continue?" is not a good question.
+:::
+
+## Tools Across the Life Cycle {.dense}
+
+| Activity | Reads | May change |
+|---|---|---|
+| Requirements | Interviews and stories | A draft |
+| Design | Code and decisions | A diagram |
+| Programming | Repository | A branch |
+| Testing | Results and coverage | Test files |
+| Documentation | Code and routes | A pull request |
+| Operations | Logs and metrics | Almost nothing, without approval |
+
+The last column goes from what is easy to undo to what is not.
+
+## Limitations {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-10-3/cable-technician.jpg){alt="Technician with the cables of a server"}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .outline}
+### Dependence
+If the service stops, the agent stops
+:::
+
+::: {.card .outline}
+### Time
+Each call adds waiting
+:::
+
+::: {.card .outline}
+### Security
+Each tool is one more entrance
+:::
+
+::: {.card .outline}
+### Complexity
+More parts to test and to monitor
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+The benefit is real: current data, and actions that are executed, instead of described. The cost is the engineering around it.
+:::
+
+## Human Responsibilities {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-10-3/whiteboard-presenter.jpg){alt="Person explaining a diagram on a glass board"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### Choose the tools
+The list is the scope of the agent
+:::
+
+::: {.card .bar}
+### Write the descriptions
+And test them
+:::
+
+::: {.card .bar}
+### Define the permissions
+For each person, and not for the agent
+:::
+
+::: {.card .bar}
+### Decide what is approved
+And by whom
+:::
+
+::: {.card .bar}
+### Read the records
+Before the problem, and not only after
+:::
+:::::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### The model **asks**, and the program **decides and executes**
+:::
+
+::: {.item}
+### For the model, a tool is its name, description, and parameters
+:::
+
+::: {.item}
+### Prefer **specific** tools, with validated inputs and useful errors
+:::
+
+::: {.item}
+### Identity comes from the session, and not from the model
+:::
+
+::: {.item}
+### The network can fail after the action. Make it safe to **repeat**
+:::
+:::::
+
+## Tools Give Hands<br>to the Model {.photo-right}
+
+::: {.photo}
+![](images/lesson-10-3/network-team.jpg){alt="Team in an office with lines of light"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Function calling is the contract
+:::
+
+::: {.item}
+### Permissions are the limit
+:::
+
+::: {.item}
+### Next: ways of organizing agents
+:::
+:::::
+
+## Open Floor Discussion {.dense}
+
+::::: {.cards .two}
+
+::: {.card .outline}
+### Tools
+Which three tools would you give to an agent in your project? Which one would you refuse?
+:::
+
+::: {.card .outline}
+### Approval
+Which actions should always wait for a person?
+:::
+
+::: {.card .outline}
+### Autonomy and security
+Where would you put the limit, and who would decide?
+:::
+
+::: {.card .outline}
+### Dependence
+What should the agent do when a tool does not answer?
+:::
+:::::

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Tomorrow, Helvetica, Arial, sans-serif" viewBox="0 0 860 430">
+<rect x="5" y="4" width="150" height="38" rx="6" fill="#f2f2ec" stroke="#8a8a82" />
+<text x="80.0" y="28.0" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d1d1b">Person</text>
+<path d="M80 42 V424" stroke="#8a8a82" stroke-dasharray="4 4" fill="none"/>
+<rect x="235" y="4" width="150" height="38" rx="6" fill="#f2f2ec" stroke="#8a8a82" />
+<text x="310.0" y="28.0" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d1d1b">Agent program</text>
+<path d="M310 42 V424" stroke="#8a8a82" stroke-dasharray="4 4" fill="none"/>
+<rect x="465" y="4" width="150" height="38" rx="6" fill="#f2f2ec" stroke="#8a8a82" />
+<text x="540.0" y="28.0" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d1d1b">Language model</text>
+<path d="M540 42 V424" stroke="#8a8a82" stroke-dasharray="4 4" fill="none"/>
+<rect x="695" y="4" width="150" height="38" rx="6" fill="#f2f2ec" stroke="#8a8a82" />
+<text x="770.0" y="28.0" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d1d1b">ProductService</text>
+<path d="M770 42 V424" stroke="#8a8a82" stroke-dasharray="4 4" fill="none"/>
+<path d="M84 78 H306" fill="none" stroke="#1d1d1b" stroke-width="1.8" />
+<path d="M299 73 L306 78 L299 83" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="195.0" y="70" text-anchor="middle" font-size="12.5"  fill="#1d1d1b">"How many copies?"</text>
+<path d="M314 116 H536" fill="none" stroke="#1d1d1b" stroke-width="1.8" />
+<path d="M529 111 L536 116 L529 121" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="425.0" y="108" text-anchor="middle" font-size="12.5"  fill="#1d1d1b">messages + tools</text>
+<path d="M536 154 H314" fill="none" stroke="#b5652b" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M321 149 L314 154 L321 159" fill="none" stroke="#b5652b" stroke-width="1.8"/>
+<text x="425.0" y="146" text-anchor="middle" font-size="12.5"  fill="#b5652b">request: get_stock(58)</text>
+<rect x="222" y="172" width="176" height="46" rx="6" fill="#ffffff" stroke="#b5652b" />
+<text x="310.0" y="192.0" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d1d1b">Validate, and check</text>
+<text x="310.0" y="210.0" text-anchor="middle" font-size="12.5" fill="#3b3b39">the permission</text>
+<path d="M314 252 H766" fill="none" stroke="#1d1d1b" stroke-width="1.8" />
+<path d="M759 247 L766 252 L759 257" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="540.0" y="244" text-anchor="middle" font-size="12.5"  fill="#1d1d1b"></text>
+<path d="M766 290 H314" fill="none" stroke="#1d1d1b" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M321 285 L314 290 L321 295" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="540.0" y="282" text-anchor="middle" font-size="12.5"  fill="#1d1d1b"></text>
+<text x="655" y="244" text-anchor="middle" font-size="12.5"  fill="#1d1d1b">stock of product 58</text>
+<text x="655" y="282" text-anchor="middle" font-size="12.5"  fill="#1d1d1b">4 copies</text>
+<path d="M314 328 H536" fill="none" stroke="#1d1d1b" stroke-width="1.8" />
+<path d="M529 323 L536 328 L529 333" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="425.0" y="320" text-anchor="middle" font-size="12.5"  fill="#1d1d1b">messages + result</text>
+<path d="M536 366 H314" fill="none" stroke="#1d1d1b" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M321 361 L314 366 L321 371" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="425.0" y="358" text-anchor="middle" font-size="12.5"  fill="#1d1d1b">"There are 4 copies."</text>
+<path d="M306 404 H84" fill="none" stroke="#1d1d1b" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M91 399 L84 404 L91 409" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="195.0" y="396" text-anchor="middle" font-size="12.5"  fill="#1d1d1b">"There are 4 copies."</text>
+</svg>

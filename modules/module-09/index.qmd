@@ -36,6 +36,8 @@ Durations are recording estimates.
 - **Lesson 9.3, part 1, What Is Vibe Coding?:** [slides](slides-9-3-part-1.qmd) · [PDF](slides-9-3-part-1.pdf){download="ai-augmented-se-lesson-9-3-part-1-slides.pdf"}
 - **Lesson 9.3, part 2, Risks and Limitations:** [slides](slides-9-3-part-2.qmd) · [PDF](slides-9-3-part-2.pdf){download="ai-augmented-se-lesson-9-3-part-2-slides.pdf"}
 - **Lesson 9.4:** [slides](slides-9-4.qmd) · [PDF](slides-9-4.pdf){download="ai-augmented-se-lesson-9-4-slides.pdf"}
+- **Exercise 9.7:** [Evaluating Human–AI Collaboration in Greenfield Development](../../exercises/module-09-greenfield.qmd)
+- **Exercise 9.8:** [Evaluating Human–AI Collaboration in Brownfield Development](../../exercises/module-09-brownfield.qmd)
 - **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones
