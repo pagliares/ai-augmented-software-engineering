@@ -1,0 +1,1170 @@
+---
+pagetitle: "Module 12 · Lesson 12.4 · Integration Patterns, Reliability, and Observability"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-12-4.pdf) · [Course website](../../index.html)
+:::
+
+## Integration Patterns,<br>Reliability, and<br>Observability {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-12-4/engineers-corner.jpg){alt="Engineers in front of several monitors"}
+:::
+
+How to connect a component that is slow, uncertain, and external.
+
+## AI Is One Component {.dense}
+
+::::: {.cards .five}
+
+::: {.card}
+### Interface
+:::
+
+::: {.card}
+### Services
+:::
+
+::: {.card}
+### Data
+:::
+
+::: {.card}
+### Security
+:::
+
+::: {.card}
+### **AI**
+:::
+:::::
+
+It has three characteristics that the others do not have at the same time:
+
+::::: {.cards .three}
+
+::: {.card}
+### Slow
+Seconds, and not milliseconds
+:::
+
+::: {.card}
+### Uncertain
+A good answer today, another one tomorrow
+:::
+
+::: {.card}
+### External
+Someone else changes it, charges for it, and stops it
+:::
+:::::
+
+::: {.info}
+The patterns of this lesson are old. They were created for unreliable services. The AI only made them **urgent**.
+:::
+
+## The Simplest Sufficient {.dense}
+
+::::: {.steps}
+
+::: {.item}
+### One call
+The request contains everything
+:::
+
+::: {.item}
+### Search + call
+It needs our documents (RAG)
+:::
+
+::: {.item}
+### Workflow
+Known steps, some with AI
+:::
+
+::: {.item}
+### Agent
+The path is not known before
+:::
+:::::
+
+Each step adds cost, time, and ways to fail.
+
+::: {.note}
+Go down the list only when the previous one was **tested** and did not solve the problem.
+:::
+
+## [PATTERN 1]{.tag}<br>Direct Call {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-4/circuit-center.jpg){alt="Luminous point with connections, on a dark background"}
+:::
+
+One request, one answer, no action.
+
+::::: {.arrows}
+
+::: {.item}
+### One task
+:::
+
+::: {.item}
+### A small context
+:::
+
+::: {.item}
+### No effect in the system
+:::
+
+::: {.item}
+### A person, or a rule, checks the result
+:::
+:::::
+
+::: {.success}
+The description of BlueVelvet is here, and it will probably never need to leave.
+:::
+
+## [PATTERN 2]{.tag}<br>The Back End in the Middle {.photo-right .dense .tight}
+
+::: {.photo}
+![](images/lesson-12-4/locked-servers.jpg){alt="Corridor of servers with symbols of locks"}
+:::
+
+::::: {.layers}
+
+::: {.item}
+### Browser
+:::
+
+::: {.item}
+### **Our back end**
+:::
+
+::: {.item}
+### Provider
+:::
+:::::
+
+::::: {.arrows}
+
+::: {.item}
+### Keeps the key
+:::
+
+::: {.item}
+### Checks who is asking
+:::
+
+::: {.item}
+### Limits the use of each user
+:::
+
+::: {.item}
+### Records what happened
+:::
+:::::
+
+::: {.danger}
+There is no version of this pattern without the middle.
+:::
+
+## [PATTERN 3]{.tag}<br>Interface and Adapter {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+::::: {.layers}
+
+::: {.item}
+### DescriptionService
+:::
+
+::: {.item}
+### `TextModel` (interface)
+:::
+
+::: {.item}
+### One adapter for each provider
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### What It Allows
+
+::::: {.arrows}
+
+::: {.item}
+### A double, in the tests
+:::
+
+::: {.item}
+### A local model (Module 13)
+:::
+
+::: {.item}
+### Another provider, with a new adapter
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+For an experiment of one week, a class is enough. In BlueVelvet, the **test** already justified the interface. A second provider may never come.
+:::
+
+## [PATTERN 4]{.tag}<br>Search Before the Call {.dense}
+
+::::: {.process}
+
+::: {.item}
+### Question
+From the receptionist
+:::
+
+::: {.item}
+### Permission
+What can this person read?
+:::
+
+::: {.item}
+### Search
+Passages of the manual
+:::
+
+::: {.item}
+### Model
+Answers with them
+:::
+
+::: {.item}
+### Answer
+With the sources
+:::
+:::::
+
+::: {.note}
+The complete subject is in lesson 12.2. Here, one detail: there are now **two** parts that can stop, the search and the model. Each one needs its own alternative.
+:::
+
+If the model stops, show the passages found. It is less comfortable, and it still answers.
+
+## [PATTERN 5]{.tag}<br>Agent with Tools {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-4/robot-panels.jpg){alt="Robot in front of panels with data"}
+:::
+
+The model chooses, and the **services** execute.
+
+::::: {.layers}
+
+::: {.item}
+### Agent
+:::
+
+::: {.item}
+### Service, with the rules
+:::
+
+::: {.item}
+### Database
+:::
+:::::
+
+::: {.danger}
+An agent that writes directly in the database passes under all the rules. In Module 10, one tool in the wrong place let a receptionist register guests.
+:::
+
+## [PATTERN 6]{.tag}<br>A Person in the Path
+
+::::: {.process .four}
+
+::: {.item}
+### Draft
+The model proposes
+:::
+
+::: {.item}
+### Review
+The person corrects
+:::
+
+::: {.item}
+### Decision
+Save, or discard
+:::
+
+::: {.item}
+### Record
+Who, when, and what changed
+:::
+:::::
+
+::: {.info}
+The draft and the saved text are **two different things** in the database. If they are the same field, a proposal can be published by accident.
+:::
+
+## Do Not Repeat the Rules {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Wrong Place
+
+::::: {.arrows}
+
+::: {.item}
+### The instructions
+:::
+
+::: {.item}
+### The description of a tool
+:::
+
+::: {.item}
+### The code of the page
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### Right Place
+
+::::: {.arrows}
+
+::: {.item}
+### The service
+:::
+
+::: {.item}
+### The restriction in the database
+:::
+:::::
+
+::::::
+
+:::::::
+
+"The price must be greater than zero" already exists in `ProductService`. If we also write it in the instructions, there will be two rules, and one day they will be different.
+
+## Synchronous or Asynchronous? {.dense}
+
+| | Synchronous | Asynchronous |
+|---|---|---|
+| The person | Waits on the page | Continues, and is notified |
+| Good for | One description | 300 descriptions |
+| If it fails | An error on the page | Tries later, alone |
+| Requires | A time limit | A queue, a state, and a notification |
+
+::: {.note}
+For the 300, there is one more advantage: some providers charge less for work that can wait. Check the current table.
+:::
+
+## The Path of a Long Task
+
+::::: {.process}
+
+::: {.item}
+### Request
+"Describe the 300 records"
+:::
+
+::: {.item}
+### Queue
+Each record is one task
+:::
+
+::: {.item}
+### Processing
+Some at a time
+:::
+
+::: {.item}
+### Result
+Saved as a draft
+:::
+
+::: {.item}
+### Notice
+"280 ready, and 20 with problems"
+:::
+:::::
+
+::: {.info}
+Divided like this, a failure in number 150 does not lose the 149 before it.
+:::
+
+## Streaming {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-4/green-code.jpg){alt="Monitor with green text on a dark background"}
+:::
+
+The words appear while they are generated.
+
+::::: {.arrows}
+
+::: {.item}
+### Good for
+Long texts that a person reads
+:::
+
+::: {.item}
+### Not for
+Data that a program will use
+:::
+
+::: {.item}
+### Attention
+The connection stays open, and servers and proxies need to allow it
+:::
+
+::: {.item}
+### Attention
+An error can happen **in the middle**: the page needs to say that the text is incomplete
+:::
+:::::
+
+## Validate What Goes In {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Size
+10 pages in a field made for one line?
+:::
+
+::: {.card}
+### Permission
+Can this person ask for this?
+:::
+
+::: {.card}
+### Data
+Is there something here that should not leave?
+:::
+
+::: {.card}
+### Subject
+Is the question about the store?
+:::
+
+::: {.card}
+### Frequency
+500 requests in one minute?
+:::
+:::::
+
+::: {.success}
+All of this happens **before** paying for the first token.
+:::
+
+## Validate What Comes Out {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-4/status-monitor.jpg){alt="Person in front of a monitor with signals of status"}
+
+:::::: {.item}
+
+::::: {.steps}
+
+::: {.item}
+### Did it finish?
+Or was it cut?
+:::
+
+::: {.item}
+### Is the form right?
+The schema
+:::
+
+::: {.item}
+### Are the values possible?
+The category exists
+:::
+
+::: {.item}
+### Is it supported?
+By the data that we sent
+:::
+
+::: {.item}
+### Can it be shown?
+As **text**, and never as HTML
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.danger}
+The last one prevents an old attack with a new path. We will see it happen in lesson 12.6.
+:::
+
+## [RELIABILITY]{.tag}<br>Failure Is Part of the Plan {.dense}
+
+::::: {.cards .three-two}
+
+::: {.card}
+### It takes too long
+:::
+
+::: {.card}
+### It refuses: too many requests
+:::
+
+::: {.card}
+### It is out of service
+:::
+
+::: {.card}
+### It answers in another format
+:::
+
+::: {.card}
+### It answers well, and **wrongly**
+:::
+:::::
+
+The first four are noticed by the program. For the fifth, we need validation, evaluation, and people.
+
+::: {.note}
+Write, for each one, what the **user** will see. It is a requirement, and not a detail of the implementation.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>A Test Without a Time Limit {.dense}
+
+The front end of the hostel calls another service with a `RestTemplate`. In Module 10, we suggested using the same class to call a model. What happens if the service **does not answer**?
+
+We put, in its place, a program that accepts the connection and stays silent:
+
+| Request | Result |
+|---|---|
+| The list of guests | After 20 s, still waiting. **We** gave up |
+| 200 lists at the same time | 200 connections waiting |
+| Then, the page of **login** | It did not answer in 15 s |
+
+::: {.danger}
+The login does not use the other service. It stopped because all the threads of the server were occupied, waiting.
+:::
+
+## Why Did Everything Stop? {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### 200 threads
+The standard of the server for simultaneous requests
+:::
+
+::: {.item}
+### 200 requests waiting
+Without a limit, nobody gives up
+:::
+
+::: {.item}
+### Request number 201
+The login, or any other page, has no thread
+:::
+:::::
+
+::: {.warn}
+A failure in an optional feature stopped the whole system. This is called a **cascading failure**, and a slow AI is a perfect candidate to start one.
+:::
+
+The code had never caused a problem. It had also never called something that takes 40 seconds.
+
+## The Correction: a Time Limit {.dense}
+
+```{.java code-line-numbers="false"}
+SimpleClientHttpRequestFactory f = new SimpleClientHttpRequestFactory();
+f.setConnectTimeout(1000);
+f.setReadTimeout(3000);
+RestTemplate restTemplate = new RestTemplate(f);
+```
+
+The same test, with these lines in a copy:
+
+| Request | Result |
+|---|---|
+| The list of guests | An error, after **3.1 s** |
+| The login, after the 200 lists | Normal, in 0.02 s |
+
+::: {.success}
+The feature still fails, and now it fails **alone**. The next step is a better message than "error 500".
+:::
+
+## Which Limit? {.dense}
+
+::::: {.steps}
+
+::: {.item}
+### Measure
+How long do the normal answers take?
+:::
+
+::: {.item}
+### Look at the slow ones
+If 99 of 100 finish in 8 s, a limit of 10 s is reasonable
+:::
+
+::: {.item}
+### Ask about the person
+Would they wait for this?
+:::
+
+::: {.item}
+### Separate the pools
+The calls to the AI use at most 20 threads, and the rest of the system keeps the others
+:::
+:::::
+
+::: {.note}
+The limit of 3 s of the previous test is for the list of guests. For a model that writes, it would be too short.
+:::
+
+## Trying Again {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Yes
+Busy (429), out of service (503), connection lost
+:::
+
+::: {.card}
+### No
+Wrong request (400), invalid key (401), answer refused by our validation for the third time
+:::
+:::::
+
+::::: {.arrows}
+
+::: {.item}
+### Wait more at each attempt: 1 s, 2 s, 4 s
+:::
+
+::: {.item}
+### Add a random part, so that not everyone returns together
+:::
+
+::: {.item}
+### At most two or three
+:::
+
+::: {.item}
+### Only if repeating is safe
+:::
+:::::
+
+::: {.danger}
+With three attempts in **each** of five layers, one request can become 243 (Amazon Builders' Library). Try again in only one place.
+:::
+
+## The Circuit Breaker {.dense}
+
+If the provider is out of service, why ask 100 times?
+
+::::: {.process .three}
+
+::: {.item}
+### Closed
+The requests pass. Count the failures
+:::
+
+::: {.item}
+### Open
+After 5 failures, do not even try, for 1 minute
+:::
+
+::: {.item}
+### Test
+Let one pass. If it works, close
+:::
+:::::
+
+| 100 requests, with the provider stopped | Total waiting |
+|---|:-:|
+| Two attempts of 3 s for each one | 600 s |
+| With a circuit breaker, after 5 | **30 s** |
+
+(A calculation, without the pauses between the attempts. After the fifth, the answer is immediate: "not available now".)
+
+## Plan B {.dense}
+
+| Feature | If the AI fails |
+|---|---|
+| Suggest a description | The field is empty, and the person writes |
+| Search in natural language | The ordinary search by words |
+| Questions about the manual | The passages found, or the manual |
+| Classify messages | All go to a general box |
+
+::: {.success}
+In the four cases, plan B is what existed **before**. Do not delete it when the AI feature is launched.
+:::
+
+Another model can also be plan B, if it was **evaluated** with the same cases.
+
+## Keep the Answers {.dense}
+
+The same product, with the same instructions and the same model, does not need a new description.
+
+::::::: {.split}
+
+:::::: {.item}
+
+### It Can Be Kept
+
+::::: {.arrows}
+
+::: {.item}
+### Descriptions
+:::
+
+::: {.item}
+### Public answers about the store
+:::
+
+::: {.item}
+### Vectors of the documents
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### Attention
+
+::::: {.arrows}
+
+::: {.item}
+### Answers that depend on **who** asks
+:::
+
+::: {.item}
+### Prices and stock
+:::
+
+::: {.item}
+### Personal data
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.danger}
+The key of the cache must include the version of the instructions, the model, and, if the answer depends on it, the **user**. A forgotten user in the key shows the data of one person to another.
+:::
+
+## Security: the Same, Once More {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Key
+In the server, and different in each environment
+:::
+
+::: {.card}
+### Permission
+The one of the person, and not of "the AI"
+:::
+
+::: {.card}
+### Minimum data
+Four fields, and not the complete record
+:::
+
+::: {.card}
+### Limit of use
+By user and by day
+:::
+
+::: {.card}
+### Output
+Treated as text from a stranger
+:::
+:::::
+
+::: {.note}
+There is no "security of AI" beside the security of the system. It is the same system, with one more entrance and one more exit.
+:::
+
+## Levels of Trust {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### System
+Instructions written and reviewed by the team
+:::
+
+::: {.item}
+### Data of the application
+Verified by the services
+:::
+
+::: {.item}
+### Retrieved documents
+Written by someone, someday
+:::
+
+::: {.item}
+### Text of the user
+Written by anyone
+:::
+:::::
+
+For the model, all four arrive as text. The difference exists only in **our** program.
+
+::: {.warn}
+Mark the parts in the request, because it helps. And do not give the model a power that would be a problem in the hands of the author of the **last** line.
+:::
+
+## [OBSERVABILITY]{.tag}<br>What Happened? {.dense}
+
+> "Yesterday, the assistant told me that dogs of 30 kg are accepted."
+
+Without records, the investigation ends here.
+
+::::: {.cards .two}
+
+::: {.card}
+### Which question, exactly?
+:::
+
+::: {.card}
+### Which passages were found?
+:::
+
+::: {.card}
+### Which model, and which version of the instructions?
+:::
+
+::: {.card}
+### What did it answer, and what did the page show?
+:::
+:::::
+
+::: {.info}
+In ordinary software, we repeat the input and find the error. Here, the same input may give another answer. The record is the only witness.
+:::
+
+## What to Record {.dense}
+
+| For each call | Example |
+|---|---|
+| Feature and identifier | `manual-question`, `a81f` |
+| Model and version of the instructions | `v12` |
+| Tokens of input and output | 1,240 and 85 |
+| Time and result | 3.4 s, `ok` |
+| Sources | Pets (v. 2027), Check-in (v. 2027) |
+| Decision of the person | Accepted, corrected, or refused |
+
+::: {.note}
+OpenTelemetry, a standard for observability, defines common names for these data, such as `gen_ai.usage.input_tokens`. The part about AI was still not stable in 2026.
+:::
+
+## What Not to Record {.dense}
+
+The questions and the answers may contain names, illnesses, and documents.
+
+::::: {.steps}
+
+::: {.item}
+### Decide if the text is necessary
+The numbers and the sources are often enough
+:::
+
+::: {.item}
+### Remove what identifies
+Before saving
+:::
+
+::: {.item}
+### Define for how long
+30 days, and then delete
+:::
+
+::: {.item}
+### Limit who reads
+And record who read
+:::
+:::::
+
+::: {.warn}
+A complete record of all the conversations is a new database of personal data. It is subject to the LGPD, and somebody must answer for it.
+:::
+
+## From Records to Decisions {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-4/log-monitor.jpg){alt="Monitor with lines of records"}
+
+:::::: {.item}
+
+| Signal | Look at |
+|---|---|
+| Cost increased | Size of the context |
+| Time increased | Provider, or longer answers |
+| More refusals by the validation | The model changed? |
+| More corrections by people | Quality, or a new type of product |
+
+::::::
+
+:::::::
+
+::: {.info}
+The last two are the most important, and no infrastructure panel shows them. They need to be **created** by the team.
+:::
+
+## An Alert Without an Error {.dense}
+
+An invented case, and a common one. All the panels are green: no failure, 2 seconds, normal cost.
+
+| Week | Descriptions saved without change |
+|:-:|:-:|
+| 1 | 71% |
+| 2 | 73% |
+| 3 | **48%** |
+| 4 | **45%** |
+
+Someone had changed one sentence of the instructions, in week 3.
+
+::: {.danger}
+The feature did not stop. It became **worse**. Only this measure shows it, and only the recorded version explains it.
+:::
+
+## Testing {.dense}
+
+| Part | How | When |
+|---|---|---|
+| Validation, limits, plan B | Ordinary tests | At each commit |
+| Adapter | A false provider (lesson 12.1) | At each commit |
+| Search | Questions and expected sections | When the documents change |
+| Answer | Evaluation, with a real model | When the instructions or the model change |
+
+::: {.note}
+A test that calls the real provider at each commit is slow, costs money, and fails without a reason. The team learns to ignore it.
+:::
+
+## [BLUEVELVET]{.tag}<br>The Complete Path {.dense .tight}
+
+::::: {.layers}
+
+::: {.item}
+### Page
+Button, waiting signal, and an editable field
+:::
+
+::: {.item}
+### Controller
+Role of administrator, and 30 suggestions per hour
+:::
+
+::: {.item}
+### DescriptionService
+Instructions v3, validation, and cache
+:::
+
+::: {.item}
+### Adapter
+Limit of 10 s, one more attempt, and circuit breaker
+:::
+
+::: {.item}
+### Provider
+Receives four fields
+:::
+:::::
+
+::: {.success}
+If everything on the last two lines fails, the page says "No suggestion now. You can write the description", and the administrator **finishes the work**.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>The Complete Path {.photo-right .dense .tight}
+
+::: {.photo}
+![](images/lesson-12-4/reception-tablet.jpg){alt="Receptionist with a tablet at the desk"}
+:::
+
+::::: {.layers}
+
+::: {.item}
+### New page
+Question, answer, and source
+:::
+
+::: {.item}
+### Front end
+Session and role, as in the others
+:::
+
+::: {.item}
+### Search
+Manual, in memory
+:::
+
+::: {.item}
+### Adapter
+A **separate** client, with a time limit
+:::
+:::::
+
+::::: {.arrows}
+
+::: {.item}
+### No page that already existed was changed
+:::
+
+::: {.item}
+### The client without a limit received one too
+:::
+:::::
+
+::: {.note}
+The second correction is useful even if the assistant is never launched.
+:::
+
+## Common Mistakes {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Without a time limit
+One slow service stops all
+:::
+
+::: {.card}
+### Trying again in every layer
+An attack on oneself
+:::
+
+::: {.card}
+### No plan B
+The page works only in the demonstration
+:::
+
+::: {.card}
+### No version of the instructions
+Nobody knows what changed
+:::
+
+::: {.card}
+### Recording everything
+A new problem of privacy
+:::
+
+::: {.card}
+### Only panels of infrastructure
+Green, and worse every week
+:::
+:::::
+
+## Key Takeaways {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-4/plan-table.jpg){alt="Team around a table with a plan"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Use the simplest pattern that **passed the test**
+:::
+
+::: {.item}
+### Every external call has a **time limit**
+:::
+
+::: {.item}
+### Try again little, in one place, and with a pause
+:::
+
+::: {.item}
+### Plan B is what existed before
+:::
+
+::: {.item}
+### Record the **version** of the instructions, the sources, and the decision of the person
+:::
+
+::: {.item}
+### Watch the quality, and not only the errors
+:::
+:::::
+
+## Open Floor<br>Discussion {.photo-right .dense .tight}
+
+::: {.photo}
+![](images/lesson-12-4/purple-office.jpg){alt="Office with many people and monitors"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Pattern
+Which one does your project need?
+:::
+
+::: {.card .outline}
+### Time
+How long would you wait for a description?
+:::
+
+::: {.card .outline}
+### Plan B
+What does your page show when the provider stops?
+:::
+
+::: {.card .outline}
+### Record
+What would you need to investigate a wrong answer from last week?
+:::
+:::::
+
+::: {.info}
+Next: what the person sees.
+:::
+

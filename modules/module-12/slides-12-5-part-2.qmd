@@ -1,0 +1,770 @@
+---
+pagetitle: "Module 12 · Lesson 12.5, part 2 · Rapid Prototyping"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-12-5-part-2.pdf) · [Course website](../../index.html)
+:::
+
+## Rapid Prototyping {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-12-5-part-2/light-table.jpg){alt="Hands drawing on an illuminated table"}
+:::
+
+A question in the morning, an answer in the afternoon.
+
+## What Is a Prototype?
+
+> Something that a person can use, made to answer **one question**, and that can be thrown away.
+
+::::: {.cards .three}
+
+::: {.card}
+### Use
+It is not a presentation
+:::
+
+::: {.card}
+### Question
+It is not "to see how it looks"
+:::
+
+::: {.card}
+### Throw away
+It is not the first version of the product
+:::
+:::::
+
+::: {.info}
+If nobody can say the question, it is not a prototype. It is a page without tests.
+:::
+
+## Why Now? {.dense}
+
+| | Before | With AI |
+|---|---|---|
+| First version that works | Days | Minutes or hours |
+| Alternatives | One, defended | Three, compared |
+| Who can make it | Who programs | More people of the team |
+| Discovering if it is useful | A conversation with people | **The same** |
+
+::: {.warn}
+The last line became the most expensive one. It is the one that is usually removed from the schedule.
+:::
+
+## Low or High Fidelity? {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-5-part-2/paper-sketches.jpg){alt="Drawings of pages on paper"}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Paper
+"Is this the order of the steps?"
+:::
+
+::: {.item}
+### Boxes on the screen
+"Do they find the button?"
+:::
+
+::: {.item}
+### Page with data
+"Does the result help them to choose?"
+:::
+
+::: {.item}
+### Real model
+"Is the answer good enough?"
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+Choose the **cheapest** one that answers the question. A pretty page receives comments about colors.
+:::
+
+## Write the Hypothesis {.dense}
+
+> We believe that **[a change]** will help **[who]** to **[result]**. We will know it when **[what we see]**.
+
+::::: {.cards .two}
+
+::: {.card .bar}
+### Weak
+"Customers will like the search with AI"
+:::
+
+::: {.card .bar}
+### Strong
+"Customers who do not know the name of the record will find one that they would buy in less than two minutes, in 4 of 5 cases"
+:::
+:::::
+
+::: {.success}
+The strong one can be **false**. Write the number before the test, because afterwards every number looks good.
+:::
+
+## The Cycle {.dense}
+
+::::: {.process .four}
+
+::: {.item}
+### Question
+One
+:::
+
+::: {.item}
+### Prototype
+The minimum
+:::
+
+::: {.item}
+### People
+Five conversations
+:::
+
+::: {.item}
+### Decision
+Continue, change, or stop
+:::
+:::::
+
+::: {.note}
+"Stop" is a good result. It cost one afternoon, and it could have cost three months.
+:::
+
+## A Request with Six Parts {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Question
+What we want to learn
+:::
+
+::: {.card}
+### User
+Who will use it
+:::
+
+::: {.card}
+### Path
+The steps, from beginning to end
+:::
+
+::: {.card}
+### Data
+Examples, with the difficult ones
+:::
+
+::: {.card}
+### Limits
+What not to build
+:::
+
+::: {.card}
+### Format
+One file, no server
+:::
+:::::
+
+::: {.info}
+The "limits" keep the prototype small. Without them, the tool creates a login, a menu, and a page of settings.
+:::
+
+## [BLUEVELVET]{.tag}<br>An Example {.dense}
+
+```text
+Question: do customers who do not know what they want find a record by mood?
+User: adult, on the phone, who came to buy a gift.
+Path: choose a mood, see up to six records, open one, "I would buy this one".
+Data: the 12 records below, with price in reais, and one that is out of stock.
+Limits: no login, no cart, no payment, no real AI. The moods are fixed.
+Format: one HTML file, that opens without internet.
+```
+
+::: {.success}
+"No real AI" is on purpose. The question is about the **idea of mood**, and a list written by hand answers it.
+:::
+
+## Three Ideas,<br>and Not Three Colors {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-5-part-2/four-phones.jpg){alt="Four phones with different pages on a table"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### A
+Six moods, in large buttons
+:::
+
+::: {.item}
+### B
+"Similar to a record that the person likes"
+:::
+
+::: {.item}
+### C
+Three questions, and one recommendation
+:::
+:::::
+
+Show **more than one** to each person. With only one, people are polite. With three, they compare.
+
+::: {.note}
+Change the order for each person. The first one has an advantage.
+:::
+
+## [BLUEVELVET]{.tag}<br>What the Test Can Show {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-5-part-2/record-aisle.jpg){alt="Aisle of a record store"}
+:::
+
+An invented result, to discuss in class:
+
+::::: {.arrows}
+
+::: {.item}
+### 5 of 5 used the moods
+:::
+
+::: {.item}
+### 2 of 5 found a record that they would buy
+:::
+
+::: {.item}
+### 3 of 5 asked: "is it for **me**, or for the person who receives it?"
+:::
+:::::
+
+::: {.info}
+The question of the three was not in our plan. It is worth more than the "2 of 5", and only a conversation gives it.
+:::
+
+## Prototyping an AI Feature {.dense}
+
+A page can be drawn. An answer that changes has to be **experienced**.
+
+| Question | Prototype |
+|---|---|
+| Would they use it? | Fixed answers |
+| What do they ask? | A person answering |
+| Is the model good enough? | The model, with 20 real cases, and **without a page** |
+| Do they notice the errors? | Fixed answers, with one wrong |
+
+::: {.warn}
+Do not answer the four at the same time. If the test goes wrong, we need to know which part failed.
+:::
+
+## The Wizard of Oz {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-5-part-2/hidden-operator.jpg){alt="Person at a machine, with an operator behind a curtain"}
+:::
+
+The person uses the system. Behind it, **another person** answers.
+
+The name was given by J. F. Kelley, around 1980, who used it to study a calendar that understood English. The program did not exist yet.
+
+::::: {.arrows}
+
+::: {.item}
+### It shows what people really write
+:::
+
+::: {.item}
+### It shows which answer is useful
+:::
+
+::: {.item}
+### It costs no integration
+:::
+:::::
+
+::: {.info}
+And with the conversations saved, the first set of tests is ready.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>One Afternoon at the Counter {.dense}
+
+**Question:** which questions does the receptionist ask, and does the answer of the manual help?
+
+::::: {.steps}
+
+::: {.item}
+### A simple page
+One field, one answer, and one source
+:::
+
+::: {.item}
+### Florentino, in another room
+With the manual open. He answers with the text of the manual only
+:::
+
+::: {.item}
+### Fermina, at the counter
+She uses it when she needs it
+:::
+
+::: {.item}
+### We write down
+The question, the time, and if she used the answer
+:::
+:::::
+
+::: {.success}
+If there are only three questions in one day, a printed page solves the problem. **It is good to know before the RAG.**
+:::
+
+## Honesty in the Test {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### During
+"This is a prototype. Some parts are simulated"
+:::
+
+::: {.card}
+### Afterwards
+"In this test, the answers were written by a person"
+:::
+:::::
+
+::::: {.arrows}
+
+::: {.item}
+### The person agreed to participate, and can stop
+:::
+
+::: {.item}
+### Nobody writes personal data to a "machine" that is a colleague
+:::
+
+::: {.item}
+### What was recorded has a date to be erased
+:::
+:::::
+
+::: {.danger}
+To simulate for **learning** is research. To simulate for a client who is buying is a lie. (Demonstrations are also seen by clients.)
+:::
+
+## Example Data {.dense .tight}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-5-part-2/data-sheet.jpg){alt="Monitor with a spreadsheet"}
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### Long
+"The Rise and Fall of Ziggy Stardust and the Spiders from Mars"
+:::
+
+::: {.item}
+### Missing
+A record without a cover
+:::
+
+::: {.item}
+### Extreme
+R$ 1,250.00
+:::
+
+::: {.item}
+### Empty
+No result
+:::
+
+::: {.item}
+### Equal
+Two guests with the same name
+:::
+:::::
+
+::::::
+
+:::::::
+
+AI is good at this: ask for the **difficult** data, and not for "10 products".
+
+::: {.warn}
+With perfect data, every page is beautiful.
+:::
+
+## Real Data Stays Out {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-5-part-2/rack-padlock.jpg){alt="Padlock on a rack of servers"}
+:::
+
+The database of the hostel has names, telephones, and addresses of guests.
+
+::::: {.arrows}
+
+::: {.item}
+### Not in the request to the tool
+:::
+
+::: {.item}
+### Not in the prototype, which has no login
+:::
+
+::: {.item}
+### Not in the link that was sent to everyone
+:::
+:::::
+
+::: {.danger}
+A prototype published "only for the test" is a page on the internet. Use invented people.
+:::
+
+## From the Drawing to the Code {.dense}
+
+::::: {.process .four}
+
+::: {.item}
+### Image
+A photo of the paper
+:::
+
+::: {.item}
+### Code
+A first page
+:::
+
+::: {.item}
+### Reading
+What did it invent?
+:::
+
+::: {.item}
+### Correction
+One thing at a time
+:::
+:::::
+
+The tool fills in what the drawing does not say: texts, fields, rules, and sizes. **Each of them is a decision that nobody made.**
+
+::: {.note}
+Ask: "list everything that you decided without my asking". The list is usually longer than the drawing.
+:::
+
+## Look Inside, a Little {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-5-part-2/purple-coder.jpg){alt="Person programming in a dark room"}
+
+:::::: {.item}
+
+Even in a prototype, look for:
+
+::::: {.arrows}
+
+::: {.item}
+### Where does it send data?
+:::
+
+::: {.item}
+### Which packages did it install?
+:::
+
+::: {.item}
+### Is there a key in the code?
+:::
+
+::: {.item}
+### Is a result **invented** when the call fails?
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.danger}
+The last one is treacherous. The page shows an example when the service stops, the test "works", and the conclusion is false.
+:::
+
+## Prototype, MVP, Product {.dense}
+
+| | Prototype | MVP | Product |
+|---|---|---|---|
+| Purpose | To learn | To learn with **real use** | To serve |
+| Users | Invited | Real | All |
+| Data | Invented | Real | Real |
+| Security and tests | Minimum | **Necessary** | Necessary |
+| Afterwards | Throw away | Evolve | Maintain |
+
+::: {.warn}
+The line is crossed when the first real person writes the first real datum. From there on, it is not a prototype, even if we call it one.
+:::
+
+## "It Is Almost Ready!" {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-5-part-2/dark-office.jpg){alt="Dark office with a lit monitor"}
+:::
+
+The page works in the meeting. What is missing does not appear:
+
+::::: {.arrows}
+
+::: {.item}
+### Who can enter
+:::
+
+::: {.item}
+### What happens when it fails
+:::
+
+::: {.item}
+### Two people at the same time
+:::
+
+::: {.item}
+### Tests, records, backup
+:::
+
+::: {.item}
+### Who maintains it
+:::
+:::::
+
+::: {.info}
+Prepare the answer before the meeting: "We learned what we needed. Now we build it, and this file goes away".
+:::
+
+## What Can Stay {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### It stays
+What we learned, the texts that worked, the order of the steps, the questions of the people, the difficult data
+:::
+
+::: {.card}
+### It goes
+The code
+:::
+:::::
+
+In BlueVelvet, the result of the prototype is a **user story with acceptance criteria** (Module 4), and not a folder of files.
+
+::: {.note}
+Sometimes a component is good, and it can stay. Then it goes through the same review as any other code (lesson 12.6).
+:::
+
+## Testing with People {.photo-right .dense .tight}
+
+::: {.photo}
+![](images/lesson-12-5-part-2/interview.jpg){alt="Two people in an interview"}
+:::
+
+::::: {.steps}
+
+::: {.item}
+### Give a task, and not a tour
+"Find a gift for a friend"
+:::
+
+::: {.item}
+### Be quiet
+The silence is ours, and the thought is theirs
+:::
+
+::: {.item}
+### Watch the hands
+More than the opinion
+:::
+
+::: {.item}
+### Ask about the past
+"How did you choose the last one?"
+:::
+
+::: {.item}
+### Write down their words
+Not our summary
+:::
+:::::
+
+::: {.warn}
+"Would you use it?" receives a "yes" from polite people. "Show me how you did it yesterday" does not.
+:::
+
+## Do Not Defend It {.dense}
+
+> "Ah, but it is because you had to click here first..."
+
+Each explanation is an error of the page that we have just hidden.
+
+::::: {.cards .two}
+
+::: {.card}
+### We defend
+What took us two weeks
+:::
+
+::: {.card}
+### We listen
+What took us two hours
+:::
+:::::
+
+::: {.success}
+This is the best argument for fast prototypes. They are not only cheaper to make. They are **easier to abandon**.
+:::
+
+## How Much Does It Cost to Learn? {.dense}
+
+An example of a week, in BlueVelvet:
+
+| Day | Work |
+|---|---|
+| Monday | One question, and one hypothesis with a number |
+| Tuesday | Three prototypes, with AI |
+| Wednesday | Five conversations of 30 minutes |
+| Thursday | What repeated? Decision, and a story |
+| Friday | The prototypes are erased |
+
+::: {.info}
+The tool shortened Tuesday. The value is on Wednesday.
+:::
+
+## Common Mistakes {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### No question
+"Let us see how it looks"
+:::
+
+::: {.card}
+### Too much fidelity
+Comments about colors
+:::
+
+::: {.card}
+### Perfect data
+The error appears later
+:::
+
+::: {.card}
+### Only one alternative
+Polite answers
+:::
+
+::: {.card}
+### Real people's data
+In a public link
+:::
+
+::: {.card}
+### It goes to production
+Because it "works"
+:::
+:::::
+
+## Key Takeaways {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-5-part-2/pointing-monitor.jpg){alt="Team pointing at a monitor"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### One prototype, one question
+:::
+
+::: {.item}
+### The number is written before the test
+:::
+
+::: {.item}
+### Simulate the AI before integrating it
+:::
+
+::: {.item}
+### Difficult data, and never real people's data
+:::
+
+::: {.item}
+### What stays is what we learned, and not the code
+:::
+:::::
+
+::: {.info}
+Next: when the generated page is to **stay**.
+:::
+
+## Open Floor<br>Discussion {.dense}
+
+::::: {.cards .two}
+
+::: {.card .outline}
+### Question
+Which doubt of your project could one afternoon answer?
+:::
+
+::: {.card .outline}
+### Wizard
+Which feature of yours could a person simulate? For how long?
+:::
+
+::: {.card .outline}
+### Pressure
+A manager wants to launch the prototype on Monday. What do you say?
+:::
+
+::: {.card .outline}
+### Stop
+Have you ever abandoned an idea because of a test? What did it save?
+:::
+:::::
+

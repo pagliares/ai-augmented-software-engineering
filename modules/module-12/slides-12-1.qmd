@@ -1,0 +1,1106 @@
+---
+pagetitle: "Module 12 · Lesson 12.1 · LLM APIs and Application Integration"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-12-1.pdf) · [Course website](../../index.html)
+:::
+
+## LLM APIs and<br>Application Integration {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-12-1/developers-office.jpg){alt="Developers in front of several monitors"}
+:::
+
+From people who use AI to engineers who put AI inside an application.
+
+## A New Perspective {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-1/dark-desk.jpg){alt="Developer at night with two monitors"}
+:::
+
+::::: {.cards}
+
+::: {.card}
+### Until now: AI helped us to build
+Chat applications, coding assistants, agents, and workflows
+:::
+
+::: {.card}
+### From now on: AI is part of what we build
+How can **our** application use a model?
+:::
+:::::
+
+::: {.note}
+In the first case, a developer reads the answer. In the second, a **program** reads it, and a customer sees the result.
+:::
+
+## From Using AI to Building with AI
+
+::::: {.layers}
+
+::: {.item}
+### Use AI
+Person → chat application → model
+:::
+
+::: {.item}
+### Build with AI
+Person → **our application** → LLM API → model
+:::
+:::::
+
+The model becomes a component inside the system. The user may never know its name.
+
+::: {.info}
+Everything that the chat application did for us is now our work: the instructions, the context, the errors, the cost, and the screen.
+:::
+
+## What Is an API?
+
+::::: {.process .four}
+
+::: {.item}
+### Our Program
+Needs a service
+:::
+
+::: {.item}
+### Request
+In an agreed format
+:::
+
+::: {.item}
+### External Service
+Does the work
+:::
+
+::: {.item}
+### Response
+In an agreed format
+:::
+:::::
+
+An **Application Programming Interface** lets two programs communicate without knowing the internal parts of each other.
+
+::: {.note}
+BlueVelvet already depends on one: the payment provider. An LLM API follows the same pattern, with a less predictable service on the other side.
+:::
+
+## What Is an LLM API? {.photo-right}
+
+::: {.photo}
+![](images/lesson-12-1/glass-network.jpg){alt="Glass spheres connected by lines of light"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Send
+Instructions, input, and context
+:::
+
+::: {.item}
+### Process
+The provider executes the model
+:::
+
+::: {.item}
+### Receive
+The result, and how many tokens were used
+:::
+:::::
+
+::: {.info}
+There is no conversation on the other side. In the basic form, each request must bring everything that the model needs to know.
+:::
+
+## Chat Application and LLM API
+
+| Chat application | LLM API |
+|---|---|
+| Ready-made interface | We build the interface |
+| Made for people | Made for programs |
+| The platform controls the experience | Our software controls the experience |
+| General purpose | One feature, with a clear goal |
+| A person notices a bad answer | **Our code must notice it** |
+
+The model may be the same. What changes is who is responsible for the rest.
+
+## Our Example: the OpenAI API {.photo-left .dense .tight}
+
+::: {.photo}
+![](images/lesson-12-1/provider-wall.jpg){alt="Person with a laptop in front of a wall of icons"}
+:::
+
+The examples follow the format of one provider. Others use different names for the same ideas.
+
+::::: {.cards}
+
+::: {.card}
+### Authentication
+A secret key, sent in every request
+:::
+
+::: {.card}
+### Model
+Chosen by name
+:::
+
+::: {.card}
+### Input and output
+Measured in tokens, and charged
+:::
+
+::: {.card}
+### Errors
+HTTP status codes
+:::
+:::::
+
+::: {.note}
+The names of the models change several times a year. Keep the name in the **configuration**, and not in the code.
+:::
+
+## A Request {.dense .tight}
+
+```
+POST /v1/responses
+Authorization: Bearer <secret key>
+
+{
+  "model": "<name of the model>",
+  "instructions": "Write a description of at most 300
+     characters. Use only the data provided.",
+  "input": "Name: Kind of Blue
+     Artist: Miles Davis
+     Format: Vinyl",
+  "max_output_tokens": 300
+}
+```
+
+::: {.info}
+It is an ordinary HTTP request, with JSON. No special library is necessary, although the providers offer them.
+:::
+
+## The Response {.dense}
+
+```
+{
+  "status": "completed",
+  "output": [ { "type": "message", "content": [
+      { "type": "output_text",
+        "text": "A classic of jazz by Miles Davis, on vinyl." } ] } ],
+  "usage": { "input_tokens": 52, "output_tokens": 14 }
+}
+```
+
+::::: {.arrows}
+
+::: {.item}
+### `status`: did the model finish, or was the answer cut?
+:::
+
+::: {.item}
+### `output`: the text, or a request for a tool
+:::
+
+::: {.item}
+### `usage`: what we will pay
+:::
+:::::
+
+(The values are illustrative, and some fields were omitted.)
+
+## The Application Defines the Task {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-1/task-notes.jpg){alt="Notes on a glass wall with the names of tasks"}
+:::
+
+::::: {.cards}
+
+::: {.card}
+### Summarize
+Reviews and long documents
+:::
+
+::: {.card}
+### Classify
+Messages by subject
+:::
+
+::: {.card}
+### Extract
+Data from a free text
+:::
+
+::: {.card}
+### Generate
+Descriptions and answers
+:::
+:::::
+
+One API, and many features. The difference is in what the application sends and in what it does with the answer.
+
+## Instructions and Input {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Instructions
+
+Written by the **team**. The same for every request.
+
+```
+You write for BlueVelvet Music Store.
+Describe the product in at most 300
+characters. Use only the data provided.
+Do not mention awards, dates, or
+musicians that are not there.
+```
+
+::::::
+
+:::::: {.item}
+
+### Input
+
+Comes from the **application**. Different each time.
+
+```
+Name: Kind of Blue
+Artist: Miles Davis
+Format: Vinyl
+```
+
+::::::
+
+:::::::
+
+::: {.note}
+Instructions are part of the program. They go to the repository, with a version and a review.
+:::
+
+## From Prompt to Application Input
+
+::::: {.cards .two}
+
+::: {.card}
+### Chat application
+A person writes the prompt
+:::
+
+::: {.card}
+### Application with AI
+Application instructions + application data = model input
+:::
+:::::
+
+The user presses **Generate description** and never sees the prompt.
+
+::::: {.cards .five}
+
+::: {.card}
+### Text
+:::
+
+::: {.card}
+### Form data
+:::
+
+::: {.card}
+### Documents
+:::
+
+::: {.card}
+### Images
+:::
+
+::: {.card}
+### Code
+:::
+:::::
+
+## The Application Builds the Context {.dense}
+
+A customer opens the page of an album and asks: "Is this good for a beginner?"
+
+::: {.fan}
+[The request to the model]{.core}
+[Instructions of the feature]{.node}
+[The question]{.node}
+[Data of this product]{.node}
+:::
+
+::: {.warn}
+The word "this" means nothing to the model. The application knows which page is open, and must send the product. If it does not, the model may answer about another album, with the same confidence.
+:::
+
+## Choosing the Model {.dense}
+
+Do not ask which model is the best. Ask which one satisfies the requirements of **this feature**.
+
+::::: {.cards .three}
+
+::: {.card}
+### Capability
+Is it sufficient for the task?
+:::
+
+::: {.card}
+### Quality
+How often is it right, with our data?
+:::
+
+::: {.card}
+### Latency
+How long does the user wait?
+:::
+
+::: {.card}
+### Cost
+For each request, times the volume
+:::
+
+::: {.card}
+### Context
+Does the input fit?
+:::
+
+::: {.card}
+### Modality
+Text only, or images too?
+:::
+:::::
+
+::: {.info}
+Begin with the evaluation of Module 8: 30 real cases, two or three models, and a limit decided before. The cheapest one that passes is the right one.
+:::
+
+## Never Trust the Output Automatically
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Avoid
+
+Model → page of the store
+
+::::::
+
+:::::: {.item}
+
+### Prefer
+
+Model → **validation** → review → page of the store
+
+::::::
+
+:::::::
+
+::: {.danger}
+The output of a model is **input** for the application. Treat it as you treat what arrives from a form.
+:::
+
+## Structured Outputs {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Prose
+
+> "The product is a vinyl album, and it costs 29.90."
+
+Easy for a person. Difficult for a program.
+
+::::::
+
+:::::: {.item}
+
+### Data
+
+```
+{ "format": "Vinyl",
+  "price": 29.90 }
+```
+
+Easy to validate, save, and display.
+
+::::::
+
+:::::::
+
+::: {.note}
+Several providers accept a **schema** and guarantee the form of the answer. As we saw in Module 3, they do not guarantee the content: `29.90` can be a perfectly formatted wrong price.
+:::
+
+## Why the Structure Matters {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-1/white-dashboard.jpg){alt="Monitor with a clear dashboard"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Validation
+Is the format one of those that we sell?
+:::
+
+::: {.item}
+### Storage
+Each field in its column
+:::
+
+::: {.item}
+### Business rules
+The price goes through the same rule as in the form
+:::
+
+::: {.item}
+### Interface
+The screen shows fields, and not a paragraph
+:::
+:::::
+
+## [BLUEVELVET]{.tag}<br>The First Feature {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-1/store-laptop.jpg){alt="Person with a laptop among records"}
+
+:::::: {.item}
+
+**Description of a product**
+
+The administrator fills in the form and presses *Suggest description*.
+
+::::: {.arrows}
+
+::: {.item}
+### Enters
+Name, artist, category, and format
+:::
+
+::: {.item}
+### Returns
+A draft, in an editable field
+:::
+
+::: {.item}
+### Decides
+The administrator, when saving
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+A good first feature: the task is small, a person reads the result, and the form works without it.
+:::
+
+## The Path of the Request
+
+::::: {.process}
+
+::: {.item}
+### Form
+The administrator asks for a draft
+:::
+
+::: {.item}
+### Back end
+Checks the role and the data
+:::
+
+::: {.item}
+### LLM API
+Receives only four fields
+:::
+
+::: {.item}
+### Validation
+Length, and invented numbers
+:::
+
+::: {.item}
+### Form
+Shows the draft, still not saved
+:::
+:::::
+
+The feature enters an existing flow, and does not replace it.
+
+## Keep the Call in the Back End {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### Browser
+Has no key, and does not know the provider
+:::
+
+::: {.item}
+### Our back end
+Has the key, the limits, and the rules
+:::
+
+::: {.item}
+### LLM API
+Receives only requests from the back end
+:::
+:::::
+
+::: {.danger}
+A key in the JavaScript of a page is public. Minifying does not hide it: in our test of lesson 12.6, one search in the file found it.
+:::
+
+Whoever finds the key uses the model, and **we** pay.
+
+## Where It Enters the Architecture {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### Controller
+Receives the request and checks the role
+:::
+
+::: {.item}
+### ProductService
+The rules of the catalog
+:::
+
+::: {.item}
+### DescriptionService
+Instructions, input, and validation
+:::
+
+::: {.item}
+### TextModel
+An interface with one method
+:::
+
+::: {.item}
+### OpenAI adapter
+HTTP, key, timeout, and errors
+:::
+:::::
+
+::: {.note}
+Only the last one knows the provider. In a test, a **double** takes the place of `TextModel`, and nothing is paid.
+:::
+
+## The AI Service in Code {.dense .tight}
+
+```{.java code-line-numbers="false"}
+interface TextModel {
+    String complete(String instructions, String input);
+}
+
+Optional<String> draft(Product p) {
+    try {
+        String text = model.complete(INSTRUCTIONS, p.data());
+        return check(text, p);
+    } catch (ModelUnavailable e) {
+        return Optional.empty();
+    }
+}
+```
+
+::: {.info}
+`Optional.empty()` means "there is no draft". The administrator writes the description, as before. The failure of the AI does not stop the registration.
+:::
+
+## The Validation in Code {.dense}
+
+```{.java code-line-numbers="false"}
+Optional<String> check(String text, Product p) {
+    if (text.isBlank() || text.length() > 300)
+        return Optional.empty();
+    Matcher n = Pattern.compile("\\d+").matcher(text);
+    while (n.find())
+        if (!p.data().contains(n.group()))
+            return Optional.empty();   // a number that we did not send
+    return Optional.of(text);
+}
+```
+
+"Recorded in 1959" is refused: the year is **correct**, and it did not come from our data.
+
+::: {.warn}
+This check is simple and incomplete. It does not notice an invented musician. The person who reviews still has work to do.
+:::
+
+## We Tested with a False Provider {.dense .tight}
+
+| What the provider did | Calls | Time | Result |
+|---|:-:|:-:|---|
+| Answered well | 1 | 0.1 s | Draft |
+| Busy (429), and then well | 2 | 0.6 s | Draft |
+| Out of service (503) | 2 | 0.5 s | No draft |
+| Did not answer | 1 | 2.0 s | No draft |
+| Invalid key (401) | 1 | 0.0 s | No draft |
+| Answer cut at the limit | 1 | 0.0 s | No draft |
+| "Recorded in 1959" | 1 | 0.0 s | No draft |
+
+::: {.success}
+A small server on our own machine imitated the provider. No model was called, and nothing was paid. Seven behaviors, and the form never broke.
+:::
+
+## Errors {.dense}
+
+| Status | Meaning | What to do |
+|---|---|---|
+| 400 | The request is wrong | Correct the program |
+| 401 | Invalid key | Warn the team |
+| 429 | Too many requests, or the credit is over | Wait and try once more |
+| 500, 503 | Problem in the provider | Wait and try once more |
+| None | No answer | Give up after a time limit |
+| **200** | It answered | **Still validate** |
+
+::: {.note}
+Trying again helps only if the problem is temporary. An invalid key will be invalid the second time. Lesson 12.4 continues this subject.
+:::
+
+## Tokens Cost Money {.dense}
+
+Suppose a price of 1 real per million input tokens and 5 reais per million output tokens.
+
+| Feature | Input | Output | One request | 100,000 requests |
+|---|:-:|:-:|:-:|:-:|
+| Description | 200 | 80 | 0.0006 | 60 reais |
+| With the whole catalog | 60,000 | 80 | 0.0604 | **6,040 reais** |
+
+::: {.info}
+The prices are invented, and the proportion is not. Look at the current table of the provider, and do this calculation **before** building.
+:::
+
+Send the relevant context, and not everything.
+
+## Latency {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### In Our System
+
+A query to the database usually takes milliseconds.
+
+### In a Model
+
+A generated text usually takes **seconds**, and the time varies.
+
+::::::
+
+:::::: {.item}
+
+### The Interface Must Have
+
+::::: {.arrows}
+
+::: {.item}
+### A signal that something is happening
+:::
+
+::: {.item}
+### A way to cancel
+:::
+
+::: {.item}
+### A time limit
+:::
+
+::: {.item}
+### A path without AI
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.note}
+After 1 second, the person notices the wait. After 10, the attention is lost (Nielsen, 1993).
+:::
+
+## Streaming
+
+::::: {.cards .two}
+
+::: {.card}
+### Complete answer
+Request → 8 seconds of silence → the whole text
+:::
+
+::: {.card}
+### Streaming
+Request → first words → more words → end
+:::
+:::::
+
+The total time is almost the same. The person begins to read much earlier.
+
+::: {.warn}
+With streaming, the text appears **before** the validation of the whole. For a draft that a person reviews, it is fine. For a price or an instruction of safety, wait and validate.
+:::
+
+## Security {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-12-1/shield-lock.jpg){alt="Shield with a padlock over a circuit"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### Credentials
+Only in the server, outside the repository, and one for each environment
+:::
+
+::: {.card .bar}
+### Data of people
+Only what the task needs
+:::
+
+::: {.card .bar}
+### Limits of use
+By user and by day, so that nobody spends our credit
+:::
+
+::: {.card .bar}
+### Instructions
+Suppose that they will be read. Never put a secret in them
+:::
+:::::
+
+## Privacy: Before Sending {.dense}
+
+::::: {.cards .two .numbered-cards}
+
+::: {.card}
+### Is this data necessary?
+The description does not need the cost price
+:::
+
+::: {.card}
+### Does it identify a person?
+Then the LGPD applies
+:::
+
+::: {.card}
+### What does the provider keep, and for how long?
+Read the contract, and not a summary
+:::
+
+::: {.card}
+### Who authorized it?
+It is not a decision of the developer alone
+:::
+:::::
+
+::: {.info}
+In the documentation of OpenAI consulted in December 2026, the data of the API are not used for training by default, and records against abuse are kept for up to 30 days. Other products and other providers have **other rules**.
+:::
+
+## The Model and the Database
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Avoid
+
+Question → model → price
+
+The model produces a **probable** price.
+
+::::::
+
+:::::: {.item}
+
+### Prefer
+
+Question → application → **database** → model → sentence
+
+The price comes from who knows it.
+
+::::::
+
+:::::::
+
+::: {.danger}
+The model works **with** the data of the application. It does not replace them.
+:::
+
+## [SPARKLING WATERS]{.tag}<br>What Would Be the First Feature? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-1/reception-monitor.jpg){alt="Receptionist in front of a monitor"}
+:::
+
+A common suggestion is "summarize the reservation of the guest". The system **has no reservations**.
+
+::::: {.steps}
+
+::: {.item}
+### What exists?
+The record of the guest, and a team with doubts about the rules of the house
+:::
+
+::: {.item}
+### What helps?
+Answer questions about the manual of the staff
+:::
+
+::: {.item}
+### What changes?
+Nothing in the current pages
+:::
+:::::
+
+::: {.note}
+The hostel has no manual in the repository. We wrote a fictional one for the next lesson.
+:::
+
+## Greenfield and Brownfield {.dense}
+
+| BlueVelvet | Sparkling Waters |
+|---|---|
+| The interface `TextModel` exists since the beginning | A new class, beside the ones that exist |
+| Current framework and libraries | Java 8, and the HTTP client that is already there |
+| The screen is designed with the draft | One more page, or one more button |
+| Risk: too much AI, too early | Risk: stopping what already works |
+
+Both need the same discipline: back end, validation, time limit, and a path without AI.
+
+## One Call or an Agent? {.photo-right}
+
+::: {.photo}
+![](images/lesson-12-1/light-bulb.jpg){alt="Light bulb on a white table"}
+:::
+
+> Can this problem be solved with **one request**?
+
+For the description, yes. An agent would add steps, cost, and ways to fail.
+
+::::: {.arrows}
+
+::: {.item}
+### One call
+The program knows the path
+:::
+
+::: {.item}
+### An agent
+The model chooses the next step (Module 10)
+:::
+:::::
+
+## Testing and Observing {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Integration: ordinary tests
+A double that answers, fails, delays, and lies
+:::
+
+::: {.card}
+### Quality: evaluation
+A set of cases, criteria, and a proportion (Section 8.4)
+:::
+
+::: {.card}
+### Production: records
+Time, errors, tokens, cost, and version of the instructions
+:::
+
+::: {.card}
+### People: corrections
+How many drafts were changed before saving?
+:::
+:::::
+
+::: {.note}
+"It worked when I tried" tests one product, one time.
+:::
+
+## Do Not Depend on One Provider {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### The price changes
+:::
+
+::: {.card}
+### The model is withdrawn
+:::
+
+::: {.card}
+### The service stops
+:::
+:::::
+
+With the interface `TextModel`, a new provider is a new adapter, and the services do not change.
+
+::: {.warn}
+The **code** changes little. The **behavior** changes: the same instructions, in another model, give other answers. Execute the evaluation again before the exchange.
+:::
+
+## A Person Decides {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-12-1/draft-review.jpg){alt="Person reviewing a highlighted text on a monitor"}
+
+:::::: {.item}
+
+::::: {.steps}
+
+::: {.item}
+### The model proposes
+:::
+
+::: {.item}
+### The administrator reads and corrects
+:::
+
+::: {.item}
+### The administrator saves
+:::
+
+::: {.item}
+### The customer sees
+:::
+:::::
+
+::::::
+
+:::::::
+
+The page can mark which descriptions began as a draft of AI. It is useful for the store, and for finding the cause of an error later.
+
+## Common Mistakes {.dense}
+
+::::: {.cards .three-two}
+
+::: {.card .bar}
+### Calling from the browser
+The key becomes public
+:::
+
+::: {.card .bar}
+### Trusting the output
+200 is not a synonym of correct
+:::
+
+::: {.card .bar}
+### Ignoring the cost
+Until the first invoice
+:::
+
+::: {.card .bar}
+### Sending everything
+More expensive, slower, and often worse
+:::
+
+::: {.card .bar}
+### Using an agent for one step
+Complexity without a reason
+:::
+:::::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### An LLM API is an **external service** that answers in a format that we know and with a content that we do not
+:::
+
+::: {.item}
+### The application owns the context, the validation, and the screen
+:::
+
+::: {.item}
+### The key and the call stay in the **back end**
+:::
+
+::: {.item}
+### Choose the model with **your** cases, and calculate the cost before
+:::
+
+::: {.item}
+### If the AI fails, the feature disappears, and the **system continues**
+:::
+:::::
+
+::: {.info}
+Next: how to give the model a knowledge that it does not have.
+:::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-12-1/team-talk.jpg){alt="Group in conversation around laptops"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### One call
+Which feature of BlueVelvet needs only one request?
+:::
+
+::: {.card .outline}
+### Data
+What should never be sent to an external model?
+:::
+
+::: {.card .outline}
+### Failure
+What does the user of your project see when the model does not answer?
+:::
+
+::: {.card .outline}
+### Architecture
+Where would the class that calls the model be in your project?
+:::
+:::::
+

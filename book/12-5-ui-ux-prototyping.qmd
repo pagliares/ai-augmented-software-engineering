@@ -1,0 +1,139 @@
+---
+title: "12.5 AI-Assisted UI/UX Design and Rapid Prototyping"
+subtitle: "Chapter 12 · Building AI-Augmented Applications"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 12](../modules/module-12/index.qmd).
+
+This section has two subjects that share a name. The first is using AI to **design** an interface, of any kind. The second is designing the interface **of** an AI feature, whose answer changes, takes time, and is sometimes wrong. Between the two is the prototype, which became cheap enough to change the order of the work.
+
+## AI at the Drawing Table
+
+A tool can produce five versions of a page in the time that it took to discuss one. What has not changed is the cost of knowing which of them is right, and there are now five to look at. A page that looks finished also receives less criticism, because nobody wants to say that the pretty one solves the wrong problem.
+
+AI helps in several moments of the work. It organizes the notes of the interviews into themes, provided that each theme comes with a sentence that supports it. It writes messages well when it knows the rule and the situation: in the place of "An error occurred", "The price must be greater than zero". It reviews a page and finds inconsistent names, missing states, and a field without a label, before the time of a real person is spent on this.
+
+And it proposes alternatives. It is worth asking for alternatives that differ in the **idea**. For the search of BlueVelvet, filters, a single field that accepts sentences, and a list of moods are three ideas. Three shades of blue are one.
+
+### People Who Do Not Exist
+
+Ask for "three personas for a record store" and you will receive names, ages, and hobbies. The answer has no information about our customers, because the model has never met them. From real interviews, a persona summarizes what we know. From nothing, it is a guess with a photograph. The second one can be useful, if it is marked as a hypothesis. In two weeks, nobody will remember where it came from.
+
+Can the model, then, take the place of the user in the test? A study of 2026 compared the answers of one model with those of 3,431 people in 12 tests of "where would you click first?" ([Kuric et al., 2026](https://arxiv.org/abs/2605.18302)). The most clicked place was the same in 71% of the tasks. The complete distribution of the clicks was different in 53%. On average, the people used 9.0 regions of the page, and the model, 5.4. It found the most probable path. We test with people to find the others.
+
+### A Request for a Page
+
+A good request says who uses the page, for what, with which content, with which actions, and in which situation. It also has the states that are normally forgotten: empty, waiting, and error. For the assistant of the hostel:
+
+```text
+User: receptionist, at the counter, with a guest waiting.
+Objective: find the answer in the house manual in a few seconds.
+Content: question, answer, section of the manual, date of the version.
+Actions: ask, open the section, say that the answer is wrong.
+Situation: old desktop computer, Bootstrap, same menu as the other pages.
+States: waiting; answer found; "the manual does not say"; service stopped.
+Do not include: conversation history, robot, greeting.
+```
+
+The last line avoids a good part of the corrections. These tools like robots, and a receptionist with a guest at the counter does not have time to greet one.
+
+## The Page of an AI Feature
+
+In an ordinary page, the same action produces the same result. Here, the result varies, takes some seconds, and may be false while looking right. In 2019, researchers at Microsoft condensed more than 150 recommendations into 18 guidelines for this type of interface ([Amershi et al., 2019](https://www.microsoft.com/en-us/research/blog/guidelines-for-human-ai-interaction-design)). The first two ask the system to make clear **what** it can do and **how well** it can do it.
+
+**Before the question.** "Ask me anything!" is a promise that the system will not keep. "Ask about the house manual: times, rules, and services" impresses less and receives fewer impossible questions. An empty box asks the person to guess, and three examples solve this. The examples are also a promise, and for this reason they belong to the set of tests. Where one button is enough, the box is not necessary.
+
+**During the wait.** An old study of response times remains useful: up to 0.1 second, the answer feels immediate; up to 1 second, the person notices the delay without losing the line of thought; 10 seconds is the limit of attention ([Nielsen](https://www.nngroup.com/articles/response-times-3-important-limits/)). A model usually falls between the last two. "Searching in the manual…" informs. "Thinking deeply…" decorates. The rest of the page continues to work, and there is a way to cancel.
+
+**With the answer.** The answer comes first, in one or two sentences, and the source comes next, with the date and a link that opens in the right paragraph. Then come the actions: copy, edit, refuse.
+
+**In doubt.** "Confidence: 87%" looks precise. If this number was written by the model, it is a text like the others. It is more honest to show what the **program** knows: that nothing was found, that two sections say different things, that the price came from the database. "The manual speaks about pets, but not about birds. Ask Florentino" helps the person to continue. A generic warning in every answer is read once.
+
+**In the error.** @tbl-prototype-errors has one exit for each kind of problem.
+
+| What happened | What the page offers |
+|:---|:---|
+| Wrong answer | Edit, and say what is wrong |
+| Misunderstood question | Show what was understood, and correct one part |
+| Undesired action | Undo |
+| Service stopped | The path without AI |
+| It does not know | A person, by name |
+
+: An exit for each kind of error {#tbl-prototype-errors tbl-colwidths="[36,64]"}
+
+The control stays with the person when refusing costs the same as accepting. A large "accept" beside a small and grey "no, thanks" is an old trick, and so is a feature that turns itself on again after the update.
+
+### The Test That Is Missing
+
+The common question in a test is whether people can use the page. For an AI feature, there is a more important one: **do they notice when the answer is wrong?** The only way to know is to put a wrong answer there, on purpose, and observe. If five people read it and thank the system, the page is dangerous, even if all of them liked it. After the test, tell them.
+
+## A Prototype Answers a Question
+
+A **prototype** is something that a person can use, made to answer a question, and that can be thrown away. The three parts matter. If nobody can say the question, what exists is a page without tests.
+
+The question becomes a hypothesis that can be false: "Customers who do not know the name of the record will find one that they would buy in less than two minutes, in 4 of 5 cases." The number is written before. Afterwards, every number looks good.
+
+The question also chooses the material. Paper is enough to know whether the order of the steps makes sense. Boxes on a screen show whether people find the button. A page with data shows whether the result helps to choose. The more finished it looks, the more comments it receives about colors.
+
+For the idea of a search by mood, the request to the tool could be this:
+
+```text
+Question: do customers who do not know what they want find a record by mood?
+User: adult, on the phone, who came to buy a gift.
+Path: choose a mood, see up to six records, open one, "I would buy this one".
+Data: the 12 records below, with price in reais, and one that is out of stock.
+Limits: no login, no cart, no payment, no real AI. The moods are fixed.
+Format: one HTML file, that opens without internet.
+```
+
+"No real AI" is on purpose. The question is about the idea of mood, and a list written by hand answers it.
+
+### The Person Behind the Curtain
+
+And if the question is about the AI feature itself? What will they ask? Would the answer help? Around 1980, J. F. Kelley needed to study a calendar that understood English, and the program did not exist. He sat in another room and answered in its place. The technique received the name of **Wizard of Oz** ([Kelley, 2018](https://uxpajournal.org/wp-content/uploads/sites/7/pdf/JUS_Kelley_May2018.pdf)).
+
+At the hostel, it would fit in one afternoon. Fermina, at the counter, has a page with one field. Florentino, in another room, has the manual open and answers only with its text. Somebody writes down each question, the time, and whether the answer was used. If there are three questions in the whole day, a printed page solves the problem, and it is good to know this before building a RAG. If there are forty, the first set of tests of Section 12.2 is ready, in the words of the person who asks.
+
+It requires honesty. The participant knows that it is a prototype with simulated parts, agrees to participate, and learns at the end that there was a person. Nobody should write personal data to a "machine" that is a colleague. And simulating in order to learn is research, while simulating for a client who is about to buy is a lie.
+
+### Data That Bothers
+
+With perfect data, every page is beautiful. AI is good at producing the other kind, if we ask: a title such as *The Rise and Fall of Ziggy Stardust and the Spiders from Mars*, a record without a cover, a price of four digits, a search with no result, two guests with the same name.
+
+Real data stays out. A prototype has no login, and its link circulates. One published "only for the test" is a page on the internet.
+
+## After the Test
+
+In the test, give a task and stay quiet. "Find a gift for a friend" shows more than a guided visit. "How did you choose the last one?" reveals more than "Would you use this?", which receives a "yes" from any polite person. Each time we explain where to click, we hide an error of the page.
+
+It is easier to listen when the prototype took two hours, and not two weeks. This may be the greatest advantage of the speed: things that were cheap to make are easier to abandon.
+
+Then comes the most predictable difficulty. The page worked in the meeting, and somebody says that it is almost ready. @tbl-prototype-stages helps in this conversation.
+
+| | Prototype | MVP | Product |
+|:---|:---|:---|:---|
+| Purpose | To learn | To learn with real use | To serve |
+| Users | Invited | Real | Everyone |
+| Data | Invented | Real | Real |
+| Security and tests | Minimum | **Necessary** | Necessary |
+| Afterwards | Thrown away | Evolves | Is maintained |
+
+: Prototype, MVP, and product {#tbl-prototype-stages tbl-colwidths="[25,22,28,25]"}
+
+The line is crossed when the first real person writes the first real datum. What remains from the prototype is what we learned: the texts that worked, the order of the steps, the difficult data, the questions of the people. In BlueVelvet, this becomes a user story with acceptance criteria, as in Chapter 4. The code goes away, or goes through the same review as any other code. This is the subject of the next section.
+
+::: {.callout-important title="Key takeaways"}
+- **AI made proposals cheap.** Knowing which one is right costs the same as before.
+- **A persona without research is a hypothesis,** and a simulated user finds only the most probable path.
+- **Ask for the states:** empty, waiting, error, and "I do not know".
+- **Show the source, and not a percentage.** Say what the feature does not do.
+- **Test whether people notice a wrong answer.**
+- **One prototype, one question,** with the number written before. What stays is what was learned.
+:::
+
+## Reflection: Before Building
+
+1. Where did the personas of your last project come from? Which of their sentences came from a real person?
+2. Which feature of your project could a colleague simulate for one afternoon? What would you write down?
+3. Choose an AI product that you use. How does it show that it does not know something? How should it?
+4. A manager wants to launch the prototype on Monday. Write your answer in three sentences.

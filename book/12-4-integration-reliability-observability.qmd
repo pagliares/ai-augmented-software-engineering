@@ -1,0 +1,137 @@
+---
+title: "12.4 Integration Patterns, Reliability, and Observability"
+subtitle: "Chapter 12 · Building AI-Augmented Applications"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 12](../modules/module-12/index.qmd).
+
+In Section 10.6, we suggested that the hostel could call a model with the `RestTemplate` that its front end already uses. It was a good suggestion with a hole in it. This section begins with the hole.
+
+## A Service That Does Not Answer
+
+The front end of Sparkling Waters does not have a database. For each list of guests, it calls the back end with a `RestTemplate`, and it has always worked. To see what would happen with a slow service on the other side, we put a silent program in the place of the back end of a copy. It accepts the connection and never answers. @tbl-integration-timeout shows what happened.
+
+| Request | Without a time limit | With a time limit |
+|:---|:---|:---|
+| The list of guests | After 20 s, still waiting. We gave up | An error, after 3.1 s |
+| 200 lists at the same time | 200 connections waiting | Each one gives up at the limit |
+| Then, the **login** page | No answer in 15 s | Normal, in 0.02 s |
+
+: The front end of the hostel, with a silent service {#tbl-integration-timeout tbl-colwidths="[30,38,32]"}
+
+The third line is the important one. The login page does not call the other service. It stopped because the server attends 200 requests at a time, by default, and all 200 places were occupied by requests waiting for something that would never come. A problem in one function stopped them all. This is a **cascading failure**.
+
+The code had never caused a problem. It had also never called something that normally takes many seconds, as a model does. The correction has two lines of configuration:
+
+```java
+SimpleClientHttpRequestFactory f = new SimpleClientHttpRequestFactory();
+f.setConnectTimeout(1000);
+f.setReadTimeout(3000);
+RestTemplate restTemplate = new RestTemplate(f);
+```
+
+The list of guests continues to fail, and now it fails alone. (The change was made in our copy. The repository of the hostel remains as it was, and the correction is a good first contribution for a student.)
+
+A limit of three seconds is fine for a list and too short for a model that writes. To choose the number, measure: if 99 of every 100 answers arrive within 8 seconds, a limit of 10 is reasonable. Then ask whether a person would wait that long. It also helps to give the calls to the AI their own group of threads, twenty for example, so that they can never occupy all the places.
+
+## Six Patterns, from the Simplest
+
+An AI component is slow, uncertain, and external, all at the same time. The patterns to deal with this were created for payments and other services on the network, long before language models. @tbl-integration-patterns orders the ones that matter here.
+
+| Pattern | When | Attention |
+|:---|:---|:---|
+| Direct call | One task, small context | The simplest, and often sufficient |
+| Back end in the middle | Always | Key, permission, limits, and records |
+| Interface and adapter | There are tests to write | Exchanging the provider is the smallest reason |
+| Search before the call | The answer is in our documents | There are now two parts that can stop |
+| Agent with tools | The path is not known before | The tools call the **services** |
+| A person in the path | The error is expensive | The draft and the saved text are separate |
+
+: Patterns of integration {#tbl-integration-patterns tbl-colwidths="[24,34,42]"}
+
+The rule for choosing is boring: go to the next one only when the previous one was tested and did not solve the problem. The description of BlueVelvet uses the first three and the last, and it will probably never need the others.
+
+Two lines ask for a comment. An agent that writes directly in the database passes under all the rules. In Section 10.6, a tool in the wrong place allowed a receptionist to register guests. And a draft stored in the same field as the final text will, one day, be published by accident.
+
+## Now or Later?
+
+A person who waits for one description can wait on the page. For 300 descriptions, no time limit is enough. The request enters a queue, each record becomes a separate task, and the administrator receives a notice at the end: "280 ready, and 20 with problems". Divided in this way, a failure in number 150 does not lose the 149 before it.
+
+The asynchronous form asks for more machinery, such as a queue, states, and notifications. It should pay for itself in volume or in waiting time.
+
+## Before and After the Call
+
+Before paying for the first token, the back end verifies whether the person may ask for this, whether the text has a reasonable size, whether there is something in it that should not leave, and how many times this user has already asked today.
+
+When the answer arrives, the questions are others. Did the model finish, or was it cut? Does the answer follow the format? Do the values exist, such as the category and the product? Is it supported by the data that we sent? And can it be displayed? The last one has a simple answer: always as **text**, and never as HTML. Section 12.6 shows what happens otherwise.
+
+No new rule of business is born in this path. "The price must be greater than zero" exists in `ProductService`. If it is also written in the instructions, there will be two rules, and one day they will be different.
+
+## Trying Again
+
+Some failures pass alone. The provider is busy (429) or out of service (503), and in one second it works. Others do not pass: an invalid key continues to be invalid, and a badly written request continues to be badly written.
+
+The attempts have a cost that is easy to ignore. The Amazon Builders' Library gives this example: if each of five layers tries three times, the last one receives 243 times the load, exactly when it is in difficulty ([Amazon](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter)). So the repetition happens in **one** layer, two or three times at most, with a longer pause each time. The pause has a random part, because a thousand clients that return together after exactly one second create the next failure.
+
+It is also necessary that repeating be safe. To generate a second description is only expensive. To register a second sale is another matter, and Section 10.3 dealt with it.
+
+### When to Stop Asking
+
+If the provider has been down for ten minutes, it makes no sense for each customer to discover this again, waiting six seconds. A **circuit breaker** counts the failures. After five, for example, it "opens", and the next requests receive the alternative immediately. One minute later, it allows one to pass. If it works, the circuit closes.
+
+With two attempts of 3 seconds for each request, 100 requests to a stopped provider add up to 600 seconds of people waiting. With the circuit breaker, only the first five wait, and the total is 30.
+
+## Plan B
+
+What does the person see when nothing worked? The question belongs to the requirements, and the answer is usually already in the system. If there is no suggestion, the field stays empty, and the administrator writes. If there is no search in natural language, there is the ordinary search. If the assistant of the hostel does not answer, the page shows the passages found in the manual, or the manual itself.
+
+In all of them, plan B is **what existed before**. It is a reason not to delete it on the day of the launch. Another model can also be an alternative, as long as it has been evaluated with the same cases. A model that nobody evaluated is not a plan.
+
+### Keeping Answers
+
+The same product, with the same instructions and the same model, does not need a new description. A cache saves money and time, and it works even with the provider down. The care is in its key, which must include the version of the instructions, the model, and, if the answer depends on who asks, the user. When somebody forgets the user, the system shows one person the answer of another, quickly.
+
+## What Happened Yesterday?
+
+A receptionist complains: "Yesterday, the assistant told me that dogs of 30 kg are accepted." In ordinary software, we would repeat the operation and find the error. Here, the same question may give another answer today. Without a record, the investigation ends there.
+
+**Observability** is the capacity to answer questions about what the system did from what it recorded. For each call to a model, @tbl-integration-record has the minimum.
+
+| What | Example |
+|:---|:---|
+| Feature, and an identifier of the call | `manual-question`, `a81f` |
+| Model, and version of the instructions | `v12` |
+| Tokens of input and output | 1,240 and 85 |
+| Time and result | 3.4 s, `ok` |
+| Passages used | Pets (v. 2027), Check-in (v. 2027) |
+| What the person did | Accepted, corrected, or refused |
+
+: What to record in each call {#tbl-integration-record tbl-colwidths="[50,50]"}
+
+OpenTelemetry, a standard for these records, has been defining common names, such as `gen_ai.usage.input_tokens` ([OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/)). The part about generative AI was still changing in 2026, and it is worth checking before adopting it.
+
+The table does not have the text of the question or of the answer, and this is on purpose. They may contain names, telephones, and illnesses. If the text is really necessary, remove what identifies the person, define when it will be deleted, and limit who reads it. A complete record of the conversations is a new database of personal data, created without anyone having asked for it.
+
+## The Alert That Does Not Come
+
+Consider an invented case. The panel is green: no errors, two seconds per answer, normal cost. The proportion of descriptions saved **without changes** was 71% in the first week and 73% in the second. In the third, it fell to 48%, and in the fourth, to 45%.
+
+Somebody had changed a sentence of the instructions. The feature did not stop. It became worse, and no infrastructure tool measures "worse". This number exists only if the team decided to record what the person did with the draft, and the cause appears only if the version of the instructions was recorded with it.
+
+The errors, the time, and the cost show whether the feature is alive. The corrections made by people show whether it is good.
+
+::: {.callout-important title="Key takeaways"}
+- **Every external call has a time limit.** Without one, an optional feature can stop the whole system.
+- **Use the simplest pattern that passed the test.** The back end in the middle is the only one that is not optional.
+- **Try again little, in one place, and with a pause.** After several failures, stop asking.
+- **Plan B is usually what existed before.** Do not delete it.
+- **Record the version of the instructions, the sources, and the decision of the person.** Avoid recording the conversations.
+- **Watch the quality,** because it falls without producing an error.
+:::
+
+## Reflection: The Day It Stops
+
+1. Find an external call in your project. What is its time limit? If you do not know, what is the default of the library?
+2. For each AI feature that you imagine, write the sentence that the page shows when the provider is down.
+3. A colleague proposes recording every conversation "because it may be useful". What do you answer, and what do you propose?
+4. In the case of the green panel, which alert would you create? With which limit, and who would receive it?

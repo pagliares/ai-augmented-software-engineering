@@ -30,7 +30,7 @@ The contents show the status of each chapter:
 | 9 | Human–AI Collaboration and Developer Control | [In progress]{.status .status-draft} |
 | 10 | AI Agents | [In progress]{.status .status-draft} |
 | 11 | Agentic Workflows, Human Oversight, and MCP | [In progress]{.status .status-draft} |
-| 12 | Building AI-Augmented Applications | [Coming soon]{.status .status-soon} |
+| 12 | Building AI-Augmented Applications | [In progress]{.status .status-draft} |
 | 13 | Local and Open Models | [Coming soon]{.status .status-soon} |
 | 14 | AI-Assisted DevOps, Software Delivery, and Operational Reliability | [Coming soon]{.status .status-soon} |
 | 15 | Responsible AI-Augmented Software Engineering and Future Trends | [Coming soon]{.status .status-soon} |
@@ -129,3 +129,12 @@ The contents show the status of each chapter:
 - [11.4 Agentic Software Development Workflows](11-4-agentic-development-workflows.qmd)
 - [11.5 Introduction to the Model Context Protocol (MCP)](11-5-introduction-mcp.qmd)
 - [11.6 MCP Servers, Tools, and Development Environments](11-6-mcp-servers-tools.qmd)
+
+### Chapter 12 sections
+
+- [12.1 LLM APIs and Application Integration](12-1-llm-apis.qmd)
+- [12.2 Retrieval-Augmented Generation (RAG)](12-2-rag.qmd)
+- [12.3 Designing AI Features in Software Products](12-3-designing-ai-features.qmd)
+- [12.4 Integration Patterns, Reliability, and Observability](12-4-integration-reliability-observability.qmd)
+- [12.5 AI-Assisted UI/UX Design and Rapid Prototyping](12-5-ui-ux-prototyping.qmd)
+- [12.6 Generating and Evaluating Front-End Applications with AI](12-6-generated-front-ends.qmd)
