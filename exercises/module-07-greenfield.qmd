@@ -5,7 +5,7 @@ subtitle: "Module 7 · Home exercise 7.8"
 
 Audit one feature of your new system from the story to the tests. Compare each part with its source, find out which errors your tests do not notice, and decide what to accept, correct, or reject. The audit is part of Milestone 2, Implementation and Quality Assurance, of your [greenfield project](../projects/index.qmd).
 
-**Time:** about 37 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, with a feature that has a story, code, and tests, such as the one from exercise 6.9, and an AI assistant. A free one is enough, in the editor or in a chat.
+**Time:** about 37 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, with a feature that has a story, code, and tests, such as the one from [exercise 6.9](module-06-greenfield.qmd), and an AI assistant. A free one is enough, in the editor or in a chat.
 
 If you work in a team, audit a feature that another member implemented. If your project is BlueVelvet, do not use the refund of an order, which was used in the demonstration, or the notification and the search of products, which are in the book.
 

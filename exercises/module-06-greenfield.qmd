@@ -1,0 +1,73 @@
+---
+title: "AI-Assisted Greenfield Software Implementation"
+subtitle: "Module 6 · Home exercise 6.9"
+---
+
+Implement one small story of your new system with an AI assistant, test its criteria, and find out what the code accepts that it should not. The code and the tests are the first part of Milestone 2, Implementation and Quality Assurance, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 32 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, with the stories from [exercise 4.9](module-04-greenfield.qmd) and the decision from [exercise 5.9](module-05-greenfield.qmd), and an AI assistant. A free one is enough, in the editor or in a chat.
+
+If your project has no code yet, use a simple program without a web page or a database. One function that applies the rule of the story, and the tests that call it, are enough for this exercise.
+
+## Steps
+
+### 1. Choose the story and the strange requests without AI (5 min)
+
+Choose a story with **two or three criteria** that fits in one or two files. Create `greenfield/feature.md` with:
+
+- the story and its criteria;
+- **two strange requests** that the criteria do not mention, and what should happen in each one. For example, a negative number, a field that the user should not control, the same action twice, or two actions at the same time;
+- the decision from `greenfield/adr/` that this code must respect, or a note that there is none.
+
+If your project is BlueVelvet, do not use the cancellation of orders, which was used in the demonstration, or the registration of products, which is in the book.
+
+Commit the file before you use AI.
+
+### 2. Plan and generate (9 min)
+
+Create `prompts/implement-feature.md` with two prompts.
+
+- **The plan.** Ask for the files that will change, the criterion that each change satisfies, and the questions that the story does not answer. Say that no file may be changed yet.
+- **The code.** Answer the questions and ask for the implementation, **without tests and without new libraries**.
+
+Attach the story and the decision. Do **not** attach your strange requests.
+
+Read the difference before you accept it. Remove what you did not ask for, and what you cannot explain. Run the program once and commit.
+
+### 3. Test the criteria (7 min)
+
+Ask for **one test for each criterion**, based on the story and not on the code. Run the tests.
+
+Then break the code on purpose in one place, such as a condition, and run them again. At least one test must fail. If none fails, correct the test. Undo the change that you made in the code.
+
+### 4. Try the strange requests (6 min)
+
+Try your two requests in the running program or in a test. Add this table to `greenfield/feature.md`.
+
+| Request | What I expected | What happened | Decision |
+|---|---|---|---|
+| | | | Keep, correct now, or correct later, and why |
+
+If something must be corrected now, say in the prompt what happened and what should happen. Run all the tests again and commit.
+
+### 5. Record the activity (5 min)
+
+At the end of `prompts/implement-feature.md`, note the date, the tool, the model if shown, and one limitation of the prompts.
+
+Then create `portfolio/06-greenfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, write one instruction that you would give to the assistant before the next feature.
+
+## Before you finish
+
+- [ ] The strange requests were committed before any use of AI.
+- [ ] The plan was reviewed before the code was generated.
+- [ ] Every criterion has a test, and you saw at least one test fail.
+- [ ] Both strange requests were tried, and each one has a decision.
+- [ ] You can explain every line of the code without the assistant.
+
+The code may handle both requests correctly. The evidence that shows it is the result of the exercise.
+
+::: {.callout-important}
+Do not send passwords, access keys, personal data, or confidential information to the assistant. Before you accept a new library, check that it exists and that your project needs it.
+:::
+
+[Module 6](../modules/module-06/index.qmd) · [Brownfield exercise](module-06-brownfield.qmd) · [All exercises](index.qmd)
