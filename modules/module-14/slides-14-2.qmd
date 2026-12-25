@@ -1,0 +1,873 @@
+---
+pagetitle: "Module 14 · Lesson 14.2 · AI-Assisted CI/CD Pipeline Development and Maintenance"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-14-2.pdf) · [Course website](../../index.html)
+:::
+
+## AI-Assisted CI/CD<br>Pipeline Development<br>and Maintenance {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-14-2/white-laptop.jpg){alt="Laptop on a desk, with a page of code"}
+:::
+
+The program that checks every change, and what happens when an assistant writes it.
+
+## After the Pull Request {.dense}
+
+In the previous lesson, two correct branches broke the system together. A person would not notice. A program did, because it executed the tests of the **result**.
+
+::::: {.process}
+
+::: {.item}
+### Change
+A new commit arrives
+:::
+
+::: {.item}
+### Build
+Does it compile?
+:::
+
+::: {.item}
+### Test
+Does it do what it did?
+:::
+
+::: {.item}
+### Package
+One file, ready to run
+:::
+
+::: {.item}
+### Deliver
+To an environment
+:::
+:::::
+
+::: {.info}
+A pipeline is a sequence of commands in a clean computer, executed in the same way every time. This is all, and it is a lot.
+:::
+
+## Three Names, Three Promises {.dense}
+
+| Name | Promise | Who presses the button? |
+|---|---|---|
+| Continuous **integration** | Every change is joined and checked, many times a day | – |
+| Continuous **delivery** | Any approved version **could** go to production | A person |
+| Continuous **deployment** | Every approved version **goes** to production | Nobody |
+
+::: {.warn}
+The last one removes the person of the end. It only makes sense if the checks before it deserve this confidence.
+:::
+
+## The Pipeline Is Code {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Triggers
+When does it start?
+:::
+
+::: {.card}
+### Jobs and steps
+What does it execute?
+:::
+
+::: {.card}
+### Dependencies
+What waits for what?
+:::
+
+::: {.card}
+### Permissions
+What can it touch?
+:::
+
+::: {.card}
+### Secrets
+Which keys does it receive?
+:::
+
+::: {.card}
+### Artifacts
+What does it leave?
+:::
+:::::
+
+::: {.info}
+It lives in the repository, has a history, and passes through a review. It is also the code with the **most power**: it can publish, and it knows the keys.
+:::
+
+## Where Can AI Help? {.dense}
+
+| Task | Value | Care |
+|---|---|---|
+| Write the first version | High. The syntax is difficult to remember | It is generic |
+| Explain a pipeline that exists | High, for someone who arrives | Compare with an execution |
+| Find the cause of a failure | Medium | It is a hypothesis |
+| Make it faster | Medium | Do not lose checks |
+| Update old parts | Medium | Test in a branch |
+| Decide if the tests are necessary | **None** | It is not its decision |
+
+## The Same Request, Two Results {.dense}
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### Generic
+
+> "Create a CI pipeline for a Spring Boot project."
+
+It will come with some version of Java, some build tool, and some deployment. Each one is a guess.
+
+::::::
+
+:::::: {.item}
+
+### With Context
+
+> "GitHub Actions. Java 21, Maven, the tests need no database. Run on pull requests and on `main`. Only check and keep the jar. **Do not deploy.** Read permission only. The steps must fail when the command fails."
+
+::::::
+
+:::::::
+
+::: {.success}
+Each sentence of the second one is something that we can **verify** in the file.
+:::
+
+## One Step at a Time
+
+::::: {.process}
+
+::: {.item}
+### Build
+Only compile
+:::
+
+::: {.item}
+### See it pass
+And see it **fail**
+:::
+
+::: {.item}
+### Tests
+One more step
+:::
+
+::: {.item}
+### See it pass
+And see it fail
+:::
+
+::: {.item}
+### The next one
+Package, analysis, and so on
+:::
+:::::
+
+::: {.note}
+If the assistant delivers 200 lines with six jobs, and the first execution fails, where do you begin? Ask for the first job.
+:::
+
+## [BLUEVELVET]{.tag}<br>The First Pipeline {.dense .tight}
+
+```{.yaml code-line-numbers="false"}
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21, cache: maven }
+      - run: mvn -B verify
+      - uses: actions/upload-artifact@v7
+        with: { name: store, path: target/*.jar, if-no-files-found: error }
+```
+
+## Reading Each Line {.dense}
+
+| Line | Without it |
+|---|---|
+| `pull_request` | The check arrives after the merge |
+| `contents: read` | The job may have more power than it needs |
+| `timeout-minutes: 15` | A stuck test can occupy the machine for hours |
+| `java-version: 21` | Another Java, and another behavior |
+| `mvn verify`, and not `package -DskipTests` | A package that nobody tested |
+| `if-no-files-found: error` | Nothing was stored, and the result is green |
+
+::: {.info}
+Can you explain why each line is there? If not, the pipeline is not yours yet.
+:::
+
+## [EXPERIMENT]{.tag}<br>A Pipeline With Ten Defects {.dense}
+
+We wrote a pipeline for BlueVelvet with ten mistakes that are common in generated and copied files. Then we gave it to tools that anyone can use:
+
+::::: {.cards .four}
+
+::: {.card}
+### YAML
+Is the file well formed?
+:::
+
+::: {.card}
+### actionlint
+Is it a valid workflow?
+:::
+
+::: {.card}
+### zizmor
+Is it a safe workflow?
+:::
+
+::: {.card}
+### gitleaks
+Is there a secret inside?
+:::
+:::::
+
+::: {.note}
+The defects were written **by us**, and not by a tool. The experiment does not say how often an assistant makes them. It shows who notices them.
+:::
+
+## Five Were Found {.dense}
+
+| Defect | Found by |
+|---|---|
+| The title of the pull request inside a command | actionlint, zizmor |
+| It depends on a job that does not exist | actionlint |
+| A trigger that gives secrets to code of strangers | zizmor |
+| Permission to write everything | zizmor |
+| Actions by tag, and not by exact version | zizmor |
+
+::: {.success}
+In seconds, and without anyone reading the file. Put these tools **in** the pipeline.
+:::
+
+The YAML check found nothing. The file was perfectly well formed.
+
+## Five Were Not {.dense}
+
+| Defect | Why nobody noticed |
+|---|---|
+| The test command is followed by `tee`, which hides the failure | It is a valid command |
+| Java 8, in a system that needs 21 | The tool does not know the system |
+| The analysis fails, and the job continues | It is an option of the platform |
+| The file is looked for in the wrong folder | It is a valid path |
+| A password written in the file | `velvet-2027-prod` does not look like a key |
+
+::: {.danger}
+These are defects of **meaning**. They appear when someone compares the file with the project, or when the pipeline is executed with something broken.
+:::
+
+## A Failure That Turns Green {.dense}
+
+```{.yaml code-line-numbers="false"}
+- run: mvn -B test | tee build.log
+```
+
+We executed this step with the code of the previous lesson, the one with a test that fails:
+
+| How the step is executed | Result of the step |
+|---|:-:|
+| `bash -e`, the standard when we do not choose the shell | **Success** |
+| `shell: bash`, which includes `pipefail` | Failure |
+
+The result of a sequence with `|` is the one of the **last** command. And `tee` copied the text of the failure with complete success.
+
+::: {.danger}
+The log says "BUILD FAILURE". The page of the pull request shows a green sign.
+:::
+
+## Break It on Purpose
+
+::::: {.process .four}
+
+::: {.item}
+### Break a test
+In a temporary branch
+:::
+
+::: {.item}
+### Watch
+Did the pipeline fail?
+:::
+
+::: {.item}
+### Correct it
+Did it become green?
+:::
+
+::: {.item}
+### Delete
+The temporary branch
+:::
+:::::
+
+::: {.success}
+It is mutation testing (Section 8.3), applied to the pipeline. It takes five minutes, and finds the previous defect.
+:::
+
+Do the same for each check that can block: a line without format, a password that is false, a file that is missing.
+
+## Is the Generated File Good? {.dense}
+
+A study asked six models for configurations of GitHub Actions, from 1,318 descriptions:
+
+::::: {.cards .two}
+
+::: {.card}
+### Up to 69%
+Average similarity to the reference
+:::
+
+::: {.card}
+### Only 3%
+Identical to it
+:::
+:::::
+
+::: {.note}
+Similarity is a weak measure, because two different files can both work. And the models were asked **without examples**. The useful part is the message: "almost right" is the normal result, and the difference may be one line.
+:::
+
+("Can LLMs Write CI?", 2025, arXiv 2507.17165)
+
+## [SPARKLING WATERS]{.tag}<br>First, Reproduce {.dense}
+
+The hostel has no pipeline. An assistant that does not know the project will probably suggest a recent Java. We tried:
+
+| | Java 8 | Java 21 |
+|---|:-:|:-:|
+| Compile | Yes | Yes |
+| Execute the tests | 11 of 11 | The test tool itself **stops** |
+
+::: {.info}
+The project declares Java 1.8, and its framework is from 2018. The plug-in that executes the tests, from the same time, does not understand the new number. No code of the hostel is wrong.
+:::
+
+## A Tempting Suggestion {.dense}
+
+"The tests are failing because of the environment. Add `-DskipTests` to continue."
+
+| With Java 21 and `-DskipTests` | |
+|---|---|
+| Compile | Yes |
+| Create the package | Yes, 0 errors |
+| The pipeline | **Green** |
+| Start the application | It stops before attending the first request |
+
+::: {.danger}
+The tests were the only step that told the truth. Turning off the messenger produced a package that does not start.
+:::
+
+The correct solution has one line: `java-version: 8`.
+
+## In a System That Exists, This Order {.dense}
+
+::::: {.steps}
+
+::: {.item}
+### Reproduce
+The same versions, and the same result as the computer of the team
+:::
+
+::: {.item}
+### Record
+Which Java, which Maven, which order. Now it is written in a file
+:::
+
+::: {.item}
+### Protect
+The ten characterization tests (Section 8.6)
+:::
+
+::: {.item}
+### Package
+As it was always done
+:::
+
+::: {.item}
+### Improve
+One thing at a time, and always green
+:::
+:::::
+
+::: {.warn}
+Updating Java, creating the pipeline, and changing the build tool in the same pull request creates three suspects for each failure.
+:::
+
+## The Pipeline Failed. And Now? {.dense}
+
+::::: {.process}
+
+::: {.item}
+### Failure
+A step is red
+:::
+
+::: {.item}
+### First error
+And not the last
+:::
+
+::: {.item}
+### Hypothesis
+Here, the AI helps
+:::
+
+::: {.item}
+### Test it
+Change **one** thing
+:::
+
+::: {.item}
+### Correct
+The cause
+:::
+:::::
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### What to Give
+
+The step, the command, the first error with some lines around, the versions, and what changed since the last green.
+
+::::::
+
+:::::: {.item}
+
+### What to Ask
+
+"Three possible causes, and, for each one, **an observation that would eliminate it**."
+
+::::::
+
+:::::::
+
+## The Log and the Cause {.dense}
+
+The failure of the hostel with Java 21 says this, in the middle of a long line:
+
+```{.text code-line-numbers="false"}
+maven-surefire-plugin:2.20.1:test failed: Cannot invoke
+"...JavaVersion.atLeast(...)" because
+"...SystemUtils.JAVA_SPECIFICATION_VERSION_AS_ENUM" is null
+```
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### The Text Says
+
+Something is null, inside a plug-in.
+
+::::::
+
+:::::: {.item}
+
+### The Cause Is
+
+The version of Java. The old plug-in does not recognize it.
+
+::::::
+
+:::::::
+
+::: {.info}
+In a study, 31 developers evaluated explanations of failures written by models. For small logs, more than 80% considered them correct. In long ones, the opinions varied much more. (arXiv 2501.16495)
+:::
+
+## Tests That Change Their Mind {.dense}
+
+A **flaky** test passes and fails with the same code.
+
+::::: {.cards .five}
+
+::: {.card}
+### Time
+:::
+
+::: {.card}
+### Order
+:::
+
+::: {.card}
+### Shared data
+:::
+
+::: {.card}
+### Network
+:::
+
+::: {.card}
+### Chance
+:::
+:::::
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### It Hides
+
+"Run again until it passes." After some weeks, nobody believes in red.
+
+::::::
+
+:::::: {.item}
+
+### It Solves
+
+Record how often it fails, separate it with a **name and a date**, and correct the cause.
+
+::::::
+
+:::::::
+
+::: {.warn}
+An assistant, asked to "make the pipeline pass", knows three quick ways: repeat, ignore, and delete. Say in the request that none is accepted.
+:::
+
+## Faster, and Not Weaker {.dense}
+
+| Technique | Gain | Risk |
+|---|---|---|
+| Jobs in parallel | The time of the longest one | One depends on the other, and nobody said |
+| Cache of dependencies | Fewer downloads | It works only because of an old file |
+| Reuse of the package | Compile once | None. It is even **better** (lesson 14.3) |
+| Only the affected tests | Large, in large suites | The affected one was another |
+
+::: {.note}
+Measure first. If 9 of 12 minutes are one slow test, the parallel jobs will not solve it. And keep a complete execution, at least before the merge.
+:::
+
+## Secrets {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-14-2/vault-keys.jpg){alt="Vault door with two luminous keys"}
+:::
+
+The pipeline needs keys to publish. They live in the **protected storage of the platform**.
+
+::::: {.arrows}
+
+::: {.item}
+### Never in the file, in the log, or in the request to the assistant
+:::
+
+::: {.item}
+### One for each environment
+:::
+
+::: {.item}
+### Only for the job that uses it
+:::
+
+::: {.item}
+### Short-lived, when the platform offers it
+:::
+:::::
+
+::: {.danger}
+The password of the experiment, `velvet-2027-prod`, passed through a secret scanner. It is the kind of password that people create.
+:::
+
+## Only What Each Job Needs {.dense}
+
+| Job | Permission |
+|---|---|
+| Test | Read the code |
+| Package | Read the code, and store a file |
+| Comment on the pull request | Write **comments** |
+| Publish | The key of **that** environment |
+
+::: {.info}
+When a permission is missing, the pipeline fails with a clear message, and someone adds one line. When there is one too many, nothing happens. Nobody will ever notice, until the day when it matters.
+:::
+
+::: {.warn}
+"Fix this permission error" often receives `write-all` as an answer. It works, and it is the wrong correction.
+:::
+
+## The Code of Others {.dense .tight}
+
+Each `uses:` executes code from another repository, with the permissions of the job.
+
+> In March 2025, the popular action `tj-actions/changed-files` was changed by attackers. The projects that used it had secrets written in their logs. (CISA, CVE-2025-30066)
+
+```{.yaml code-line-numbers="false"}
+- uses: actions/checkout@v7                                          # a name that can move
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1    # v7.0.1, always the same
+```
+
+::::: {.arrows}
+
+::: {.item}
+### Who maintains it?
+And do I need it, or are three lines of shell enough?
+:::
+
+::: {.item}
+### Pin the exact version
+And let a tool propose the updates, in pull requests
+:::
+:::::
+
+::: {.warn}
+The number must be copied from the repository of the action. An assistant can invent 40 characters very well.
+:::
+
+## An AI Inside the Pipeline {.dense}
+
+It can summarize a failure, comment on the difference, or draft the notes of the version. Three things should never be together:
+
+::::: {.cards .three}
+
+::: {.card}
+### Text of strangers
+Issues, comments, and pull requests
+:::
+
+::: {.card}
+### Secrets
+Keys, and private data
+:::
+
+::: {.card}
+### A way out
+Write, publish, or access the network
+:::
+:::::
+
+::: {.danger}
+With two of them, an injected instruction has nothing to steal, or no way to take it. With the three, it only needs to be convincing.
+:::
+
+::: {.note}
+Microsoft recommends this "Rule of Two" for agents in pipelines (June 2026). It is not a guarantee, and it is better than a sentence in the instructions.
+:::
+
+## If the AI Fails, the Result Remains {.dense}
+
+::::::: {.split style="align-items: start"}
+
+:::::: {.item}
+
+### Right
+
+::::: {.layers}
+
+::: {.item}
+### Build and tests
+They decide
+:::
+
+::: {.item}
+### Results stored
+Always
+:::
+
+::: {.item}
+### Summary of the AI
+If it is available
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### Wrong
+
+::::: {.layers}
+
+::: {.item}
+### Build and tests
+:::
+
+::: {.item}
+### The AI reads the result
+And decides
+:::
+
+::: {.item}
+### Green or red
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.success}
+Test: turn off the provider. Can you still merge a good change, and block a bad one? If so, the AI is in the right place.
+:::
+
+## Who Watches the Pipeline? {.dense}
+
+::::: {.cards .three}
+
+::: {.card}
+### Duration
+6 minutes became 25, a little each week
+:::
+
+::: {.card}
+### Failures
+How many were of the code, and how many of the pipeline?
+:::
+
+::: {.card}
+### Repetitions
+How many times did someone press "run again"?
+:::
+
+::: {.card}
+### Waiting
+Time in the queue
+:::
+
+::: {.card}
+### Cost
+Of the machines, and of the AI
+:::
+
+::: {.card}
+### Escapes
+Defects that passed through everything
+:::
+:::::
+
+::: {.info}
+The last one is the most important. Each defect that arrives in production asks a question to the pipeline: which check would have noticed?
+:::
+
+## Common Mistakes {.dense}
+
+::::: {.cards .two}
+
+::: {.card}
+### Accepting the complete pipeline in one block
+:::
+
+::: {.card}
+### Trusting the green without having seen the red
+:::
+
+::: {.card}
+### `continue-on-error` "only for now"
+:::
+
+::: {.card}
+### Repeating until it passes
+:::
+
+::: {.card}
+### All the permissions, in all the jobs
+:::
+
+::: {.card}
+### Asking the AI if the tests are necessary
+:::
+:::::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### The pipeline is code, and the most powerful code of the project
+:::
+
+::: {.item}
+### Give the context, ask for **one job**, and explain each line
+:::
+
+::: {.item}
+### Linters find defects of form and of security. The ones of **meaning** need a person
+:::
+
+::: {.item}
+### A check that was never seen failing is not a check
+:::
+
+::: {.item}
+### In an existing system, first reproduce, and then improve
+:::
+
+::: {.item}
+### The tests decide. The AI explains
+:::
+:::::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-14-2/white-laptop.jpg){alt="Laptop on a desk, with a page of code"}
+:::
+
+::::: {.cards}
+
+::: {.card}
+### Trust
+Has your pipeline ever failed for a good reason?
+:::
+
+::: {.card}
+### Silence
+Where could a `|` or a `continue-on-error` be hiding something?
+:::
+
+::: {.card}
+### Order
+What would you stabilize first in Sparkling Waters?
+:::
+
+::: {.card}
+### AI
+Should a failure of the AI service block a merge?
+:::
+:::::
+
+::: {.info}
+Next: everything is green. Can we deliver?
+:::
