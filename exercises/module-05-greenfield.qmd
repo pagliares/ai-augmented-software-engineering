@@ -1,0 +1,95 @@
+---
+title: "AI-Assisted Greenfield Architecture and Design"
+subtitle: "Module 5 · Home exercise 5.9"
+---
+
+Find what really shapes the architecture of your new system, compare three alternatives proposed by an AI assistant, and record one decision. The diagram and the decision record are part of Milestone 1, Requirements and Design, of your [greenfield project](../projects/index.qmd).
+
+**Time:** about 37 minutes. **Work:** individually or with your project team. **You need:** your greenfield repository, with the stories from [exercise 4.9](module-04-greenfield.qmd), and an AI assistant to which you can attach files. A free one is enough.
+
+## Steps
+
+### 1. Write the drivers without AI (7 min)
+
+Create `greenfield/architecture-context.md` with numbered items:
+
+- **two or three stories** from `greenfield/requirements.md` (S1, S2, …);
+- **two quality scenarios** (Q1, Q2), each with a situation and a result that someone could check. In one of them, something goes wrong, such as two people acting at the same time or a service that does not answer;
+- **two constraints** (C1, C2) that are true for your team, such as the deadline, the experience, or the server.
+
+Below the list, write which item has the **most influence** on the structure, and why.
+
+If your project is BlueVelvet, do not use the cancellation of orders, which was used in the demonstration, or the search and the checkout, which are in the book.
+
+Commit the file before you use AI.
+
+### 2. Ask for alternatives (7 min)
+
+Create `prompts/compare-architectures.md`. Your prompt must:
+
+- ask for **three architectures that differ in structure**, not only in technology;
+- ask, for each one, for the components, what happens in each scenario, and **what would have to be true for it to be the best choice**;
+- ask for the source of each statement, such as `[Q1]`, and a mark for each assumption;
+- say that the assistant must not recommend one of them.
+
+Run it in a new conversation with the context attached. Save the answer in `greenfield/alternatives.md`.
+
+### 3. Compare with evidence (7 min)
+
+Create `greenfield/architecture.md` with this table and at least **four lines**. Include your two scenarios and one constraint.
+
+| Question | Alternative A | Alternative B | Alternative C | Evidence |
+|---|---|---|---|---|
+| | | | | |
+
+In the last column, write what supports the line: a source in your context, a test, a document that you opened, or *opinion*.
+
+Choose one line marked as *opinion* and write how you could test it with a small prototype. You do not need to build it now.
+
+### 4. Draw and check one diagram (7 min)
+
+Choose one alternative. Ask the assistant for **one component diagram in Mermaid**, using only the components of that alternative. Add it to `architecture.md`.
+
+Follow your most difficult scenario through the diagram, one arrow at a time. Below the diagram, write:
+
+- one element that has no source in your context, or a note that every element has one;
+- one thing that the scenario needs and the diagram does not show;
+- what you corrected.
+
+### 5. Record the decision (5 min)
+
+Create `greenfield/adr/001-title.md`, with your own title, and at most one page:
+
+```text
+ADR-001: the decision in one sentence
+Status: proposed or accepted, by whom, and the date
+Context: the drivers that mattered, with their numbers
+Decision: what we will do
+Consequences: at least one good and one bad
+Review this decision when: a situation that would change it
+```
+
+Write the context and the decision **yourself**. You may ask the assistant for consequences that you forgot.
+
+### 6. Record the activity (4 min)
+
+At the end of `prompts/compare-architectures.md`, note the date, the tool, the model if shown, and one limitation of the prompt.
+
+Then create `portfolio/05-greenfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say which constraint discarded an alternative, or what would have to change for another one to win.
+
+## Before you finish
+
+- [ ] The drivers were committed before any use of AI.
+- [ ] The three alternatives differ in structure, or the file says which ones are the same.
+- [ ] Every line of the table has evidence or is marked as *opinion*.
+- [ ] One scenario was followed through the diagram.
+- [ ] The decision record has the real reason and one bad consequence.
+- [ ] You can explain every component without the assistant.
+
+The simplest alternative may win. If your scenarios and constraints support it, the record that shows it is the result of the exercise.
+
+::: {.callout-important}
+Do not send passwords, personal data, or confidential information to the assistant.
+:::
+
+[Module 5](../modules/module-05/index.qmd) · [Brownfield exercise](module-05-brownfield.qmd) · [All exercises](index.qmd)

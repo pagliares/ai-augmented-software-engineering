@@ -40,6 +40,8 @@ Durations are recording estimates.
 - **Lesson 5.4:** [slides](slides-5-4.qmd) · [PDF](slides-5-4.pdf){download="ai-augmented-se-lesson-5-4-slides.pdf"}
 - **Lesson 5.5:** [slides](slides-5-5.qmd) · [PDF](slides-5-5.pdf){download="ai-augmented-se-lesson-5-5-slides.pdf"}
 - **Lesson 5.6:** [slides](slides-5-6.qmd) · [PDF](slides-5-6.pdf){download="ai-augmented-se-lesson-5-6-slides.pdf"}
+- **Exercise 5.9:** [AI-Assisted Greenfield Architecture and Design](../../exercises/module-05-greenfield.qmd)
+- **Exercise 5.10:** [AI-Assisted Brownfield Architecture and Design](../../exercises/module-05-brownfield.qmd)
 - **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones

@@ -1,0 +1,97 @@
+---
+title: "AI-Assisted Brownfield Architecture and Design"
+subtitle: "Module 5 · Home exercise 5.10"
+---
+
+Recover the architecture of your existing system, test the diagram by running it, and record one decision about an improvement. The diagram and the decision record are part of Milestone 1, Requirements and Design, of your [brownfield project](../projects/index.qmd).
+
+**Time:** about 37 minutes. **Work:** individually or with your project team. **You need:** the system you chose in [exercise 1.9](module-01-brownfield.qmd), running, and an AI assistant to which you can attach files. A free one is enough.
+
+## Steps
+
+### 1. Choose a change and draw without AI (7 min)
+
+Choose one **realistic change** that someone could request, such as a new rule, a new kind of user, or data that must be kept for longer. You will not implement it now.
+
+Create `brownfield/architecture.md` with:
+
+- the change, in one sentence;
+- a simple drawing or list of the parts that you **expect** to find: what runs separately, how the parts communicate, and where the data is stored;
+- the files that you believe would change.
+
+If you chose Sparkling Waters, do not use a new field for the guest, which was used in the demonstration. You could keep the guests after a restart, or let the receptionist correct a phone number.
+
+Commit the file before you use AI.
+
+### 2. Gather the files that connect the parts (4 min)
+
+Choose **five to ten files**. Prefer build files, configuration, database scripts, and the classes that receive requests or call other systems. Include the file tree. If the system has more than one application, include all of them.
+
+Remove passwords and personal data from what you will share.
+
+### 3. Ask for claims and a diagram (6 min)
+
+Create `prompts/recover-architecture.md`. Your prompt must:
+
+- ask for **at most eight claims** about the parts, the communication, the access, and the data;
+- ask for the file, the line, and a quotation for each claim, and if it was *observed* or *inferred*;
+- ask for **one component diagram in Mermaid**, with only the parts in the claims;
+- ask for a list of what the files do not show.
+
+Run it in a new conversation with the files attached. Save the answer in `brownfield/recovered-architecture.md`.
+
+### 4. Check the claims and test the diagram (10 min)
+
+Open the cited line of **every** claim. Then do **one experiment** that the diagram can predict. Write the prediction first. You could:
+
+- stop one part, such as the database or a service, and see what still works;
+- restart the system and see which data remains;
+- change an address in the configuration and see what fails;
+- if the system is a single program, rename a file that it reads and see what happens.
+
+Use a copy of the system or data that you can lose, and undo the change at the end. Add this table to `brownfield/architecture.md`.
+
+| Claim or prediction | Evidence in the files | Result of running it | Conclusion |
+|---|---|---|---|
+| | | | Confirmed, corrected, or open |
+
+Correct the diagram and copy it to the same file. Write the date and the version of the code that it describes.
+
+### 5. Evaluate the change and record a decision (6 min)
+
+Ask the assistant which files must change for the scenario that you chose, and compare the answer with your list. Write **one weakness** of the architecture that this change revealed, with its evidence.
+
+Then create `brownfield/adr/001-title.md`, with your own title, and at most one page:
+
+```text
+ADR-001: the decision in one sentence
+Status: proposed, by whom, and the date
+Context: the weakness and its evidence
+Decision: the smallest step that helps, and what protects it
+Consequences: at least one good and one bad
+Open question: a reason that the files do not show, and who could know it
+```
+
+Do not record a reason that the assistant supplied for an old decision. If nobody knows the reason, write *not recorded*.
+
+### 6. Record the activity (4 min)
+
+At the end of `prompts/recover-architecture.md`, note the date, the tool, the model if shown, and one limitation of the prompt.
+
+Then create `portfolio/05-brownfield.md` with one or two sentences for each item: objective, AI assistance, result, verification, corrections and decisions, related evidence, and reflection. These are the same items as in [exercise 1.8](module-01-greenfield.qmd#record-the-activity-10-min). In the reflection, say what the experiment showed that the files did not.
+
+## Before you finish
+
+- [ ] The change and the expected parts were committed before any use of AI.
+- [ ] Every cited line was opened, and one prediction was tested by running the system.
+- [ ] The diagram was corrected and has a date and a version.
+- [ ] The decision record has evidence, one bad consequence, and an open question.
+- [ ] You can explain every part of the diagram without the assistant.
+
+The diagram of the assistant may be correct. If the experiment confirms it, the evidence that shows it is the result of the exercise.
+
+::: {.callout-important}
+Do not send passwords, personal data, or confidential code to the assistant. Check the data files and the configuration files before you share them. Never do the experiment on a system that other people are using.
+:::
+
+[Module 5](../modules/module-05/index.qmd) · [Greenfield exercise](module-05-greenfield.qmd) · [All exercises](index.qmd)
