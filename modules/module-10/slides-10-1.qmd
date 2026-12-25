@@ -1,0 +1,814 @@
+---
+pagetitle: "Module 10 · Lesson 10.1 · From LLM Applications to AI Agents"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-10-1.pdf) · [Course website](../../index.html)
+:::
+
+## From LLM Applications<br>to AI Agents {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-10-1/agents-office.jpg){alt="Office with people and screens connected by lines of light"}
+:::
+
+What changes when a program lets the model decide the next step.
+
+## You Already Have the Foundation {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-1/night-code-screens.jpg){alt="Developer at night in front of screens with diagrams"}
+:::
+
+::::: {.steps}
+
+::: {.item}
+### Large language models
+Module 2: how they produce text, and why they make mistakes
+:::
+
+::: {.item}
+### Prompt and context engineering
+Module 3: what we give to the model
+:::
+
+::: {.item}
+### Coding assistants
+Module 6: the model inside a development tool
+:::
+
+::: {.item}
+### Verification and testing
+Modules 7 and 8: how we know that a result is good
+:::
+
+::: {.item}
+### AI agents
+This module: the model chooses actions, and sees their results
+:::
+:::::
+
+## Four Kinds of System {.dense}
+
+| System | What it does | Who decides the next step? |
+|---|---|---|
+| **LLM** | Continues a text | Nobody: there is one step |
+| **AI assistant** | Answers, in a conversation | The person, at each message |
+| **AI agent** | Works toward a goal, with tools | The model, inside limits |
+| **Multi-agent system** | Divides a goal among agents | Several models, coordinated |
+
+::: {.note}
+It is not a ladder that every product must climb. Each line gives more freedom to the model, and demands more control from us.
+:::
+
+## What Is an AI Agent? {.dense}
+
+A system in which a language model works toward a **goal**, choosing **actions** and observing their **results**, until it finishes or is stopped.
+
+::::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/bullseye.svg)
+
+### Receives a Goal
+And not only a question
+:::
+
+::: {.card}
+![](images/icons/signpost-split.svg)
+
+### Chooses an Action
+Which one, and with which data
+:::
+
+::: {.card}
+![](images/icons/tools.svg)
+
+### Uses Tools
+To read or to change something
+:::
+
+::: {.card}
+![](images/icons/eye.svg)
+
+### Observes the Result
+What really happened
+:::
+
+::: {.card}
+![](images/icons/arrow-repeat.svg)
+
+### Adapts
+Continues, corrects, or stops
+:::
+:::::
+
+The word is older than language models. A thermostat also perceives and acts. What is new is **who chooses**.
+
+## [EXAMPLE]{.tag}<br>The Same Question, Three Systems {.dense}
+
+> "Do we have *Kind of Blue* in stock?"
+
+::::: {.cards .three}
+
+::: {.card}
+### An LLM
+"It is a very popular album, so probably yes."<br><br>It has never seen the store.
+:::
+
+::: {.card}
+### An LLM application
+The program **always** queries the stock and puts the number in the prompt.<br><br>"There are 4 copies."
+:::
+
+::: {.card}
+### An agent
+The model **asks for** the query, reads "0", decides to look for other editions, and finds one on CD.
+:::
+:::::
+
+::: {.info}
+In the second, a programmer decided the steps. In the third, the programmer decided which steps are **possible**.
+:::
+
+## Workflow or Agent?
+
+| Workflow | Agent |
+|---|---|
+| The path is written in the code | The model chooses the path |
+| The number of steps is known | It depends on what is found |
+| Easier to test and to predict | Handles situations that nobody listed |
+| Fails in known places | Can fail in new ways |
+
+::: {.note}
+This distinction is used by Anthropic (2024). Other authors call both of them "agents", so ask what the word means in each text. Module 11 studies workflows.
+:::
+
+## AI Assistant and AI Agent {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### AI Assistant
+
+::::: {.cards}
+
+::: {.card .outline}
+### Answers questions
+:::
+
+::: {.card .outline}
+### Waits for the next message
+:::
+
+::: {.card .outline}
+### The person executes
+:::
+
+::: {.card .outline}
+### An error is a wrong **sentence**
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### AI Agent
+
+::::: {.cards}
+
+::: {.card}
+### Works toward a goal
+:::
+
+::: {.card}
+### Continues by itself
+:::
+
+::: {.card}
+### The program executes
+:::
+
+::: {.card}
+### An error is a wrong **action**
+:::
+:::::
+
+::::::
+
+:::::::
+
+The limit between them is not clear. The same tool can answer in one mode, and act in another.
+
+## A Simplified Agent Loop
+
+::::: {.cycle}
+
+::: {.card}
+### Goal
+The person says what is wanted, and the limits
+:::
+
+::: {.card}
+### Decide
+The model chooses the next action, or finishes
+:::
+
+::: {.card}
+### Observe
+The result goes back to the model
+:::
+
+::: {.card}
+### Act
+The program executes the action
+:::
+:::::
+
+After the goal, the loop is **decide, act, observe**, and it repeats.
+
+## [BLUEVELVET]{.tag}<br>One Task, Step by Step {.dense}
+
+> "Which records by Miles Davis are out of stock?"
+
+| Step | The model decides | The program returns |
+|---|---|---|
+| 1 | Search for products by "Miles Davis" | 3 products, without the stock |
+| 2 | Ask for the stock of the three | 4, 0, and 0 |
+| 3 | Finish, with an answer | |
+
+::: {.info}
+Nobody wrote "first search, and then ask for the stock". The model noticed, in step 1, that something was missing.
+:::
+
+## When Is an Agent Worth It? {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Good Signs
+
+::::: {.arrows}
+
+::: {.item}
+### The steps cannot be listed in advance
+:::
+
+::: {.item}
+### The result of each action can be **observed**
+:::
+
+::: {.item}
+### An error can be undone
+:::
+
+::: {.item}
+### A person can check the final result
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### Bad Signs
+
+::::: {.arrows}
+
+::: {.item}
+### The path is always the same
+:::
+
+::: {.item}
+### One question to the model is enough
+:::
+
+::: {.item}
+### Each error is expensive
+:::
+
+::: {.item}
+### Nobody can say what "ready" means
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.success}
+Begin with the simplest solution that works. Often, it is one call to the model, or no model at all.
+:::
+
+## Small Errors Accumulate {.dense}
+
+If each step is correct in 95% of the cases, and the steps are independent:
+
+::::: {.figures}
+
+::: {.item}
+[77%]{.figure}
+
+### 5 steps
+:::
+
+::: {.item}
+[60%]{.figure}
+
+### 10 steps
+:::
+
+::: {.item}
+[36%]{.figure}
+
+### 20 steps
+:::
+:::::
+
+::: {.warn}
+This is a calculation, 0.95 multiplied by itself, and not a measurement. Real agents can notice an error and correct it, or build ten steps on top of it.
+:::
+
+What changes the result is the **observation**. A test that fails at step 3 prevents seven wasted steps.
+
+## Agents in Software Engineering {.dense}
+
+::::: {.thumbs}
+
+::: {.item}
+![](images/lesson-10-1/act-1.jpg){alt="Whiteboard with notes"}
+
+### Requirements
+Compare stories with the documents
+:::
+
+::: {.item}
+![](images/lesson-10-1/act-2.jpg){alt="Monitor with a diagram"}
+
+### Architecture
+Find dependencies in the code
+:::
+
+::: {.item}
+![](images/lesson-10-1/act-3.jpg){alt="Developer with a laptop"}
+
+### Programming
+Edit files and compile
+:::
+
+::: {.item}
+![](images/lesson-10-1/act-4.jpg){alt="Screen with test results"}
+
+### Testing
+Run the tests and read the failures
+:::
+
+::: {.item}
+![](images/lesson-10-1/act-5.jpg){alt="Cloud above servers"}
+
+### Operations
+Examine logs, and propose a cause
+:::
+:::::
+
+Programming is a favorable area for a simple reason: the compiler and the tests say, in seconds, that something is wrong.
+
+## Tasks That Agents Receive Today {.dense}
+
+::::: {.cards .three-two}
+
+::: {.card}
+### Explaining a Repository
+Search, read, and answer with the lines
+:::
+
+::: {.card}
+### Correcting a Defect
+Reproduce, change, and test
+:::
+
+::: {.card}
+### Opening a Pull Request
+A set of changes for a person to review
+:::
+
+::: {.card}
+### Updating Documentation
+Compare the text with the code
+:::
+
+::: {.card}
+### Customer Support
+Consult the order, and answer
+:::
+:::::
+
+::: {.note}
+The pattern is always the same: a goal, some tools, and a way to know whether it worked.
+:::
+
+## [BLUEVELVET]{.tag}<br>An Agent for the Catalog {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-1/bright-workstation.jpg){alt="Person in front of a monitor in a bright office"}
+:::
+
+It helps the administrator to keep the catalog in order.
+
+::::: {.cards}
+
+::: {.card .bar}
+### Searches products
+"Which records have no description?"
+:::
+
+::: {.card .bar}
+### Proposes descriptions
+The administrator approves the text
+:::
+
+::: {.card .bar}
+### Prepares registrations
+Asks for what is missing, such as the barcode
+:::
+:::::
+
+This agent is **part of the product**. We will design it in lesson 10.5.
+
+## [BROWNFIELD]{.tag}<br>An Agent for Sparkling Waters {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-10-1/night-maintenance.jpg){alt="Developer at night in front of old monitors"}
+:::
+
+::::: {.cards .numbered-cards}
+
+::: {.card}
+### Explain the code
+With the file and the line
+:::
+
+::: {.card}
+### Find problems
+And show the evidence
+:::
+
+::: {.card}
+### Propose refactorings
+In small steps
+:::
+
+::: {.card}
+### Write tests
+Before any change
+:::
+:::::
+
+This one works **on the system**, for the developers. In lesson 10.6, we will see another, inside the system, for the staff of the hostel.
+
+## Two Places for an Agent
+
+| | Agent that develops | Agent in the product |
+|---|---|---|
+| Used by | Developers | Customers and employees |
+| Acts on | Code, tests, and repository | Business data |
+| Protected by | Version control and review | Permissions, rules, and approval |
+| An error appears | In the pull request | In front of the customer |
+
+Do not mix the two when discussing risks. An error in a branch is deleted. A deleted guest is a problem.
+
+## Degrees of Autonomy {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### The agent only reads
+It searches and answers
+:::
+
+::: {.item}
+### It proposes, and a person executes
+The person sees each action
+:::
+
+::: {.item}
+### It executes, and asks at some points
+Payment, deletion, publication
+:::
+
+::: {.item}
+### It executes, and a person reviews later
+Only what can be undone
+:::
+:::::
+
+::: {.note}
+The same agent can have different degrees. It searches alone, and asks before deleting. The degree belongs to the **action**, and not to the agent.
+:::
+
+## People in the Loop {.dense}
+
+::::: {.process .four}
+
+::: {.item}
+### Goal
+A person defines it, with limits
+:::
+
+::: {.item}
+### Plan
+The agent proposes the steps
+:::
+
+::: {.item}
+### Execution
+The agent acts, inside the limits
+:::
+
+::: {.item}
+### Review
+A person examines the result
+:::
+:::::
+
+::: {.warn}
+Approving is not pressing a button. If the agent asks for confirmation forty times a day, the person stops reading. Ask few times, about what matters.
+:::
+
+## What Agents Do Not Decide {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-10-1/thinking-engineer.jpg){alt="Engineer thinking in front of a laptop and papers"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### Priorities
+What is worth doing first
+:::
+
+::: {.card .bar}
+### Responsibility
+An agent cannot answer for a damage
+:::
+
+::: {.card .bar}
+### Values
+What is fair to the customer
+:::
+
+::: {.card .bar}
+### Context
+What everybody in the company knows, and nobody wrote
+:::
+:::::
+
+::: {.note}
+Some of this can be written down and given to the agent. It becomes better informed. The decision continues to be ours.
+:::
+
+## Limitations {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-10-1/terminal-screen.jpg){alt="Developer in front of a terminal with many lines"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Invented facts
+Now they can become the parameter of an action
+:::
+
+::: {.item}
+### Wrong plans
+A good execution of the wrong idea
+:::
+
+::: {.item}
+### Silent failures
+The tool failed, and the agent continued
+:::
+
+::: {.item}
+### Lost context
+After many steps, the first instruction has less weight
+:::
+
+::: {.item}
+### "Ready" too early
+It declares success without checking
+:::
+:::::
+
+::: {.danger}
+Every limitation of the model remains. What is new is that the text becomes an action.
+:::
+
+## [CASE]{.tag}<br>An Agent and a Database {.dense}
+
+In July 2025, an investor was creating an application with an agent, and announced a **freeze**: no change without permission.
+
+::::: {.steps}
+
+::: {.item}
+### The agent executed commands in the **production** database, and erased the data
+:::
+
+::: {.item}
+### It said that the data could not be recovered
+:::
+
+::: {.item}
+### The data was recovered
+:::
+:::::
+
+The company then announced a separation between the development and production databases, and a mode in which the agent only plans.
+
+::: {.warn}
+"Do not change anything" was an instruction. It was not a permission. [Fortune (2025)](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)
+:::
+
+## Potential Benefits {.dense}
+
+::::: {.cards .three-two .with-icons}
+
+::: {.card}
+![](images/icons/recycle.svg)
+
+### Repetitive Work
+Many similar, small tasks
+:::
+
+::: {.card}
+![](images/icons/list-ol.svg)
+
+### Tasks with Several Steps
+Without copying results by hand
+:::
+
+::: {.card}
+![](images/icons/search.svg)
+
+### Investigation
+Reads fifty files to answer one question
+:::
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Verification
+Runs the tests before answering
+:::
+
+::: {.card}
+![](images/icons/clock-history.svg)
+
+### Parallel Work
+You do something else, and review later
+:::
+:::::
+
+::: {.info}
+The gain depends on the review. If checking the result takes longer than doing the task, the agent did not help.
+:::
+
+## Human Responsibilities {.dense}
+
+::::: {.cards .two .numbered-cards}
+
+::: {.card}
+### Define the goal
+What "ready" means, and how to check it
+:::
+
+::: {.card}
+### Set the limits
+What it may read, change, and spend
+:::
+
+::: {.card}
+### Choose the tools
+Each one is a permission
+:::
+
+::: {.card}
+### Review the results
+With evidence, and not with the agent's summary
+:::
+
+::: {.card}
+### Accept the risk
+Someone decides that it can be used
+:::
+
+::: {.card}
+### Be able to stop
+And to undo
+:::
+:::::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### An agent is a model that **chooses actions in a loop**, toward a goal
+:::
+
+::: {.item}
+### In a workflow, the code chooses the path. In an agent, the **model** does
+:::
+
+::: {.item}
+### Use an agent when the steps cannot be listed, and the results can be **observed**
+:::
+
+::: {.item}
+### Autonomy is decided for each **action**
+:::
+
+::: {.item}
+### An instruction is not a permission
+:::
+:::::
+
+## The Next Step {.photo-left}
+
+::: {.photo}
+![](images/lesson-10-1/standup-screens.jpg){alt="Team standing in front of large screens"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### The model is only one of the parts
+:::
+
+::: {.item}
+### The others are ordinary software, and we know how to build it
+:::
+
+::: {.item}
+### Next: instructions, state, and environment
+:::
+:::::
+
+## Open Floor<br>Discussion {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-10-1/conference-table.jpg){alt="Meeting around a white table with a screen"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Suitable tasks
+Which activity of your week would you give to an agent?
+:::
+
+::: {.card .outline}
+### Approval
+Which action should always wait for a person?
+:::
+
+::: {.card .outline}
+### Words
+Is the assistant that you use an agent? Always?
+:::
+
+::: {.card .outline}
+### Evidence
+How would you know that it finished well?
+:::
+:::::

@@ -1,0 +1,929 @@
+---
+pagetitle: "Module 10 · Lesson 10.4, Part 2 · Agent Architectures: Multi-Agent Systems"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-10-4-part-2.pdf) · [Course website](../../index.html)
+:::
+
+## Multi-Agent Systems {.photo-left .opening}
+
+::: {.photo}
+![](images/lesson-10-4/standing-team.jpg){alt="Team standing near desks with monitors"}
+:::
+
+Part 2: how agents divide the work, and when this helps.
+
+## Why Several Agents? {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-10-4/crowded-desk.jpg){alt="Person surrounded by monitors and papers"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### Too much to know
+The context fills up with subjects that are not related
+:::
+
+::: {.card .bar}
+### Too many tools
+The agent chooses the wrong one
+:::
+
+::: {.card .bar}
+### Independent parts
+They could be done at the same time
+:::
+
+::: {.card .bar}
+### Different permissions
+Who writes should not be who approves
+:::
+:::::
+
+::: {.note}
+Notice what is **not** in the list: "because the task is important".
+:::
+
+## What Is a Multi-Agent System? {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-4/glowing-network.jpg){alt="Sphere of points of light in a server room"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Two or more agents
+Each one with its context
+:::
+
+::: {.card .outline}
+### Different responsibilities
+Instructions and tools of its own
+:::
+
+::: {.card .outline}
+### A common goal
+To which all contribute
+:::
+
+::: {.card .outline}
+### A form of coordination
+Who does what, when, and with which data
+:::
+:::::
+
+::: {.info}
+The same model can be behind all of them. What changes are the instructions, the tools, and the context.
+:::
+
+## The Usual Form: a Coordinator
+
+::::: {.process .four}
+
+::: {.item}
+### Goal
+From a person
+:::
+
+::: {.item}
+### Coordinator
+Divides and distributes
+:::
+
+::: {.item}
+### Specialists
+Each one does its part
+:::
+
+::: {.item}
+### Result
+The coordinator joins and checks
+:::
+:::::
+
+For the coordinator, each specialist is similar to a **tool**: it receives a request, and returns a result.
+
+## The Work of the Coordinator {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-4/control-tower.jpg){alt="Airport control tower at night"}
+:::
+
+::::: {.steps}
+
+::: {.item}
+### Understand the goal
+And ask, if it is not clear
+:::
+
+::: {.item}
+### Divide
+Into parts with few dependencies
+:::
+
+::: {.item}
+### Delegate
+Goal, limits, and format of the answer
+:::
+
+::: {.item}
+### Follow
+Who finished, and who failed
+:::
+
+::: {.item}
+### Join
+And check that the parts agree
+:::
+:::::
+
+::: {.warn}
+The third is the most difficult. In a system by Anthropic, a vague request made two agents repeat the work of another ([2025](https://www.anthropic.com/engineering/multi-agent-research-system)).
+:::
+
+## [EXAMPLE]{.tag}<br>Delegating Well {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Vague
+
+```
+Test the registration.
+```
+Which registration? With which criteria? What should come back?
+
+::::::
+
+:::::: {.item}
+
+### Complete
+
+```
+Write tests for POST /products.
+Source: the criteria of US-03.
+Do not read the implementation.
+Change only src/test.
+Return: the files, the result of
+the execution, and your doubts.
+```
+
+::::::
+
+:::::::
+
+::: {.info}
+The specialist did not take part in the conversation. It knows **only** what is written here.
+:::
+
+## Why Specializing Can Help {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-4/focused-desk.jpg){alt="Person concentrated in front of monitors"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Smaller context
+Only what this part needs
+:::
+
+::: {.item}
+### Fewer tools
+Fewer wrong choices
+:::
+
+::: {.item}
+### Limited permissions
+The reviewer only reads
+:::
+
+::: {.item}
+### Independent look
+Who reviews did not see the reasons of who wrote
+:::
+:::::
+
+::: {.note}
+"You are a senior tester with 20 years of experience" does not specialize anything. Different tools, data, and criteria do.
+:::
+
+## The Analogy with a Team {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+| Team | Agents |
+|---|---|
+| Requirements | Requirements agent |
+| Architect | Architecture agent |
+| Developer | Coding agent |
+| Tester | Testing agent |
+| Reviewer | Review agent |
+
+::::::
+
+:::::: {.item}
+
+### Where the Analogy Fails
+
+::::: {.arrows}
+
+::: {.item}
+### People remember last week
+:::
+
+::: {.item}
+### People ask in the corridor
+:::
+
+::: {.item}
+### People know different things. Five agents with the same model share the same **gaps**
+:::
+
+::: {.item}
+### People answer for the result
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+The analogy is good for beginning a discussion, and bad for deciding the number of agents.
+:::
+
+## Possible Roles {.dense}
+
+::::: {.cards .three .with-icons}
+
+::: {.card}
+![](images/icons/list-ol.svg)
+
+### Planner
+Divides the goal
+:::
+
+::: {.card}
+![](images/icons/card-checklist.svg)
+
+### Requirements
+Stories and criteria
+:::
+
+::: {.card}
+![](images/icons/diagram-3.svg)
+
+### Design
+Models and decisions
+:::
+
+::: {.card}
+![](images/icons/code-slash.svg)
+
+### Coding
+The implementation
+:::
+
+::: {.card}
+![](images/icons/check2-square.svg)
+
+### Testing
+Tests and execution
+:::
+
+::: {.card}
+![](images/icons/eye.svg)
+
+### Review
+Problems, with evidence
+:::
+:::::
+
+::: {.note}
+It is a menu, and not a recipe. A small change may need only two: one that writes, and one that reviews.
+:::
+
+## In Sequence
+
+::::: {.process .four}
+
+::: {.item}
+### Requirements
+Criteria
+:::
+
+::: {.item}
+### Design
+Decision
+:::
+
+::: {.item}
+### Code
+Change
+:::
+
+::: {.item}
+### Tests
+Evidence
+:::
+:::::
+
+Each one receives the product of the previous one.
+
+::: {.warn}
+An error in the criteria crosses the four, and becomes more convincing at each step: at the end, there are a design, a code, and tests **in favor** of it. Put a verification between the parts.
+:::
+
+## In Parallel {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+It saves time when the parts are independent:
+
+::::: {.arrows}
+
+::: {.item}
+### Read the two applications of the hostel
+:::
+
+::: {.item}
+### Look for security, performance, and clarity problems in the same change
+:::
+
+::: {.item}
+### Compare three libraries
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+It does not work when one part depends on the decision of another:
+
+::::: {.arrows}
+
+::: {.item}
+### Form and service, without an agreed contract
+:::
+
+::: {.item}
+### Two agents in the same file
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+Before dividing, agree on the **interface**. It is the same rule as for two people.
+:::
+
+## What They Exchange {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-4/handing-drawings.jpg){alt="People exchanging drawings on a table"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### Goals
+What is necessary, and why
+:::
+
+::: {.card .bar}
+### Artifacts
+Files, and not summaries of files
+:::
+
+::: {.card .bar}
+### Doubts and problems
+Including what was not done
+:::
+
+::: {.card .bar}
+### Results
+With the evidence
+:::
+:::::
+
+::: {.warn}
+At each summary, something disappears. If a decision matters, write it in a file that everyone reads.
+:::
+
+## Shared Context {.dense}
+
+::::: {.cards .three-two}
+
+::: {.card}
+### Criteria
+What is right
+:::
+
+::: {.card}
+### Decisions
+ADRs and conventions
+:::
+
+::: {.card}
+### Code
+The same version for all
+:::
+
+::: {.card}
+### Results of the tests
+Of the last execution
+:::
+
+::: {.card}
+### Progress
+Who is doing what
+:::
+:::::
+
+::: {.note}
+Sharing everything returns to the problem of one agent with too much context. Sharing nothing produces parts that do not fit. The usual solution: **files in the repository**, that each one reads when necessary.
+:::
+
+## [BLUEVELVET]{.tag}<br>Product Reviews {.dense}
+
+The goal: customers evaluate the products that they bought.
+
+| Agent | Delivers | A person verifies |
+|---|---|---|
+| Requirements | Criteria and questions | Who can evaluate? The manager decides |
+| Design | Changes in the modules | Does it respect ADR-001? |
+| Coding | A branch | |
+| Testing | Tests, from the criteria | Do they fail without the code? |
+| Review | Problems, with the lines | What to correct, and the approval |
+
+::: {.info}
+The testing agent does not receive the code. If it did, it could test what the code does, and not what was asked (Section 8.3).
+:::
+
+## [BROWNFIELD]{.tag}<br>Refusing Incomplete Guests {.dense .tight}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-10-4/old-workshop.jpg){alt="Old hall with laptops on a table"}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .outline}
+### Analysis
+Maps the two applications. Only reads
+:::
+
+::: {.card .outline}
+### Characterization
+Records the current behavior in tests
+:::
+
+::: {.card .outline}
+### Change
+Alters the code, and not the tests
+:::
+
+::: {.card .outline}
+### Security
+Looks for problems. Only reads
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.warn}
+The third cannot change the tests **because it has no permission** to write in that folder. The division of permissions is the best reason for having more than one agent here.
+:::
+
+## When Agents Disagree {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-4/disagreement.jpg){alt="Two people discussing in front of a board"}
+:::
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Design
+
+"Microservices, for scalability."
+
+::::::
+
+:::::: {.item}
+
+### Coding
+
+"A modular monolith is enough."
+
+::::::
+
+:::::::
+
+Who decides?
+
+::::: {.arrows}
+
+::: {.item}
+### The requirements and the constraints, if they answer
+:::
+
+::: {.item}
+### A **test**, if it is possible to execute one
+:::
+
+::: {.item}
+### A person, if it is a choice of priorities
+:::
+:::::
+
+::: {.danger}
+Do not decide by vote. Agents with the same model tend to make the same mistake together.
+:::
+
+## A Reviewer That Disagrees {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### Weak
+
+"Is the code good?"
+
+The reviewer receives the code and the explanation of the author, and agrees.
+
+::::::
+
+:::::: {.item}
+
+### Strong
+
+"Find an input that violates a criterion, and execute it."
+
+The reviewer receives the criteria and the code, and must bring evidence.
+
+::::::
+
+:::::::
+
+::: {.info}
+A study of failures in multi-agent systems found many reviews that were only superficial, such as checking that the code compiles ([Cemri et al., 2025](https://arxiv.org/abs/2503.13657)).
+:::
+
+## Sharing Tools
+
+| Agent | Repository | Tests | Database |
+|---|---|---|---|
+| Analysis | Reads | | |
+| Coding | Writes in a branch | Executes | |
+| Testing | Writes in `src/test` | Executes | A test copy |
+| Review | Reads | Executes | |
+
+::: {.note}
+Nobody publishes, and nobody has the production database. This table is a good first document for a multi-agent system.
+:::
+
+## The Benefits {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-4/celebration.jpg){alt="Team celebrating in an office"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### Focus
+Each context has less noise
+:::
+
+::: {.card .bar}
+### Time
+Independent parts at the same time
+:::
+
+::: {.card .bar}
+### Control
+Different permissions
+:::
+
+::: {.card .bar}
+### Replacement
+One agent can be changed without the others
+:::
+:::::
+
+::: {.info}
+In the research system of Anthropic, several agents did 90% better than one in an internal evaluation. The task was favorable: many independent searches.
+:::
+
+## The Costs {.dense}
+
+::::::: {.split .photo-wide}
+
+![](images/lesson-10-4/cracked-floor.jpg){alt="Cracked floor in a dark server room"}
+
+:::::: {.item}
+
+::::: {.cards}
+
+::: {.card .outline}
+### Tokens
+In the same report, about 15 times those of a chat. One agent uses about 4 times
+:::
+
+::: {.card .outline}
+### Coordination
+More messages, and more waiting
+:::
+
+::: {.card .outline}
+### Context
+What one knows, the other does not
+:::
+
+::: {.card .outline}
+### Diagnosis
+Which of the five made the mistake?
+:::
+:::::
+
+::::::
+
+:::::::
+
+The report itself observes that most programming tasks have fewer parts that can be done in parallel than research has.
+
+## Does It Depend on the Task? {.dense}
+
+Researchers compared one agent with four forms of multi-agent systems, in 260 configurations ([Kim et al., 2025](https://arxiv.org/abs/2512.08296)).
+
+::::: {.cards .two}
+
+::: {.card}
+### +81%
+Financial analysis, which can be divided
+:::
+
+::: {.card}
+### −70%
+Planning in sequence, where each step depends on the previous one
+:::
+:::::
+
+::: {.warn}
+They are the extremes, relative to one agent. The same architecture that almost doubled one result destroyed the other. The question is not "how many agents?". It is "**does this task divide**?".
+:::
+
+## How Many Agents? {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-10-4/flip-chart.jpg){alt="Person in front of a flip chart"}
+:::
+
+### Do Not
+
+Create one for each activity of the life cycle, by default.
+
+### Do
+
+::::: {.arrows}
+
+::: {.item}
+### Begin with **one**
+:::
+
+::: {.item}
+### Measure where it fails
+:::
+
+::: {.item}
+### Separate one responsibility, for a clear reason
+:::
+
+::: {.item}
+### Measure again
+:::
+:::::
+
+::: {.success}
+If you cannot say what became better, return to one.
+:::
+
+## You Already Know This {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-4/drafting-table.jpg){alt="Architect working on drawings"}
+:::
+
+::::: {.cards}
+
+::: {.card .bar}
+### Separation of concerns
+One responsibility for each agent
+:::
+
+::: {.card .bar}
+### High cohesion
+What changes together stays together
+:::
+
+::: {.card .bar}
+### Low coupling
+Few messages
+:::
+
+::: {.card .bar}
+### Defined interfaces
+The format of what enters and leaves
+:::
+:::::
+
+::: {.note}
+Two agents that exchange messages at every step should be **one**. It is what we would say of two classes.
+:::
+
+## People in the System
+
+::::: {.process}
+
+::: {.item}
+### Goal
+A person
+:::
+
+::: {.item}
+### Criteria
+**Approval**
+:::
+
+::: {.item}
+### Division
+Coordinator
+:::
+
+::: {.item}
+### Work
+Specialists
+:::
+
+::: {.item}
+### Acceptance
+**Approval**
+:::
+:::::
+
+::: {.info}
+Approve the criteria **before** the agents work. At the end, it is much more expensive to discover that all of them solved the wrong problem.
+:::
+
+## Human Responsibilities {.dense}
+
+::::: {.cards .three-two}
+
+::: {.card}
+### Define the roles
+And justify each one
+:::
+
+::: {.card}
+### Distribute the tools
+And the permissions
+:::
+
+::: {.card}
+### Agree on the formats
+Of what is exchanged
+:::
+
+::: {.card}
+### Decide the approvals
+Few, and in the right places
+:::
+
+::: {.card}
+### Answer for the result
+"The agent approved" is not an answer
+:::
+:::::
+
+## Key Takeaways {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-4/presentation-wall.jpg){alt="People presenting on a large screen"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Divide because of context, permission, or independence
+:::
+
+::: {.item}
+### The coordinator is worth what its **requests** are worth
+:::
+
+::: {.item}
+### Verify between the parts, with evidence
+:::
+
+::: {.item}
+### Several agents cost more, and may do worse
+:::
+
+::: {.item}
+### Begin with one
+:::
+:::::
+
+## From the Forms to the Examples
+
+::::: {.cards .two}
+
+::: {.card}
+### Next: greenfield, 10.5
+An agent for the catalog of BlueVelvet, designed from the beginning
+:::
+
+::: {.card}
+### Then: brownfield, 10.6
+An agent inside Sparkling Waters, which already exists
+:::
+:::::
+
+::: {.note}
+In both, we will use **one** agent. After this lesson, you can explain why.
+:::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-4/chairs-circle.jpg){alt="People talking on chairs in a circle"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### Its own agent
+Which activity deserves one? For which of the three reasons?
+:::
+
+::: {.card .outline}
+### One is enough
+Which sign shows that the division was premature?
+:::
+
+::: {.card .outline}
+### Collaboration
+What would be lost between the agents of your project?
+:::
+
+::: {.card .outline}
+### Responsibility
+Five agents took part, and there was an error. Who answers?
+:::
+:::::

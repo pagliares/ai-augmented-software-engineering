@@ -31,7 +31,14 @@ Durations are recording estimates.
 
 ## Materials
 
-Slides and videos will be linked here as they are published.
+- **Lesson 10.1:** [slides](slides-10-1.qmd) · [PDF](slides-10-1.pdf){download="ai-augmented-se-lesson-10-1-slides.pdf"}
+- **Lesson 10.2:** [slides](slides-10-2.qmd) · [PDF](slides-10-2.pdf){download="ai-augmented-se-lesson-10-2-slides.pdf"}
+- **Lesson 10.3:** [slides](slides-10-3.qmd) · [PDF](slides-10-3.pdf){download="ai-augmented-se-lesson-10-3-slides.pdf"}
+- **Lesson 10.4, part 1, Reactive, Planning, and Single-Agent Systems:** [slides](slides-10-4-part-1.qmd) · [PDF](slides-10-4-part-1.pdf){download="ai-augmented-se-lesson-10-4-part-1-slides.pdf"}
+- **Lesson 10.4, part 2, Multi-Agent Systems:** [slides](slides-10-4-part-2.qmd) · [PDF](slides-10-4-part-2.pdf){download="ai-augmented-se-lesson-10-4-part-2-slides.pdf"}
+- **Lesson 10.5:** [slides](slides-10-5.qmd) · [PDF](slides-10-5.pdf){download="ai-augmented-se-lesson-10-5-slides.pdf"}
+- **Lesson 10.6:** [slides](slides-10-6.qmd) · [PDF](slides-10-6.pdf){download="ai-augmented-se-lesson-10-6-slides.pdf"}
+- **Other lessons:** slides and videos will be linked here as they are published.
 
 ## Assessment and milestones
 

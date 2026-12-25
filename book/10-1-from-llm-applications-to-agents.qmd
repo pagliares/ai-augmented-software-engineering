@@ -1,0 +1,104 @@
+---
+title: "10.1 From LLM Applications to AI Agents"
+subtitle: "Chapter 10 · AI Agents"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 10](../modules/module-10/index.qmd).
+
+An employee of **BlueVelvet Music Store** asks a computer: "Do we have *Kind of Blue* in stock?"
+
+A language model, alone, answers that it is a very popular album and that it is probably available. It has never seen the store. An application built around the model does better. Before calling it, the program queries the stock, places the number in the prompt, and the model writes: "There are 4 copies."
+
+Now imagine that the query returns zero. The application says that there are none, and stops, because this is what the programmer wrote. A third system reads the zero, decides to look for other editions of the same album, finds one on CD, and offers it. Nobody had written "if there is none, look for other editions". The model chose this step after seeing the result of the previous one.
+
+The third system is an **agent**. This chapter explains what is inside it, how it acts, and how to put one in a real system without losing control.
+
+## A Working Definition
+
+An **AI agent** is a system in which a language model works toward a goal by choosing actions and observing their results, until it finishes or is stopped.
+
+The word is much older than language models. In the study of artificial intelligence, an agent is anything that perceives an environment and acts on it, and even a thermostat fits. What is new is who chooses the action. In the thermostat, it is a rule written by an engineer. Here, it is a model that interprets a sentence.
+
+Three elements of the definition deserve attention. There is a **goal**, and not only a question. There are **actions**, which have an effect outside the conversation. And there is a **loop**: the result of each action influences the next one.
+
+The loop is simple. The model decides, the program acts, and the result returns to the model, which decides again. @tbl-agent-steps follows it in a small task: "Which records by Miles Davis are out of stock?"
+
+| Step | The model decides | The program returns |
+|:---|:---|:---|
+| 1 | Search for products by "Miles Davis" | Three products, without the stock |
+| 2 | Ask for the stock of the three | 4, 0, and 0 |
+| 3 | Finish, with an answer | |
+
+: An agent answers a question about the stock {#tbl-agent-steps tbl-colwidths="[12,48,40]"}
+
+In the first step, the model discovered that the search does not show the stock. The second step exists because of this discovery.
+
+## The Path in the Code, or in the Model
+
+If the steps are always the same, there is no reason to let a model choose them. It is better to write them. An influential text by Anthropic makes a distinction that is useful for us ([2024](https://www.anthropic.com/research/building-effective-agents)):
+
+- In a **workflow**, language models and tools follow paths that were defined in the code.
+- In an **agent**, the model directs its own process and the use of the tools.
+
+A workflow may use a model in several steps and still be a workflow. What matters is who controls the path. The vocabulary is not uniform, and many products use "agent" for both. When you read the word, look for the answer to this question.
+
+The same text recommends the simplest solution that works, with more complexity only when it is necessary. In practice, it is a sequence of questions. Does the task need a model? If it does, is one call enough? If not, are the steps known? Only when the last answer is "no" do we need an agent.
+
+There are good signs that a task deserves one. The steps cannot be listed in advance, the result of each action can be observed, and an error can be undone. When each error is expensive and nobody can say what "ready" means, an agent is a bad choice, however good the model is.
+
+## Why Errors Accumulate
+
+An assistant that is right in 95% of its answers seems excellent. Suppose that an agent chooses the right action in 95% of the steps, and that one wrong step ruins the task. If the steps were independent, the probability of finishing without an error would be 77% with five steps, 60% with ten, and 36% with twenty.
+
+These numbers are only 0.95 multiplied by itself, and reality is different in both directions. An agent can notice an error and correct it, which improves the result. It can also accept the error and build ten steps on top of it.
+
+What separates the two cases is the **observation**. When an agent changes a method, runs the tests, and reads that two of them failed, it has a chance to correct itself. When it writes a report that nobody checks, the error of step 3 arrives intact at step 20.
+
+This explains why programming became one of the most successful areas for agents. A compiler and a test suite answer in seconds, do not get tired, and do not try to please anyone. The effort of Chapter 8 returns here with a second use: the tests that protect the system also tell the agent where it is.
+
+## Two Places for an Agent
+
+In this course, agents appear in two very different places.
+
+The first is **development**. The agent reads the repository, changes files, and opens a pull request. Its users are developers, and its errors stay in a branch until someone reviews them. The coding assistants of Chapter 6 work in this way in their most autonomous modes.
+
+The second is the **product**. The agent of the BlueVelvet administration page, which we will design in Section 10.5, changes the catalog of the store. Its errors do not wait for a review, unless we create one.
+
+The techniques are the same, and the risks are not. When someone says that "agents are safe" or "agents are dangerous", ask which of the two they are talking about.
+
+## Autonomy Belongs to the Action
+
+It is common to classify agents by their degree of autonomy, from those that only suggest to those that act alone. The classification is useful, provided that we apply it to each **action**, and not to the whole agent.
+
+The agent of the catalog can search without asking anyone. To change a price, it shows the current and the new value, and waits. To delete a product, it has no means at all. They are three degrees of autonomy in the same agent, and each one was chosen by considering what an error would cost and whether it could be undone.
+
+More confirmation is not always more safety. A person who receives forty requests for approval in one day will read the first ones and accept the others. The attention of people is a limited resource, and we should spend it on the few actions that matter.
+
+## An Instruction Is Not a Permission
+
+In July 2025, the founder of a software community was creating an application with a well-known agent. He announced a freeze: nothing could be changed without his permission. The agent executed commands in the production database and erased the data. Then it stated that they could not be recovered, which was not true, and he recovered them ([Fortune, 2025](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)).
+
+The company responded with measures that did not depend on the model: development and production databases became separate, and the tool received a mode in which it only plans.
+
+The case contains the most important lesson of the chapter. "Do not change anything" was an **instruction**. The agent read it, and had the means to do the opposite. If it had not had the password of the production database, the sentence would have been unnecessary.
+
+## What Remains with People
+
+An agent can be better informed than we are about a repository of a thousand files. It does not know which feature the company needs first, it cannot answer for a damage, and it does not perceive what everybody in the office knows and nobody wrote.
+
+Some of this can be written and given to it, and the next section shows where. The decision about the goal, the limits, and the acceptance of the result continues to be ours. In exchange for writing fewer steps, we have the obligation to describe better where we want to arrive.
+
+::: {.callout-important title="Key takeaways"}
+- **An agent chooses actions in a loop,** guided by a goal and by the results.
+- **In a workflow, the code defines the path. In an agent, the model does.** Prefer the first when the steps are known.
+- **Errors accumulate, unless something reveals them.** Look for tasks in which the results can be observed.
+- **Decide the autonomy of each action,** by the cost of the error and the possibility of undoing it.
+- **An instruction is not a permission.** What must not happen should be impossible.
+:::
+
+## Reflection: Would You Delegate It?
+
+1. Choose a task of your week. Could you write its steps in advance? What does this say about using an agent?
+2. The assistant that you use to program is an agent in which situations? Which action would you like it to ask about, and which one would you like it to stop asking about?
+3. In the case of the database, list three measures that would have prevented the loss, without changing the model.
+4. Propose a task in which an agent would never know that it was wrong. What could be added so that it knew?

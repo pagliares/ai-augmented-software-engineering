@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Tomorrow, Helvetica, Arial, sans-serif" viewBox="0 0 860 330">
+<rect x="4" y="20" width="150" height="50" rx="6" fill="#f2f2ec" stroke="#8a8a82" />
+<text x="79.0" y="42.0" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d1d1b">The page</text>
+<text x="79.0" y="60.0" text-anchor="middle" font-size="12.5" fill="#3b3b39">form of registration</text>
+<rect x="4" y="130" width="150" height="50" rx="6" fill="#f2f2ec" stroke="#8a8a82" />
+<text x="79.0" y="152.0" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d1d1b">Tool A</text>
+<text x="79.0" y="170.0" text-anchor="middle" font-size="12.5" fill="#3b3b39">of the agent</text>
+<rect x="4" y="240" width="150" height="50" rx="6" fill="#f2f2ec" stroke="#8a8a82" />
+<text x="79.0" y="262.0" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d1d1b">Tool B</text>
+<text x="79.0" y="280.0" text-anchor="middle" font-size="12.5" fill="#3b3b39">of the agent</text>
+<rect x="268" y="14" width="186" height="62" rx="6" fill="#fbe9de" stroke="#b5652b" />
+<text x="361.0" y="42.0" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d1d1b">CustomerController</text>
+<text x="361.0" y="60.0" text-anchor="middle" font-size="12.5" fill="#3b3b39">checks the role</text>
+<rect x="268" y="124" width="186" height="62" rx="6" fill="#f2f2ec" stroke="#8a8a82" />
+<text x="361.0" y="152.0" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d1d1b">CustomerService</text>
+<text x="361.0" y="170.0" text-anchor="middle" font-size="12.5" fill="#3b3b39">only forwards</text>
+<rect x="568" y="124" width="200" height="62" rx="6" fill="#f2f2ec" stroke="#8a8a82" />
+<text x="668.0" y="152.0" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d1d1b">Back end</text>
+<text x="668.0" y="170.0" text-anchor="middle" font-size="12.5" fill="#3b3b39">no control of access</text>
+<path d="M156 45 H264" fill="none" stroke="#1d1d1b" stroke-width="1.8" />
+<path d="M257 40 L264 45 L257 50" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="210" y="36" text-anchor="middle" font-size="12.5"  fill="#1d1d1b">fermina</text>
+<path d="M156 155 H264" fill="none" stroke="#1d1d1b" stroke-width="1.8" />
+<path d="M257 150 L264 155 L257 160" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="210" y="146" text-anchor="middle" font-size="12.5"  fill="#1d1d1b">fermina</text>
+<path d="M456 155 H564" fill="none" stroke="#1d1d1b" stroke-width="1.8" />
+<path d="M557 150 L564 155 L557 160" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="510" y="146" text-anchor="middle" font-size="12.5"  fill="#1d1d1b">HTTP</text>
+<path d="M156 265 H668 V190" fill="none" stroke="#1d1d1b" stroke-width="1.8"/><path d="M663 197 L668 190 L673 197" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<path d="M361 78 V120" fill="none" stroke="#1d1d1b" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M356 113 L361 120 L366 113" fill="none" stroke="#1d1d1b" stroke-width="1.8"/>
+<text x="372" y="104" text-anchor="start" font-size="12.5"  fill="#1d1d1b">only if the role allows</text>
+<text x="470" y="50" text-anchor="start" font-size="14" font-weight="bold" fill="#3f6b3a">403, forbidden</text>
+<text x="568" y="216" text-anchor="middle" font-size="12.5"  fill="#a33a2a"></text>
+<text x="782" y="148" text-anchor="start" font-size="14" font-weight="bold" fill="#a33a2a">guest</text>
+<text x="782" y="166" text-anchor="start" font-size="14" font-weight="bold" fill="#a33a2a">created</text>
+<text x="4" y="316" text-anchor="start" font-size="12.5"  fill="#3b3b39">The same person, with the same session, in the three cases</text>
+</svg>

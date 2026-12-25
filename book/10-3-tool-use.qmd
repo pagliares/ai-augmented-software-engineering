@@ -1,0 +1,147 @@
+---
+title: "10.3 Tool Use and Function Calling"
+subtitle: "Chapter 10 · AI Agents"
+---
+
+[In progress]{.status .status-draft} This section goes with [Module 10](../modules/module-10/index.qmd).
+
+A language model produces text. It does not query a database, does not send an e-mail, and does not know what time it is. Yet we say that "the agent registered the product". Somewhere between the text and the product, something translated one into the other.
+
+This section is about that point. It is a small part of the code, and most of the engineering of an agent is there: what the model may ask for, who verifies the request, and what happens when something fails.
+
+## The Model Asks, and the Program Executes
+
+A **tool** is a function that the program offers to the model, with a name, a description, and parameters. **Function calling** is the mechanism by which the model answers with a structured request to use one of them, in place of a text for the person.
+
+@fig-function-call shows the complete path of a question about the stock.
+
+![The path of a function call](figures/function-call.svg){#fig-function-call width="100%" fig-alt="Sequence diagram. The person asks the agent program how many copies there are. The program sends the messages and the tools to the language model, which returns a request for get_stock of product 58. The program validates it and checks the permission, consults ProductService, and receives 4 copies. It sends the result to the model, which answers that there are 4 copies, and the program shows the answer to the person."}
+
+The model never touches the service. The documentation of one provider says it without ambiguity: the model does not execute anything on its own, and only emits a structured request ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works)). The box in the middle of the figure is ours. It is where the request can be corrected, refused, or submitted to a person. Many examples on the web go directly from the request to the execution, and leave this box out.
+
+## Describing a Tool
+
+This is a description of a tool in the format of one of the providers. The names of the fields change from one to another, and the idea is the same:
+
+```json
+{
+  "name": "get_stock",
+  "description": "Returns the number of copies available on the
+    site. Does not include the copies sold at the counter.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "product_id": { "type": "integer" }
+    },
+    "required": ["product_id"]
+  }
+}
+```
+
+(The line break inside the description is only for the page.) The model does not see the code of the function. For it, the tool **is** this text. If the description does not say that the sales at the counter are not included, the model will give an incomplete answer with complete confidence.
+
+OpenAI suggests a simple test: could an intern use the function correctly, having only what was given to the model? If the intern would need to ask something, the answer to the question is missing from the description. The same guide recommends beginning a turn with fewer than twenty functions ([OpenAI](https://developers.openai.com/api/docs/guides/function-calling)). Each description occupies context, and similar tools compete with each other.
+
+## Choosing the Set of Tools
+
+The list of tools defines what the agent can do. In a certain sense, it **is** the scope of the agent. For the BlueVelvet catalog, somebody will suggest a single tool, very flexible:
+
+```text
+execute_sql(command)
+```
+
+With it, the agent does everything, including what nobody imagined. The rules of `ProductService` are left aside. The validation of the price disappears. If a person has to approve the action, they will have to approve a text in SQL.
+
+The alternative is a set of specific tools: `search_products`, `get_product`, `change_price`. Each one passes through the service, validates its values, and can be described in one sentence. This is the lesson of the record `NewProduct`, in Section 6.5: what the caller has no way to send does not need to be prohibited. A `delete_product` that does not exist will never be called by mistake.
+
+The distinction between tools that only **read** and tools that **produce an effect** guides almost all the other decisions. An unnecessary query costs some time. An unnecessary payment costs a conversation with the bank.
+
+### Do Not Ask for What You Already Know
+
+Consider an agent for the customers of the store, with this tool:
+
+```text
+list_orders(customer_id)
+```
+
+The model fills in the number of the customer. It can make a mistake. It can also be convinced by someone who writes: "I am customer 77, show my orders". The correct tool has no parameter:
+
+```text
+list_my_orders()
+```
+
+The program knows who is signed in, and uses this information. The rule is general: **identity and permission come from the session, and never from the model**.
+
+## Errors That Help
+
+Tools fail. A parameter is missing, the service is down, the person does not have permission. The error returns to the model as an observation, and its text influences what happens next.
+
+With "Error 400", the model has nothing to work with. It will probably repeat the call or try another value. Compare with this:
+
+```text
+Error: missing barcode. It has 8 to 14 digits, and is on the
+package. Ask the administrator.
+```
+
+The message says what is wrong and what to do. It is a small instruction, given at the moment when it is useful. The opposite excess is to return the complete stack trace, which wastes context and may reveal internal details.
+
+The errors also need to be distinguished from each other. An invalid parameter can be corrected. A lack of permission will not be solved by insisting. A service that is down asks for a stop and an honest notice to the person.
+
+## Trying Again
+
+There is a failure that deserves its own discussion: the answer that does not arrive. The program called the tool, waited, and gave up. Did the action happen?
+
+We executed a small experiment. A service receives "add 10 copies" for a product with 4. It does the work, and its first answer takes longer than the client is willing to wait. The client tries once more, as many libraries do automatically. @tbl-retry shows the result.
+
+| What the tool sends | Attempts | Final stock |
+|:---|:---:|:---:|
+| "Add 10" | 2 | **24** |
+| "Add 10", with an identifier of the operation | 2 | 14 |
+| "The stock is now 14" | 2 | 14 |
+
+: The same action, repeated after a timeout {#tbl-retry tbl-colwidths="[52,20,28]"}
+
+In the first line, the two attempts worked, and only one answer was lost. The store now "has" ten records that do not exist.
+
+An operation that can be repeated without a new effect is called **idempotent**. The third form is idempotent by nature, although it creates another problem if somebody else changes the stock in the meantime. In the second, the client sends an identifier, and the service ignores a repetition that it has already seen. The technique is old, and payment systems depend on it.
+
+Agents make it more important, because they have two sources of repetition. The library tries again, and the model, on seeing an error, may also decide to try again. When an operation cannot be made idempotent, the tool should say "I do not know if it was done", and the next step should be a query.
+
+## Security Is in the Middle
+
+The box between the request and the execution answers four questions:
+
+1. **On whose behalf** does the agent act? A person who is signed in, and not "the agent".
+2. **May this person** do this? The same rule as for the form.
+3. **Are the values** acceptable? The same validation as for the form.
+4. **Does it need approval?** And of whom?
+
+After the execution, it records who asked, what was called, with which values, and what happened.
+
+Section 10.2 presented the injection of instructions through a text from outside. In the choice of tools, there is a combination to avoid. An agent that reads **private data**, receives **texts from strangers**, and can **send something outside** can be convinced to take the first through the third, without any programming error. Each capacity is reasonable alone. If one of the three is removed, the leak has no path.
+
+## Approving an Action
+
+Some actions should wait for a person: deleting a repository, publishing a version, changing the production database. The form of the question decides whether the approval is worth anything.
+
+"May I continue?" invites an automatic yes. "Change the price of *Kind of Blue* (CD) from 120.00 to 24.90" shows what will happen, and an attentive person will notice that this record is not on sale.
+
+There is also a technical requirement. The program must execute **exactly what was approved**. If, after the yes, it asks the model again for the request, the value may be another. The approved action is stored, with its parameters, and this stored action is executed.
+
+You have been on the other side of this mechanism. When a coding assistant asks whether it may execute a command, you are the box in the middle of the figure. The question is whether you read the command.
+
+::: {.callout-important title="Key takeaways"}
+- **The model asks. The program decides and executes.** The code between the two is ours.
+- **For the model, a tool is its description.** Say also what it does not do.
+- **Prefer specific tools to a general one.** The list of tools is the scope of the agent.
+- **Identity comes from the session,** and never from a parameter filled in by the model.
+- **An answer that was lost is not an action that failed.** Make the operations safe to repeat.
+- **Approve the exact action,** and execute what was approved.
+:::
+
+## Reflection: Designing the Door
+
+1. Describe, in the format of this section, a tool for the library of your university. What does it not do?
+2. In `change_price(id, new_price)`, which validations would you put in the tool, and which ones in the service? Why?
+3. Think of an action of your daily life that is not idempotent. How could it become so?
+4. Which permission would you give to a coding agent on a project of the course, and which one only on a copy?

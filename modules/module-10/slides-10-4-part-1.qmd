@@ -1,0 +1,702 @@
+---
+pagetitle: "Module 10 · Lesson 10.4, Part 1 · Agent Architectures: Reactive, Planning, and Single-Agent Systems"
+filters:
+  - ../../resources/slides/item-titles.lua
+format:
+  revealjs:
+    theme: [default, ../../resources/slides/ai-augmented-se.scss]
+    css: ../../resources/slides/fonts.css
+    html-math-method: plain
+    width: 1280
+    height: 720
+    margin: 0
+    center: false
+    auto-stretch: false
+    slide-number: c/t
+    controls: auto
+    transition: none
+    background-transition: none
+    hash: true
+---
+
+## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
+
+::: {.subtitle}
+Modern Software Development with Generative AI and Intelligent Coding Assistants
+:::
+
+**by Rodrigo Martins Pagliares**
+
+::: footer
+[← Module page](index.html) · [Slides in PDF](slides-10-4-part-1.pdf) · [Course website](../../index.html)
+:::
+
+## Agent Architectures {.photo-right .opening}
+
+::: {.photo}
+![](images/lesson-10-4/control-office.jpg){alt="Office with a large screen and people at their desks"}
+:::
+
+Part 1: reactive, planning, and single-agent systems.
+
+## Why the Architecture Matters
+
+Two agents use the same model and the same tools. One corrects the defect in six steps. The other edits the same file eleven times.
+
+::::: {.cards .three}
+
+::: {.card}
+### When does it plan?
+Never, before, or during
+:::
+
+::: {.card}
+### When does it check?
+At the end, or at each step
+:::
+
+::: {.card}
+### Who controls it?
+One agent, or several
+:::
+:::::
+
+::: {.note}
+An **agent architecture** says how the decision, the action, and the verification are organized. It is a design decision, with alternatives and trade-offs, as in Module 5.
+:::
+
+## Four Forms of Organization {.dense}
+
+::::: {.cards .two .numbered-cards}
+
+::: {.card}
+### Reactive
+Receives, decides once, and acts
+:::
+
+::: {.card}
+### ReAct
+Decides one step at a time, looking at the results
+:::
+
+::: {.card}
+### Planning
+Writes the plan first, and then executes it
+:::
+
+::: {.card}
+### Reflection
+Produces, evaluates, and improves
+:::
+:::::
+
+::: {.info}
+They are not products, and they are not exclusive. A coding agent may plan, execute each step with ReAct, and review at the end.
+:::
+
+Memory and tools are **components**, from lessons 10.2 and 10.3. Any of the four can have them.
+
+## Reactive Agents {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-4/robot-arm.jpg){alt="Robotic arm on a production line"}
+:::
+
+One input, one decision, and one action.
+
+::::: {.cards}
+
+::: {.card .bar}
+### Characteristics
+No plan, no memory, and little cost
+:::
+
+::: {.card .bar}
+### Good for
+Simple and frequent tasks, with a known form
+:::
+
+::: {.card .bar}
+### Bad for
+Anything that depends on what is found on the way
+:::
+:::::
+
+::: {.note}
+The word comes from robotics: the agent **reacts** to the stimulus.
+:::
+
+## [EXAMPLE]{.tag}<br>A Reactive Agent
+
+::::: {.process .three}
+
+::: {.item}
+### Input
+"My order has not arrived"
+:::
+
+::: {.item}
+### Decision
+The model chooses: delivery, payment, or exchange
+:::
+
+::: {.item}
+### Action
+The message goes to the right queue
+:::
+:::::
+
+There is no loop. It is fast, cheap, and easy to test: 200 messages, with the expected queue of each one.
+
+::: {.success}
+If this solves the problem, stop here.
+:::
+
+## ReAct: Reason and Act {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-4/notebook-think-act.jpg){alt="Notebook with the words think and act"}
+:::
+
+It alternates reasoning and action ([Yao et al., 2022](https://arxiv.org/abs/2210.03629)).
+
+::::: {.steps}
+
+::: {.item}
+### Think
+What do I know, and what is missing?
+:::
+
+::: {.item}
+### Act
+Call a tool
+:::
+
+::: {.item}
+### Observe
+What came back?
+:::
+:::::
+
+::: {.info}
+In the study, this reduced invented facts in questions, compared with reasoning alone, because the model could **consult** a source.
+:::
+
+## [EXAMPLE]{.tag}<br>ReAct Investigates a Defect {.dense}
+
+| Step | Reasoning | Action | Observation |
+|---|---|---|---|
+| 1 | Where is the message created? | Search "not found with id" | 3 places in a controller |
+| 2 | Which one is used in the deletion? | Read the file | The third |
+| 3 | Does a test cover it? | Search in the tests | No test |
+| 4 | I can answer | | |
+
+Step 2 only exists because step 1 found **three** places. No plan written before could know this.
+
+::: {.note}
+The reasoning shown by the model is useful to follow the work. It is not a guarantee of why the model acted.
+:::
+
+## Planning Agents {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-10-4/sticky-notes-planning.jpg){alt="Person organizing notes on a glass wall"}
+:::
+
+They write the steps before acting.
+
+::::: {.cards}
+
+::: {.card .bar}
+### Characteristics
+Divide the goal, order the steps, and follow the progress
+:::
+
+::: {.card .bar}
+### Good for
+Large tasks, with parts that depend on each other
+:::
+
+::: {.card .bar}
+### Main advantage
+A person can **correct the plan** before anything is done
+:::
+:::::
+
+::: {.success}
+Reading ten lines of a plan is much cheaper than reviewing twelve changed files.
+:::
+
+## The Path of a Plan
+
+::::: {.process}
+
+::: {.item}
+### Goal
+Require the name of the guest
+:::
+
+::: {.item}
+### Plan
+Five steps, with files
+:::
+
+::: {.item}
+### Approval
+A person reads
+:::
+
+::: {.item}
+### Execution
+One step at a time
+:::
+
+::: {.item}
+### Verification
+Tests after each step
+:::
+:::::
+
+::: {.warn}
+A plan is a hypothesis. If step 2 discovers something new, the agent must **change the plan**, and not force it.
+:::
+
+## [EXAMPLE]{.tag}<br>Reviewing a Plan {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+```
+Goal: refuse guests without a name.
+1. Add the validation to the back end
+2. Return 400 with the field
+3. Update the test that accepts
+   guests without data
+4. Show the message in the form
+5. Run all the tests
+```
+
+::::::
+
+:::::: {.item}
+
+::::: {.arrows}
+
+::: {.item}
+### What is missing?
+The guests **already** registered without a name
+:::
+
+::: {.item}
+### Is the order good?
+Between steps 2 and 4, the form shows error 500
+:::
+
+::: {.item}
+### Can each step be checked?
+Step 4 needs a person
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+The three observations took two minutes. They would cost much more in the review of the code.
+:::
+
+## Reflection {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-4/late-review.jpg){alt="Developer reviewing diagrams at night"}
+:::
+
+After producing, the agent evaluates its own work.
+
+::::: {.cards .three}
+
+::: {.card}
+### What works?
+:::
+
+::: {.card}
+### What failed?
+:::
+
+::: {.card}
+### What to change?
+:::
+:::::
+
+In one study, an agent that wrote down the lessons of each failure and tried again went from 80% to 91% in a set of programming problems ([Shinn et al., 2023](https://arxiv.org/abs/2303.11366)).
+
+::: {.note}
+In another set of the same study, the result **fell**, from 80% to 77%: the tests that the agent had written accepted wrong solutions.
+:::
+
+## What Makes Reflection Work {.dense}
+
+::::::: {.split}
+
+:::::: {.item}
+
+### "Review Your Answer"
+
+The model reads its own text again, with the same knowledge.
+
+Researchers found that, in reasoning tasks, this may even make the result **worse** ([Huang et al., 2023](https://arxiv.org/abs/2310.01798)).
+
+::::::
+
+:::::: {.item}
+
+### "The Test Failed at Line 42"
+
+There is new information, which came from outside the model.
+
+A compiler, a test, a rule, or a person.
+
+::::::
+
+:::::::
+
+::: {.danger}
+Reflection without evidence is only a second opinion from the same person. Give the agent something that can **disagree** with it.
+:::
+
+## [BLUEVELVET]{.tag}<br>The Agent That Develops {.dense}
+
+The task: the registration must refuse repeated barcodes.
+
+::::: {.process}
+
+::: {.item}
+### Plan
+Three steps, approved
+:::
+
+::: {.item}
+### Test
+It fails, as it should
+:::
+
+::: {.item}
+### Code
+Check in the service
+:::
+
+::: {.item}
+### Evidence
+The test passes
+:::
+
+::: {.item}
+### Review
+"And two at the same moment?"
+:::
+:::::
+
+Planning, then ReAct in each step, and the evidence of the tests.
+
+::: {.info}
+The last question came from a person in Section 8.5. The agent had considered the task finished.
+:::
+
+## [BROWNFIELD]{.tag}<br>The Agent That Investigates {.dense}
+
+The task: "Is there any code that is never used in the hostel?"
+
+::::: {.steps}
+
+::: {.item}
+### Search
+List the methods of the two applications
+:::
+
+::: {.item}
+### For each one, look for calls
+The number of steps is unknown
+:::
+
+::: {.item}
+### Check the exceptions
+Spring and the pages call methods by name
+:::
+
+::: {.item}
+### Answer with evidence
+`translateModelToCustomer()`, in the front end, has no call
+:::
+:::::
+
+::: {.warn}
+Step 3 distinguishes a good answer from a dangerous one. "No call was found" does not mean "nobody calls".
+:::
+
+Here, ReAct is enough. It only reads, and a plan would add little.
+
+## Comparing the Forms {.dense}
+
+| Form | Good for | Cost | Typical failure |
+|---|---|---|---|
+| **Reactive** | Simple, frequent tasks | One call | Does not see what is missing |
+| **ReAct** | Investigation | Grows with the steps | Goes around in circles |
+| **Planning** | Large tasks | A plan, and corrections | Follows a wrong plan |
+| **Reflection** | Results that can be checked | Several attempts | Approves its own error |
+
+::: {.note}
+Read the last column first. The architecture is also a choice of **how you prefer to fail**.
+:::
+
+## Choosing an Architecture {.dense}
+
+::::: {.layers}
+
+::: {.item}
+### One call to the model
+Classify, extract, or write
+:::
+
+::: {.item}
+### Reactive, with one tool
+One query, or one action
+:::
+
+::: {.item}
+### ReAct
+The steps depend on what is found
+:::
+
+::: {.item}
+### Planning, with ReAct in each step
+Many steps, and a person who approves
+:::
+
+::: {.item}
+### Several agents
+Part 2
+:::
+:::::
+
+Begin at the top. Go down only when a **test** shows that the simpler form does not solve the problem.
+
+## "More Complex Is Better" {.photo-left .dense}
+
+::: {.photo}
+![](images/lesson-10-4/one-tool-many-tools.jpg){alt="One simple tool beside a pile of tools"}
+:::
+
+It is the most common mistake. The simplest one:
+
+::::: {.arrows}
+
+::: {.item}
+### Is easier to understand and to correct
+:::
+
+::: {.item}
+### Has fewer places to fail
+:::
+
+::: {.item}
+### Costs less, and answers sooner
+:::
+
+::: {.item}
+### Is often enough
+:::
+:::::
+
+::: {.success}
+Choose the simplest architecture that satisfies the **requirements**, and record the reason in an ADR.
+:::
+
+## Autonomy and Approval
+
+::::::: {.split}
+
+:::::: {.item}
+
+### The More Autonomy
+
+::::: {.arrows}
+
+::: {.item}
+### The more limits
+:::
+
+::: {.item}
+### The more records
+:::
+
+::: {.item}
+### The easier it must be to undo
+:::
+:::::
+
+::::::
+
+:::::: {.item}
+
+### Where the Person Enters
+
+::::: {.arrows}
+
+::: {.item}
+### Before: approves the plan
+:::
+
+::: {.item}
+### During: approves serious actions
+:::
+
+::: {.item}
+### After: reviews the result
+:::
+:::::
+
+::::::
+
+:::::::
+
+::: {.info}
+In a planning agent, there is a natural place for the approval. In ReAct, it must be put in the **tools**, because nobody knows the next step.
+:::
+
+## A Single Agent Goes Far {.dense}
+
+Before dividing the work, improve the agent that you have:
+
+::::: {.cards .two .numbered-cards}
+
+::: {.card}
+### Better tools
+With clear descriptions and errors
+:::
+
+::: {.card}
+### Less context
+Only what this task needs
+:::
+
+::: {.card}
+### A written plan
+Outside the conversation
+:::
+
+::: {.card}
+### Better evidence
+Tests that fail for the right reason
+:::
+:::::
+
+::: {.note}
+One agent has an advantage that is easy to forget: everything that it learned is in **one** context. Nobody needs to tell anybody anything.
+:::
+
+## Human Responsibilities {.dense}
+
+::::: {.cards .three-two}
+
+::: {.card}
+### The goal
+And what success is
+:::
+
+::: {.card}
+### The limits
+Steps, cost, and time
+:::
+
+::: {.card}
+### The tools
+And their permissions
+:::
+
+::: {.card}
+### The approvals
+Of the plan, or of the action
+:::
+
+::: {.card}
+### The evidence
+What can contradict the agent
+:::
+:::::
+
+## Key Takeaways {.dense}
+
+::::: {.arrows}
+
+::: {.item}
+### The architecture says when the agent **plans, acts, and checks**
+:::
+
+::: {.item}
+### **ReAct** discovers the path. **Planning** shows it before
+:::
+
+::: {.item}
+### Reflection needs **evidence from outside** the model
+:::
+
+::: {.item}
+### The forms can be combined
+:::
+
+::: {.item}
+### Begin with the simplest one, and move on because of a test
+:::
+:::::
+
+## Beyond the Model {.photo-left}
+
+::: {.photo}
+![](images/lesson-10-4/team-and-robot.jpg){alt="Team and robot around a luminous table"}
+:::
+
+::::: {.arrows}
+
+::: {.item}
+### Good organization helps more than a longer prompt
+:::
+
+::: {.item}
+### One agent solves many problems
+:::
+
+::: {.item}
+### Part 2: when one is not enough
+:::
+:::::
+
+## Open Floor<br>Discussion {.photo-right .dense}
+
+::: {.photo}
+![](images/lesson-10-4/laptops-table.jpg){alt="Team with laptops around a wooden table"}
+:::
+
+::::: {.cards}
+
+::: {.card .outline}
+### The form
+Which one does your coding assistant seem to use?
+:::
+
+::: {.card .outline}
+### The simplest
+Which "agent" could be replaced by one call?
+:::
+
+::: {.card .outline}
+### The plan
+Would you read a plan of forty steps? What would you do?
+:::
+
+::: {.card .outline}
+### The evidence
+What could contradict an agent that writes documentation?
+:::
+:::::
