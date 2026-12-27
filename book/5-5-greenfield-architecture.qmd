@@ -16,7 +16,7 @@ The team keeps the categories and looks for what is specific:
 - **Payment.** The store will use an external provider, so card numbers never pass through its own system.
 - **Search.** Tolerance to spelling mistakes is not a common database query. It deserves a decision.
 - **Stock.** The store also sells at the counter. A record sold there cannot be sold on the site.
-- **Team.** Three developers with Java experience, one small server, and six months.
+- **Team.** Two developers with Java experience, one small server, and six weeks.
 
 The third item did not come from the assistant or from the requirements. One of the developers remembered having bought there. It may be the most important of all.
 

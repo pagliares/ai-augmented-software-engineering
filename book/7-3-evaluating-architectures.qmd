@@ -48,7 +48,7 @@ The diagram showed boxes and arrows, and all of them assumed that everything wor
 
 ## Look for the Simplest Alternative
 
-The team asks the assistant for a second proposal, now with the constraints: one application, one PostgreSQL database, three developers, forty messages per day, and a delay of some hours accepted by the manager.
+The team asks the assistant for a second proposal, now with the constraints: one application, one PostgreSQL database, two developers, forty messages per day, and a delay of some hours accepted by the manager.
 
 The answer is a table and a scheduled task:
 

@@ -23,7 +23,7 @@ Drivers come from five sources:
 - **Technical constraints**, such as a database that the company already operates.
 - **Organizational constraints**, such as the size and experience of the team.
 
-A **constraint** is a decision that has already been made for you. It deserves attention because it removes alternatives before the comparison starts. A team of three people that knows only Java and has no one to operate servers at night cannot choose freely, whatever the diagrams say.
+A **constraint** is a decision that has already been made for you. It deserves attention because it removes alternatives before the comparison starts. A team of two people that knows only Java and has no one to operate servers at night cannot choose freely, whatever the diagrams say.
 
 An assistant can extract candidate drivers from a requirements document. It has no access to the constraints that nobody wrote down, and these are often the decisive ones.
 
@@ -59,8 +59,8 @@ A request for *the* architecture returns one answer and hides the others. Ask fo
 ```text
 Act as a software architect. Attached are the approved requirements
 of BlueVelvet and three quality scenarios.
-Constraints: three developers with Java experience, one small server,
-launch in six months.
+Constraints: two developers with Java experience, one small server,
+launch in six weeks.
 Propose three architectures that differ in structure,
 not only in technology.
 For each one, give: main components, how it meets each scenario,
@@ -75,7 +75,7 @@ Two lines do most of the work. "Differ in structure, not only in technology" avo
 
 Generated proposals also reflect what is popular. In a study with eight models, the assistants strongly favored widely used libraries, and in up to 45% of the cases the library was not necessary. For projects in which Python was not the most suitable language, it was still chosen in 58% of the cases ([Twist et al., 2025](https://arxiv.org/abs/2503.17181)).
 
-The study concerns code, not architecture, but the lesson applies. The frequency of a technology in the training data says little about its suitability for three developers and one server. When a proposal mentions a product, ask which driver requires it. If the answer is "it is widely used", keep looking.
+The study concerns code, not architecture, but the lesson applies. The frequency of a technology in the training data says little about its suitability for two developers and one server. When a proposal mentions a product, ask which driver requires it. If the answer is "it is widely used", keep looking.
 
 ## What Remains Human
 
