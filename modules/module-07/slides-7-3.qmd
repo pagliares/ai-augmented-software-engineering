@@ -254,7 +254,7 @@ Which problem does it solve at this scale?
 
 ::: {.card}
 ### Who will develop it?
-BlueVelvet has three developers
+BlueVelvet has two developers
 :::
 
 ::: {.card}

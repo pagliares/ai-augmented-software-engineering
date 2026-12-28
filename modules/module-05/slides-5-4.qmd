@@ -366,7 +366,7 @@ AI produces a first comparison in minutes. The last column is the slow part, and
 ### ADR-001: Start as a modular monolith
 **Status:** accepted by the team on 10 March
 
-**Context:** three developers, one store, no traffic data yet
+**Context:** two developers, one store, no traffic data yet
 
 **Decision:** one Spring Boot application, with modules for catalog, orders, and customers
 
