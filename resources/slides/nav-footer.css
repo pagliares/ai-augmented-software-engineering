@@ -1,0 +1,7 @@
+/* Small navigation links at the bottom of every slide (used with `footer:`). */
+.reveal .footer { bottom: 8px !important; font-size: 12px !important; line-height: 1.2; }
+.reveal .footer p { margin: 0 !important; }
+.reveal .footer, .reveal .footer a { color: #cfcfc6 !important; }
+.reveal .footer a:hover, .reveal .footer a:focus-visible { color: #9cc7ff !important; text-decoration: underline; }
+/* The links are relative to the website, so they would be broken in the PDF. */
+html.reveal-print .reveal .footer { display: none !important; }
