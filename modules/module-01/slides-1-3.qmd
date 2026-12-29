@@ -5,7 +5,9 @@ filters:
 format:
   revealjs:
     theme: [default, ../../resources/slides/ai-augmented-se.scss]
-    css: ../../resources/slides/fonts.css
+    css:
+      - ../../resources/slides/fonts.css
+      - ../../resources/slides/nav-footer.css
     html-math-method: plain
     width: 1280
     height: 720
@@ -17,6 +19,7 @@ format:
     transition: none
     background-transition: none
     hash: true
+    footer: "[← Module page](index.html) · [Slides in PDF](slides-1-3.pdf) · [Course website](../../index.html)"
 ---
 
 ## AI-Augmented Software Engineering {.cover background-image="images/cover.jpg" background-opacity="0.16"}
@@ -26,10 +29,6 @@ Modern Software Development with Generative AI and Intelligent Coding Assistants
 :::
 
 **by Rodrigo Martins Pagliares**
-
-::: footer
-[← Module page](index.html) · [Slides in PDF](slides-1-3.pdf) · [Course website](../../index.html)
-:::
 
 ## Generative AI and the<br>Software Industry {.photo-left}
 
@@ -65,7 +64,7 @@ How AI is reshaping software products, development teams, and the future of engi
 :::
 ::::
 
-## The Generative<br>AI Revolution {.photo-right .compact}
+## The Generative<br>AI Revolution {.photo-right .dense}
 
 ::: {.photo}
 ![](images/lesson-1-3/launch-event.jpg){alt="Audience watching a product launch on a stage"}
@@ -174,7 +173,7 @@ AI features are shifting from **differentiator** to **baseline expectation** in 
 
 An AI feature creates value when it meets a user need well enough to justify its costs and limitations.
 
-## Impact on Software Development {.compact}
+## Impact on Software Development {.dense}
 
 ::::::: {.split .wide-photo}
 :::::: {.item}
@@ -365,7 +364,7 @@ AI-assisted review catches bugs and improves consistency
 :::
 ::::
 
-## Challenges Created by Generative AI {.compact}
+## Challenges Created by Generative AI {.dense}
 
 ::::::: {.split}
 :::::: {.item}

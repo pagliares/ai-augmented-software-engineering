@@ -5,7 +5,9 @@ filters:
 format:
   revealjs:
     theme: [default, ../../resources/slides/ai-augmented-se.scss]
-    css: ../../resources/slides/fonts.css
+    css:
+      - ../../resources/slides/fonts.css
+      - ../../resources/slides/nav-footer.css
     html-math-method: plain
     width: 1280
     height: 720
@@ -17,6 +19,7 @@ format:
     transition: none
     background-transition: none
     hash: true
+    footer: "[← Module page](index.html) · [Slides in PDF](slides-11-5.pdf) · [Course website](../../index.html)"
 ---
 
 ## AI-Augmented Software Engineering {.cover background-image="../module-01/images/cover.jpg" background-opacity="0.16"}
@@ -26,10 +29,6 @@ Modern Software Development with Generative AI and Intelligent Coding Assistants
 :::
 
 **by Rodrigo Martins Pagliares**
-
-::: footer
-[← Module page](index.html) · [Slides in PDF](slides-11-5.pdf) · [Course website](../../index.html)
-:::
 
 ## Introduction to the<br>Model Context<br>Protocol (MCP) {.photo-left .opening}
 
@@ -530,7 +529,7 @@ It is a way of sharing, in a team, the good prompts of Module 3.
 The border between the first two is not rigid. Many servers offer reading as a tool, because the model can then ask for it alone.
 :::
 
-## [EXPERIMENT]{.tag}<br>A Conversation in MCP {.dense .tight}
+## [EXPERIMENT]{.tag} A Conversation in MCP {.dense .tight}
 
 We wrote a small server for the code of **Sparkling Waters**, and looked at the messages. The request, abbreviated:
 

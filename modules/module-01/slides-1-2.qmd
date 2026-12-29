@@ -5,7 +5,9 @@ filters:
 format:
   revealjs:
     theme: [default, ../../resources/slides/ai-augmented-se.scss]
-    css: ../../resources/slides/fonts.css
+    css:
+      - ../../resources/slides/fonts.css
+      - ../../resources/slides/nav-footer.css
     html-math-method: plain
     width: 1280
     height: 720
@@ -17,6 +19,7 @@ format:
     transition: none
     background-transition: none
     hash: true
+    footer: "[← Module page](index.html) · [Slides in PDF](slides-1-2.pdf) · [Course website](../../index.html)"
 ---
 
 ## AI-Augmented Software Engineering {.cover background-image="images/cover.jpg" background-opacity="0.16"}
@@ -26,10 +29,6 @@ Modern Software Engineering with Generative AI and Intelligent Coding Assistants
 :::
 
 **by Rodrigo Martins Pagliares**
-
-::: footer
-[← Module page](index.html) · [Slides in PDF](slides-1-2.pdf) · [Course website](../../index.html)
-:::
 
 ## The Evolution of<br>Software Engineering {.photo-right .opening}
 
@@ -187,7 +186,7 @@ The wall between Dev and Ops came down. Automation, pipelines, and shared respon
 - Infrastructure as Code normalized
 - Release frequency increased dramatically
 
-## The Cloud-Native<br>Transformation {.photo-right}
+## The Cloud-Native<br>Transformation {.photo-right .compact}
 
 ::: {.photo}
 ![](images/lesson-1-2/data-center.jpg){alt="Corridor between server racks in a data center"}
@@ -315,7 +314,7 @@ Every wave of innovation moved developers further from the machine — and close
 :::
 :::::
 
-## Challenges of<br>AI-Augmented Development {.photo-right .compact}
+## Challenges of<br>AI-Augmented Development {.photo-right .dense}
 
 ::: {.photo}
 ![](images/lesson-1-2/magnifier.jpg){alt="Developer examining code on a monitor with a magnifying glass"}
@@ -387,7 +386,7 @@ Architecture, quality, and human judgment are non-negotiable
 :::
 ::::
 
-## Open Floor Discussion {.photo-left .compact}
+## Open Floor Discussion {.photo-left .dense}
 
 ::: {.photo}
 ![](images/lesson-1-2/meeting.jpg){alt="Team in discussion around a meeting table"}
