@@ -1,5 +1,6 @@
-/* Small navigation links at the bottom of every slide (used with `footer:`). */
-.reveal .footer { bottom: 8px !important; font-size: 12px !important; line-height: 1.2; }
+/* Small navigation links at the top right of every slide (used with `footer:`). */
+.reveal .footer { top: 14px !important; bottom: auto !important; left: auto !important; right: 20px !important; width: auto !important;
+  text-align: right; font-size: 12px !important; line-height: 1.2; }
 .reveal .footer p { margin: 0 !important; }
 .reveal .footer, .reveal .footer a { color: #cfcfc6 !important; }
 .reveal .footer a:hover, .reveal .footer a:focus-visible { color: #9cc7ff !important; text-decoration: underline; }
