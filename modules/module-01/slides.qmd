@@ -19,7 +19,6 @@ format:
     transition: none
     background-transition: none
     hash: true
-    # Trial in this lesson only: navigation links on every slide.
     footer: "[← Module page](index.html) · [Slides in PDF](slides.pdf) · [Course website](../../index.html)"
 ---
 
